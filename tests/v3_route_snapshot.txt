@@ -411,6 +411,7 @@ GET /api/v3/system/admin-menu/role/{role_id}
 GET /api/v3/system/admin-menu/tree
 GET /api/v3/system/admin-menu/{menu_id}
 GET /api/v3/system/api-token
+GET /api/v3/system/auth/email/verify
 GET /api/v3/system/auth/me
 GET /api/v3/system/auth/status
 GET /api/v3/system/cache/items/{key}
@@ -741,9 +742,11 @@ POST /api/v3/system/accessibility/validate
 POST /api/v3/system/admin-menu
 POST /api/v3/system/admin-menu/create
 POST /api/v3/system/api-token
+POST /api/v3/system/auth/email/verify/send
 POST /api/v3/system/auth/login
 POST /api/v3/system/auth/logout
 POST /api/v3/system/auth/refresh
+POST /api/v3/system/auth/verify-2fa
 POST /api/v3/system/cache/clear
 POST /api/v3/system/cache/warmup
 POST /api/v3/system/edge/function

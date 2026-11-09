@@ -201,5 +201,5 @@ class TestDownloadAndInstall:
                 MagicMock(return_value=(False, "缺少依赖: core", None)),
             ):
                 with pytest.raises(BadRequestError) as exc:
-                    await client.install_from_market("seo", "1.0.0")
+                    await client.install_from_market("seo", "1.0.0", expect_sha256=digest)
         assert "缺少依赖" in str(exc.value)

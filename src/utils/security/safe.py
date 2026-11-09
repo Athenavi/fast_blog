@@ -485,6 +485,34 @@ def _target_is_link_local_or_metadata(url: str) -> bool:
     return False
 
 
+def validate_internal_url(url: str):
+    """**内网/本机探测**用的 URL 校验（放行回环与私网，仍拒绝元数据）
+
+    ``validate_outbound_url`` 默认只允许公网 —— 对"管理员登记的进程健康探测"
+    这类**目标本来就该是 127.0.0.1 / 内网**的场景就是误伤：探测一个本机服务
+    被自家 SSRF 守卫拦掉，健康检查就永远报失败。
+
+    因此单独开一个入口：仅拒绝非 http(s)、缺主机名、以及链路本地/云元数据
+    （``169.254.169.254`` 之类能换实例凭据的地址，探测它没有正当用途）。
+
+    Returns:
+        (is_valid: bool, error_message: str)
+    """
+    from urllib.parse import urlparse
+
+    try:
+        parsed = urlparse(url or "")
+    except Exception:
+        return False, "URL 格式无效"
+    if parsed.scheme not in ("http", "https"):
+        return False, "仅支持 http/https 协议"
+    if not parsed.hostname:
+        return False, "URL 缺少主机名"
+    if _target_is_link_local_or_metadata(url):
+        return False, "目标为链路本地/云元数据地址，已阻止访问"
+    return True, ""
+
+
 def validate_outbound_url(url: str):
     """出站请求前的 URL 校验（SSRF 防护统一入口）
 

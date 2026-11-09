@@ -37,3 +37,41 @@ class TestOutboundGuard:
             hooks = client.event_hooks["request"]
             assert any(h is not None for h in hooks)
             assert client.follow_redirects is True
+
+    def test_async_hooks_are_coroutines(self):
+        """``AsyncClient`` 的钩子必须是协程：同步函数会让**校验通过**的请求炸成
+        ``await None`` → ``TypeError``（此前只在"被拦截"时才看起来正常）。"""
+        import inspect
+
+        client = guarded_async_client(trust_env=False)
+        for hook in client.event_hooks["request"]:
+            assert inspect.iscoroutinefunction(hook), hook
+
+
+class TestInternalGuard:
+    """内网探测（进程健康检查）放行回环/私网，但**云元数据照样拦**。"""
+
+    def test_loopback_is_allowed(self):
+        from src.utils.security.safe import validate_internal_url
+
+        assert validate_internal_url("http://127.0.0.1:8000/health")[0] is True
+
+    def test_metadata_is_still_blocked(self):
+        from src.utils.security.safe import validate_internal_url
+
+        ok, error = validate_internal_url("http://169.254.169.254/latest/meta-data/")
+        assert ok is False and "元数据" in error
+
+    def test_non_http_scheme_is_blocked(self):
+        from src.utils.security.safe import validate_internal_url
+
+        assert validate_internal_url("file:///etc/passwd")[0] is False
+
+    def test_metadata_is_blocked_even_with_private_switch_on(self, monkeypatch):
+        """``ALLOW_PRIVATE_OUTBOUND_ENDPOINTS=true`` 也不能放行云元数据。"""
+        from src.utils.security.safe import validate_internal_url, validate_outbound_url
+
+        monkeypatch.setenv("ALLOW_PRIVATE_OUTBOUND_ENDPOINTS", "true")
+        url = "http://169.254.169.254/latest/meta-data/"
+        assert validate_internal_url(url)[0] is False
+        assert validate_outbound_url(url)[0] is False

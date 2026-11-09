@@ -17,7 +17,7 @@ from typing import Any
 
 import httpx
 
-from src.utils.security.safe import validate_outbound_url
+from src.utils.security.safe import validate_internal_url, validate_outbound_url
 
 
 class OutboundBlockedError(httpx.HTTPError):
@@ -30,21 +30,40 @@ def _assert_outbound_allowed(request: httpx.Request) -> None:
         raise OutboundBlockedError(f"出站请求被拦截：{error}")
 
 
-def _with_guard(kwargs: dict[str, Any]) -> dict[str, Any]:
+def _assert_internal_allowed(request: httpx.Request) -> None:
+    """内网探测专用：放行回环/私网，仍拦云元数据（见 ``validate_internal_url``）"""
+    ok, error = validate_internal_url(str(request.url))
+    if not ok:
+        raise OutboundBlockedError(f"出站请求被拦截：{error}")
+
+
+async def _assert_outbound_allowed_async(request: httpx.Request) -> None:
+    """``AsyncClient`` 的事件钩子**必须**是协程：httpx 对它执行 ``await hook(request)``，
+    挂同步函数时目标一旦合法就变成 ``await None`` → ``TypeError``（校验通过反而炸，
+    失败时才"看起来正常"，因为异常是同步抛出的）。"""
+    _assert_outbound_allowed(request)
+
+
+def _with_guard(kwargs: dict[str, Any], validator=_assert_outbound_allowed) -> dict[str, Any]:
     hooks = dict(kwargs.pop("event_hooks", {}) or {})
-    hooks["request"] = [*hooks.get("request", []), _assert_outbound_allowed]
+    hooks["request"] = [*hooks.get("request", []), validator]
     kwargs.setdefault("follow_redirects", True)
     return {**kwargs, "event_hooks": hooks}
 
 
 def guarded_async_client(**kwargs: Any) -> httpx.AsyncClient:
     """带逐跳校验的 `httpx.AsyncClient`（参数透传）"""
-    return httpx.AsyncClient(**_with_guard(kwargs))
+    return httpx.AsyncClient(**_with_guard(kwargs, _assert_outbound_allowed_async))
 
 
 def guarded_client(**kwargs: Any) -> httpx.Client:
     """带逐跳校验的同步 `httpx.Client`"""
     return httpx.Client(**_with_guard(kwargs))
+
+
+def internal_guarded_client(**kwargs: Any) -> httpx.Client:
+    """探测本机/内网服务用的同步客户端（放行私网，仍拦云元数据）"""
+    return httpx.Client(**_with_guard(kwargs, _assert_internal_allowed))
 
 
 def guarded_get(url: str, **kwargs: Any) -> httpx.Response:

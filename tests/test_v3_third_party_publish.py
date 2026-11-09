@@ -4,18 +4,20 @@
 """
 
 import json
-import pytest
 import threading
 import xmlrpc.client
-from fastapi import FastAPI
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qsl, urlparse
+
+import pytest
+from fastapi import FastAPI
+
 from src.api.v3 import register_v3_routes
 from src.api.v3.core.exceptions import BadRequestError
 from src.api.v3.core.secret_box import decrypt_json, decrypt_secret, encrypt_json, encrypt_secret
 from src.api.v3.modules.content.third_party_publish import adapters
 from src.api.v3.modules.content.third_party_publish import adapters as publish_adapters
 from src.api.v3.modules.content.third_party_publish.adapters import ChannelConfig, PublishPayload
-from urllib.parse import parse_qsl, urlparse
 
 # ============================================================ 来自 test_v3_publish_adapters.py（19 项）
 CNBLOGS_CREDENTIALS = {
@@ -312,10 +314,15 @@ def json_endpoint():
 
 
 @pytest.fixture(autouse=True)
-def _clear_wechat_token_cache():
+def _clear_wechat_token_cache(monkeypatch):
     """access_token 是进程内缓存的，逐用例清掉才不会互相干扰"""
     from src.api.v3.modules.content.third_party_publish.builtin import wechat_mp
 
+    # 这些用例把各平台的真实端点换成**本机** HTTP 假服务器（127.0.0.1）。
+    # 出站守卫默认只放行公网地址，因此这里打开产品自带的部署者开关 ——
+    # 与 tests/test_v3_ai.py 放行自建 ollama 同一口径。生产默认仍是"仅公网"，
+    # 云元数据/链路本地地址即便开了这个开关也照样拒绝。
+    monkeypatch.setenv("ALLOW_PRIVATE_OUTBOUND_ENDPOINTS", "true")
     wechat_mp._TOKEN_CACHE.clear()
     yield
     wechat_mp._TOKEN_CACHE.clear()
