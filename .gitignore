@@ -63,13 +63,12 @@ yarn-error.log*
 
 # Frontend build artifacts
 .vite/
-# ×¢Òâ£ºÕâÀï**²»ÄÜ**Ğ´Âã `cache/`¡£ËüÃ»ÓĞÂ·¾¶Ç°×º£¬»áÆ¥ÅäÈÎÒâ²ã¼¶µÄ cache Ä¿Â¼£¬
-# °ÑÔ´ÂëÄ¿Â¼ `src/api/v3/modules/system/cache/` Ò»²¢ºöÂÔµô ¡ª¡ª ÄÇ¸öÄ¿Â¼ÊÇÕæÊµµÄ
-# API Ä£¿é£¨/api/v3/system/cache/*£©£¬±»ºöÂÔºó CI µÄ¸É¾»¼ì³öÀïÃ»ÓĞËü£¬Ö±½Óµ¼ÖÂ
-# `ModuleNotFoundError: No module named 'src.api.v3.modules.system.cache'`£¬
-# ¶ø±¾µØÒòÎªÎÄ¼şÒ»Ö±ÔÚ´ÅÅÌÉÏËùÒÔÍêÈ«¿´²»³öÀ´¡£Ö»ºöÂÔµãºÅĞÎÊ½µÄ»º´æÄ¿Â¼¼´¿É¡£
+# æ³¨æ„ï¼šè¿™é‡Œ**ä¸èƒ½**å†™è£¸ `cache/`ã€‚å®ƒæ²¡æœ‰è·¯å¾„å‰ç¼€ï¼Œä¼šåŒ¹é…ä»»æ„å±‚çº§çš„ cache ç›®å½•ï¼Œ
+# æŠŠæºç ç›®å½• `src/api/v3/modules/system/cache/` ä¸€å¹¶å¿½ç•¥æ‰ â€”â€” é‚£ä¸ªç›®å½•æ˜¯çœŸå®çš„
+# API æ¨¡å—ï¼ˆ/api/v3/system/cache/*ï¼‰ï¼Œè¢«å¿½ç•¥å CI çš„å¹²å‡€æ£€å‡ºé‡Œæ²¡æœ‰å®ƒï¼Œç›´æ¥å¯¼è‡´
+# `ModuleNotFoundError: No module named 'src.api.v3.modules.system.cache'`ï¼Œ
+# è€Œæœ¬åœ°å› ä¸ºæ–‡ä»¶ä¸€ç›´åœ¨ç£ç›˜ä¸Šæ‰€ä»¥å®Œå…¨çœ‹ä¸å‡ºæ¥ã€‚åªå¿½ç•¥ç‚¹å·å½¢å¼çš„ç¼“å­˜ç›®å½•å³å¯ã€‚
 **/.cache/
-frontend/dist/
 
 # Nuxtï¼ˆfrontend/webï¼‰ï¼šæ„å»ºäº§ç‰©ä¸æœ¬åœ°ç”Ÿæˆç‰©
 frontend/web/.nuxt/
@@ -83,9 +82,6 @@ frontend/web/src/.plugin-registry.ts
 # i18n å·¥å…·çš„è‰ç¨¿äº§ç‰©ï¼ˆscripts/i18n_tool.py extract ç”Ÿæˆï¼Œç”¨å®Œå³å¼ƒï¼‰
 frontend/web/i18n-draft.json
 
-frontend-next/.next/
-frontend-next/node_modules/
-
 # Thumbnails and uploads
 thumbnails/
 static/uploads/site_images/
@@ -95,10 +91,6 @@ static/avatar/
 *.db
 *.db-journal
 *.sqlite3
-
-# Alembic
-alembic/
-alembic.ini
 
 # Backups
 backups/
@@ -115,7 +107,6 @@ Thumbs.db
 
 # Storage
 storage/
-storage/*
 
 # Docker
 .docker/
@@ -136,16 +127,11 @@ coverage.xml
 .dmypy.json
 dmypy.json
 
-# Django Migrations (auto-generated)
-apps/*/migrations/*.py
-!apps/*/migrations/.gitkeep
-
 # Release & build artifacts
 /release/
-/upload_chunks/*
+/upload_chunks/
 /alembic_migrations/versions/*
 !/alembic_migrations/versions/*.py
-!alembic_migrations/versions/*.py
 /plugins_data/*
 /mobile-app/node_modules/
 
@@ -164,7 +150,7 @@ reasonix.toml
 temp_models.txt
 
 # ============================================================================
-# Slimming additions â€„1¤7 runtime & build artifacts
+# Slimming additions â€” runtime & build artifacts
 # ============================================================================
 
 # Mobile app build artifacts
@@ -177,12 +163,11 @@ data/
 # Plugin runtime settings
 plugins/*/settings.json
 
-# Local performance-test tooling (k6 binaries â€„1¤7 download on demand)
+# Local performance-test tooling (k6 binaries â€” download on demand)
 .k6-tool/
 
-# FastApiAdmin ²Î¿¼Ô´Âë£¨clone µ½²Ö¿âÄÚµ«°´Ô¼¶¨²»Ìá½»£ºÖ»×÷ÒÆÖ²»ùÏß£©
+# FastApiAdmin å‚è€ƒæºç ï¼ˆclone åˆ°ä»“åº“å†…ä½†æŒ‰çº¦å®šä¸æäº¤ï¼šåªä½œç§»æ¤åŸºçº¿ï¼‰
 vendor/FastApiAdmin/
-
 
 # Playwright (e2e artifacts)
 frontend/web/test-results/

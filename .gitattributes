@@ -30,7 +30,14 @@ docker-compose*.yml text eol=lf
 # Force LF for HTML/CSS
 *.html text eol=lf
 *.css text eol=lf
-*.astro text eol=lf
+
+# Force LF for extension-less dotfiles (避免 autocrlf 造成的反复 diff 噪音)
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.dockerignore text eol=lf
+.editorconfig text eol=lf
+.env.example text eol=lf
+*.example text eol=lf
 
 # Force LF for Markdown
 *.md text eol=lf
