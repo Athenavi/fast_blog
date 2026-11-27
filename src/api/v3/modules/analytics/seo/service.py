@@ -97,7 +97,7 @@ def resolve_article_id(
     href: str,
     slug_to_id: dict[str, int],
     id_set: Iterable[int],
-) -> Optional[int]:
+) -> int | None:
     """把站内 href 解析成文章 id（支持 /articles/12、/article/12.html、/p/12、/{slug}）"""
     if not is_internal_href(href):
         return None
@@ -125,7 +125,7 @@ class SEOService:
         self,
         db: AsyncSession,
         *,
-        ids: Optional[Sequence[int]] = None,
+        ids: Sequence[int] | None = None,
         only_published: bool = False,
         limit: int = 200,
     ) -> list[Article]:
@@ -175,7 +175,7 @@ class SEOService:
         return internal_link_service
 
     @staticmethod
-    def _resolve_seo_fields(article: Article, seo: Optional[dict]) -> tuple[str, str, list[str]]:
+    def _resolve_seo_fields(article: Article, seo: dict | None) -> tuple[str, str, list[str]]:
         """标题/描述/关键词：优先 article_seo，回退文章字段（键名做了兼容）"""
         seo = seo or {}
         title = (
@@ -207,7 +207,7 @@ class SEOService:
         seo_map = await self._seo_map(db, [article_id])
         return self._analyze_one(article, contents.get(article_id, ""), seo_map.get(article_id))
 
-    def _analyze_one(self, article: Article, content: str, seo: Optional[dict]) -> dict:
+    def _analyze_one(self, article: Article, content: str, seo: dict | None) -> dict:
         title, description, keywords = self._resolve_seo_fields(article, seo)
         structure = parse_content_structure(content)
         internal_links = sum(1 for href in structure["hrefs"] if is_internal_href(href))

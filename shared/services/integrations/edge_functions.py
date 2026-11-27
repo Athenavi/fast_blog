@@ -101,11 +101,11 @@ class EdgeFunctionsService:
 
         return func
 
-    def get_function(self, name: str) -> Optional[EdgeFunction]:
+    def get_function(self, name: str) -> EdgeFunction | None:
         """获取函数"""
         return self.functions.get(name)
 
-    def get_function_by_route(self, route: str) -> Optional[EdgeFunction]:
+    def get_function_by_route(self, route: str) -> EdgeFunction | None:
         """根据路由获取函数"""
         func_name = self.route_map.get(route)
         if func_name:

@@ -13,17 +13,17 @@ class UserOut(SchemaBase):
 
     id: int
     username: str
-    email: Optional[str] = None
+    email: str | None = None
     is_active: bool = True
     is_staff: bool = False
     is_superuser: bool = False
     vip_level: int = 0
-    vip_expires_at: Optional[datetime] = None
-    locale: Optional[str] = None
-    profile_picture: Optional[str] = None
-    bio: Optional[str] = None
-    date_joined: Optional[datetime] = None
-    last_login_at: Optional[datetime] = None
+    vip_expires_at: datetime | None = None
+    locale: str | None = None
+    profile_picture: str | None = None
+    bio: str | None = None
+    date_joined: datetime | None = None
+    last_login_at: datetime | None = None
 
 
 class UserCreate(SchemaBase):
@@ -39,14 +39,14 @@ class UserCreate(SchemaBase):
 class UserUpdate(SchemaBase):
     """局部更新：未传的字段不修改（``exclude_unset`` 语义）"""
 
-    email: Optional[EmailStr] = None
-    password: Optional[str] = Field(default=None, min_length=8, max_length=128)
-    is_active: Optional[bool] = None
-    is_staff: Optional[bool] = None
-    locale: Optional[str] = None
-    profile_picture: Optional[str] = None
-    bio: Optional[str] = None
-    vip_level: Optional[int] = None
+    email: EmailStr | None = None
+    password: str | None = Field(default=None, min_length=8, max_length=128)
+    is_active: bool | None = None
+    is_staff: bool | None = None
+    locale: str | None = None
+    profile_picture: str | None = None
+    bio: str | None = None
+    vip_level: int | None = None
 
 
 class UserStatusUpdate(SchemaBase):

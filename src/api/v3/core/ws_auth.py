@@ -30,7 +30,7 @@ WS_CLOSE_UNAUTHORIZED = 4401
 WS_CLOSE_FORBIDDEN = 4403
 
 
-def extract_ws_token(websocket: WebSocket) -> Optional[str]:
+def extract_ws_token(websocket: WebSocket) -> str | None:
     """Cookie ``access_token`` → 子协议 ``bearer.<token>`` → query ``token``
 
     query 会进访问日志，因此排最后（最次选）。
@@ -56,7 +56,7 @@ async def accept_then_close(websocket: WebSocket, code: int, reason: str) -> Non
     await websocket.close(code=code, reason=reason)
 
 
-async def resolve_ws_user(db: AsyncSession, websocket: WebSocket) -> Optional[User]:
+async def resolve_ws_user(db: AsyncSession, websocket: WebSocket) -> User | None:
     """解析 WS 连接的身份；任何一步失败都返回 ``None``（调用方据此关闭连接）"""
     token = extract_ws_token(websocket)
     if not token:
@@ -71,7 +71,7 @@ async def resolve_ws_user(db: AsyncSession, websocket: WebSocket) -> Optional[Us
     subject = str(payload.get("sub") or "")
     if not subject:
         return None
-    user: Optional[User] = None
+    user: User | None = None
     if subject.isdigit():
         user = await db.get(User, int(subject))
     if user is None:

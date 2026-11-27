@@ -10,15 +10,15 @@ from src.api.v3.core.base_schema import SchemaBase
 
 class PermissionGroupOut(SchemaBase):
     id: int
-    name: Optional[str] = None
-    code: Optional[str] = None
-    description: Optional[str] = None
-    parent_id: Optional[int] = None
+    name: str | None = None
+    code: str | None = None
+    description: str | None = None
+    parent_id: int | None = None
     sort_order: int = 0
-    owner_id: Optional[int] = None
+    owner_id: int | None = None
     is_active: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
     #: 统计字段（列表/详情时填充）
     member_count: int = 0
     children: list["PermissionGroupOut"] = Field(default_factory=list)
@@ -30,27 +30,27 @@ PermissionGroupOut.model_rebuild()
 class PermissionGroupCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=100)
     code: str = Field(min_length=1, max_length=100, description="组标识（唯一）")
-    description: Optional[str] = Field(default=None, max_length=255)
-    parent_id: Optional[int] = None
+    description: str | None = Field(default=None, max_length=255)
+    parent_id: int | None = None
     sort_order: int = 0
-    owner_id: Optional[int] = Field(default=None, description="组长用户 id")
+    owner_id: int | None = Field(default=None, description="组长用户 id")
     is_active: bool = True
 
 
 class PermissionGroupUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    code: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    description: Optional[str] = Field(default=None, max_length=255)
-    parent_id: Optional[int] = None
-    sort_order: Optional[int] = None
-    owner_id: Optional[int] = None
-    is_active: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    code: str | None = Field(default=None, min_length=1, max_length=100)
+    description: str | None = Field(default=None, max_length=255)
+    parent_id: int | None = None
+    sort_order: int | None = None
+    owner_id: int | None = None
+    is_active: bool | None = None
 
 
 class GroupMemberOut(SchemaBase):
     id: int
-    username: Optional[str] = None
-    email: Optional[str] = None
+    username: str | None = None
+    email: str | None = None
     is_active: bool = True
 
 
@@ -60,9 +60,9 @@ class GroupMemberAssign(SchemaBase):
 
 class GroupRoleOut(SchemaBase):
     id: int
-    name: Optional[str] = None
-    slug: Optional[str] = None
-    data_scope: Optional[int] = None
+    name: str | None = None
+    slug: str | None = None
+    data_scope: int | None = None
 
 
 class GroupRoleAssign(SchemaBase):

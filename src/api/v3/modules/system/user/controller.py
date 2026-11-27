@@ -71,8 +71,8 @@ async def list_users(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.USER_VIEW),
-    is_active: Optional[bool] = Query(default=None, description="按启用状态过滤"),
-    is_superuser: Optional[bool] = Query(default=None, description="按超管标记过滤"),
+    is_active: bool | None = Query(default=None, description="按启用状态过滤"),
+    is_superuser: bool | None = Query(default=None, description="按超管标记过滤"),
 ) -> dict:
     items, total = await user_service.list_users(
         db,

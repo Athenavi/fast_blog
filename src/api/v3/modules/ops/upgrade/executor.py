@@ -176,11 +176,11 @@ class ExecuteResult:
     from_version: str
     ok: bool
     steps: list[StepResult] = field(default_factory=list)
-    backup_id: Optional[str] = None
+    backup_id: str | None = None
     files_replaced: int = 0
     skipped: int = 0
     need_restart: bool = True
-    restart_detail: Optional[str] = None
+    restart_detail: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -220,7 +220,7 @@ class UpgradeExecutor:
         return RELEASES_DIR / f"update_{target_version}.zip"
 
     # ------------------------------------------------------------ 包校验
-    def verify_package(self, target_version: str) -> tuple[bool, str, Optional[Path]]:
+    def verify_package(self, target_version: str) -> tuple[bool, str, Path | None]:
         """校验更新包：存在 / 体积 / ZIP 完整性 / 可选 sha256。返回 ``(ok, detail, path)``"""
         package = self.package_path(target_version)
         if not package.is_file():
@@ -291,7 +291,7 @@ class UpgradeExecutor:
         *,
         run_migration: bool = True,
         clear_cache: bool = True,
-        restart_command: Optional[str] = None,
+        restart_command: str | None = None,
     ) -> ExecuteResult:
         import asyncio
 
@@ -308,7 +308,7 @@ class UpgradeExecutor:
         target_version: str,
         run_migration: bool,
         clear_cache: bool,
-        restart_command: Optional[str],
+        restart_command: str | None,
     ) -> ExecuteResult:
         from_version = version_manager.get_version()
         result = ExecuteResult(
@@ -554,7 +554,7 @@ class UpgradeExecutor:
         to_version: str,
         status: str,
         started: float,
-        error: Optional[str],
+        error: str | None,
     ) -> None:
         """写升级历史（与既有基座同口径）"""
         try:

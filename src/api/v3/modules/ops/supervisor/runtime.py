@@ -44,9 +44,9 @@ ACTION_FIELDS = {
 class ProbeResult:
     """一次三层健康检查结果"""
 
-    alive: Optional[bool] = None
-    port_open: Optional[bool] = None
-    http_ok: Optional[bool] = None
+    alive: bool | None = None
+    port_open: bool | None = None
+    http_ok: bool | None = None
     detail: list[str] = field(default_factory=list)
 
     @property
@@ -72,7 +72,7 @@ def project_root() -> Path:
 
 
 # ---------------------------------------------------------------- 进程存活与指标
-def read_pid(pid_file: str) -> tuple[Optional[int], list[str]]:
+def read_pid(pid_file: str) -> tuple[int | None, list[str]]:
     """从 pid 文件读 pid（**可选能力**：登记里没给 pid_file 就没有 pid）"""
     notes: list[str] = []
     if not pid_file:
@@ -89,7 +89,7 @@ def read_pid(pid_file: str) -> tuple[Optional[int], list[str]]:
     return pid, notes
 
 
-def probe_alive(pid: Optional[int]) -> tuple[Optional[bool], list[str]]:
+def probe_alive(pid: int | None) -> tuple[bool | None, list[str]]:
     """判断 pid 是否存活（psutil 缺失时退回 ``os.kill(pid, 0)``）"""
     if pid is None:
         return None, []
@@ -108,7 +108,7 @@ def probe_alive(pid: Optional[int]) -> tuple[Optional[bool], list[str]]:
         return False, [f"pid {pid} 无法访问（进程不存在或无权限）"]
 
 
-def collect_metrics(pid: Optional[int]) -> dict[str, Any]:
+def collect_metrics(pid: int | None) -> dict[str, Any]:
     """采集 CPU / 内存 / 运行时长；缺 pid 或 psutil 时**如实说明原因**"""
     if pid is None:
         return {"available": False, "detail": "无 pid（未登记 pid_file），无法采集指标"}
@@ -262,7 +262,7 @@ def run_action(entry: dict[str, Any], action: str) -> dict[str, Any]:
     }
 
 
-def _tail(stdout: Optional[str], stderr: Optional[str], limit: int = 800) -> str:
+def _tail(stdout: str | None, stderr: str | None, limit: int = 800) -> str:
     text = "\n".join(part.strip() for part in (stdout, stderr) if part and part.strip())
     return text[-limit:]
 
@@ -304,7 +304,7 @@ def read_log(log_file: str, lines: int = 200) -> dict[str, Any]:
     }
 
 
-def _safe_path(raw: str) -> Optional[Path]:
+def _safe_path(raw: str) -> Path | None:
     """把登记里的相对路径解析到项目内；越界（``..`` / 绝对路径到外部）返回 None"""
     candidate = Path(raw)
     root = project_root().resolve()

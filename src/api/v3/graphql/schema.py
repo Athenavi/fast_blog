@@ -52,19 +52,19 @@ class ArticleInput:
     """创建/更新文章的输入（REST ``ArticleCreate`` 的**子集**，避免写语义漂移）"""
 
     title: str
-    content: Optional[str] = None
-    slug: Optional[str] = None
-    excerpt: Optional[str] = None
-    category_id: Optional[int] = None
-    tags: Optional[list[str]] = None
-    status: Optional[int] = None
-    language_code: Optional[str] = None
+    content: str | None = None
+    slug: str | None = None
+    excerpt: str | None = None
+    category_id: int | None = None
+    tags: list[str] | None = None
+    status: int | None = None
+    language_code: str | None = None
 
 
 @strawberry.type
 class Query:
     @strawberry.field(description="当前身份；匿名返回 null")
-    async def viewer(self, info: strawberry.Info[GraphQLContext]) -> Optional[Viewer]:
+    async def viewer(self, info: strawberry.Info[GraphQLContext]) -> Viewer | None:
         ctx = info.context
         return to_viewer(ctx.viewer) if ctx.viewer is not None else None
 
@@ -74,9 +74,9 @@ class Query:
         info: strawberry.Info[GraphQLContext],
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        status: Optional[int] = None,
-        category_id: Optional[int] = None,
+        keyword: str | None = None,
+        status: int | None = None,
+        category_id: int | None = None,
     ) -> ArticleConnection:
         ctx = info.context
         await ctx.require(codes.ARTICLE_VIEW)
@@ -117,9 +117,9 @@ class Query:
         info: strawberry.Info[GraphQLContext],
         page: int = 1,
         page_size: int = 20,
-        category_id: Optional[int] = None,
-        tag: Optional[str] = None,
-        keyword: Optional[str] = None,
+        category_id: int | None = None,
+        tag: str | None = None,
+        keyword: str | None = None,
     ) -> ArticleConnection:
         ctx = info.context
         items, total = await article_service.public_list(
@@ -141,8 +141,8 @@ class Query:
     async def public_article(
         self,
         info: strawberry.Info[GraphQLContext],
-        id: Optional[int] = None,  # noqa: A002
-        slug: Optional[str] = None,
+        id: int | None = None,  # noqa: A002
+        slug: str | None = None,
     ) -> Article:
         ctx = info.context
         if id is None and not slug:
@@ -162,7 +162,7 @@ class Query:
     async def categories(
         self,
         info: strawberry.Info[GraphQLContext],
-        keyword: Optional[str] = None,
+        keyword: str | None = None,
     ) -> list[Category]:
         items = await category_service.list_categories(
             info.context.db, is_visible=True, keyword=keyword
@@ -174,7 +174,7 @@ class Query:
         self,
         info: strawberry.Info[GraphQLContext],
         limit: int = 200,
-        keyword: Optional[str] = None,
+        keyword: str | None = None,
     ) -> list[Tag]:
         items, _total = await tag_service.list_tags(
             info.context.db, limit=limit, keyword=keyword

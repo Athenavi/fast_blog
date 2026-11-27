@@ -58,7 +58,7 @@ MAX_PAGE_SIZE = 100
 MAX_RANKING = 100
 
 
-def _yuan(cents: Optional[int]) -> float:
+def _yuan(cents: int | None) -> float:
     return round(int(cents or 0) / 100, 2)
 
 
@@ -86,7 +86,7 @@ class TippingService:
         return {int(row.id): row.username for row in rows}
 
     async def _tip_out(
-        self, db: AsyncSession, row: Tip, names: Optional[dict[int, str]] = None
+        self, db: AsyncSession, row: Tip, names: dict[int, str] | None = None
     ) -> dict:
         mapping = names if names is not None else await self._names(db, [row.user_id, row.author_id])
         return TipOut(
@@ -108,7 +108,7 @@ class TippingService:
         ).model_dump(mode="json")
 
     async def _withdrawal_out(
-        self, db: AsyncSession, row: TipWithdrawal, names: Optional[dict[int, str]] = None
+        self, db: AsyncSession, row: TipWithdrawal, names: dict[int, str] | None = None
     ) -> dict:
         mapping = names if names is not None else await self._names(db, [row.user_id])
         return WithdrawalOut(
@@ -181,7 +181,7 @@ class TippingService:
         return {"tip": await self._tip_out(db, tip), "payment": payment or {}}
 
     async def handle_callback(
-        self, db: AsyncSession, *, provider: str, payload: dict, headers: Optional[dict] = None
+        self, db: AsyncSession, *, provider: str, payload: dict, headers: dict | None = None
     ) -> dict:
         """网关回调：复用 ``PaymentFlowService`` 的**验签**，通过后再同步打赏状态
 
@@ -391,7 +391,7 @@ class TippingService:
         self,
         db: AsyncSession,
         *,
-        status: Optional[str] = None,
+        status: str | None = None,
         page: int = 1,
         page_size: int = 20,
     ) -> tuple[list[dict], int]:

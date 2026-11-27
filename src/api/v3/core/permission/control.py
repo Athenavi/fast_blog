@@ -51,7 +51,7 @@ def satisfies(required: str, owned: set[str] | frozenset[str]) -> bool:
 _satisfied = satisfies
 
 
-def token_scopes(request: Any) -> Optional[frozenset[str]]:
+def token_scopes(request: Any) -> frozenset[str] | None:
     """取 API 令牌的权限收窄集合；用户会话返回 ``None``（表示"不额外收窄"）。
 
     只认真正的 :class:`Principal` 实例，理由有二：

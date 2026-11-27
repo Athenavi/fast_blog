@@ -45,7 +45,7 @@ PageDep = Annotated[PageQuery, Depends()]
 CurrentUser = Annotated[UserModel, Depends(get_current_user)]
 AdminUser = Annotated[UserModel, Depends(admin_required)]
 #: 可选身份：匿名返回 None（媒体文件等公开资源端点用）
-OptionalUser = Annotated[Optional[UserModel], Depends(jwt_optional_dependency)]
+OptionalUser = Annotated[UserModel | None, Depends(jwt_optional_dependency)]
 
 __all__ = [
     "DBSession",

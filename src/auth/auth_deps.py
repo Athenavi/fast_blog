@@ -39,7 +39,7 @@ def _get_token_blacklist():
 # ---------- JWT 工具 ----------
 def create_access_token(
     user_id: int,
-    lifetime: Optional[datetime.timedelta] = None,
+    lifetime: datetime.timedelta | None = None,
     token_type: str = "access",
 ) -> str:
     """
@@ -63,7 +63,7 @@ def create_access_token(
 
 
 # ---------- 提取与验证 Token ----------
-async def _get_token_from_request(request: Request) -> Optional[str]:
+async def _get_token_from_request(request: Request) -> str | None:
     """
     从 Authorization Header 或 Cookie 中提取 JWT token
     注意：不再从 URL 查询参数提取 token，避免在浏览器历史/日志/Referer 中泄露
@@ -77,7 +77,7 @@ async def _get_token_from_request(request: Request) -> Optional[str]:
     return request.cookies.get("access_token") or request.cookies.get("access_token_cookie")
 
 
-async def _authenticate_api_key(request: Request, db: AsyncSession) -> Optional[Principal]:
+async def _authenticate_api_key(request: Request, db: AsyncSession) -> Principal | None:
     """用 ``X-API-Key`` 认证（第三方应用 / CI 的接入方式）。
 
     成功时把 :class:`Principal` 挂到 ``request.state.principal``；权限层据此把可用权限
@@ -110,7 +110,7 @@ async def _authenticate_user(
     db: AsyncSession,
     *,
     required: bool = True,
-) -> Optional[UserModel]:
+) -> UserModel | None:
     """
     内部核心：根据请求中的 token 验证身份，返回用户或 None。
     `required=True` 时无有效 token 会抛 401；`required=False` 时返回 None。
@@ -225,8 +225,8 @@ CROSS_SITE_HEADER = "X-Site-Scope"
 
 
 def _apply_cross_site_privilege(
-    request: Request, user: Optional[UserModel]
-) -> Optional[UserModel]:
+    request: Request, user: UserModel | None
+) -> UserModel | None:
     """为超级管理员按需开启跨站点视图
 
     这是"看到所有站点数据"的**唯一入口**，三个条件缺一不可：已认证、是超管、
@@ -313,7 +313,7 @@ jwt_required_page_dependency = get_current_user_or_redirect
 async def jwt_optional_dependency(
     request: Request,
     db: AsyncSession = Depends(get_async_session),
-) -> Optional[UserModel]:
+) -> UserModel | None:
     """可选的 JWT 认证，未提供有效 token 时返回 None"""
     return await _authenticate_user(request, db, required=False)
 

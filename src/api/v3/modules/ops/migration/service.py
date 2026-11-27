@@ -55,7 +55,7 @@ class MigrationService:
 
     async def list_tasks(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        keyword: Optional[str] = None, status: Optional[str] = None,
+        keyword: str | None = None, status: str | None = None,
     ) -> tuple[list[dict], int]:
         filters = {"status": status} if status else {}
         rows, total = await migration_task_crud.list(
@@ -206,7 +206,7 @@ class MigrationService:
         """
         from src.utils.database.unified_manager import db_manager
 
-        default_author_id: Optional[int] = None
+        default_author_id: int | None = None
         try:
             async with db_manager.get_session_no_auto_commit() as db:
                 task = await migration_task_crud.get(db, task_id)

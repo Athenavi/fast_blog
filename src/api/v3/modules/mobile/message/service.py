@@ -83,7 +83,7 @@ class MobileMessageService:
         unread_map = {int(row_peer): int(count) for row_peer, count in unread_rows}
 
         # 对方用户名（一次批量查，避免 N+1）
-        name_map: dict[int, Optional[str]] = {}
+        name_map: dict[int, str | None] = {}
         peer_ids = [int(row_peer) for _, row_peer in last_rows]
         if peer_ids:
             name_rows = (

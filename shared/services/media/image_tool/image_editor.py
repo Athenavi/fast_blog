@@ -55,7 +55,7 @@ class ImageEditor:
             self,
             image_path: str,
             operations: list
-    ) -> tuple[bool, str, Optional[bytes]]:
+    ) -> tuple[bool, str, bytes | None]:
         """
         处理图片(应用多个操作)
         
@@ -156,7 +156,7 @@ class ImageEditor:
         """转为灰度"""
         return ImageOps.grayscale(img).convert('RGB')
 
-    def get_image_info(self, image_path: str) -> Optional[dict[str, Any]]:
+    def get_image_info(self, image_path: str) -> dict[str, Any] | None:
         """
         获取图片信息
         

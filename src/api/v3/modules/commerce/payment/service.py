@@ -56,11 +56,11 @@ SUCCESS_STATUSES = ("succeeded", "completed", "paid")
 DELETABLE_STATUSES = ("pending", "failed", "cancelled")
 
 
-def _dump_json(value: Optional[dict]) -> Optional[str]:
+def _dump_json(value: dict | None) -> str | None:
     return json.dumps(value, ensure_ascii=False) if value else None
 
 
-def _text(value: Optional[str]) -> Optional[str]:
+def _text(value: str | None) -> str | None:
     """空串归一为 None，避免唯一键把 ``''`` 与 ``NULL`` 当成两种值"""
     return value or None
 
@@ -81,9 +81,9 @@ class PaymentGatewayService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        provider: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        provider: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await payment_gateway_crud.list(
             db,
@@ -158,12 +158,12 @@ class PaymentTransactionService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        status: Optional[str] = None,
-        payment_method: Optional[str] = None,
-        currency: Optional[str] = None,
-        user: Optional[int] = None,
-        gateway: Optional[int] = None,
+        keyword: str | None = None,
+        status: str | None = None,
+        payment_method: str | None = None,
+        currency: str | None = None,
+        user: int | None = None,
+        gateway: int | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await payment_transaction_crud.list(
             db,
@@ -256,10 +256,10 @@ class CryptoPaymentService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        blockchain: Optional[str] = None,
-        status: Optional[str] = None,
-        transaction: Optional[int] = None,
+        keyword: str | None = None,
+        blockchain: str | None = None,
+        status: str | None = None,
+        transaction: int | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await crypto_payment_crud.list(
             db,
@@ -317,11 +317,11 @@ class TaxConfigService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        country: Optional[str] = None,
-        region: Optional[str] = None,
-        tax_type: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        country: str | None = None,
+        region: str | None = None,
+        tax_type: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await tax_config_crud.list(
             db,
@@ -338,7 +338,7 @@ class TaxConfigService:
         return [_tax_out(r) for r in rows], total
 
     async def _assert_unique(
-        self, db: AsyncSession, *, country: str, tax_type: str, region: Optional[str], exclude_id: Optional[int] = None
+        self, db: AsyncSession, *, country: str, tax_type: str, region: str | None, exclude_id: int | None = None
     ) -> None:
         """(country, tax_type, region) 唯一；region 为空时按 NULL 判重"""
         rows, _total = await tax_config_crud.list(
@@ -397,7 +397,7 @@ class TaxConfigService:
 
 
 # ---------------------------------------------------------------- 发起支付 / 回调
-def gateway_amount_cents(result: dict) -> Optional[int]:
+def gateway_amount_cents(result: dict) -> int | None:
     """插件 ``verify_callback`` 上报的实付金额（统一为"分"）；缺失/非法返回 None。
 
     金额必须与本地订单比对：验签只能证明"这笔回调是真的"，不能证明"付的是这单的钱"。
@@ -462,7 +462,7 @@ class PaymentFlowService:
         *,
         provider: str,
         payload: dict,
-        headers: Optional[dict] = None,
+        headers: dict | None = None,
     ) -> dict:
         """处理网关回调：**验签通过才更新交易**，否则原样返回 ``verified=False``"""
         result = await self._plugin_action(

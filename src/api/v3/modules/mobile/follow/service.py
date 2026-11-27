@@ -55,7 +55,7 @@ class FollowService:
         return int((await db.execute(stmt)).scalar() or 0)
 
     async def _is_blocked_by(
-        self, db: AsyncSession, target_id: int, viewer_id: Optional[int]
+        self, db: AsyncSession, target_id: int, viewer_id: int | None
     ) -> bool:
         """``target`` 是否拉黑了 ``viewer``"""
         if viewer_id is None:
@@ -71,7 +71,7 @@ class FollowService:
         )
 
     async def _follow_flags(
-        self, db: AsyncSession, user_ids: list[int], viewer_id: Optional[int]
+        self, db: AsyncSession, user_ids: list[int], viewer_id: int | None
     ) -> dict[int, tuple[bool, bool]]:
         """批量算 ``(is_following, is_mutual)`` —— 两次查询，不做 N+1"""
         if not user_ids or viewer_id is None:
@@ -103,7 +103,7 @@ class FollowService:
         db: AsyncSession,
         *,
         owner_id: int,
-        viewer_id: Optional[int],
+        viewer_id: int | None,
         direction: str,
         page: int = 1,
         page_size: int = 20,
@@ -148,7 +148,7 @@ class FollowService:
         return await self._list(db, direction="following", **kwargs)
 
     async def stats(
-        self, db: AsyncSession, user_id: int, viewer_id: Optional[int] = None
+        self, db: AsyncSession, user_id: int, viewer_id: int | None = None
     ) -> dict:
         """某个用户的关注概览（含"我是否关注 / 是否互关"）"""
         await self._ensure_user(db, user_id)

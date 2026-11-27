@@ -130,7 +130,7 @@ class NLPCommandParser:
 
         return result
 
-    def _detect_intent(self, command: str) -> tuple[Optional[IntentType], float]:
+    def _detect_intent(self, command: str) -> tuple[IntentType | None, float]:
         """检测意图"""
         best_intent = None
         best_confidence = 0.0
@@ -148,7 +148,7 @@ class NLPCommandParser:
 
         return best_intent, best_confidence
 
-    def _extract_entity_type(self, command: str) -> Optional[str]:
+    def _extract_entity_type(self, command: str) -> str | None:
         """提取实体类型"""
         for entity_type, pattern in self.entity_patterns.items():
             if re.search(pattern, command, re.IGNORECASE):
@@ -159,7 +159,7 @@ class NLPCommandParser:
             self,
             command: str,
             intent: IntentType,
-            entity_type: Optional[str]
+            entity_type: str | None
     ) -> dict[str, Any]:
         """提取参数"""
         params = {}

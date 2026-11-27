@@ -56,7 +56,7 @@ class AITagRecommendationService:
             content: str,
             max_tags: int = 5,
             min_word_length: int = 2,
-            existing_tags: Optional[list[str]] = None
+            existing_tags: list[str] | None = None
     ) -> list[str]:
         """
         基于文章内容推荐标签

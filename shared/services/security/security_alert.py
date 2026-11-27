@@ -92,7 +92,7 @@ class EmailAlertChannel(AlertChannel):
 class WebhookAlertChannel(AlertChannel):
     """Webhook告警渠道"""
 
-    def __init__(self, webhook_url: str, headers: Optional[dict[str, str]] = None):
+    def __init__(self, webhook_url: str, headers: dict[str, str] | None = None):
         self.webhook_url = webhook_url
         self.headers = headers or {'Content-Type': 'application/json'}
 
@@ -345,7 +345,7 @@ class SecurityAlertService:
             title: str,
             message: str,
             severity: str = 'medium',
-            details: Optional[dict[str, Any]] = None,
+            details: dict[str, Any] | None = None,
             force_send: bool = False
     ) -> dict[str, Any]:
         """
@@ -439,8 +439,8 @@ class SecurityAlertService:
     def get_alert_history(
             self,
             hours: int = 24,
-            alert_type: Optional[str] = None,
-            severity: Optional[str] = None
+            alert_type: str | None = None,
+            severity: str | None = None
     ) -> list[dict[str, Any]]:
         """
         获取告警历史

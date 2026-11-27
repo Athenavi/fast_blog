@@ -48,7 +48,7 @@ team_comment_crud = TeamCommentCRUD()
 
 
 # ============================================================ 纯函数（可单测，无 DB / 时钟依赖）
-def parse_mentions(value: Optional[str]) -> list[int]:
+def parse_mentions(value: str | None) -> list[int]:
     """把 ``team_comments.mentions``（JSON 数组字符串）解析成整数列表（**纯函数**）
 
     - 空值 / 非法 JSON / 非数组 → ``[]``（脏数据不至于让列表接口 500）
@@ -74,7 +74,7 @@ def parse_mentions(value: Optional[str]) -> list[int]:
     return result
 
 
-def dump_mentions(user_ids: Optional[Sequence[int]]) -> Optional[str]:
+def dump_mentions(user_ids: Sequence[int] | None) -> str | None:
     """把用户 ID 列表序列化为 ``mentions`` 列字符串（**纯函数**）
 
     - 只保留**正整数** int（过滤 bool / 负数 / 零 / 非 int）
@@ -158,7 +158,7 @@ def summarize(rows: Sequence[dict]) -> dict:
     }
 
 
-def _row_to_dict(row: TeamComment, *, author_name: Optional[str] = None) -> dict:
+def _row_to_dict(row: TeamComment, *, author_name: str | None = None) -> dict:
     """ORM 行 → 输出 dict（``mentions`` 顺手解析成整数列表，``children`` 预置空列表）"""
     return {
         "id": row.id,
@@ -287,8 +287,8 @@ class TeamCommentService:
         self,
         db: AsyncSession,
         *,
-        content_type: Optional[str] = None,
-        content_id: Optional[int] = None,
+        content_type: str | None = None,
+        content_id: int | None = None,
     ) -> dict:
         """评论统计（真实聚合，纯函数 ``summarize`` 负责算）"""
         stmt = select(TeamComment.author_id, TeamComment.is_resolved)

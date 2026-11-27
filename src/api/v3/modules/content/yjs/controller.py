@@ -62,7 +62,7 @@ async def room_detail(
     db: DBSession,
     current: CurrentUser,
     _perm=_VIEW,
-    invite: Optional[str] = Query(
+    invite: str | None = Query(
         default=None,
         description="文章协作邀请码（非作者时需要；持 view 码只能读，持 edit 码才能写）",
     ),
@@ -87,7 +87,7 @@ async def document_access(
     db: DBSession,
     current: CurrentUser,
     _perm=_VIEW,
-    invite: Optional[str] = Query(default=None, description="文章协作邀请码（非作者时需要）"),
+    invite: str | None = Query(default=None, description="文章协作邀请码（非作者时需要）"),
 ) -> dict:
     """结构化返回（**不抛 403**）：``allowed`` / ``can_edit`` / 判定依据
 
@@ -111,7 +111,7 @@ async def document_collaborators(
     db: DBSession,
     current: CurrentUser,
     _perm=_VIEW,
-    invite: Optional[str] = Query(default=None, description="文章协作邀请码（非作者时需要）"),
+    invite: str | None = Query(default=None, description="文章协作邀请码（非作者时需要）"),
 ) -> dict:
     """v2 的"成员"只在内存里（``clients`` = 连接）；这里来自真表 ``collaboration_invites``
 
@@ -135,7 +135,7 @@ async def list_versions(
     db: DBSession,
     current: CurrentUser,
     _perm=_VIEW,
-    invite: Optional[str] = Query(default=None, description="文章协作邀请码（非作者时需要）"),
+    invite: str | None = Query(default=None, description="文章协作邀请码（非作者时需要）"),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
 ) -> dict:
@@ -162,7 +162,7 @@ async def version_detail(
     db: DBSession,
     current: CurrentUser,
     _perm=_VIEW,
-    invite: Optional[str] = Query(default=None, description="文章协作邀请码（非作者时需要）"),
+    invite: str | None = Query(default=None, description="文章协作邀请码（非作者时需要）"),
 ) -> dict:
     """返回该版本**完整正文**（超过 20 万字符时截断并置 ``content_is_truncated=true``）"""
     return resp.success(
@@ -184,7 +184,7 @@ async def save_snapshot(
     db: DBSession,
     current: CurrentUser,
     _perm=_EDIT,
-    invite: Optional[str] = Query(
+    invite: str | None = Query(
         default=None, description="协作邀请码（非作者时必须持 permission=edit 的码）"
     ),
 ) -> dict:
@@ -211,7 +211,7 @@ async def restore_version(
     db: DBSession,
     current: CurrentUser,
     _perm=_EDIT,
-    invite: Optional[str] = Query(
+    invite: str | None = Query(
         default=None, description="协作邀请码（非作者时必须持 permission=edit 的码）"
     ),
 ) -> dict:
@@ -240,7 +240,7 @@ async def delete_version(
     db: DBSession,
     current: CurrentUser,
     _perm=_EDIT,
-    invite: Optional[str] = Query(
+    invite: str | None = Query(
         default=None, description="协作邀请码（非作者时必须持 permission=edit 的码）"
     ),
 ) -> dict:

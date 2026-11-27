@@ -407,7 +407,7 @@ def _merge_topics(
     return [merged[key] for key in order]
 
 
-def _lookup_tooltip(field_name: str, context: str = "general") -> Optional[str]:
+def _lookup_tooltip(field_name: str, context: str = "general") -> str | None:
     """按字段名 + 上下文查提示（未命中返回 ``None``；纯函数）"""
     entry = DEFAULT_TOOLTIPS.get(field_name)
     if not entry:
@@ -444,7 +444,7 @@ class HelpService:
         return [_normalize_topic(item) for item in parsed if isinstance(item, dict)]
 
     async def _save_custom(
-        self, db: AsyncSession, items: list[dict[str, Any]], *, user_id: Optional[int] = None
+        self, db: AsyncSession, items: list[dict[str, Any]], *, user_id: int | None = None
     ) -> None:
         from shared.models.system.system_settings import SystemSettings
 
@@ -498,7 +498,7 @@ class HelpService:
 
     # ------------------------------------------------------------------ 写入
     async def upsert_topic(
-        self, db: AsyncSession, payload: dict[str, Any], *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: dict[str, Any], *, user_id: int | None = None
     ) -> dict[str, Any]:
         """新增 / 覆盖一条自定义帮助（未知字段直接 400，不是静默丢弃）"""
         if not isinstance(payload, dict) or not payload:
@@ -564,7 +564,7 @@ class HelpService:
         }
 
     async def delete_topic(
-        self, db: AsyncSession, page_key: str, *, user_id: Optional[int] = None
+        self, db: AsyncSession, page_key: str, *, user_id: int | None = None
     ) -> dict[str, Any]:
         """删除一条自定义帮助（不存在抛 404；默认主题无法删除，只能被覆盖）"""
         custom = await self._load_custom(db)
@@ -578,12 +578,12 @@ class HelpService:
     # ------------------------------------------------------------------ 提示 / 视频
     async def field_tooltip(
         self, db: AsyncSession, field_name: str, context: str = "general"
-    ) -> Optional[str]:
+    ) -> str | None:
         """按字段名 + 上下文查字段提示（未命中返回 ``None``）"""
         return _lookup_tooltip(field_name, context)
 
     @staticmethod
-    def videos(topic: Optional[str] = None) -> list[dict[str, str]]:
+    def videos(topic: str | None = None) -> list[dict[str, str]]:
         """视频教程列表（``topic`` 命中标题或 topic 时过滤）"""
         if not topic:
             return list(DEFAULT_VIDEOS)

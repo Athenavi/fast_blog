@@ -71,7 +71,7 @@ class CommentNotificationService:
     def _check_rate_limit(
             self,
             email: str,
-            user_id: Optional[int],
+            user_id: int | None,
             notification_data: dict[str, Any]
     ) -> bool:
         """

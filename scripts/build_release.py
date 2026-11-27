@@ -244,7 +244,7 @@ class ReleaseBuilder:
         checksum_file.write_text(json.dumps(checksums, indent=2, ensure_ascii=False), encoding="utf-8")
         return checksum_file
 
-    def parse_commit_message(self, subject: str) -> Optional[dict]:
+    def parse_commit_message(self, subject: str) -> dict | None:
         pattern = r"^(?P<type>\w+)(?:\((?P<scope>[\w-]+)\))?(?P<breaking>!)?:\s*(?P<subject>.+)$"
         m = re.match(pattern, subject)
         if m:
@@ -458,7 +458,7 @@ class UpdatePackageBuilder:
                 files.append(src)
         return files
 
-    def create_update_package(self, base_version: Optional[str] = None) -> Optional[Path]:
+    def create_update_package(self, base_version: str | None = None) -> Path | None:
         print("创建增量更新包...")
         if not base_version:
             try:

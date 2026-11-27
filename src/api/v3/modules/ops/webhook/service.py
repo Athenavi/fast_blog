@@ -68,7 +68,7 @@ class WebhookOpsService:
     """Webhook 订阅管理"""
 
     async def list_webhooks(
-        self, db: AsyncSession, *, is_active: Optional[bool] = None
+        self, db: AsyncSession, *, is_active: bool | None = None
     ) -> list[dict]:
         webhooks, _total = await webhook_crud.list(
             db,
@@ -125,7 +125,7 @@ class WebhookOpsService:
     async def test_webhook(self, db: AsyncSession, webhook_id: int) -> dict:
         """触发一次测试事件（派发器自身按订阅关系投递）"""
         webhook = await self._get_row(db, webhook_id)
-        detail: Optional[str] = None
+        detail: str | None = None
         try:
             from shared.services.notifications.webhook_service import webhook_service as dispatcher
 

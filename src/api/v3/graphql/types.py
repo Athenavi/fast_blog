@@ -19,27 +19,27 @@ class Article:
     id: int
     title: str
     slug: str
-    excerpt: Optional[str] = None
-    cover_image: Optional[str] = None
-    category_id: Optional[int] = None
+    excerpt: str | None = None
+    cover_image: str | None = None
+    category_id: int | None = None
     tags: list[str] = strawberry.field(default_factory=list)
     views: int = 0
     likes: int = 0
-    user_id: Optional[int] = None
-    status: Optional[int] = None
+    user_id: int | None = None
+    status: int | None = None
     hidden: bool = False
     is_featured: bool = False
     is_sticky: bool = False
     is_vip_only: bool = False
     required_vip_level: int = 0
-    post_type: Optional[str] = None
-    published_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    post_type: str | None = None
+    published_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
     #: 详情专属：VIP 受限时正文为空且 locked=True（与 REST 的公开详情同一口径）
-    content: Optional[str] = None
-    language_code: Optional[str] = None
-    locked: Optional[bool] = None
+    content: str | None = None
+    language_code: str | None = None
+    locked: bool | None = None
 
     @strawberry.field(description="所属分类（DataLoader 批量加载，避免 N+1）")
     async def category(self, info: strawberry.Info) -> Optional["Category"]:
@@ -63,15 +63,15 @@ class ArticleConnection:
 class Category:
     id: int
     name: str
-    slug: Optional[str] = None
-    parent_id: Optional[int] = None
+    slug: str | None = None
+    parent_id: int | None = None
 
 
 @strawberry.type
 class Tag:
     id: int
     name: str
-    count: Optional[int] = None
+    count: int | None = None
 
 
 @strawberry.type
@@ -80,7 +80,7 @@ class Viewer:
 
     id: int
     username: str
-    email: Optional[str] = None
+    email: str | None = None
     is_superuser: bool = False
 
 

@@ -49,7 +49,7 @@ class FormService:
 
     # ------------------------------------------------------------ 表单
     async def list_forms(
-        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: Optional[str] = None
+        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: str | None = None
     ) -> tuple[list[dict], int]:
         rows, total = await form_crud.list(db, page=page, page_size=page_size, keyword=keyword)
         return [_form_out(r) for r in rows], total
@@ -124,7 +124,7 @@ class FormService:
 
     # ------------------------------------------------------------ 提交
     async def list_submissions(
-        self, db: AsyncSession, *, form_id: Optional[int] = None,
+        self, db: AsyncSession, *, form_id: int | None = None,
         page: int = 1, page_size: int = 20,
     ) -> tuple[list[dict], int]:
         filters = {"form_id": form_id} if form_id is not None else {}

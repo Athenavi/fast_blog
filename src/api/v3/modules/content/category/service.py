@@ -64,8 +64,8 @@ class CategoryService:
         self,
         db: AsyncSession,
         *,
-        is_visible: Optional[bool] = None,
-        keyword: Optional[str] = None,
+        is_visible: bool | None = None,
+        keyword: str | None = None,
     ) -> list[dict]:
         categories, _total = await category_crud.list(
             db,
@@ -78,7 +78,7 @@ class CategoryService:
         )
         return [_out(category) for category in categories]
 
-    async def tree(self, db: AsyncSession, *, is_visible: Optional[bool] = None) -> list[dict]:
+    async def tree(self, db: AsyncSession, *, is_visible: bool | None = None) -> list[dict]:
         return build_tree(await self.list_categories(db, is_visible=is_visible))
 
     async def get_category(self, db: AsyncSession, category_id: int) -> Category:
@@ -140,7 +140,7 @@ class CategoryService:
         source = await self.get_category(db, source_id)
         target = await self.get_category(db, target_id)
 
-        cursor: Optional[Category] = target
+        cursor: Category | None = target
         while cursor is not None and cursor.parent_id is not None:
             if cursor.parent_id == source.id:
                 raise BadRequestError("目标分类是源分类的子分类，无法合并")

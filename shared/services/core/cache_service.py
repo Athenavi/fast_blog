@@ -76,7 +76,7 @@ class CacheService:
             logger.warning("[CacheService] redis库未安装,使用内存缓存")
             self.use_redis = False
 
-    def get(self, key: str) -> Optional[Any]:
+    def get(self, key: str) -> Any | None:
         """获取缓存
 
         Args:

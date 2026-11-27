@@ -78,18 +78,18 @@ class AuditLogService:
     async def log_action(
             self,
             db: AsyncSession,
-            user_id: Optional[int],
-            user_name: Optional[str],
+            user_id: int | None,
+            user_name: str | None,
             action: AuditLogAction,
-            resource_type: Optional[str] = None,
-            resource_id: Optional[str] = None,
-            description: Optional[str] = None,
-            details: Optional[dict[str, Any]] = None,
+            resource_type: str | None = None,
+            resource_id: str | None = None,
+            description: str | None = None,
+            details: dict[str, Any] | None = None,
             level: AuditLogLevel = AuditLogLevel.INFO,
-            ip_address: Optional[str] = None,
-        user_agent: Optional[str] = None,
-        before: Optional[dict[str, Any]] = None,
-        after: Optional[dict[str, Any]] = None,
+            ip_address: str | None = None,
+        user_agent: str | None = None,
+        before: dict[str, Any] | None = None,
+        after: dict[str, Any] | None = None,
     ):
         """
         记录审计日志
@@ -192,14 +192,14 @@ class AuditLogService:
     async def get_logs(
             self,
             db: AsyncSession,
-            user_id: Optional[int] = None,
-            action: Optional[AuditLogAction] = None,
-            level: Optional[AuditLogLevel] = None,
-            resource_type: Optional[str] = None,
-            resource_id: Optional[str] = None,
-            ip_address: Optional[str] = None,
-            start_date: Optional[datetime] = None,
-            end_date: Optional[datetime] = None,
+            user_id: int | None = None,
+            action: AuditLogAction | None = None,
+            level: AuditLogLevel | None = None,
+            resource_type: str | None = None,
+            resource_id: str | None = None,
+            ip_address: str | None = None,
+            start_date: datetime | None = None,
+            end_date: datetime | None = None,
             page: int = 1,
             per_page: int = 50
     ) -> dict[str, Any]:
@@ -416,7 +416,7 @@ class AuditLogService:
             logger.error(f"Failed to clean up old audit logs: {e}")
             await db.rollback()
 
-    async def verify_chain(self, db: AsyncSession, limit: Optional[int] = None) -> dict[str, Any]:
+    async def verify_chain(self, db: AsyncSession, limit: int | None = None) -> dict[str, Any]:
         """校验审计日志的哈希链，返回第一个断点
 
         起点是**现存最早**的、``entry_hash`` 非空的记录：更早的记录可能已被保留策略

@@ -57,7 +57,7 @@ class Room:
         self.awareness = Awareness(self.doc)
         self.clients: dict[str, WebSocket] = {}
         #: 最后一份由客户端上报的 HTML 快照（落库用；CRDT 二进制状态本身不落库，见模块 docstring）
-        self.html_snapshot: Optional[str] = None
+        self.html_snapshot: str | None = None
 
     def add(self, client_id: str, websocket: WebSocket) -> None:
         self.clients[client_id] = websocket
@@ -101,7 +101,7 @@ class RoomRegistry:
         self._lock = asyncio.Lock()
         self._redis: Any = None
         self._redis_checked = False
-        self._listener: Optional[asyncio.Task] = None
+        self._listener: asyncio.Task | None = None
         #: 本进程实例标识（用于忽略自己发布的 Redis 消息，避免重复扇出）
         self._instance_id = uuid.uuid4().hex[:12]
 
@@ -206,7 +206,7 @@ class RoomRegistry:
             logger.exception("写入 yjs 状态失败: document_id=%s", room.document_id)
 
     # ------------------------------------------------------------ 广播
-    async def _fanout(self, room: Room, frame: bytes, exclude: Optional[str]) -> None:
+    async def _fanout(self, room: Room, frame: bytes, exclude: str | None) -> None:
         """只发给**本进程**内该房间的连接"""
         for client_id, websocket in list(room.clients.items()):
             if client_id == exclude:
@@ -216,7 +216,7 @@ class RoomRegistry:
             except Exception:  # noqa: BLE001 - 连接已断开
                 room.remove(client_id)
 
-    async def broadcast(self, room: Room, frame: bytes, exclude: Optional[str] = None) -> None:
+    async def broadcast(self, room: Room, frame: bytes, exclude: str | None = None) -> None:
         """本地扇出 + 可选发布到 Redis（其它 worker 的监听器会再扇出）"""
         await self._fanout(room, frame, exclude)
         client = await self._client()

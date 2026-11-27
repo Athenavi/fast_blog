@@ -43,7 +43,7 @@ class ArticlePublishedPayload:
     author_id: int
     excerpt: str = ""
     tags: list[str] = field(default_factory=list)
-    category_id: Optional[int] = None
+    category_id: int | None = None
 
 
 @dataclass
@@ -53,7 +53,7 @@ class ArticleUpdatedPayload:
     slug: str
     title: str
     author_id: int
-    previous_status: Optional[str] = None
+    previous_status: str | None = None
 
 
 @dataclass
@@ -71,7 +71,7 @@ class CommentCreatedPayload:
     article_id: int
     user_id: int
     content: str
-    parent_id: Optional[int] = None
+    parent_id: int | None = None
 
 
 @dataclass

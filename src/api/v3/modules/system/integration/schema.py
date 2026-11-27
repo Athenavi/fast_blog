@@ -20,105 +20,105 @@ class SSOProviderCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=100)
     client_id: str = Field(max_length=200)
     client_secret: str = Field(max_length=255)
-    authorization_url: Optional[str] = Field(default=None, max_length=500)
-    token_url: Optional[str] = Field(default=None, max_length=500)
-    userinfo_url: Optional[str] = Field(default=None, max_length=500)
-    scope: Optional[str] = Field(default=None, max_length=200)
-    redirect_uri: Optional[str] = Field(default=None, max_length=500)
-    attribute_mapping: Optional[str] = Field(default=None, description="属性映射 JSON")
+    authorization_url: str | None = Field(default=None, max_length=500)
+    token_url: str | None = Field(default=None, max_length=500)
+    userinfo_url: str | None = Field(default=None, max_length=500)
+    scope: str | None = Field(default=None, max_length=200)
+    redirect_uri: str | None = Field(default=None, max_length=500)
+    attribute_mapping: str | None = Field(default=None, description="属性映射 JSON")
     auto_provision_users: bool = False
-    default_role: Optional[str] = Field(default=None, max_length=100)
+    default_role: str | None = Field(default=None, max_length=100)
     is_active: bool = True
 
 
 class SSOProviderUpdate(SchemaBase):
-    provider_type: Optional[str] = Field(default=None, max_length=50)
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    client_id: Optional[str] = Field(default=None, max_length=200)
-    client_secret: Optional[str] = Field(default=None, max_length=255, description="留空保持原值")
-    authorization_url: Optional[str] = Field(default=None, max_length=500)
-    token_url: Optional[str] = Field(default=None, max_length=500)
-    userinfo_url: Optional[str] = Field(default=None, max_length=500)
-    scope: Optional[str] = Field(default=None, max_length=200)
-    redirect_uri: Optional[str] = Field(default=None, max_length=500)
-    attribute_mapping: Optional[str] = None
-    auto_provision_users: Optional[bool] = None
-    default_role: Optional[str] = Field(default=None, max_length=100)
-    is_active: Optional[bool] = None
+    provider_type: str | None = Field(default=None, max_length=50)
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    client_id: str | None = Field(default=None, max_length=200)
+    client_secret: str | None = Field(default=None, max_length=255, description="留空保持原值")
+    authorization_url: str | None = Field(default=None, max_length=500)
+    token_url: str | None = Field(default=None, max_length=500)
+    userinfo_url: str | None = Field(default=None, max_length=500)
+    scope: str | None = Field(default=None, max_length=200)
+    redirect_uri: str | None = Field(default=None, max_length=500)
+    attribute_mapping: str | None = None
+    auto_provision_users: bool | None = None
+    default_role: str | None = Field(default=None, max_length=100)
+    is_active: bool | None = None
 
 
 class SSOProviderOut(SchemaBase):
     id: int
-    provider_type: Optional[str] = None
-    name: Optional[str] = None
-    client_id: Optional[str] = None
+    provider_type: str | None = None
+    name: str | None = None
+    client_id: str | None = None
     has_client_secret: bool = False
-    authorization_url: Optional[str] = None
-    token_url: Optional[str] = None
-    userinfo_url: Optional[str] = None
-    scope: Optional[str] = None
-    redirect_uri: Optional[str] = None
-    attribute_mapping: Optional[str] = None
+    authorization_url: str | None = None
+    token_url: str | None = None
+    userinfo_url: str | None = None
+    scope: str | None = None
+    redirect_uri: str | None = None
+    attribute_mapping: str | None = None
     auto_provision_users: bool = False
-    default_role: Optional[str] = None
+    default_role: str | None = None
     is_active: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class LDAPConfigCreate(SchemaBase):
     server_url: str = Field(max_length=300)
-    bind_dn: Optional[str] = Field(default=None, max_length=300)
-    bind_password: Optional[str] = Field(default=None, max_length=300)
-    base_dn: Optional[str] = Field(default=None, max_length=300)
-    user_filter: Optional[str] = Field(default=None, max_length=300)
-    username_attribute: Optional[str] = Field(default=None, max_length=100)
-    email_attribute: Optional[str] = Field(default=None, max_length=100)
-    first_name_attribute: Optional[str] = Field(default=None, max_length=100)
-    last_name_attribute: Optional[str] = Field(default=None, max_length=100)
+    bind_dn: str | None = Field(default=None, max_length=300)
+    bind_password: str | None = Field(default=None, max_length=300)
+    base_dn: str | None = Field(default=None, max_length=300)
+    user_filter: str | None = Field(default=None, max_length=300)
+    username_attribute: str | None = Field(default=None, max_length=100)
+    email_attribute: str | None = Field(default=None, max_length=100)
+    first_name_attribute: str | None = Field(default=None, max_length=100)
+    last_name_attribute: str | None = Field(default=None, max_length=100)
     use_ssl: bool = True
     verify_certificates: bool = True
     auto_sync_users: bool = False
     sync_interval: int = Field(default=3600, ge=60)
-    default_role: Optional[str] = Field(default=None, max_length=100)
+    default_role: str | None = Field(default=None, max_length=100)
     is_active: bool = True
 
 
 class LDAPConfigUpdate(SchemaBase):
-    server_url: Optional[str] = Field(default=None, max_length=300)
-    bind_dn: Optional[str] = Field(default=None, max_length=300)
-    bind_password: Optional[str] = Field(default=None, max_length=300, description="留空保持原值")
-    base_dn: Optional[str] = Field(default=None, max_length=300)
-    user_filter: Optional[str] = Field(default=None, max_length=300)
-    username_attribute: Optional[str] = Field(default=None, max_length=100)
-    email_attribute: Optional[str] = Field(default=None, max_length=100)
-    first_name_attribute: Optional[str] = Field(default=None, max_length=100)
-    last_name_attribute: Optional[str] = Field(default=None, max_length=100)
-    use_ssl: Optional[bool] = None
-    verify_certificates: Optional[bool] = None
-    auto_sync_users: Optional[bool] = None
-    sync_interval: Optional[int] = Field(default=None, ge=60)
-    default_role: Optional[str] = Field(default=None, max_length=100)
-    is_active: Optional[bool] = None
+    server_url: str | None = Field(default=None, max_length=300)
+    bind_dn: str | None = Field(default=None, max_length=300)
+    bind_password: str | None = Field(default=None, max_length=300, description="留空保持原值")
+    base_dn: str | None = Field(default=None, max_length=300)
+    user_filter: str | None = Field(default=None, max_length=300)
+    username_attribute: str | None = Field(default=None, max_length=100)
+    email_attribute: str | None = Field(default=None, max_length=100)
+    first_name_attribute: str | None = Field(default=None, max_length=100)
+    last_name_attribute: str | None = Field(default=None, max_length=100)
+    use_ssl: bool | None = None
+    verify_certificates: bool | None = None
+    auto_sync_users: bool | None = None
+    sync_interval: int | None = Field(default=None, ge=60)
+    default_role: str | None = Field(default=None, max_length=100)
+    is_active: bool | None = None
 
 
 class LDAPConfigOut(SchemaBase):
     id: int
-    server_url: Optional[str] = None
-    bind_dn: Optional[str] = None
+    server_url: str | None = None
+    bind_dn: str | None = None
     has_bind_password: bool = False
-    base_dn: Optional[str] = None
-    user_filter: Optional[str] = None
-    username_attribute: Optional[str] = None
-    email_attribute: Optional[str] = None
+    base_dn: str | None = None
+    user_filter: str | None = None
+    username_attribute: str | None = None
+    email_attribute: str | None = None
     use_ssl: bool = True
     verify_certificates: bool = True
     auto_sync_users: bool = False
     sync_interval: int = 3600
-    default_role: Optional[str] = None
+    default_role: str | None = None
     is_active: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 # ---------------------------------------------------------------- SAML 2.0 (SP 侧)
@@ -135,18 +135,18 @@ class SAMLConfigCreate(SchemaBase):
     acs_url: str = Field(
         max_length=500, description="Assertion Consumer Service URL（IdP 断言回跳到这里）"
     )
-    slo_url: Optional[str] = Field(default=None, max_length=500)
+    slo_url: str | None = Field(default=None, max_length=500)
     idp_entity_id: str = Field(
         max_length=255, description="IdP 的 Entity ID，用于校验断言里的 Issuer"
     )
-    idp_sso_url: Optional[str] = Field(default=None, max_length=500)
-    idp_slo_url: Optional[str] = Field(default=None, max_length=500)
+    idp_sso_url: str | None = Field(default=None, max_length=500)
+    idp_slo_url: str | None = Field(default=None, max_length=500)
     idp_certificate: str = Field(description="IdP X.509 证书（PEM），断言签名用它验证")
-    sp_private_key: Optional[str] = Field(
+    sp_private_key: str | None = Field(
         default=None, description="本 SP 私钥（PEM），仅当需要 SP 签名请求时使用"
     )
-    sp_certificate: Optional[str] = Field(default=None, description="本 SP 证书（PEM）")
-    attribute_mapping: Optional[str] = Field(
+    sp_certificate: str | None = Field(default=None, description="本 SP 证书（PEM）")
+    attribute_mapping: str | None = Field(
         default=None,
         description='属性映射 JSON，如 {"email": "mail", "username": "uid"}；不填则按常见属性名猜',
     )
@@ -154,41 +154,41 @@ class SAMLConfigCreate(SchemaBase):
     auto_provision_users: bool = Field(
         default=True, description="断言通过但本地无同名用户时，是否自动建号"
     )
-    default_role: Optional[str] = Field(default="subscriber", max_length=50)
+    default_role: str | None = Field(default="subscriber", max_length=50)
     is_active: bool = False
 
 
 class SAMLConfigUpdate(SchemaBase):
-    entity_id: Optional[str] = Field(default=None, max_length=255)
-    acs_url: Optional[str] = Field(default=None, max_length=500)
-    slo_url: Optional[str] = Field(default=None, max_length=500)
-    idp_entity_id: Optional[str] = Field(default=None, max_length=255)
-    idp_sso_url: Optional[str] = Field(default=None, max_length=500)
-    idp_slo_url: Optional[str] = Field(default=None, max_length=500)
-    idp_certificate: Optional[str] = Field(default=None, description="留空保持原值")
-    sp_private_key: Optional[str] = Field(default=None, description="留空保持原值")
-    sp_certificate: Optional[str] = Field(default=None, description="留空保持原值")
-    attribute_mapping: Optional[str] = None
-    enable_slo: Optional[bool] = None
-    auto_provision_users: Optional[bool] = None
-    default_role: Optional[str] = Field(default=None, max_length=50)
-    is_active: Optional[bool] = None
+    entity_id: str | None = Field(default=None, max_length=255)
+    acs_url: str | None = Field(default=None, max_length=500)
+    slo_url: str | None = Field(default=None, max_length=500)
+    idp_entity_id: str | None = Field(default=None, max_length=255)
+    idp_sso_url: str | None = Field(default=None, max_length=500)
+    idp_slo_url: str | None = Field(default=None, max_length=500)
+    idp_certificate: str | None = Field(default=None, description="留空保持原值")
+    sp_private_key: str | None = Field(default=None, description="留空保持原值")
+    sp_certificate: str | None = Field(default=None, description="留空保持原值")
+    attribute_mapping: str | None = None
+    enable_slo: bool | None = None
+    auto_provision_users: bool | None = None
+    default_role: str | None = Field(default=None, max_length=50)
+    is_active: bool | None = None
 
 
 class SAMLConfigOut(SchemaBase):
     id: int
-    entity_id: Optional[str] = None
-    acs_url: Optional[str] = None
-    slo_url: Optional[str] = None
-    idp_entity_id: Optional[str] = None
-    idp_sso_url: Optional[str] = None
-    idp_slo_url: Optional[str] = None
-    attribute_mapping: Optional[str] = None
+    entity_id: str | None = None
+    acs_url: str | None = None
+    slo_url: str | None = None
+    idp_entity_id: str | None = None
+    idp_sso_url: str | None = None
+    idp_slo_url: str | None = None
+    attribute_mapping: str | None = None
     enable_slo: bool = False
     auto_provision_users: bool = True
-    default_role: Optional[str] = None
+    default_role: str | None = None
     is_active: bool = False
     has_idp_certificate: bool = False
     has_sp_private_key: bool = False
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None

@@ -56,11 +56,11 @@ async def _request(
     method: str,
     url: str,
     *,
-    json_body: Optional[dict] = None,
-    data: Optional[dict] = None,
-    content: Optional[bytes] = None,
-    headers: Optional[dict] = None,
-    params: Optional[dict] = None,
+    json_body: dict | None = None,
+    data: dict | None = None,
+    content: bytes | None = None,
+    headers: dict | None = None,
+    params: dict | None = None,
     timeout: float = DEFAULT_TIMEOUT,
 ) -> httpx.Response:
     try:
@@ -82,8 +82,8 @@ async def post_json(
     url: str,
     payload: dict,
     *,
-    headers: Optional[dict] = None,
-    params: Optional[dict] = None,
+    headers: dict | None = None,
+    params: dict | None = None,
     timeout: float = DEFAULT_TIMEOUT,
 ) -> dict:
     """POST JSON 并解析响应（HTTP >= 400 或响应非 JSON 都如实报错）"""
@@ -97,8 +97,8 @@ async def post_form(
     url: str,
     data: dict,
     *,
-    headers: Optional[dict] = None,
-    params: Optional[dict] = None,
+    headers: dict | None = None,
+    params: dict | None = None,
     timeout: float = DEFAULT_TIMEOUT,
 ) -> dict:
     """POST 表单（微博 OAuth2 的多数接口是表单风格）"""
@@ -110,8 +110,8 @@ async def post_raw(
     url: str,
     content: bytes,
     *,
-    headers: Optional[dict] = None,
-    params: Optional[dict] = None,
+    headers: dict | None = None,
+    params: dict | None = None,
     timeout: float = DEFAULT_TIMEOUT,
 ) -> httpx.Response:
     """POST 原始字节（XML-RPC / multipart 场景自行处理响应）"""
@@ -123,8 +123,8 @@ async def post_raw(
 async def get_json(
     url: str,
     *,
-    headers: Optional[dict] = None,
-    params: Optional[dict] = None,
+    headers: dict | None = None,
+    params: dict | None = None,
     timeout: float = DEFAULT_TIMEOUT,
 ) -> dict:
     resp = await _request("GET", url, headers=headers, params=params, timeout=timeout)

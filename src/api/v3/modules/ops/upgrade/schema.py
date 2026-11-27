@@ -34,7 +34,7 @@ class UpgradeHistoryItem(SchemaBase):
     status: str
     started_at: str
     finished_at: str
-    message: Optional[str] = None
+    message: str | None = None
 
 
 class UpgradeStatusOut(SchemaBase):
@@ -44,9 +44,9 @@ class UpgradeStatusOut(SchemaBase):
     app_path: str = ""
     in_progress: bool = False
     #: 正在执行的目标版本（in_progress=True 时有值）
-    in_progress_target: Optional[str] = None
+    in_progress_target: str | None = None
     #: 最近一次执行/回滚的结果（进程内保留；多 worker 下只反映本 worker）
-    last_result: Optional[dict] = None
+    last_result: dict | None = None
     history: list[UpgradeHistoryItem] = Field(default_factory=list)
 
 
@@ -54,7 +54,7 @@ class UpgradeCheckOut(SchemaBase):
     """POST /check 响应体（远端不可达时结构化返回，不抛异常）"""
 
     current_version: str
-    latest_version: Optional[str] = None
+    latest_version: str | None = None
     has_update: bool = False
     source: str = "none"
     detail: str = ""
@@ -94,7 +94,7 @@ class UpgradeExecutePayload(SchemaBase):
     )
     run_migration: bool = Field(default=True, description="替换后执行 alembic upgrade head")
     clear_cache: bool = Field(default=True, description="替换后清理 storage/cache")
-    stop_service: Optional[str] = Field(
+    stop_service: str | None = Field(
         default=None,
         max_length=100,
         description=(
@@ -112,11 +112,11 @@ class UpgradeExecuteOut(SchemaBase):
     ok: bool = False
     from_version: str = ""
     target_version: str = ""
-    backup_id: Optional[str] = None
+    backup_id: str | None = None
     files_replaced: int = 0
     skipped: int = 0
     need_restart: bool = True
-    restart_detail: Optional[str] = None
+    restart_detail: str | None = None
     steps: list[UpgradeStepOut] = Field(default_factory=list)
 
 
@@ -137,9 +137,9 @@ class UpgradeBackupItem(SchemaBase):
     """本地升级备份"""
 
     backup_id: str
-    from_version: Optional[str] = None
-    target_version: Optional[str] = None
-    created_at: Optional[str] = None
+    from_version: str | None = None
+    target_version: str | None = None
+    created_at: str | None = None
     files: int = 0
     path: str = ""
 
@@ -154,7 +154,7 @@ class UpgradeRollbackPayload(SchemaBase):
 class UpgradeSettingsPayload(SchemaBase):
     """PUT /settings 请求体：升级后重启命令（真实执行的 shell 命令）"""
 
-    restart_command: Optional[str] = Field(
+    restart_command: str | None = Field(
         default=None,
         max_length=500,
         description="替换成功后执行的重启命令（如 docker compose restart backend）；留空表示不自动重启",
@@ -164,7 +164,7 @@ class UpgradeSettingsPayload(SchemaBase):
 class UpgradeSettingsOut(SchemaBase):
     """GET /settings 响应体"""
 
-    restart_command: Optional[str] = None
+    restart_command: str | None = None
     configured: bool = False
 
 
@@ -174,8 +174,8 @@ class UpgradePackageItem(SchemaBase):
     filename: str
     version: str
     size: int = 0
-    modified_at: Optional[str] = None
-    build_time: Optional[str] = None
+    modified_at: str | None = None
+    build_time: str | None = None
     #: 是否存在同名 ``.sha256``（有则执行时会做摘要校验）
     sha256_file: bool = False
     metadata: dict = Field(default_factory=dict)

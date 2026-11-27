@@ -17,14 +17,14 @@ class AmpConvertRequest(SchemaBase):
     """把一段 HTML 转换成 AMP 文档（可附带标题 / 作者 / canonical 等元信息）"""
 
     html: str = Field(min_length=1, max_length=500_000, description="待转换的正文 HTML")
-    title: Optional[str] = Field(default=None, max_length=255)
-    author_name: Optional[str] = Field(default=None, max_length=255)
-    canonical_url: Optional[str] = Field(default=None, max_length=500)
-    site_name: Optional[str] = Field(default=None, max_length=255)
-    featured_image: Optional[str] = Field(default=None, max_length=1000)
-    published_at: Optional[str] = Field(
+    title: str | None = Field(default=None, max_length=255)
+    author_name: str | None = Field(default=None, max_length=255)
+    canonical_url: str | None = Field(default=None, max_length=500)
+    site_name: str | None = Field(default=None, max_length=255)
+    featured_image: str | None = Field(default=None, max_length=1000)
+    published_at: str | None = Field(
         default=None, max_length=64, description="ISO 时间字符串，可空"
     )
-    extra_css: Optional[str] = Field(
+    extra_css: str | None = Field(
         default=None, max_length=200_000, description="额外 CSS，会并入 <style amp-custom>"
     )

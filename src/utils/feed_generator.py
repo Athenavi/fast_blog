@@ -17,10 +17,10 @@ class FeedItem:
             link: str,
             description: str,
             pub_date: datetime,
-            author: Optional[str] = None,
-            categories: Optional[list[str]] = None,
-            content: Optional[str] = None,
-            image: Optional[str] = None,
+            author: str | None = None,
+            categories: list[str] | None = None,
+            content: str | None = None,
+            image: str | None = None,
     ):
         self.title = title
         self.link = link
@@ -41,9 +41,9 @@ class FeedGenerator:
             link: str,
             description: str,
             language: str = 'zh-CN',
-            feed_url: Optional[str] = None,
-            icon_url: Optional[str] = None,
-            copyright: Optional[str] = None,
+            feed_url: str | None = None,
+            icon_url: str | None = None,
+            copyright: str | None = None,
     ):
         self.title = title
         self.link = link

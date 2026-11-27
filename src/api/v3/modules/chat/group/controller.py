@@ -41,8 +41,8 @@ async def list_groups(
     _perm=AuthControl(codes.CHAT_GROUP_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await chat_group_service.list_groups(
         db, page=page, page_size=page_size, keyword=keyword, is_active=is_active
@@ -90,7 +90,7 @@ async def list_members(
     _perm=AuthControl(codes.CHAT_GROUP_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=50, ge=1, le=100),
-    role: Optional[str] = Query(default=None),
+    role: str | None = Query(default=None),
 ) -> dict:
     items, total = await chat_group_service.list_members(
         db, group_id, page=page, page_size=page_size, role=role

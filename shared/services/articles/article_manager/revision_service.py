@@ -49,8 +49,8 @@ async def save_article_revision(
         db: AsyncSession,
         article_id: int,
         author_id: int,
-        change_summary: Optional[str] = None
-) -> Optional[ArticleRevision]:
+        change_summary: str | None = None
+) -> ArticleRevision | None:
     """
     保存文章修订版本（优化：减少查询次数 + 去重）
 
@@ -214,7 +214,7 @@ async def get_article_revisions(
 async def get_revision_detail(
         db: AsyncSession,
         revision_id: int
-) -> Optional[dict[str, Any]]:
+) -> dict[str, Any] | None:
     """
     获取特定修订版本的详细信息
 
@@ -358,7 +358,7 @@ async def compare_revisions(
         db: AsyncSession,
         revision1_id: int,
         revision2_id: int
-) -> Optional[dict[str, Any]]:
+) -> dict[str, Any] | None:
     """
     比较两个修订版本的差异
 

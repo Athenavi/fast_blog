@@ -40,7 +40,7 @@ async def my_badges(db: DBSession, current: CurrentUser) -> dict:
 @router.get("/available", response_model=ResponseModel, summary="全部可获得勋章")
 async def available_badges(
     db: DBSession,
-    category: Optional[str] = Query(default=None),
+    category: str | None = Query(default=None),
 ) -> dict:
     """公开：勋章定义（含条件与奖励）"""
     return resp.success(await badge_service.available(db, category=category))

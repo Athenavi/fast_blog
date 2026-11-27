@@ -46,7 +46,7 @@ UPLOAD_TIMEOUT = 600.0
 MAX_SINGLE_PUT_BYTES = 5 * 1024 * 1024 * 1024
 
 
-def default_endpoint(provider: str, region: str) -> Optional[str]:
+def default_endpoint(provider: str, region: str) -> str | None:
     """OSS 必须显式给 endpoint（由 region 推导）；S3 交给 botocore 解析（配置可覆盖）"""
     if provider == "oss":
         return f"https://{region or DEFAULT_REGIONS['oss']}.aliyuncs.com"

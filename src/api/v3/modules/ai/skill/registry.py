@@ -45,19 +45,19 @@ class SkillContext:
     user: Any = None
     request: Any = None
     #: 需要调用 LLM 的技能用它选配置（留空则由技能自行取第一条配置）
-    config_id: Optional[int] = None
+    config_id: int | None = None
 
     def param(self, name: str, default: Any = None) -> Any:
         value = self.params.get(name)
         return default if value in (None, "") else value
 
-    def require(self, name: str, *, label: Optional[str] = None) -> Any:
+    def require(self, name: str, *, label: str | None = None) -> Any:
         value = self.params.get(name)
         if value in (None, "", [], {}):
             raise BadRequestError(f"缺少必填参数：{label or name}")
         return value
 
-    def int_param(self, name: str, *, default: Optional[int] = None) -> Optional[int]:
+    def int_param(self, name: str, *, default: int | None = None) -> int | None:
         value = self.params.get(name)
         if value in (None, ""):
             return default
@@ -76,7 +76,7 @@ class SkillSpec:
     description: str
     category: str
     #: 执行该技能所需的 v3 权限码；None 表示登录即可
-    required_permission: Optional[str]
+    required_permission: str | None
     params: tuple[dict[str, Any], ...]
     handler: Callable[[SkillContext], Awaitable[dict[str, Any]]]
 
@@ -109,7 +109,7 @@ class SkillRegistry:
         return sorted(self._skills)
 
     def list_skills(
-        self, *, category: Optional[str] = None, keyword: Optional[str] = None
+        self, *, category: str | None = None, keyword: str | None = None
     ) -> list[dict[str, Any]]:
         items = sorted(self._skills.values(), key=lambda spec: (spec.category, spec.name))
         if category:
@@ -181,7 +181,7 @@ def skill(
     label: str,
     description: str,
     category: str,
-    required_permission: Optional[str] = None,
+    required_permission: str | None = None,
     params: tuple[dict[str, Any], ...] = (),
 ):
     """装饰器：把 ``async def handler(ctx) -> dict`` 注册成技能"""

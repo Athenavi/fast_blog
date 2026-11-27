@@ -27,10 +27,10 @@ class ArticleCacheService:
             page: int,
             per_page: int,
             search: str = "",
-            category_id: Optional[int] = None,
-            user_id: Optional[int] = None,
-            status: Optional[str] = None,
-    ) -> Optional[dict[str, Any]]:
+            category_id: int | None = None,
+            user_id: int | None = None,
+            status: str | None = None,
+    ) -> dict[str, Any] | None:
         """获取缓存的文章列表"""
         try:
             cache_key = self._build_list_key(page, per_page, search, category_id, user_id, status)
@@ -52,10 +52,10 @@ class ArticleCacheService:
             per_page: int,
             data: dict[str, Any],
             search: str = "",
-            category_id: Optional[int] = None,
-            user_id: Optional[int] = None,
-            status: Optional[str] = None,
-            ttl: Optional[int] = None,
+            category_id: int | None = None,
+            user_id: int | None = None,
+            status: str | None = None,
+            ttl: int | None = None,
     ):
         """设置文章列表缓存"""
         try:
@@ -65,7 +65,7 @@ class ArticleCacheService:
         except Exception as e:
             logger.error(f"设置文章列表缓存失败: {e}")
 
-    async def get_article_detail(self, article_id: int) -> Optional[dict[str, Any]]:
+    async def get_article_detail(self, article_id: int) -> dict[str, Any] | None:
         """获取缓存的文章详情"""
         try:
             cache_key = f"{self.ARTICLE_DETAIL_PREFIX}:{article_id}"
@@ -81,7 +81,7 @@ class ArticleCacheService:
             logger.error(f"获取文章详情缓存失败: {e}")
             return None
 
-    async def set_article_detail(self, article_id: int, data: dict[str, Any], ttl: Optional[int] = None):
+    async def set_article_detail(self, article_id: int, data: dict[str, Any], ttl: int | None = None):
         """设置文章详情缓存"""
         try:
             cache_key = f"{self.ARTICLE_DETAIL_PREFIX}:{article_id}"
@@ -153,7 +153,7 @@ class ArticleCacheService:
         except Exception as e:
             logger.error(f"使分类文章缓存失效失败: {e}")
 
-    async def get_article_count(self, status: str = "published") -> Optional[int]:
+    async def get_article_count(self, status: str = "published") -> int | None:
         """获取缓存的文章数量"""
         try:
             cache_key = f"{self.ARTICLE_COUNT_PREFIX}:{status}"
@@ -167,7 +167,7 @@ class ArticleCacheService:
             logger.error(f"获取文章数量缓存失败: {e}")
             return None
 
-    async def set_article_count(self, count: int, status: str = "published", ttl: Optional[int] = None):
+    async def set_article_count(self, count: int, status: str = "published", ttl: int | None = None):
         """设置文章数量缓存"""
         try:
             cache_key = f"{self.ARTICLE_COUNT_PREFIX}:{status}"
@@ -180,9 +180,9 @@ class ArticleCacheService:
             page: int,
             per_page: int,
             search: str = "",
-            category_id: Optional[int] = None,
-            user_id: Optional[int] = None,
-            status: Optional[str] = None,
+            category_id: int | None = None,
+            user_id: int | None = None,
+            status: str | None = None,
     ) -> str:
         """构建文章列表缓存键"""
         parts = [self.ARTICLE_LIST_PREFIX, f"page:{page}", f"per:{per_page}"]

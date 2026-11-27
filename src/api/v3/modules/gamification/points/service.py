@@ -91,7 +91,7 @@ def level_for(score: int) -> dict:
     """
     value = max(0, int(score or 0))
     current = LEVELS[0]
-    next_entry: Optional[tuple[int, int, str]] = None
+    next_entry: tuple[int, int, str] | None = None
     for entry in LEVELS:
         if value >= entry[0]:
             current = entry
@@ -131,7 +131,7 @@ def reward_for(
     *,
     is_first: bool = False,
     streak_days: int = 0,
-    rules: Optional[dict[str, int]] = None,
+    rules: dict[str, int] | None = None,
 ) -> int:
     """按动作计算应发积分（**纯函数**）
 
@@ -226,9 +226,9 @@ class PointsService:
         *,
         amount: int,
         action: str,
-        description: Optional[str] = None,
-        reference_id: Optional[int] = None,
-        reference_type: Optional[str] = None,
+        description: str | None = None,
+        reference_id: int | None = None,
+        reference_type: str | None = None,
     ) -> tuple[UserPoints, PointsTransaction]:
         """给账户加分/扣分并写一条流水（**同一事务**）。
 
@@ -293,9 +293,9 @@ class PointsService:
         *,
         amount: int,
         action: str,
-        description: Optional[str] = None,
-        reference_id: Optional[int] = None,
-        reference_type: Optional[str] = None,
+        description: str | None = None,
+        reference_id: int | None = None,
+        reference_type: str | None = None,
     ) -> tuple[UserPoints, PointsTransaction]:
         """**公开的加分入口**：供其它模块联动（如勋章奖励、二期的事件埋点）
 
@@ -359,7 +359,7 @@ class PointsService:
         ]
         return rank_entries(entries, limit=cap)
 
-    async def rules(self, db: AsyncSession, *, exchange: Optional[bool] = None) -> list[dict]:
+    async def rules(self, db: AsyncSession, *, exchange: bool | None = None) -> list[dict]:
         rows, _total = await points_rule_crud.list(db, page=1, page_size=0)
         if not rows:
             # 未跑 seed（points_rules 为空）时回退内置常量，公开端点不返回空数组
@@ -384,7 +384,7 @@ class PointsService:
         return items
 
     @staticmethod
-    def _default_rules(exchange: Optional[bool]) -> list[dict]:
+    def _default_rules(exchange: bool | None) -> list[dict]:
         """内置常量规则的回退视图（``points_rules`` 为空时使用）
 
         ``exchange=False`` 只给加分规则；``True`` 只给兑换项；``None`` 全给。

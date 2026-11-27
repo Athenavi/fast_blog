@@ -66,8 +66,8 @@ async def list_products(
     _perm=AuthControl(codes.PAYMENT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await shop_service.list_products(
         db, page=page, page_size=page_size, keyword=keyword, is_active=is_active
@@ -147,7 +147,7 @@ async def adjust_product_stock(
 
 
 # ---------------------------------------------------------------- 购物车
-def _cart_owner(current: CurrentUser, session_id: Optional[str]) -> dict:
+def _cart_owner(current: CurrentUser, session_id: str | None) -> dict:
     return {"user_id": getattr(current, "id", None), "session_id": session_id}
 
 
@@ -155,7 +155,7 @@ def _cart_owner(current: CurrentUser, session_id: Optional[str]) -> dict:
 async def view_cart(
     db: DBSession,
     current: CurrentUser,
-    session_id: Optional[str] = Query(default=None, description="匿名会话 ID（未登录时使用）"),
+    session_id: str | None = Query(default=None, description="匿名会话 ID（未登录时使用）"),
 ) -> dict:
     return resp.success(await shop_service.view_cart(db, **_cart_owner(current, session_id)))
 
@@ -165,7 +165,7 @@ async def add_cart_item(
     payload: CartAddRequest,
     db: DBSession,
     current: CurrentUser,
-    session_id: Optional[str] = Query(default=None),
+    session_id: str | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await shop_service.add_to_cart(
@@ -184,7 +184,7 @@ async def update_cart_item(
     payload: CartItemUpdateRequest,
     db: DBSession,
     current: CurrentUser,
-    session_id: Optional[str] = Query(default=None),
+    session_id: str | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await shop_service.update_cart_item(
@@ -199,7 +199,7 @@ async def remove_cart_item(
     item_id: int,
     db: DBSession,
     current: CurrentUser,
-    session_id: Optional[str] = Query(default=None),
+    session_id: str | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await shop_service.remove_cart_item(db, item_id, **_cart_owner(current, session_id)),
@@ -211,7 +211,7 @@ async def remove_cart_item(
 async def clear_cart(
     db: DBSession,
     current: CurrentUser,
-    session_id: Optional[str] = Query(default=None),
+    session_id: str | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await shop_service.clear_cart(db, **_cart_owner(current, session_id)), msg="已清空"
@@ -243,8 +243,8 @@ async def list_orders(
     current: CurrentUser,
     page: PageDep,
     _perm=AuthControl(codes.PAYMENT_VIEW),
-    status_filter: Optional[str] = Query(default=None, alias="status"),
-    user_id: Optional[int] = Query(default=None),
+    status_filter: str | None = Query(default=None, alias="status"),
+    user_id: int | None = Query(default=None),
 ) -> dict:
     """管理端列表：按当前用户 ``data_scope`` 过滤（仅本人 / 本组 / 全部 / 自定义组）"""
     items, total = await shop_service.list_orders(

@@ -62,7 +62,7 @@ def _workspace_out(row, *, member_count: int = 0) -> dict:
     return data
 
 
-def _member_out(row, *, user: Optional[User] = None) -> dict:
+def _member_out(row, *, user: User | None = None) -> dict:
     data = MemberOut.model_validate(row, from_attributes=True).model_dump(mode="json")
     if user is not None:
         data["username"] = user.username
@@ -311,8 +311,8 @@ class TaskService:
         workspace_id: int,
         user_id: int,
         *,
-        status: Optional[str] = None,
-        assigned_to: Optional[int] = None,
+        status: str | None = None,
+        assigned_to: int | None = None,
         page: int = 1,
         page_size: int = 20,
     ) -> tuple[list[dict], int]:

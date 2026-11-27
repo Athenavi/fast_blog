@@ -67,7 +67,7 @@ class ConfigRepairTool:
         else:
             self.extra_models_data = {}
 
-    def backup(self, name: Optional[str] = None, include_models: bool = True):
+    def backup(self, name: str | None = None, include_models: bool = True):
         """
         备份当前配置文件
 
@@ -598,7 +598,7 @@ class ConfigRepairTool:
 
         return True
 
-    def _get_target_name(self, target) -> Optional[str]:
+    def _get_target_name(self, target) -> str | None:
         """获取赋值目标的名称"""
         if isinstance(target, ast.Name):
             return target.id

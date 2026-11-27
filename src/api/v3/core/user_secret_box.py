@@ -35,7 +35,7 @@ HKDF_INFO = b"fastblog:user-credential:v1"
 NO_PASSWORD_SALT = "no-password"
 
 
-def derive_key(password_hash: Optional[str]) -> bytes:
+def derive_key(password_hash: str | None) -> bytes:
     """按用户派生 32 字节 AES 密钥（纯函数，便于单测）"""
     from shared.config.settings import settings
 
@@ -44,7 +44,7 @@ def derive_key(password_hash: Optional[str]) -> bytes:
     return hkdf.derive(settings.SECRET_KEY.encode("utf-8"))
 
 
-def encrypt_for_user(raw: str, password_hash: Optional[str]) -> str:
+def encrypt_for_user(raw: str, password_hash: str | None) -> str:
     """加密某个用户的凭据；空串返回空串（调用方据此判断"留空保持原值"）"""
     if not raw:
         return ""
@@ -53,7 +53,7 @@ def encrypt_for_user(raw: str, password_hash: Optional[str]) -> str:
     return base64.b64encode(nonce + ciphertext).decode("utf-8")
 
 
-def decrypt_for_user(token: str, password_hash: Optional[str]) -> str:
+def decrypt_for_user(token: str, password_hash: str | None) -> str:
     """解密某个用户的凭据
 
     解不开时先**回退**老格式（全局 `secret_box`，即本模块上线前用 `SECRET_KEY` 直接加密的密文），
@@ -77,6 +77,6 @@ def decrypt_for_user(token: str, password_hash: Optional[str]) -> str:
         ) from exc
 
 
-def fingerprint(password_hash: Optional[str]) -> str:
+def fingerprint(password_hash: str | None) -> str:
     """密钥指纹（不含明文，可用于"这条密文是用哪把密钥加的"的诊断）"""
     return hashlib.sha256(derive_key(password_hash)).hexdigest()[:16]

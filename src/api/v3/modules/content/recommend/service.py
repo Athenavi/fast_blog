@@ -84,7 +84,7 @@ def jaccard(left: Sequence[str], right: Sequence[str]) -> float:
     return len(a & b) / len(a | b)
 
 
-def recency_score(published_at: Optional[datetime], *, now: Optional[datetime] = None) -> float:
+def recency_score(published_at: datetime | None, *, now: datetime | None = None) -> float:
     """时效分：30 天半衰期，0..1"""
     if published_at is None:
         return 0.3
@@ -103,7 +103,7 @@ def popularity_score(views: Any, likes: Any) -> float:
 
 
 def interest_weights(
-    actions: Sequence[dict[str, Any]], *, now: Optional[datetime] = None
+    actions: Sequence[dict[str, Any]], *, now: datetime | None = None
 ) -> dict[str, float]:
     """用户兴趣画像：``{标签: 归一化权重}``
 
@@ -126,7 +126,7 @@ def interest_weights(
 
 
 def category_affinity(
-    actions: Sequence[dict[str, Any]], *, now: Optional[datetime] = None
+    actions: Sequence[dict[str, Any]], *, now: datetime | None = None
 ) -> dict[int, float]:
     """用户对分类的偏好（与标签画像同样的衰减与权重）"""
     now = now or datetime.now()
@@ -152,10 +152,10 @@ def score_candidate(
     interests: dict[str, float],
     candidate_tags: Sequence[str],
     category_score: float,
-    published_at: Optional[datetime],
+    published_at: datetime | None,
     views: Any,
     likes: Any,
-    now: Optional[datetime] = None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
     """候选打分（返回分项，便于前端解释「为什么推荐」）"""
     tag_score = sum(interests.get(tag, 0.0) for tag in candidate_tags)
@@ -178,7 +178,7 @@ def score_candidate(
     }
 
 
-def slug_from_page_url(url: Optional[str]) -> Optional[str]:
+def slug_from_page_url(url: str | None) -> str | None:
     """从 ``page_views.page_url`` 里取末段 slug（``/article/hello`` → ``hello``）"""
     if not url:
         return None
@@ -232,7 +232,7 @@ class RecommendService:
 
     # ------------------------------------------------------------------ 热门
     async def popular(
-        self, db: AsyncSession, *, days: Optional[int] = None, limit: int = 10
+        self, db: AsyncSession, *, days: int | None = None, limit: int = 10
     ) -> dict[str, Any]:
         """热门文章
 

@@ -29,7 +29,7 @@ from src.mcp._context import UserCtx, get_user_ctx
 logger = logging.getLogger("mcp.perms")
 
 
-def get_current_user() -> Optional[UserCtx]:
+def get_current_user() -> UserCtx | None:
     """工具处理器获取当前用户身份（由各传输层注入 contextvar）"""
     return get_user_ctx()
 
@@ -120,7 +120,7 @@ def _satisfied(required: str, owned: frozenset[str]) -> bool:
     return bool(legacy_aliases_of(required) & owned)
 
 
-def has_permission(*codes: str, user: Optional[UserCtx] = None) -> bool:
+def has_permission(*codes: str, user: UserCtx | None = None) -> bool:
     """是否满足所需的任一权限码（ANY 语义）。无用户上下文 → False（fail-closed）"""
     ctx = user or get_current_user()
     if ctx is None:
@@ -213,12 +213,12 @@ def require_superuser(func: Callable) -> Callable:
     return wrapper
 
 
-def required_codes_for(tool_name: str) -> Optional[tuple[str, ...]]:
+def required_codes_for(tool_name: str) -> tuple[str, ...] | None:
     """该工具声明的权限码；未声明返回 ``None``（调用方应据此拒绝，而不是放行）"""
     return TOOL_PERMISSIONS.get(tool_name)
 
 
-def ensure_tool_allowed(tool_name: str) -> Optional[dict]:
+def ensure_tool_allowed(tool_name: str) -> dict | None:
     """工具调用的**统一防线**（由 ``MCPServer._handle_tool_call`` 调用）。
 
     返回 ``None`` 表示放行；否则返回应直接回给客户端的错误体。

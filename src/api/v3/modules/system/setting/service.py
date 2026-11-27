@@ -29,7 +29,7 @@ logger = get_logger("setting")
 SETTING_TYPES = {"string", "int", "float", "bool", "json"}
 
 
-def parse_value(value: Optional[str], setting_type: Optional[str]) -> Any:
+def parse_value(value: str | None, setting_type: str | None) -> Any:
     """按 setting_type 解析字符串值；解析失败时原样返回，不抛错"""
     if value is None:
         return None
@@ -65,7 +65,7 @@ def _out(setting: SystemSettings) -> dict:
 class SettingService:
     """系统配置读写"""
 
-    def _validate_type(self, setting_type: Optional[str]) -> str:
+    def _validate_type(self, setting_type: str | None) -> str:
         kind = (setting_type or "string").lower()
         if kind not in SETTING_TYPES:
             raise BadRequestError(f"不支持的 setting_type: {kind}（可选 {sorted(SETTING_TYPES)}）")
@@ -75,8 +75,8 @@ class SettingService:
         self,
         db: AsyncSession,
         *,
-        is_public: Optional[bool] = None,
-        keyword: Optional[str] = None,
+        is_public: bool | None = None,
+        keyword: str | None = None,
     ) -> list[dict]:
         settings, _total = await setting_crud.list(
             db, page=1, page_size=0, keyword=keyword, filters={"is_public": is_public},
@@ -105,10 +105,10 @@ class SettingService:
         db: AsyncSession,
         key: str,
         *,
-        value: Optional[str] = None,
-        setting_type: Optional[str] = None,
-        description: Optional[str] = None,
-        is_public: Optional[bool] = None,
+        value: str | None = None,
+        setting_type: str | None = None,
+        description: str | None = None,
+        is_public: bool | None = None,
     ) -> dict:
         if is_public and _PUBLIC_FORBIDDEN_KEY.search(str(key or "")):
             # 公开接口是匿名的：把含密钥字样的配置标成 public 等于直接下发凭据

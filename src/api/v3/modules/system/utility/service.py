@@ -101,7 +101,7 @@ def parse_command(command: str) -> dict:
     return NlpParseResultOut.model_validate(raw).model_dump()
 
 
-def evaluate_user_vip(*, vip_level: Optional[int], vip_expires_at: Any = None) -> bool:
+def evaluate_user_vip(*, vip_level: int | None, vip_expires_at: Any = None) -> bool:
     """判定用户是否为 VIP（**纯函数**，真实复用 ``user_defs.is_vip``）
 
     源函数会处理 ``vip_expires_at`` 为字符串 / ``datetime`` / 缺失与解析失败的情形；
@@ -150,7 +150,7 @@ class UtilityService:
         db: AsyncSession,
         article_id: int,
         *,
-        language: Optional[str] = None,
+        language: str | None = None,
         include_title: bool = True,
     ) -> dict:
         """取文章正文（真表 ``article_content``）供 controller 交给 ``send_chunk_md`` 导出

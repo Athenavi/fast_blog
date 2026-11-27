@@ -26,8 +26,8 @@ class SchemaBase(BaseModel):
 class TimeRangeQuery(BaseModel):
     """时间范围筛选（作为依赖时字段自动成为 query 参数）"""
 
-    start_time: Optional[datetime] = None
-    end_time: Optional[datetime] = None
+    start_time: datetime | None = None
+    end_time: datetime | None = None
 
 
 class PageResult(BaseModel, Generic[T]):

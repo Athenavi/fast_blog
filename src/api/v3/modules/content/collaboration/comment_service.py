@@ -33,7 +33,7 @@ from src.api.v3.modules.content.collaboration.schema import (
 MAX_PAGE_SIZE = 200
 
 
-def _parse_mentions(value: Optional[str]) -> Optional[list[int]]:
+def _parse_mentions(value: str | None) -> list[int] | None:
     """``mentions`` 列是 JSON 数组字符串；脏数据回退 None（避免列表接口 500）"""
     if not value:
         return None
@@ -46,11 +46,11 @@ def _parse_mentions(value: Optional[str]) -> Optional[list[int]]:
     return [int(item) for item in parsed if isinstance(item, int)]
 
 
-def _dump_mentions(value: Optional[list[int]]) -> Optional[str]:
+def _dump_mentions(value: list[int] | None) -> str | None:
     return json.dumps(value, ensure_ascii=False) if value else None
 
 
-def _comment_out(row, *, author_name: Optional[str] = None) -> dict:
+def _comment_out(row, *, author_name: str | None = None) -> dict:
     data = CommentOut.model_validate(row, from_attributes=True).model_dump(mode="json")
     data["mentions"] = _parse_mentions(row.mentions)
     if author_name:
@@ -188,7 +188,7 @@ class CommentService:
         ][: min(limit, MAX_PAGE_SIZE)]
         return [_comment_out(row) for row in matched]
 
-    async def statistics(self, db: AsyncSession, content_type: Optional[str] = None) -> dict:
+    async def statistics(self, db: AsyncSession, content_type: str | None = None) -> dict:
         conditions = []
         if content_type:
             conditions.append(TeamComment.content_type == content_type)

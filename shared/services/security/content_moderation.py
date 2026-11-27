@@ -46,7 +46,7 @@ class ContentModerationService:
     def moderate_content(
             self,
             content: str,
-            title: Optional[str] = None,
+            title: str | None = None,
             check_type: str = 'all'
     ) -> dict:
         """

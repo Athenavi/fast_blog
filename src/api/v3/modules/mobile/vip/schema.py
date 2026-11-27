@@ -30,10 +30,10 @@ class VipStatusOut(SchemaBase):
 
     is_vip: bool = False
     level: int = 0
-    plan_name: Optional[str] = None
-    subscription_id: Optional[int] = None
-    starts_at: Optional[datetime] = None
-    expires_at: Optional[datetime] = None
+    plan_name: str | None = None
+    subscription_id: int | None = None
+    starts_at: datetime | None = None
+    expires_at: datetime | None = None
     #: 剩余天数（未开通或已过期时为 0）
     days_left: int = 0
 
@@ -42,15 +42,15 @@ class VipSubscriptionItem(SchemaBase):
     """订阅记录（含历史）"""
 
     id: int
-    plan_id: Optional[int] = None
-    plan_name: Optional[str] = None
-    level: Optional[int] = None
-    starts_at: Optional[datetime] = None
-    expires_at: Optional[datetime] = None
+    plan_id: int | None = None
+    plan_name: str | None = None
+    level: int | None = None
+    starts_at: datetime | None = None
+    expires_at: datetime | None = None
     status: int = SUB_ACTIVE
-    payment_amount: Optional[float] = None
-    transaction_id: Optional[str] = None
-    created_at: Optional[datetime] = None
+    payment_amount: float | None = None
+    transaction_id: str | None = None
+    created_at: datetime | None = None
 
 
 class VipOrderItem(SchemaBase):
@@ -59,13 +59,13 @@ class VipOrderItem(SchemaBase):
     id: int
     order_no: str
     plan_id: int
-    plan_name: Optional[str] = None
+    plan_name: str | None = None
     amount: float = 0
     status: str = ORDER_PENDING
-    provider: Optional[str] = None
-    transaction_id: Optional[str] = None
-    paid_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
+    provider: str | None = None
+    transaction_id: str | None = None
+    paid_at: datetime | None = None
+    created_at: datetime | None = None
 
 
 class MyVipOut(SchemaBase):
@@ -78,10 +78,10 @@ class CreatePaymentRequest(SchemaBase):
     """开通 / 续费下单（金额由服务端按套餐取，**不接受外部传入**）"""
 
     plan_id: int
-    provider: Optional[str] = Field(default=None, max_length=32)
-    return_url: Optional[str] = Field(default=None, max_length=500)
-    cancel_url: Optional[str] = Field(default=None, max_length=500)
-    notify_url: Optional[str] = Field(default=None, max_length=500)
+    provider: str | None = Field(default=None, max_length=32)
+    return_url: str | None = Field(default=None, max_length=500)
+    cancel_url: str | None = Field(default=None, max_length=500)
+    notify_url: str | None = Field(default=None, max_length=500)
 
 
 class CreatePaymentResult(SchemaBase):
@@ -90,15 +90,15 @@ class CreatePaymentResult(SchemaBase):
 
 
 class CancelSubscriptionRequest(SchemaBase):
-    comment: Optional[str] = Field(default=None, max_length=500)
+    comment: str | None = Field(default=None, max_length=500)
 
 
 class AccessCheckOut(SchemaBase):
     """内容访问判定结果"""
 
     has_access: bool
-    reason: Optional[str] = None
-    article_id: Optional[int] = None
+    reason: str | None = None
+    article_id: int | None = None
     required_level: int = 0
     current_level: int = 0
     is_vip: bool = False
@@ -108,15 +108,15 @@ class PremiumContentItem(SchemaBase):
     """付费内容条目（`accessible` 为当前用户的真实可读性）"""
 
     id: int
-    title: Optional[str] = None
-    slug: Optional[str] = None
-    excerpt: Optional[str] = None
-    cover_image: Optional[str] = None
+    title: str | None = None
+    slug: str | None = None
+    excerpt: str | None = None
+    cover_image: str | None = None
     views: int = 0
     likes: int = 0
     required_vip_level: int = 0
     accessible: bool = False
-    user_id: Optional[int] = None
-    category_id: Optional[int] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    user_id: int | None = None
+    category_id: int | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None

@@ -137,11 +137,11 @@ class RevenueRecordService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        user_id: Optional[int] = None,
-        revenue_type: Optional[str] = None,
-        status: Optional[str] = None,
-        reference_type: Optional[str] = None,
+        keyword: str | None = None,
+        user_id: int | None = None,
+        revenue_type: str | None = None,
+        status: str | None = None,
+        reference_type: str | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await revenue_record_crud.list(
             db,
@@ -216,8 +216,8 @@ class RevenueRecordService:
         db: AsyncSession,
         user_id: int,
         *,
-        start_date: Optional[datetime] = None,
-        end_date: Optional[datetime] = None,
+        start_date: datetime | None = None,
+        end_date: datetime | None = None,
     ) -> dict:
         """单个用户的收益汇总（按类型分组 + 统计快照）"""
         stmt = select(
@@ -271,7 +271,7 @@ class RevenueRecordService:
         return _stats_out(row)
 
     async def platform_stats(
-        self, db: AsyncSession, *, start_date: Optional[datetime] = None, end_date: Optional[datetime] = None
+        self, db: AsyncSession, *, start_date: datetime | None = None, end_date: datetime | None = None
     ) -> dict:
         """平台维度统计：收益聚合 + 提现聚合（均为 SQL 聚合）"""
         conditions = []
@@ -364,9 +364,9 @@ class PayoutService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        user_id: Optional[int] = None,
-        status: Optional[str] = None,
+        keyword: str | None = None,
+        user_id: int | None = None,
+        status: str | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await payout_request_crud.list(
             db,
@@ -408,7 +408,7 @@ class PayoutService:
         payout_id: int,
         *,
         admin_id: int,
-        notes: Optional[str],
+        notes: str | None,
         status: str,
         allowed_from: tuple[str, ...],
     ) -> dict:
@@ -433,7 +433,7 @@ class PayoutService:
         return _payout_out(updated)
 
     async def approve(
-        self, db: AsyncSession, payout_id: int, *, admin_id: int, notes: Optional[str] = None
+        self, db: AsyncSession, payout_id: int, *, admin_id: int, notes: str | None = None
     ) -> dict:
         result = await self._decide(
             db, payout_id, admin_id=admin_id, notes=notes, status="approved", allowed_from=("pending",)
@@ -449,7 +449,7 @@ class PayoutService:
         return result
 
     async def complete(
-        self, db: AsyncSession, payout_id: int, *, admin_id: int, notes: Optional[str] = None
+        self, db: AsyncSession, payout_id: int, *, admin_id: int, notes: str | None = None
     ) -> dict:
         """完成打款：**只能从 approved 进入**（真实打款通道属二期，这里只做状态流转）"""
         return await self._decide(
@@ -462,7 +462,7 @@ class PayoutService:
         )
 
     async def reject(
-        self, db: AsyncSession, payout_id: int, *, admin_id: int, notes: Optional[str] = None
+        self, db: AsyncSession, payout_id: int, *, admin_id: int, notes: str | None = None
     ) -> dict:
         result = await self._decide(
             db, payout_id, admin_id=admin_id, notes=notes, status="rejected", allowed_from=("pending",)

@@ -55,7 +55,7 @@ async def list_menus(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.NAVMENU_VIEW),
-    is_active: Optional[bool] = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     menus = await menu_service.list_menus(db, is_active=is_active)
     return resp.success_page(menus, len(menus), 1, len(menus) or 1)
@@ -66,7 +66,7 @@ async def menu_tree(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.NAVMENU_VIEW),
-    menu_id: Optional[int] = Query(default=None, description="留空返回全部菜单的树"),
+    menu_id: int | None = Query(default=None, description="留空返回全部菜单的树"),
 ) -> dict:
     return resp.success(await menu_service.tree(db, menu_id))
 

@@ -45,7 +45,7 @@ def channel_of(group_id: int) -> str:
     return f"{CHANNEL_PREFIX}{group_id}"
 
 
-def serialize_message(item: ChatMessage, *, username: Optional[str] = None) -> dict:
+def serialize_message(item: ChatMessage, *, username: str | None = None) -> dict:
     """把一条 ``ChatMessage`` 序列化为对外字段集（列表项与 WS 广播共用）。
 
     撤回（``is_deleted=True``）的消息仍然返回，但 ``content`` 置空 —— 前端据此
@@ -65,7 +65,7 @@ def serialize_message(item: ChatMessage, *, username: Optional[str] = None) -> d
     }
 
 
-def _parse_group_id(channel: Any) -> Optional[int]:
+def _parse_group_id(channel: Any) -> int | None:
     """从 ``chat:group:{id}`` 频道名解析 group_id（兼容 bytes / str 频道）"""
     if not channel:
         return None
@@ -88,7 +88,7 @@ class GroupBroadcaster:
         self._lock = asyncio.Lock()
         self._redis: Any = None
         self._redis_checked = False
-        self._listener: Optional[asyncio.Task] = None
+        self._listener: asyncio.Task | None = None
 
     # ------------------------------------------------------------ Redis
     async def _client(self) -> Any:
@@ -350,7 +350,7 @@ class ChatMessageService:
     @staticmethod
     async def _usernames(
         db: AsyncSession, user_ids: list[Any]
-    ) -> dict[int, Optional[str]]:
+    ) -> dict[int, str | None]:
         """批量取用户名（一次查询，避免 N+1）"""
         ids = {int(uid) for uid in user_ids if uid is not None}
         if not ids:

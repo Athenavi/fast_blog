@@ -29,7 +29,7 @@ class PluginPublicAPI:
     async def get_published_articles(
             limit: int = 100,
             offset: int = 0,
-            category_id: Optional[int] = None,
+            category_id: int | None = None,
             include_hidden: bool = False
     ) -> list[dict[str, Any]]:
         """
@@ -104,7 +104,7 @@ class PluginPublicAPI:
             return []
 
     @staticmethod
-    async def get_article_by_slug(slug: str) -> Optional[dict[str, Any]]:
+    async def get_article_by_slug(slug: str) -> dict[str, Any] | None:
         """
         根据slug获取文章详情（异步版本）
 

@@ -263,7 +263,7 @@ def _truncate_text(text: str, max_length: int = 20) -> str:
     return text[:10] + str(len(text)) + text[-10:]
 
 
-async def _mt_baidu(text: str, source_lang: str, target_lang: str) -> tuple[Optional[str], Optional[str]]:
+async def _mt_baidu(text: str, source_lang: str, target_lang: str) -> tuple[str | None, str | None]:
     app_id = os.getenv("BAIDU_TRANSLATE_APP_ID", "")
     secret = os.getenv("BAIDU_TRANSLATE_SECRET_KEY", "")
     salt = str(random.randint(32768, 65536))
@@ -286,7 +286,7 @@ async def _mt_baidu(text: str, source_lang: str, target_lang: str) -> tuple[Opti
     return "\n".join(item.get("dst", "") for item in data.get("trans_result", [])), None
 
 
-async def _mt_youdao(text: str, source_lang: str, target_lang: str) -> tuple[Optional[str], Optional[str]]:
+async def _mt_youdao(text: str, source_lang: str, target_lang: str) -> tuple[str | None, str | None]:
     app_key = os.getenv("YOUDAO_TRANSLATE_APP_KEY", "")
     app_secret = os.getenv("YOUDAO_TRANSLATE_APP_SECRET", "")
     curtime = str(int(time.time()))
@@ -308,7 +308,7 @@ async def _mt_youdao(text: str, source_lang: str, target_lang: str) -> tuple[Opt
     return "\n".join(data.get("translation", [])), None
 
 
-async def _mt_deepl(text: str, source_lang: str, target_lang: str) -> tuple[Optional[str], Optional[str]]:
+async def _mt_deepl(text: str, source_lang: str, target_lang: str) -> tuple[str | None, str | None]:
     auth_key = os.getenv("DEEPL_AUTH_KEY", "")
     payload: dict[str, Any] = {
         "text": [text],
@@ -331,7 +331,7 @@ async def _mt_deepl(text: str, source_lang: str, target_lang: str) -> tuple[Opti
         return None, "DeepL 返回格式错误"
 
 
-async def _mt_google(text: str, source_lang: str, target_lang: str) -> tuple[Optional[str], Optional[str]]:
+async def _mt_google(text: str, source_lang: str, target_lang: str) -> tuple[str | None, str | None]:
     params: dict[str, Any] = {
         "key": os.getenv("GOOGLE_TRANSLATE_API_KEY", ""),
         "q": text,
@@ -426,7 +426,7 @@ def entry_status(entry: Any) -> str:
     return "translated" if entry_value(entry).strip() else "pending"
 
 
-def parse_accept_language(header: Optional[str]) -> list[tuple[str, float]]:
+def parse_accept_language(header: str | None) -> list[tuple[str, float]]:
     """解析 ``Accept-Language``（含 q 权重），按权重降序返回 ``[(tag, q)]``（纯函数）"""
     items: list[tuple[str, float]] = []
     for part in (header or "").split(","):
@@ -450,7 +450,7 @@ def parse_accept_language(header: Optional[str]) -> list[tuple[str, float]]:
 
 
 def detect_language(
-    accept_language: Optional[str],
+    accept_language: str | None,
     supported: Sequence[str],
     default_language: str = "en",
 ) -> str:
@@ -483,7 +483,7 @@ def resolve_translation(
     key: str,
     language: str,
     default_language: str,
-    default: Optional[str] = None,
+    default: str | None = None,
 ) -> dict[str, Any]:
     """词条回退链（**纯函数**）：指定语言 → 默认语言 → ``default``/键本身
 
@@ -763,7 +763,7 @@ def format_number(number: Any, number_format: dict[str, str], decimals: int = 2)
     return formatted_int + decimal_part
 
 
-def format_currency(amount: Any, locale: str, currency_code: Optional[str] = None) -> dict[str, Any]:
+def format_currency(amount: Any, locale: str, currency_code: str | None = None) -> dict[str, Any]:
     """按区域格式化货币（**纯函数**），返回文本 + 代码 + 位置"""
     info = LOCALE_INFO.get(locale, LOCALE_INFO["en-US"])
     symbol = info["currency_symbol"]
@@ -776,7 +776,7 @@ def format_currency(amount: Any, locale: str, currency_code: Optional[str] = Non
     return {"text": rendered, "symbol": symbol, "code": code, "position": info["currency_position"]}
 
 
-def format_relative_time(dt: datetime, locale: str, now: Optional[datetime] = None) -> str:
+def format_relative_time(dt: datetime, locale: str, now: datetime | None = None) -> str:
     """相对时间（**纯函数**，照搬 v2 ``format_relative_time`` 的分档）"""
     texts = RELATIVE_TEXTS.get(locale, RELATIVE_TEXTS["en-US"])
     reference = now or datetime.now(timezone.utc)
@@ -806,8 +806,8 @@ def _to_timezone(dt: datetime, timezone_name: str) -> datetime:
         return dt
 
 
-def localize(dt: datetime, locale: str, timezone_name: Optional[str] = None,
-             now: Optional[datetime] = None) -> dict[str, Any]:
+def localize(dt: datetime, locale: str, timezone_name: str | None = None,
+             now: datetime | None = None) -> dict[str, Any]:
     """按区域格式化一个时间点（**纯函数**）：日期 / 时间 / 日期时间 / 相对时间 + 区域信息"""
     info = LOCALE_INFO.get(locale, LOCALE_INFO["en-US"])
     tz_name = timezone_name or info["timezone"]
@@ -998,7 +998,7 @@ def parse_import(content: str, fmt: str) -> dict[str, Any]:
 
     if kind == "po":
         translations = {}
-        current_msgid: Optional[str] = None
+        current_msgid: str | None = None
         for line in text.split("\n"):
             stripped = line.strip()
             if stripped.startswith('msgid "'):
@@ -1054,9 +1054,9 @@ def parse_import(content: str, fmt: str) -> dict[str, Any]:
 
 def normalize_entry(
     value: str,
-    status: Optional[str] = None,
-    translator_id: Optional[int] = None,
-    translator_name: Optional[str] = None,
+    status: str | None = None,
+    translator_id: int | None = None,
+    translator_name: str | None = None,
 ) -> dict[str, Any]:
     """规范化词条结构（**纯函数**）"""
     text = "" if value is None else str(value)
@@ -1132,7 +1132,7 @@ class TranslationService:
         default = (await self.settings(db))["default_language"]
         return [merged[code] | {"is_default": code == default} for code in order]
 
-    async def upsert_language(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
+    async def upsert_language(self, db: AsyncSession, payload: Any, *, user_id: int | None = None) -> dict[str, Any]:
         """新增 / 覆盖一个自定义语言（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1168,7 +1168,7 @@ class TranslationService:
         is_builtin = any(item_["code"] == code for item_ in DEFAULT_LANGUAGES)
         return {"code": code, "action": "updated" if replaced else "created", "overrides_builtin": is_builtin}
 
-    async def detect(self, db: AsyncSession, accept_language: Optional[str]) -> dict[str, Any]:
+    async def detect(self, db: AsyncSession, accept_language: str | None) -> dict[str, Any]:
         codes = [item["code"] for item in await self.languages(db)]
         default = (await self.settings(db))["default_language"]
         detected = detect_language(accept_language, codes, default)
@@ -1178,7 +1178,7 @@ class TranslationService:
         return [locale_public_view(code) for code in LOCALE_INFO]
 
     # ------------------------------------------------------------ 词条 / 语言包
-    async def get_entry(self, db: AsyncSession, key: str, locale: Optional[str], default: Optional[str]) -> dict[
+    async def get_entry(self, db: AsyncSession, key: str, locale: str | None, default: str | None) -> dict[
         str, Any]:
         bundles = await self._load_bundles(db)
         settings = await self.settings(db)
@@ -1200,7 +1200,7 @@ class TranslationService:
             "entries": {key: entry_value(value) for key, value in sorted(entries.items())},
         }
 
-    async def set_entry(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
+    async def set_entry(self, db: AsyncSession, payload: Any, *, user_id: int | None = None) -> dict[str, Any]:
         """写入单个词条（未知字段直接 400，不是静默丢弃）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1233,7 +1233,7 @@ class TranslationService:
         logger.info("词条已保存 locale=%s key=%s user=%s", locale, key, user_id)
         return {"locale": locale, "key": key, "entry": bucket[key]}
 
-    async def replace_bundle(self, db: AsyncSession, locale: str, payload: Any, *, user_id: Optional[int] = None) -> \
+    async def replace_bundle(self, db: AsyncSession, locale: str, payload: Any, *, user_id: int | None = None) -> \
     dict[str, Any]:
         """整体覆盖 / 合并一个语言包（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
@@ -1302,7 +1302,7 @@ class TranslationService:
         _, ext = EXPORT_FORMATS.get((fmt or "json").strip().lower(), ("", "json"))
         return content, media_type, f"translation-{locale}.{ext}"
 
-    async def import_bundle(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
+    async def import_bundle(self, db: AsyncSession, payload: Any, *, user_id: int | None = None) -> dict[str, Any]:
         """解析导入内容并真实落库（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1361,7 +1361,7 @@ class TranslationService:
         codes = [item["code"] for item in await self.languages(db)]
         return build_progress_report(bundles, codes, settings["source_locale"])
 
-    async def register_progress(self, db: AsyncSession, locale: str, payload: Any, *, user_id: Optional[int] = None) -> \
+    async def register_progress(self, db: AsyncSession, locale: str, payload: Any, *, user_id: int | None = None) -> \
     dict[str, Any]:
         """登记 / 更新一条词条的翻译状态（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
@@ -1404,7 +1404,7 @@ class TranslationService:
 
     async def memory_suggest(
         self, db: AsyncSession, source_text: str, source_lang: str, target_lang: str,
-        threshold: Optional[float], limit: int,
+        threshold: float | None, limit: int,
     ) -> dict[str, Any]:
         memory = await self._load_memory(db)
         pair = _pair_key(source_lang, target_lang)
@@ -1421,7 +1421,7 @@ class TranslationService:
             "matches": matches,
         }
 
-    async def memory_add(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
+    async def memory_add(self, db: AsyncSession, payload: Any, *, user_id: int | None = None) -> dict[str, Any]:
         """新增 / 更新一条翻译记忆（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1461,7 +1461,7 @@ class TranslationService:
         logger.info("记忆条目已新增 pair=%s user=%s", pair, user_id)
         return {"pair": pair, "action": "created", "entry": entry}
 
-    async def memory_clear(self, db: AsyncSession, language_pair: Optional[str]) -> dict[str, Any]:
+    async def memory_clear(self, db: AsyncSession, language_pair: str | None) -> dict[str, Any]:
         memory = await self._load_memory(db)
         if language_pair:
             removed = memory.pop(language_pair, None)
@@ -1476,7 +1476,7 @@ class TranslationService:
         content = json.dumps(memory, ensure_ascii=False, indent=2).encode("utf-8")
         return content, "translation-memory.json"
 
-    async def memory_import(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
+    async def memory_import(self, db: AsyncSession, payload: Any, *, user_id: int | None = None) -> dict[str, Any]:
         """导入记忆 JSON（未知字段直接 400；``merge=True`` 时按 ``(source, context)`` 去重）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")

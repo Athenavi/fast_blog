@@ -59,8 +59,8 @@ class InviteService:
         self,
         db: AsyncSession,
         *,
-        target_type: Optional[str] = None,
-        target_id: Optional[int] = None,
+        target_type: str | None = None,
+        target_id: int | None = None,
         page: int = 1,
         page_size: int = 20,
     ) -> tuple[list[dict], int]:
@@ -199,8 +199,8 @@ class InviteService:
         self,
         db: AsyncSession,
         article_id: int,
-        user_id: Optional[int],
-        invite_code: Optional[str] = None,
+        user_id: int | None,
+        invite_code: str | None = None,
     ) -> None:
         """yjs 房间的准入：**作者本人**，或**持有指向该文档的有效邀请码**
 

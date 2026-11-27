@@ -13,13 +13,13 @@ class CommentPublicOut(SchemaBase):
 
     id: int
     article_id: int
-    parent_id: Optional[int] = None
-    user_id: Optional[int] = None
+    parent_id: int | None = None
+    user_id: int | None = None
     content: str
-    author_name: Optional[str] = None
-    author_url: Optional[str] = None
+    author_name: str | None = None
+    author_url: str | None = None
     likes: int = 0
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
     children: list["CommentPublicOut"] = Field(default_factory=list)
 
 
@@ -31,20 +31,20 @@ class CommentAdminOut(SchemaBase):
 
     id: int
     article_id: int
-    parent_id: Optional[int] = None
-    user_id: Optional[int] = None
+    parent_id: int | None = None
+    user_id: int | None = None
     content: str
-    author_name: Optional[str] = None
-    author_email: Optional[str] = None
-    author_url: Optional[str] = None
-    author_ip: Optional[str] = None
-    user_agent: Optional[str] = None
+    author_name: str | None = None
+    author_email: str | None = None
+    author_url: str | None = None
+    author_ip: str | None = None
+    user_agent: str | None = None
     is_approved: bool = False
     likes: int = 0
-    spam_score: Optional[float] = None
-    spam_reasons: Optional[str] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    spam_score: float | None = None
+    spam_reasons: str | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class CommentCreate(SchemaBase):
@@ -52,10 +52,10 @@ class CommentCreate(SchemaBase):
 
     article_id: int
     content: str = Field(min_length=1, max_length=5000)
-    parent_id: Optional[int] = None
-    author_name: Optional[str] = Field(default=None, max_length=100)
-    author_email: Optional[EmailStr] = None
-    author_url: Optional[str] = Field(default=None, max_length=500)
+    parent_id: int | None = None
+    author_name: str | None = Field(default=None, max_length=100)
+    author_email: EmailStr | None = None
+    author_url: str | None = Field(default=None, max_length=500)
 
 
 class CommentUpdate(SchemaBase):

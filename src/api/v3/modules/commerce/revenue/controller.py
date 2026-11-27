@@ -54,11 +54,11 @@ async def list_records(
     _perm=AuthControl(codes.REVENUE_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    user_id: Optional[int] = Query(default=None),
-    revenue_type: Optional[str] = Query(default=None),
-    status: Optional[str] = Query(default=None),
-    reference_type: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    user_id: int | None = Query(default=None),
+    revenue_type: str | None = Query(default=None),
+    status: str | None = Query(default=None),
+    reference_type: str | None = Query(default=None),
 ) -> dict:
     items, total = await revenue_record_service.list_records(
         db,
@@ -102,9 +102,9 @@ async def list_payouts(
     _perm=AuthControl(codes.REVENUE_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    user_id: Optional[int] = Query(default=None),
-    status: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    user_id: int | None = Query(default=None),
+    status: str | None = Query(default=None),
 ) -> dict:
     items, total = await payout_service.list_payouts(
         db,
@@ -123,7 +123,7 @@ async def approve_payout(
     db: DBSession,
     current: CurrentUser,
     _perm=AuthControl(codes.REVENUE_EDIT),
-    payload: Optional[PayoutDecision] = None,
+    payload: PayoutDecision | None = None,
 ) -> dict:
     return resp.success(
         await payout_service.approve(
@@ -139,7 +139,7 @@ async def complete_payout(
     db: DBSession,
     current: CurrentUser,
     _perm=AuthControl(codes.REVENUE_EDIT),
-    payload: Optional[PayoutDecision] = None,
+    payload: PayoutDecision | None = None,
 ) -> dict:
     return resp.success(
         await payout_service.complete(
@@ -155,7 +155,7 @@ async def reject_payout(
     db: DBSession,
     current: CurrentUser,
     _perm=AuthControl(codes.REVENUE_EDIT),
-    payload: Optional[PayoutDecision] = None,
+    payload: PayoutDecision | None = None,
 ) -> dict:
     return resp.success(
         await payout_service.reject(
@@ -194,8 +194,8 @@ async def platform_stats(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.REVENUE_VIEW),
-    start_date: Optional[datetime] = Query(default=None),
-    end_date: Optional[datetime] = Query(default=None),
+    start_date: datetime | None = Query(default=None),
+    end_date: datetime | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await revenue_record_service.platform_stats(db, start_date=start_date, end_date=end_date)
@@ -208,8 +208,8 @@ async def user_summary(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.REVENUE_VIEW),
-    start_date: Optional[datetime] = Query(default=None),
-    end_date: Optional[datetime] = Query(default=None),
+    start_date: datetime | None = Query(default=None),
+    end_date: datetime | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await revenue_record_service.user_summary(

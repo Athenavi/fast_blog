@@ -15,7 +15,7 @@ class QueryMonitorService:
     def __init__(self, max_queries: int = 10000):
         self.queries: list[dict[str, Any]] = []
         self._max_queries = max_queries
-        self.start_time: Optional[float] = None
+        self.start_time: float | None = None
         self.enabled = False
     
     def start_recording(self):
@@ -163,7 +163,7 @@ class QueryMonitorService:
             return 'DELETE'
         return 'OTHER'
     
-    def _extract_table(self, sql: str) -> Optional[str]:
+    def _extract_table(self, sql: str) -> str | None:
         """提取表名"""
         if not sql:
             return None

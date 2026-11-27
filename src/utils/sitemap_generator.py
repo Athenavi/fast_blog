@@ -14,12 +14,12 @@ class SitemapUrl:
     def __init__(
             self,
             loc: str,
-            lastmod: Optional[datetime] = None,
+            lastmod: datetime | None = None,
             changefreq: str = 'weekly',
             priority: float = 0.5,
-            alternate_links: Optional[list[dict[str, str]]] = None,
-            images: Optional[list[dict[str, str]]] = None,
-            videos: Optional[list[dict[str, str]]] = None,
+            alternate_links: list[dict[str, str]] | None = None,
+            images: list[dict[str, str]] | None = None,
+            videos: list[dict[str, str]] | None = None,
     ):
         self.loc = loc
         self.lastmod = lastmod
@@ -162,7 +162,7 @@ class SitemapIndex:
     def __init__(self):
         self.sitemaps: list[dict] = []
 
-    def add_sitemap(self, loc: str, lastmod: Optional[datetime] = None):
+    def add_sitemap(self, loc: str, lastmod: datetime | None = None):
         """添加站点地图引用"""
         self.sitemaps.append({
             'loc': loc,

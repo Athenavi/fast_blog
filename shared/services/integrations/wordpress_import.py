@@ -240,7 +240,7 @@ class WordPressImportService:
         except (AttributeError, TypeError):
             return default
 
-    def _parse_date(self, date_str: str) -> Optional[datetime]:
+    def _parse_date(self, date_str: str) -> datetime | None:
         """解析日期字符串"""
         if not date_str:
             return None

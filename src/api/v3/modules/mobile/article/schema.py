@@ -23,11 +23,11 @@ MAX_VIP_LEVEL = 9
 
 class MobileArticleCreate(SchemaBase):
     title: str = Field(min_length=1, max_length=255)
-    slug: Optional[str] = Field(default=None, max_length=255)
-    excerpt: Optional[str] = Field(default=None, max_length=255)
-    content: Optional[str] = Field(default=None, description="正文；写入 article_content")
-    cover_image: Optional[str] = Field(default=None, max_length=255)
-    category_id: Optional[int] = None
+    slug: str | None = Field(default=None, max_length=255)
+    excerpt: str | None = Field(default=None, max_length=255)
+    content: str | None = Field(default=None, description="正文；写入 article_content")
+    cover_image: str | None = Field(default=None, max_length=255)
+    category_id: int | None = None
     tags: list[str] = Field(default_factory=list)
     language_code: str = Field(default="zh-CN")
     is_vip_only: bool = Field(default=False, description="仅 VIP 可见（内容属性，可自助设置）")
@@ -35,20 +35,20 @@ class MobileArticleCreate(SchemaBase):
 
 
 class MobileArticleUpdate(SchemaBase):
-    title: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    slug: Optional[str] = Field(default=None, max_length=255)
-    excerpt: Optional[str] = Field(default=None, max_length=255)
-    content: Optional[str] = Field(default=None)
-    cover_image: Optional[str] = Field(default=None, max_length=255)
-    category_id: Optional[int] = None
-    tags: Optional[list[str]] = None
-    language_code: Optional[str] = None
-    is_vip_only: Optional[bool] = Field(default=None, description="仅 VIP 可见")
-    required_vip_level: Optional[int] = Field(default=None, ge=0, le=MAX_VIP_LEVEL)
+    title: str | None = Field(default=None, min_length=1, max_length=255)
+    slug: str | None = Field(default=None, max_length=255)
+    excerpt: str | None = Field(default=None, max_length=255)
+    content: str | None = Field(default=None)
+    cover_image: str | None = Field(default=None, max_length=255)
+    category_id: int | None = None
+    tags: list[str] | None = None
+    language_code: str | None = None
+    is_vip_only: bool | None = Field(default=None, description="仅 VIP 可见")
+    required_vip_level: int | None = Field(default=None, ge=0, le=MAX_VIP_LEVEL)
 
 
 class MobileArticleQuery(SchemaBase):
     page: int = Field(default=1, ge=1)
     page_size: int = Field(default=20, ge=1, le=100)
-    status: Optional[int] = Field(default=None, description="0 草稿 / 1 已发布")
-    keyword: Optional[str] = None
+    status: int | None = Field(default=None, description="0 草稿 / 1 已发布")
+    keyword: str | None = None

@@ -32,7 +32,7 @@ logger = get_logger("system.multisite")
 _DOMAIN_SPLIT = re.compile(r"[\s,;]+")
 
 
-def split_domains(raw: Optional[str]) -> list[str]:
+def split_domains(raw: str | None) -> list[str]:
     """解析 ``additional_domains`` 为规范化域名列表
 
     存储格式与 v3 既有约定一致（**JSON 数组**，见 ``SiteOut`` 的 JSON 解析器），
@@ -60,7 +60,7 @@ def split_domains(raw: Optional[str]) -> list[str]:
     return result
 
 
-def normalize_domain(value: Optional[str]) -> str:
+def normalize_domain(value: str | None) -> str:
     """规范化域名：去协议/路径/端口/首尾通配，统一小写"""
     text = (value or "").strip().lower()
     if not text:
@@ -113,8 +113,8 @@ class MultiSiteService:
         db: AsyncSession,
         site_id: int,
         *,
-        domain: Optional[str] = None,
-        additional_domains: Optional[list[str]] = None,
+        domain: str | None = None,
+        additional_domains: list[str] | None = None,
     ) -> dict[str, Any]:
         """设置主域名与附加域名（域名全局唯一，冲突直接拒绝）"""
         site = await db.get(Site, site_id)

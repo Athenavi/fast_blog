@@ -41,9 +41,9 @@ async def list_articles(
     db: DBSession,
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=50),
-    category_id: Optional[int] = Query(default=None),
-    tag: Optional[str] = Query(default=None),
-    post_type: Optional[str] = Query(default=None),
+    category_id: int | None = Query(default=None),
+    tag: str | None = Query(default=None),
+    post_type: str | None = Query(default=None),
 ) -> dict:
     items, total = await article_service.public_list(
         db,
@@ -75,8 +75,8 @@ async def list_my_articles(
     db: DBSession,
     page: PageDep,
     user=Depends(jwt_required_dependency),
-    status: Optional[int] = Query(default=None, description="0 草稿 / 1 已发布"),
-    keyword: Optional[str] = Query(default=None),
+    status: int | None = Query(default=None, description="0 草稿 / 1 已发布"),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     query = MobileArticleQuery(
         page=page.page, page_size=page.page_size, status=status, keyword=keyword
@@ -112,7 +112,7 @@ async def get_article(
     article_id: int,
     db: DBSession,
     viewer=Depends(jwt_optional_dependency),
-    language_code: Optional[str] = Query(default=None),
+    language_code: str | None = Query(default=None),
 ) -> dict:
     """VIP 文章只下摘要（`locked=True`）；正文走 `/{article_id}/content`"""
     return resp.success(
@@ -127,7 +127,7 @@ async def get_gated_content(
     article_id: int,
     db: DBSession,
     user=Depends(jwt_required_dependency),
-    language_code: Optional[str] = Query(default=None),
+    language_code: str | None = Query(default=None),
 ) -> dict:
     """VIP 文章正文：公开详情只给摘要，登录且有权限时用本端点取全文（否则 403）"""
     return resp.success(

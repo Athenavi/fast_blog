@@ -41,9 +41,9 @@ class UserService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        is_active: Optional[bool] = None,
-        is_superuser: Optional[bool] = None,
+        keyword: str | None = None,
+        is_active: bool | None = None,
+        is_superuser: bool | None = None,
     ) -> tuple[list[User], int]:
         """分页查询用户（关键词模糊匹配用户名/邮箱）"""
         result = await search_users(

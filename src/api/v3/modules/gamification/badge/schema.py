@@ -28,13 +28,13 @@ CONDITION_TYPES: tuple[str, ...] = (
 
 class BadgeOut(SchemaBase):
     id: int
-    badge_key: Optional[str] = None
-    name: Optional[str] = None
-    description: Optional[str] = None
-    category: Optional[str] = None
-    icon: Optional[str] = None
+    badge_key: str | None = None
+    name: str | None = None
+    description: str | None = None
+    category: str | None = None
+    icon: str | None = None
     points_reward: int = 0
-    condition_type: Optional[str] = None
+    condition_type: str | None = None
     condition_value: int = 0
     is_manual: bool = False
     is_active: bool = True
@@ -45,21 +45,21 @@ class UserBadgeOut(SchemaBase):
     """我（或某人）已获得的勋章 —— 定义信息一并带上，前端不用二次查询"""
 
     badge_key: str
-    name: Optional[str] = None
-    description: Optional[str] = None
-    category: Optional[str] = None
-    icon: Optional[str] = None
+    name: str | None = None
+    description: str | None = None
+    category: str | None = None
+    icon: str | None = None
     points_reward: int = 0
-    awarded_at: Optional[datetime] = None
-    awarded_by: Optional[int] = None
+    awarded_at: datetime | None = None
+    awarded_by: int | None = None
 
 
 class BadgeProgressOut(SchemaBase):
     badge_key: str
-    name: Optional[str] = None
-    description: Optional[str] = None
-    category: Optional[str] = None
-    condition_type: Optional[str] = None
+    name: str | None = None
+    description: str | None = None
+    category: str | None = None
+    condition_type: str | None = None
     condition_value: int = 0
     current_value: int = 0
     achieved: bool = False

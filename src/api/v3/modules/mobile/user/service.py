@@ -46,7 +46,7 @@ def build_public_profile(
     is_following: bool = False,
     is_mutual: bool = False,
     is_certified: bool = False,
-    stats: Optional[dict] = None,
+    stats: dict | None = None,
 ) -> dict:
     """把 User 行 + 关注标记 + 统计拼成公开主页响应（纯函数，便于用假对象测试）。
 
@@ -91,8 +91,8 @@ class MobileUserService:
         self, db: AsyncSession, user: UserModel, payload: MobileProfileUpdate
     ) -> dict:
         data = payload.model_dump(exclude_unset=True)
-        password: Optional[str] = data.pop("password", None)
-        old_password: Optional[str] = data.pop("old_password", None)
+        password: str | None = data.pop("password", None)
+        old_password: str | None = data.pop("old_password", None)
 
         if password:
             if not old_password:
@@ -187,7 +187,7 @@ class MobileUserService:
         return row is not None
 
     async def public_profile(
-        self, db: AsyncSession, username: str, viewer_id: Optional[int] = None
+        self, db: AsyncSession, username: str, viewer_id: int | None = None
     ) -> dict:
         """用户公开主页（公开，允许匿名；登录时额外给关注标记）。
 

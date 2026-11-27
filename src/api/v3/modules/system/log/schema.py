@@ -8,16 +8,16 @@ from src.api.v3.core.base_schema import SchemaBase
 
 
 class AuditLogOut(SchemaBase):
-    id: Optional[int] = None
-    user_id: Optional[int] = None
-    user_name: Optional[str] = None
-    action: Optional[str] = None
-    level: Optional[str] = None
-    resource_type: Optional[str] = None
-    resource_id: Optional[str] = None
-    description: Optional[str] = None
-    ip_address: Optional[str] = None
-    created_at: Optional[Any] = None
+    id: int | None = None
+    user_id: int | None = None
+    user_name: str | None = None
+    action: str | None = None
+    level: str | None = None
+    resource_type: str | None = None
+    resource_id: str | None = None
+    description: str | None = None
+    ip_address: str | None = None
+    created_at: Any | None = None
 
 
 class AuditCleanupRequest(SchemaBase):
@@ -31,10 +31,10 @@ class AuditExportResult(SchemaBase):
 
 
 class LockedUserOut(SchemaBase):
-    username: Optional[str] = None
-    failed_attempts: Optional[int] = None
-    locked_until: Optional[str] = None
-    last_attempt: Optional[str] = None
+    username: str | None = None
+    failed_attempts: int | None = None
+    locked_until: str | None = None
+    last_attempt: str | None = None
 
 
 class LoginHistoryOut(SchemaBase):

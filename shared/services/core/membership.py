@@ -143,7 +143,7 @@ class MembershipService:
             user_id: int,
             plan_id: int,
             payment_amount: float,
-            transaction_id: Optional[str] = None
+            transaction_id: str | None = None
     ) -> dict:
         """
         创建订阅

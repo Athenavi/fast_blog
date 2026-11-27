@@ -48,8 +48,8 @@ async def list_roles(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.ROLE_VIEW),
-    is_system: Optional[bool] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    is_system: bool | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await role_service.list_roles(
         db,

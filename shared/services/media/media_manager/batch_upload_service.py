@@ -42,7 +42,7 @@ class BatchUploadService:
             db: AsyncSession,
             user_id: int,
             files: list[Any],
-            allowed_mimes: Optional[set] = None,
+            allowed_mimes: set | None = None,
             max_file_size: int = DEFAULT_MAX_FILE_SIZE
     ) -> dict[str, Any]:
         """批量上传文件"""
@@ -107,7 +107,7 @@ class BatchUploadService:
             self,
             db: AsyncSession,
             media_ids: list[int],
-            operations: Optional[list[str]] = None
+            operations: list[str] | None = None
     ) -> dict[str, Any]:
         """批量处理媒体文件（后台任务）"""
         operations = operations or ['thumbnail', 'metadata']

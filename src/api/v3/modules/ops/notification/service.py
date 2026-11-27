@@ -132,8 +132,8 @@ class NotificationService:
         *,
         recipient: int,
         title: str,
-        message: Optional[str] = None,
-        type: Optional[str] = None,
+        message: str | None = None,
+        type: str | None = None,
     ) -> dict:
         """供其他模块内部投递通知使用（非 HTTP 端点）"""
         now = datetime.now()

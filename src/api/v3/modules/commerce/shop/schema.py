@@ -9,27 +9,27 @@ from src.api.v3.core.base_schema import SchemaBase
 
 class ProductCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=255)
-    slug: Optional[str] = Field(default=None, max_length=255)
-    description: Optional[str] = None
+    slug: str | None = Field(default=None, max_length=255)
+    description: str | None = None
     price: float = Field(ge=0)
-    original_price: Optional[float] = Field(default=None, ge=0)
+    original_price: float | None = Field(default=None, ge=0)
     stock: int = Field(default=0, ge=0)
-    sku: Optional[str] = Field(default=None, max_length=100)
-    category_id: Optional[int] = None
+    sku: str | None = Field(default=None, max_length=100)
+    category_id: int | None = None
     is_active: bool = True
     is_featured: bool = False
 
 
 class ProductUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    slug: Optional[str] = Field(default=None, max_length=255)
-    description: Optional[str] = None
-    price: Optional[float] = Field(default=None, ge=0)
-    stock: Optional[int] = Field(default=None, ge=0)
-    sku: Optional[str] = Field(default=None, max_length=100)
-    category_id: Optional[int] = None
-    is_active: Optional[bool] = None
-    is_featured: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=255)
+    slug: str | None = Field(default=None, max_length=255)
+    description: str | None = None
+    price: float | None = Field(default=None, ge=0)
+    stock: int | None = Field(default=None, ge=0)
+    sku: str | None = Field(default=None, max_length=100)
+    category_id: int | None = None
+    is_active: bool | None = None
+    is_featured: bool | None = None
 
 
 class StockAdjustRequest(SchemaBase):
@@ -56,24 +56,24 @@ class OrderCreateRequest(SchemaBase):
     """下单请求：``from_cart=True`` 用购物车结算，否则用 ``items`` 直接下单"""
 
     from_cart: bool = Field(default=False, description="true=结算购物车")
-    items: Optional[list[OrderItemRequest]] = Field(default=None, description="直接下单的商品明细")
-    session_id: Optional[str] = Field(default=None, max_length=255, description="匿名购物车会话 ID")
+    items: list[OrderItemRequest] | None = Field(default=None, description="直接下单的商品明细")
+    session_id: str | None = Field(default=None, max_length=255, description="匿名购物车会话 ID")
     # 运费与折扣**不接受客户端传值**：金额只由服务端规则决定。
     # 曾允许客户端传 discount_amount，把"折扣"设成商品总额即 0 元下单。
-    payment_method: Optional[str] = Field(default=None, max_length=50)
-    shipping_address: Optional[str] = Field(default=None, max_length=500)
-    billing_address: Optional[str] = Field(default=None, max_length=500)
-    notes: Optional[str] = Field(default=None, max_length=2000)
+    payment_method: str | None = Field(default=None, max_length=50)
+    shipping_address: str | None = Field(default=None, max_length=500)
+    billing_address: str | None = Field(default=None, max_length=500)
+    notes: str | None = Field(default=None, max_length=2000)
 
 
 class OrderPaidRequest(SchemaBase):
-    transaction_id: Optional[str] = Field(default=None, max_length=100)
+    transaction_id: str | None = Field(default=None, max_length=100)
 
 
 class OrderRefundRequest(SchemaBase):
     restore_stock: bool = Field(default=False, description="退货退款时同时回滚库存")
-    reason: Optional[str] = Field(default=None, max_length=255)
+    reason: str | None = Field(default=None, max_length=255)
 
 
 class CartQuery(SchemaBase):
-    session_id: Optional[str] = Field(default=None, max_length=255, description="未登录时用会话 ID 定位购物车")
+    session_id: str | None = Field(default=None, max_length=255, description="未登录时用会话 ID 定位购物车")

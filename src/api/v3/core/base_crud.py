@@ -42,11 +42,11 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
     #: 默认排序字段（不存在时回退主键）
     default_order_by: str = "id"
     #: 软删除字段名；None 表示不做软删除过滤（物理删除）
-    soft_delete_field: Optional[str] = None
+    soft_delete_field: str | None = None
     #: 软删除字段取何值代表「已删除」
     soft_delete_value: Any = True
 
-    def __init__(self, model: Optional[type[ModelType]] = None) -> None:
+    def __init__(self, model: type[ModelType] | None = None) -> None:
         if model is not None:
             self.model = model
 
@@ -89,7 +89,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
             return stmt
         return stmt.where(getattr(self.model, "site_id") == site_id)
 
-    def _apply_filters(self, stmt: Select, filters: Optional[Mapping[str, Any]]) -> Select:
+    def _apply_filters(self, stmt: Select, filters: Mapping[str, Any] | None) -> Select:
         """按「列名 -> 值」过滤；值为 None 的条件忽略，非法列名直接忽略（不抛错、不注入）"""
         if not filters:
             return stmt
@@ -103,7 +103,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
                 stmt = stmt.where(getattr(self.model, key) == value)
         return stmt
 
-    def _apply_keyword(self, stmt: Select, keyword: Optional[str]) -> Select:
+    def _apply_keyword(self, stmt: Select, keyword: str | None) -> Select:
         if not keyword or not self.keyword_fields:
             return stmt
         valid = self.columns
@@ -118,7 +118,7 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
 
         return stmt.where(or_(*clauses))
 
-    def _apply_order(self, stmt: Select, order_by: Optional[str], order: str) -> Select:
+    def _apply_order(self, stmt: Select, order_by: str | None, order: str) -> Select:
         """排序字段白名单：只允许模型真实列名，非法值回退默认字段"""
         valid = self.columns
         field = order_by if order_by in valid else None
@@ -129,8 +129,8 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
 
     def _build_query(
         self,
-        filters: Optional[Mapping[str, Any]] = None,
-        keyword: Optional[str] = None,
+        filters: Mapping[str, Any] | None = None,
+        keyword: str | None = None,
     ) -> Select:
         stmt = select(self.model)
         stmt = self._apply_soft_delete(stmt)
@@ -154,14 +154,14 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         return await apply_data_scope(stmt, self.model, db=db, user=scope_user)
 
     # ------------------------------------------------------------------ 读
-    async def get(self, db: AsyncSession, pk: Any) -> Optional[ModelType]:
+    async def get(self, db: AsyncSession, pk: Any) -> ModelType | None:
         """按主键取单条（软删除记录视为不存在；跨站点的记录同样视为不存在）"""
         stmt = select(self.model).where(getattr(self.model, self.primary_key) == pk)
         stmt = self._apply_soft_delete(stmt)
         stmt = self._apply_site_scope(stmt)
         return (await db.execute(stmt)).scalars().first()
 
-    async def get_by(self, db: AsyncSession, **filters: Any) -> Optional[ModelType]:
+    async def get_by(self, db: AsyncSession, **filters: Any) -> ModelType | None:
         """按字段取单条"""
         stmt = self._build_query(filters)
         return (await db.execute(stmt)).scalars().first()
@@ -189,11 +189,11 @@ class CRUDBase(Generic[ModelType, CreateSchemaType, UpdateSchemaType]):
         *,
         page: int = 1,
         page_size: int = 20,
-        filters: Optional[Mapping[str, Any]] = None,
-        keyword: Optional[str] = None,
-        order_by: Optional[str] = None,
+        filters: Mapping[str, Any] | None = None,
+        keyword: str | None = None,
+        order_by: str | None = None,
         order: str = "desc",
-        options: Optional[Sequence[Any]] = None,
+        options: Sequence[Any] | None = None,
         scope_user: Any = None,
     ) -> tuple[list[ModelType], int]:
         """分页列表，返回 ``(items, total)``

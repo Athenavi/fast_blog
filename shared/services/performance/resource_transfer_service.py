@@ -61,7 +61,7 @@ class ResourceTransferService:
             logger.error(f"创建下载任务失败: {e}")
             raise
 
-    async def execute_download(self, task_id: int) -> Optional[Media]:
+    async def execute_download(self, task_id: int) -> Media | None:
         """执行下载任务（支持断点续传）"""
         task = None
         temp_path = None
@@ -141,7 +141,7 @@ class ResourceTransferService:
             task: DownloadTask,
             temp_path: Path,
             resume_position: int = 0
-    ) -> Optional[Media]:
+    ) -> Media | None:
         """带断点续传的下载"""
         # SSRF 防护：目标地址必须为公网，拒绝内网/回环/云元数据
         from src.utils.security.safe import validate_public_url
@@ -222,7 +222,7 @@ class ResourceTransferService:
             task: DownloadTask,
             temp_path: Path,
             file_size: int
-    ) -> Optional[Media]:
+    ) -> Media | None:
         """完成下载，创建媒体记录"""
         try:
             # 读取文件数据
@@ -293,7 +293,7 @@ class ResourceTransferService:
             self,
             task: DownloadTask,
             status: str,
-            error_message: Optional[str] = None
+            error_message: str | None = None
     ):
         """更新任务状态（只用 flush，由外部统一 commit）"""
         now = datetime.now()
@@ -320,7 +320,7 @@ class ResourceTransferService:
     async def _update_task_progress(
             self,
             task: DownloadTask,
-            total_size: Optional[int],
+            total_size: int | None,
             downloaded_size: int
     ):
         """更新下载进度（只用 flush，由外部统一 commit）"""
@@ -441,7 +441,7 @@ class ResourceTransferService:
 
         return file_hash_record
 
-    async def get_task_status(self, task_id: int) -> Optional[dict[str, Any]]:
+    async def get_task_status(self, task_id: int) -> dict[str, Any] | None:
         """获取任务状态"""
         result = await self.db.execute(
             select(DownloadTask).where(DownloadTask.id == task_id)

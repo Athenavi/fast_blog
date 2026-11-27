@@ -14,14 +14,14 @@ from src.api.v3.core.base_schema import SchemaBase
 class DatabaseCheck(SchemaBase):
     ok: bool = False
     #: 只给异常**类型名**，不给完整错误信息（后者可能含连接串/主机）
-    error: Optional[str] = Field(default=None, description="失败时的异常类型名")
+    error: str | None = Field(default=None, description="失败时的异常类型名")
 
 
 class MigrationCheck(SchemaBase):
     #: 数据库里 ``alembic_version`` 的当前值
-    current: Optional[str] = None
+    current: str | None = None
     #: 代码里 alembic 脚本目录的 head
-    head: Optional[str] = None
+    head: str | None = None
     up_to_date: bool = False
 
 
@@ -95,4 +95,4 @@ class WizardStepResult(SchemaBase):
     success: bool = False
     message: str = ""
     #: 该步产生的可选细节（如环境检测的逐项结果），键值均为非敏感项
-    detail: Optional[dict[str, Any]] = None
+    detail: dict[str, Any] | None = None

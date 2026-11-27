@@ -79,10 +79,10 @@ class SamlIdentity:
 
     name_id: str
     assertion_id: str
-    issuer: Optional[str] = None
-    email: Optional[str] = None
-    username: Optional[str] = None
-    session_index: Optional[str] = None
+    issuer: str | None = None
+    email: str | None = None
+    username: str | None = None
+    session_index: str | None = None
     attributes: dict[str, list[str]] = field(default_factory=dict)
 
 
@@ -228,7 +228,7 @@ def verify_assertion_signature(assertion: etree._Element, idp_cert_pem: str) -> 
 # ---------------------------------------------------------------- 字段校验
 
 
-def _parse_instant(value: Optional[str]) -> Optional[datetime]:
+def _parse_instant(value: str | None) -> datetime | None:
     if not value:
         return None
     text = value.strip()
@@ -244,7 +244,7 @@ def _parse_instant(value: Optional[str]) -> Optional[datetime]:
     return parsed
 
 
-def _assert_time_window(conditions: etree._Element, now: datetime) -> Optional[datetime]:
+def _assert_time_window(conditions: etree._Element, now: datetime) -> datetime | None:
     """校验有效期，返回 NotOnOrAfter（重放记录的过期时间要用它）。"""
     not_before = _parse_instant(conditions.get("NotBefore"))
     not_on_or_after = _parse_instant(conditions.get("NotOnOrAfter"))
@@ -298,7 +298,7 @@ def _collect_attributes(assertion: etree._Element) -> dict[str, list[str]]:
 
 def _pick(
     mapping: dict[str, Any], attributes: dict[str, list[str]], key: str
-) -> Optional[str]:
+) -> str | None:
     """按 `attribute_mapping` 取属性；未配置时退回常见名。"""
     candidates: list[str] = []
     configured = mapping.get(key)
@@ -396,7 +396,7 @@ async def validate_saml_response(
     idp_cert_pem: str,
     idp_entity_id: str,
     sp_entity_id: str,
-    attribute_mapping: Optional[dict[str, Any]] = None,
+    attribute_mapping: dict[str, Any] | None = None,
 ) -> SamlIdentity:
     """校验一份 SAML Response 并返回身份；任何一步不通过都抛 SamlValidationError。
 

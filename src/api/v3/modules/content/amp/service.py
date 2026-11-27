@@ -273,7 +273,7 @@ def limit_css(css: str, limit: int = CSS_LIMIT_BYTES) -> tuple:
     return truncated + marker, True
 
 
-def to_datetime(value: Any) -> Optional[datetime]:
+def to_datetime(value: Any) -> datetime | None:
     """把 datetime / ISO 字符串统一成 ``datetime``（无法解析返回 ``None``）"""
     if value is None:
         return None

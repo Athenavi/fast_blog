@@ -31,7 +31,7 @@ class PluginInstaller:
         self.plugins_dir = Path(plugins_dir)
         self.plugins_dir.mkdir(parents=True, exist_ok=True)
 
-    def install_from_zip(self, zip_path: str) -> tuple[bool, str, Optional[dict[str, Any]]]:
+    def install_from_zip(self, zip_path: str) -> tuple[bool, str, dict[str, Any] | None]:
         """
         从ZIP文件安装插件
         
@@ -113,7 +113,7 @@ class PluginInstaller:
         except Exception as e:
             return False, f"安装失败: {str(e)}", None
 
-    def _find_plugin_directory(self, extract_path: Path) -> Optional[Path]:
+    def _find_plugin_directory(self, extract_path: Path) -> Path | None:
         """
         在解压目录中查找插件根目录
         

@@ -120,8 +120,8 @@ class ArticleService:
 
     # ------------------------------------------------------------------ 内部
     async def _content_row(
-        self, db: AsyncSession, article_id: int, language_code: Optional[str] = None
-    ) -> Optional[ArticleContent]:
+        self, db: AsyncSession, article_id: int, language_code: str | None = None
+    ) -> ArticleContent | None:
         stmt = select(ArticleContent).where(ArticleContent.article == article_id)
         if language_code:
             stmt = stmt.where(ArticleContent.language_code == language_code)
@@ -133,9 +133,9 @@ class ArticleService:
         db: AsyncSession,
         article_id: int,
         *,
-        locale: Optional[str] = None,
-        accept_language: Optional[str] = None,
-    ) -> tuple[Optional[ArticleContent], Optional[str]]:
+        locale: str | None = None,
+        accept_language: str | None = None,
+    ) -> tuple[ArticleContent | None, str | None]:
         """按 locale 回退链取正文行，返回 ``(行, 实际命中的语言)``。
 
         与 ``_content_row``（精确匹配、否则首行）的区别：指定语言缺失时不直接给空，
@@ -178,7 +178,7 @@ class ArticleService:
                 out.append(item)
         return out
 
-    async def _seo_dict(self, db: AsyncSession, article_id: int) -> Optional[dict]:
+    async def _seo_dict(self, db: AsyncSession, article_id: int) -> dict | None:
         row = (
             await db.execute(select(ArticleSEO).where(ArticleSEO.article_id == article_id))
         ).scalars().first()
@@ -188,8 +188,8 @@ class ArticleService:
         self,
         db: AsyncSession,
         article_id: int,
-        content: Optional[str],
-        language_code: Optional[str],
+        content: str | None,
+        language_code: str | None,
     ) -> None:
         language = language_code or DEFAULT_LANGUAGE
         now = datetime.now()
@@ -210,14 +210,14 @@ class ArticleService:
             db.add(row)
 
     @staticmethod
-    def _validate_status(status: Optional[int]) -> None:
+    def _validate_status(status: int | None) -> None:
         if status is None:
             return
         if status not in (STATUS_DRAFT, STATUS_PUBLISHED):
             raise BadRequestError("status 只能是 0（草稿）或 1（已发布）")
 
     @staticmethod
-    async def _invalidate(article_id: Optional[int] = None) -> None:
+    async def _invalidate(article_id: int | None = None) -> None:
         """失效文章公开缓存（失败只记录，不影响数据写入）"""
         try:
             from shared.services.core.article_cache_service import article_cache_service
@@ -235,14 +235,14 @@ class ArticleService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        status: Optional[int] = None,
-        category_id: Optional[int] = None,
-        user_id: Optional[int] = None,
-        post_type: Optional[str] = None,
-        is_featured: Optional[bool] = None,
-        is_sticky: Optional[bool] = None,
-        order_by: Optional[str] = None,
+        keyword: str | None = None,
+        status: int | None = None,
+        category_id: int | None = None,
+        user_id: int | None = None,
+        post_type: str | None = None,
+        is_featured: bool | None = None,
+        is_sticky: bool | None = None,
+        order_by: str | None = None,
         order: str = "desc",
         scope_user: Any = None,
     ) -> tuple[list[dict], int]:
@@ -271,7 +271,7 @@ class ArticleService:
         article_id: int,
         *,
         with_content: bool = True,
-        language_code: Optional[str] = None,
+        language_code: str | None = None,
         scope_user: Any = None,
     ) -> dict:
         article = await article_crud.get(db, article_id)
@@ -292,7 +292,7 @@ class ArticleService:
 
     # ------------------------------------------------------------------ 管理端写
     async def create_article(
-        self, db: AsyncSession, payload: ArticleCreate, *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: ArticleCreate, *, user_id: int | None = None
     ) -> dict:
         self._validate_status(payload.status)
         if payload.slug and await article_crud.exists(db, slug=payload.slug):
@@ -435,7 +435,7 @@ class ArticleService:
         db: AsyncSession,
         revision_id: int,
         *,
-        article_id: Optional[int] = None,
+        article_id: int | None = None,
         scope_user: Any = None,
     ) -> dict:
         """单个修订的详情。
@@ -458,7 +458,7 @@ class ArticleService:
         article_id: int,
         revision_id: int,
         *,
-        author_id: Optional[int] = None,
+        author_id: int | None = None,
         scope_user: Any = None,
     ) -> dict:
         """回滚到指定修订。
@@ -480,7 +480,7 @@ class ArticleService:
         revision1_id: int,
         revision2_id: int,
         *,
-        article_id: Optional[int] = None,
+        article_id: int | None = None,
         scope_user: Any = None,
     ) -> dict:
         """比较两个修订的差异（字段级 + 文本 unified diff）。"""
@@ -648,12 +648,12 @@ class ArticleService:
         *,
         page: int = 1,
         page_size: int = 20,
-        category_id: Optional[int] = None,
-        tag: Optional[str] = None,
-        keyword: Optional[str] = None,
-        post_type: Optional[str] = None,
-        user_id: Optional[int] = None,
-        user_ids: Optional[Sequence[int]] = None,
+        category_id: int | None = None,
+        tag: str | None = None,
+        keyword: str | None = None,
+        post_type: str | None = None,
+        user_id: int | None = None,
+        user_ids: Sequence[int] | None = None,
         exclude_vip: bool = False,
     ) -> tuple[list[dict], int]:
         stmt = self._published_stmt()
@@ -696,8 +696,8 @@ class ArticleService:
         db: AsyncSession,
         article_id: int,
         *,
-        language_code: Optional[str] = None,
-        viewer: Optional[Any] = None,
+        language_code: str | None = None,
+        viewer: Any | None = None,
     ) -> dict:
         article = await article_crud.get(db, article_id)
         if (
@@ -718,8 +718,8 @@ class ArticleService:
         db: AsyncSession,
         slug: str,
         *,
-        language_code: Optional[str] = None,
-        viewer: Optional[Any] = None,
+        language_code: str | None = None,
+        viewer: Any | None = None,
     ) -> dict:
         article = await article_crud.get_by(db, slug=slug)
         if (
@@ -736,7 +736,7 @@ class ArticleService:
         )
 
     async def _render_content_for_display(
-        self, db: AsyncSession, data: dict, *, site_id: Optional[int] = None
+        self, db: AsyncSession, data: dict, *, site_id: int | None = None
     ) -> dict:
         """把正文规整成"可直接放进页面的 HTML"：先展开短代码，再 Markdown → HTML。
 
@@ -759,7 +759,7 @@ class ArticleService:
         data["content"] = render_content_for_display(content)
         return data
 
-    async def apply_vip_gate(self, db: AsyncSession, data: dict, viewer: Optional[Any]) -> dict:
+    async def apply_vip_gate(self, db: AsyncSession, data: dict, viewer: Any | None) -> dict:
         """VIP 内容闸门：**未授权者拿不到正文**（只给摘要 + ``locked`` 标记）
 
         规则（``is_vip_only`` 为真时）：

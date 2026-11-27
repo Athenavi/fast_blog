@@ -41,8 +41,8 @@ async def list_pages(
     _perm=AuthControl(codes.PAGE_BUILDER_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    is_published: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    is_published: bool | None = Query(default=None),
 ) -> dict:
     items, total = await page_builder_service.list_pages(
         db, page=page, page_size=page_size, keyword=keyword, is_published=is_published

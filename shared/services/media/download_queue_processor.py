@@ -31,7 +31,7 @@ class DownloadQueueProcessor:
         self.max_concurrent = max_concurrent
         self.check_interval = check_interval
         self.is_running = False
-        self.task: Optional[asyncio.Task] = None
+        self.task: asyncio.Task | None = None
         self.semaphore = asyncio.Semaphore(max_concurrent)
 
     async def start(self):

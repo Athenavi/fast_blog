@@ -30,7 +30,7 @@ class ArticleViewStatsService:
         # 定时同步间隔（秒）
         self.SYNC_INTERVAL = 60  # 1分钟
 
-    async def record_view(self, article_id: int, user_id: Optional[int] = None, ip: Optional[str] = None) -> bool:
+    async def record_view(self, article_id: int, user_id: int | None = None, ip: str | None = None) -> bool:
         """
         记录文章阅读
         

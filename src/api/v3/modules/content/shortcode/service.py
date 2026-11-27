@@ -36,8 +36,8 @@ class ShortcodeService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await shortcode_crud.list(
             db, page=page, page_size=page_size, keyword=keyword,
@@ -73,8 +73,8 @@ class ShortcodeService:
     # ------------------------------------------------------------------ 渲染期展开
 
     async def expand_for_content(
-        self, db: AsyncSession, content: Optional[str], *, site_id: Optional[int] = None
-    ) -> Optional[str]:
+        self, db: AsyncSession, content: str | None, *, site_id: int | None = None
+    ) -> str | None:
         """把正文里的 ``[code]`` 展开成 ``shortcodes`` 表里对应条目的 ``content``。
 
         在此之前这个模块**只有 CRUD、没有任何展开逻辑**（全仓搜不到

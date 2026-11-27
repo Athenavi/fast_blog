@@ -14,4 +14,4 @@ class MobilePayoutCreate(SchemaBase):
     amount: float = Field(gt=0, description="提现金额")
     payment_method: str = Field(min_length=1, max_length=50, description="alipay / wechat / bank_transfer")
     payment_account: str = Field(min_length=1, max_length=200)
-    account_name: Optional[str] = Field(default=None, max_length=100)
+    account_name: str | None = Field(default=None, max_length=100)

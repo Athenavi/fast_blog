@@ -89,7 +89,7 @@ def parse_llm_json(text: str) -> Any:
     raise BadRequestError("模型未返回可解析的 JSON，请重试或换用其它模型")
 
 
-def normalize_keywords(value: Any) -> Optional[str]:
+def normalize_keywords(value: Any) -> str | None:
     """``seo_keywords`` 是 varchar：列表 → 逗号分隔；字符串原样（去空白）"""
     if value in (None, ""):
         return None
@@ -122,7 +122,7 @@ class SEOAssistantService:
         article_id: int,
         payload: dict[str, Any],
         *,
-        only_fields: Optional[tuple[str, ...]] = None,
+        only_fields: tuple[str, ...] | None = None,
     ) -> dict[str, Any]:
         """保存 SEO 字段（``article_seo`` 表 upsert）"""
         await self._article_or_404(db, article_id)
@@ -161,9 +161,9 @@ class SEOAssistantService:
         db: AsyncSession,
         article_id: int,
         *,
-        config_id: Optional[int] = None,
+        config_id: int | None = None,
         apply: bool = False,
-        max_tokens: Optional[int] = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         """用真实 LLM 生成 SEO 元信息；``apply=True`` 时写入 ``article_seo``"""
         article = await self._article_or_404(db, article_id)
@@ -236,7 +236,7 @@ class SEOAssistantService:
         return (row.content or "") if row is not None else ""
 
     @staticmethod
-    async def _seo_row(db: AsyncSession, article_id: int) -> Optional[ArticleSEO]:
+    async def _seo_row(db: AsyncSession, article_id: int) -> ArticleSEO | None:
         return (
             await db.execute(
                 select(ArticleSEO)

@@ -66,9 +66,9 @@ class RoleService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        is_system: Optional[bool] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        is_system: bool | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         items, total = await role_crud.list(
             db,

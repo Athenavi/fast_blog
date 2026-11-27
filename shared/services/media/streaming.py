@@ -32,7 +32,7 @@ async def handle_local_file(
     file_path: Path,
     mime_type: str,
     filename: str,
-    range_header: Optional[str],
+    range_header: str | None,
     headers: dict
 ) -> Response:
     file_size = file_path.stat().st_size
@@ -100,7 +100,7 @@ async def handle_s3_streaming(
     s3_path: str,
     mime_type: str,
     filename: str,
-    range_header: Optional[str],
+    range_header: str | None,
     headers: dict,
     media_hash: str
 ) -> Response:

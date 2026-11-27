@@ -26,10 +26,10 @@ class WebVitalSample(SchemaBase):
 
     name: Literal["LCP", "INP", "CLS", "FCP", "TTFB"] = Field(description="指标名")
     value: float = Field(ge=0, le=3_600_000, description="指标值（毫秒；CLS 为无量纲比例）")
-    rating: Optional[Literal["good", "needs-improvement", "poor"]] = Field(
+    rating: Literal["good", "needs-improvement", "poor"] | None = Field(
         default=None, description="web-vitals 给出的评级"
     )
-    id: Optional[str] = Field(default=None, max_length=64, description="web-vitals 指标 id")
-    ts: Optional[int] = Field(default=None, ge=0, description="客户端时间戳（毫秒）")
-    path: Optional[str] = Field(default=None, max_length=512, description="页面路径（不含 query）")
-    sessionId: Optional[str] = Field(default=None, max_length=64, description="前端会话 id")
+    id: str | None = Field(default=None, max_length=64, description="web-vitals 指标 id")
+    ts: int | None = Field(default=None, ge=0, description="客户端时间戳（毫秒）")
+    path: str | None = Field(default=None, max_length=512, description="页面路径（不含 query）")
+    sessionId: str | None = Field(default=None, max_length=64, description="前端会话 id")

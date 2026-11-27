@@ -48,7 +48,7 @@ class EncryptedField(TypeDecorator):
             logger.error("Unable to get SECRET_KEY: %s", exc)
             raise RuntimeError("Encryption unavailable: SECRET_KEY not configured") from exc
 
-    def process_bind_param(self, value: Optional[str], dialect) -> Optional[str]:
+    def process_bind_param(self, value: str | None, dialect) -> str | None:
         """Encrypt on storage
 
         加密失败**不再回退明文**：静默落明文会让"看起来加密了"的字段实际裸存，
@@ -66,7 +66,7 @@ class EncryptedField(TypeDecorator):
         ciphertext = aesgcm.encrypt(nonce, str(value).encode('utf-8'), None)
         return base64.b64encode(nonce + ciphertext).decode('utf-8')
 
-    def process_result_value(self, value: Optional[str], dialect) -> Optional[str]:
+    def process_result_value(self, value: str | None, dialect) -> str | None:
         """Decrypt on read"""
         if value is None:
             return None
@@ -114,7 +114,7 @@ def encrypt_api_key(api_key: str, password_hash: str, app_secret_key: str) -> st
     return base64.b64encode(nonce + ciphertext).decode('utf-8')
 
 
-def decrypt_api_key(encrypted: str, password_hash: str, app_secret_key: str) -> Optional[str]:
+def decrypt_api_key(encrypted: str, password_hash: str, app_secret_key: str) -> str | None:
     """
     Decrypt API Key
 

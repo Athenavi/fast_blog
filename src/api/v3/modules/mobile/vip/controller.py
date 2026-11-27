@@ -64,7 +64,7 @@ async def cancel_my_subscription(
 async def check_access(
     db: DBSession,
     current: CurrentUser,
-    article_id: Optional[int] = Query(default=None, description="按文章自身的 VIP 设置判定"),
+    article_id: int | None = Query(default=None, description="按文章自身的 VIP 设置判定"),
     required_level: int = Query(default=0, ge=0, le=9, description="直接指定所需等级"),
 ) -> dict:
     return resp.success(

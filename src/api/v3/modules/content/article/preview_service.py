@@ -86,8 +86,8 @@ class ArticlePreviewService:
         *,
         user: Any = None,
         expires_hours: int = 24,
-        password: Optional[str] = None,
-        max_views: Optional[int] = None,
+        password: str | None = None,
+        max_views: int | None = None,
     ) -> dict[str, Any]:
         """为文章生成一枚预览令牌（返回结构含 token 明文，调用方负责只展示给创建者）"""
         if expires_hours < 1 or expires_hours > MAX_EXPIRES_HOURS:
@@ -154,7 +154,7 @@ class ArticlePreviewService:
         await db.commit()
 
     async def resolve_preview(
-        self, db: AsyncSession, token: str, *, password: Optional[str] = None
+        self, db: AsyncSession, token: str, *, password: str | None = None
     ) -> dict[str, Any]:
         """校验令牌（含密码与访问上限）并**原子计数**，返回可预览的文章内容
 

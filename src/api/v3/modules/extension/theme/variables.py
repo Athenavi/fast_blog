@@ -122,7 +122,7 @@ _UNSAFE_TOKENS = (";", "{", "}", "/*", "*/", "<", ">", "\\")
 _MAX_VALUE_LENGTH = 200
 
 
-def _safe_value(value: Any) -> Optional[str]:
+def _safe_value(value: Any) -> str | None:
     """把设置值转成可安全放进 CSS 的字符串；不安全或为空则返回 None
 
     `bool` 显式排除：Python 里 `True` 会变成字符串 `"True"`，那不是合法的 CSS 值，
@@ -155,7 +155,7 @@ def _collect_enums(group: Any, lines: list) -> None:
             lines.append(f"  {css_var}: {mapped};")
 
 
-def render_theme_variables(settings: Optional[dict[str, Any]]) -> str:
+def render_theme_variables(settings: dict[str, Any] | None) -> str:
     """把主题 settings 渲染成 ``:root { … }`` 块（纯函数）
 
     没有可用设置时返回**空串**（调用方据此不注入任何样式），

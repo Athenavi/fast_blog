@@ -27,11 +27,11 @@ class MobilePublicProfile(SchemaBase):
     """
 
     id: int
-    username: Optional[str] = None
-    profile_picture: Optional[str] = None
-    bio: Optional[str] = None
+    username: str | None = None
+    profile_picture: str | None = None
+    bio: str | None = None
     vip_level: int = 0
-    date_joined: Optional[datetime] = None
+    date_joined: datetime | None = None
     is_private: bool = False
     is_following: bool = False
     is_mutual: bool = False
@@ -42,12 +42,12 @@ class MobilePublicProfile(SchemaBase):
 class MobileProfileUpdate(SchemaBase):
     """移动端可自助修改的字段白名单（用户名 / 邮箱 / 权限不可自助修改）"""
 
-    profile_picture: Optional[str] = Field(default=None, max_length=255)
-    bio: Optional[str] = Field(default=None, max_length=500)
-    locale: Optional[str] = Field(default=None, max_length=20)
-    password: Optional[str] = Field(default=None, min_length=8, max_length=128)
+    profile_picture: str | None = Field(default=None, max_length=255)
+    bio: str | None = Field(default=None, max_length=500)
+    locale: str | None = Field(default=None, max_length=20)
+    password: str | None = Field(default=None, min_length=8, max_length=128)
     # 改密码必须带原密码：令牌一旦泄露，单凭 access token 就能换掉密码、把所有者永久锁在门外
-    old_password: Optional[str] = Field(default=None, max_length=128)
+    old_password: str | None = Field(default=None, max_length=128)
 
 
 class MobileUserStats(SchemaBase):

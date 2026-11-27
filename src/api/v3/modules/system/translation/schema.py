@@ -45,7 +45,7 @@ class LanguageUpsert(SchemaBase):
 
     code: str = Field(min_length=1, max_length=20, description="语言代码，如 zh-CN")
     name: str = Field(min_length=1, max_length=100, description="英文名")
-    native_name: Optional[str] = Field(default=None, max_length=100, description="本地名")
+    native_name: str | None = Field(default=None, max_length=100, description="本地名")
     direction: str = Field(default="ltr", description="书写方向：ltr / rtl")
 
 
@@ -55,9 +55,9 @@ class TranslationEntryUpsert(SchemaBase):
     locale: str = Field(min_length=1, max_length=20)
     key: str = Field(min_length=1, max_length=255)
     value: str = Field(default="", max_length=200_000)
-    status: Optional[str] = Field(default=None, description="translated / pending / reviewed")
-    translator_id: Optional[int] = None
-    translator_name: Optional[str] = Field(default=None, max_length=100)
+    status: str | None = Field(default=None, description="translated / pending / reviewed")
+    translator_id: int | None = None
+    translator_name: str | None = Field(default=None, max_length=100)
 
 
 class BundleReplace(SchemaBase):
@@ -65,7 +65,7 @@ class BundleReplace(SchemaBase):
 
     data: dict[str, str] = Field(description="{词条键: 译文}")
     merge: bool = Field(default=True, description="True 合并，False 覆盖")
-    status: Optional[str] = Field(default=None, description="写入词条的状态")
+    status: str | None = Field(default=None, description="写入词条的状态")
 
 
 class TranslationImportRequest(SchemaBase):
@@ -73,20 +73,20 @@ class TranslationImportRequest(SchemaBase):
 
     content: str = Field(min_length=1, description="文件内容")
     format: str = Field(default="json", description="json / csv / po / xliff / yaml")
-    locale: Optional[str] = Field(default=None, description="目标语言；缺省时取内容里的 language")
+    locale: str | None = Field(default=None, description="目标语言；缺省时取内容里的 language")
     merge: bool = Field(default=True)
-    status: Optional[str] = Field(default=None)
+    status: str | None = Field(default=None)
 
 
 class ProgressRegister(SchemaBase):
     """登记 / 更新一条词条的翻译状态"""
 
     key: str = Field(min_length=1, max_length=255)
-    value: Optional[str] = Field(default=None, max_length=200_000)
-    status: Optional[str] = Field(default=None, description="translated / pending / reviewed")
-    is_translated: Optional[bool] = Field(default=None, description="等价于 status=translated/pending")
-    translator_id: Optional[int] = None
-    translator_name: Optional[str] = Field(default=None, max_length=100)
+    value: str | None = Field(default=None, max_length=200_000)
+    status: str | None = Field(default=None, description="translated / pending / reviewed")
+    is_translated: bool | None = Field(default=None, description="等价于 status=translated/pending")
+    translator_id: int | None = None
+    translator_name: str | None = Field(default=None, max_length=100)
 
 
 class MemoryEntryUpsert(SchemaBase):
@@ -148,15 +148,15 @@ class ProgressOut(SchemaBase):
     reviewed: int = 0
     untranslated_count: int = 0
     completion_rate: float = 0.0
-    last_updated: Optional[str] = None
+    last_updated: str | None = None
 
 
 class MachineTranslateResultOut(SchemaBase):
     provider: str
-    provider_name: Optional[str] = None
-    source_lang: Optional[str] = None
-    target_lang: Optional[str] = None
+    provider_name: str | None = None
+    source_lang: str | None = None
+    target_lang: str | None = None
     available: bool = False
     success: bool = False
-    translated_text: Optional[str] = None
-    reason: Optional[str] = None
+    translated_text: str | None = None
+    reason: str | None = None

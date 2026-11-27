@@ -156,7 +156,7 @@ async def my_withdrawals(
 async def list_withdrawals(
     db: DBSession,
     _current: CurrentUser,
-    status: Optional[str] = Query(default=None),
+    status: str | None = Query(default=None),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     _perm=AuthControl(codes.TIPPING_VIEW),

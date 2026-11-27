@@ -14,7 +14,7 @@ class PublishChannelCreate(SchemaBase):
     platform: str = Field(
         min_length=1, max_length=32, description="平台标识（必须是适配器注册表里的 key）"
     )
-    endpoint: Optional[str] = Field(
+    endpoint: str | None = Field(
         default=None, max_length=255, description="平台 API 基址覆盖（自建网关用）"
     )
     credentials: dict[str, Any] = Field(
@@ -24,27 +24,27 @@ class PublishChannelCreate(SchemaBase):
 
 
 class PublishChannelUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    endpoint: Optional[str] = Field(default=None, max_length=255)
-    credentials: Optional[dict[str, Any]] = Field(
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    endpoint: str | None = Field(default=None, max_length=255)
+    credentials: dict[str, Any] | None = Field(
         default=None, description="凭据：**不传或传空对象表示保持原值**"
     )
-    is_active: Optional[bool] = None
+    is_active: bool | None = None
 
 
 class PublishChannelOut(SchemaBase):
     id: int
     name: str
     platform: str
-    endpoint: Optional[str] = None
+    endpoint: str | None = None
     is_active: bool = True
     #: 是否已配置凭据（密文永不回传）
     has_credentials: bool = False
     #: 该平台是否已注册适配器（False = 底座就绪、平台适配器待接入）
     adapter_ready: bool = False
-    created_by: Optional[int] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_by: int | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 # ---------------------------------------------------------------- 日志
@@ -52,9 +52,9 @@ class PublishLogOut(SchemaBase):
     id: int
     task_id: int
     status: str
-    message: Optional[str] = None
-    duration_ms: Optional[int] = None
-    created_at: Optional[datetime] = None
+    message: str | None = None
+    duration_ms: int | None = None
+    created_at: datetime | None = None
 
 
 # ---------------------------------------------------------------- 任务
@@ -69,18 +69,18 @@ class PublishTaskOut(SchemaBase):
     channel_id: int
     status: str = "pending"
     attempts: int = 0
-    last_error: Optional[str] = None
-    external_id: Optional[str] = None
-    external_url: Optional[str] = None
-    created_by: Optional[int] = None
-    started_at: Optional[datetime] = None
-    finished_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    last_error: str | None = None
+    external_id: str | None = None
+    external_url: str | None = None
+    created_by: int | None = None
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
     #: 列表展示用（service 填充，不是表字段）
-    article_title: Optional[str] = None
-    channel_name: Optional[str] = None
-    channel_platform: Optional[str] = None
+    article_title: str | None = None
+    channel_name: str | None = None
+    channel_platform: str | None = None
 
 
 class PublishTaskDetailOut(PublishTaskOut):
@@ -90,7 +90,7 @@ class PublishTaskDetailOut(PublishTaskOut):
     因此 service 用 ``_task_out()`` 之后再补 ``payload`` / ``logs`` 两个键。
     """
 
-    payload: Optional[dict[str, Any]] = None
+    payload: dict[str, Any] | None = None
     logs: list[PublishLogOut] = Field(default_factory=list)
 
 

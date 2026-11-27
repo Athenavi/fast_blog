@@ -29,7 +29,7 @@ async def timeline(
     db: DBSession,
     current: CurrentUser,
     page: PageDep = None,
-    event_types: Optional[str] = Query(
+    event_types: str | None = Query(
         default=None,
         description=f"逗号分隔，可选 {', '.join(EVENT_TYPES)}；留空=全部",
     ),

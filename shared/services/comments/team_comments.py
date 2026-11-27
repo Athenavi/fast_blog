@@ -33,8 +33,8 @@ class TeamCommentService:
             author_id: int,
             author_name: str,
             text: str,
-            parent_id: Optional[int] = None,
-            mentions: Optional[list[int]] = None
+            parent_id: int | None = None,
+            mentions: list[int] | None = None
     ) -> dict[str, Any]:
         """
         创建评论
@@ -304,8 +304,8 @@ class TeamCommentService:
     async def get_statistics(
             self,
             db: AsyncSession,
-            content_id: Optional[int] = None,
-            content_type: Optional[str] = None
+            content_id: int | None = None,
+            content_type: str | None = None
     ) -> dict[str, Any]:
         """
         获取评论统计

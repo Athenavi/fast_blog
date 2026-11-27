@@ -189,7 +189,7 @@ class CodeSnippetsPlugin(BasePlugin):
         finally:
             session.close()
 
-    def get_snippet(self, snippet_id: int, user_id: Optional[int] = None) -> Optional[dict[str, Any]]:
+    def get_snippet(self, snippet_id: int, user_id: int | None = None) -> dict[str, Any] | None:
         session = self._get_session()
         try:
             model = session.query(SnippetModel).filter_by(id=snippet_id).first()
@@ -220,8 +220,8 @@ class CodeSnippetsPlugin(BasePlugin):
         finally:
             session.close()
 
-    def search_snippets(self, query: str, language: Optional[str] = None,
-                        tags: Optional[list[str]] = None, limit: int = 20) -> list[dict[str, Any]]:
+    def search_snippets(self, query: str, language: str | None = None,
+                        tags: list[str] | None = None, limit: int = 20) -> list[dict[str, Any]]:
         session = self._get_session()
         try:
             q = session.query(SnippetModel).filter(

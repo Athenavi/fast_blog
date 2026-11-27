@@ -112,7 +112,7 @@ class SessionManagementService:
         except Exception as e:
             logger.debug(f"Redis remove session failed: {e}")
 
-    def _get_session_redis(self, session_id: str) -> Optional[dict]:
+    def _get_session_redis(self, session_id: str) -> dict | None:
         """从 Redis 读取单个会话"""
         r = self._redis_client()
         if not r:
@@ -383,7 +383,7 @@ class SessionManagementService:
 
         return False
 
-    def get_session_details(self, session_id: str) -> Optional[dict]:
+    def get_session_details(self, session_id: str) -> dict | None:
         """
         获取会话详细信息
 

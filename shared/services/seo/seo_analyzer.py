@@ -35,9 +35,9 @@ class SEOAnalyzer:
             title: str,
             description: str,
             content: str,
-            keywords: Optional[list[str]] = None,
-            headings: Optional[dict[str, list[str]]] = None,
-            images: Optional[list[dict[str, str]]] = None,
+            keywords: list[str] | None = None,
+            headings: dict[str, list[str]] | None = None,
+            images: list[dict[str, str]] | None = None,
             internal_links: int = 0
     ) -> dict[str, Any]:
         """

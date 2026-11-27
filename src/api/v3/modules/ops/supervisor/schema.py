@@ -17,20 +17,20 @@ class SupervisorHealthConfig(SchemaBase):
     """三层健康检查配置（未配置的层跳过并如实说明）"""
 
     host: str = Field(default="127.0.0.1", max_length=100)
-    port: Optional[int] = Field(default=None, ge=1, le=65535, description="端口监听检查")
-    url: Optional[str] = Field(default=None, max_length=500, description="HTTP 端点检查")
+    port: int | None = Field(default=None, ge=1, le=65535, description="端口监听检查")
+    url: str | None = Field(default=None, max_length=500, description="HTTP 端点检查")
 
 
 class SupervisorProcessPayload(SchemaBase):
     """一个被托管的进程登记项"""
 
     name: str = Field(min_length=1, max_length=100, pattern=NAME_PATTERN)
-    description: Optional[str] = Field(default=None, max_length=200)
-    start_command: Optional[str] = Field(default=None, max_length=500)
-    stop_command: Optional[str] = Field(default=None, max_length=500)
-    restart_command: Optional[str] = Field(default=None, max_length=500)
-    pid_file: Optional[str] = Field(default=None, max_length=255, description="可选：读 pid 采指标")
-    log_file: Optional[str] = Field(default=None, max_length=255, description="必须在 logs/ 内")
+    description: str | None = Field(default=None, max_length=200)
+    start_command: str | None = Field(default=None, max_length=500)
+    stop_command: str | None = Field(default=None, max_length=500)
+    restart_command: str | None = Field(default=None, max_length=500)
+    pid_file: str | None = Field(default=None, max_length=255, description="可选：读 pid 采指标")
+    log_file: str | None = Field(default=None, max_length=255, description="必须在 logs/ 内")
     health: SupervisorHealthConfig = Field(default_factory=SupervisorHealthConfig)
     is_active: bool = True
 
@@ -53,7 +53,7 @@ class SupervisorConfigOut(SchemaBase):
 
     processes: list[SupervisorProcessOut] = Field(default_factory=list)
     total: int = 0
-    updated_at: Optional[str] = None
+    updated_at: str | None = None
     #: 保存时被拒绝的项（校验失败原因），保存成功时为空
     issues: list[str] = Field(default_factory=list)
 
@@ -70,19 +70,19 @@ class SupervisorActionOut(SchemaBase):
     ok: bool = False
     action: str = ""
     process: str = ""
-    command: Optional[str] = None
-    returncode: Optional[int] = None
-    duration_ms: Optional[int] = None
+    command: str | None = None
+    returncode: int | None = None
+    duration_ms: int | None = None
     detail: str = ""
-    output: Optional[str] = None
+    output: str | None = None
 
 
 class SupervisorLogOut(SchemaBase):
     """日志读取结果"""
 
     available: bool = False
-    detail: Optional[str] = None
-    path: Optional[str] = None
+    detail: str | None = None
+    path: str | None = None
     total_lines: int = 0
     lines: list[str] = Field(default_factory=list)
 
@@ -92,7 +92,7 @@ class SupervisorHealthOut(SchemaBase):
 
     process: str = ""
     healthy: bool = False
-    alive: Optional[bool] = None
-    port_open: Optional[bool] = None
-    http_ok: Optional[bool] = None
+    alive: bool | None = None
+    port_open: bool | None = None
+    http_ok: bool | None = None
     detail: list[str] = Field(default_factory=list)

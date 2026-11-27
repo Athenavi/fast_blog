@@ -12,15 +12,15 @@ class RedirectCreate(SchemaBase):
     to_path: str = Field(min_length=1, max_length=500, description="目标路径或绝对 URL")
     status_code: int = Field(default=301, description="301 / 302 / 307 / 308")
     is_active: bool = True
-    notes: Optional[str] = Field(default=None, max_length=1000)
+    notes: str | None = Field(default=None, max_length=1000)
 
 
 class RedirectUpdate(SchemaBase):
-    from_path: Optional[str] = Field(default=None, min_length=1, max_length=500)
-    to_path: Optional[str] = Field(default=None, min_length=1, max_length=500)
-    status_code: Optional[int] = None
-    is_active: Optional[bool] = None
-    notes: Optional[str] = Field(default=None, max_length=1000)
+    from_path: str | None = Field(default=None, min_length=1, max_length=500)
+    to_path: str | None = Field(default=None, min_length=1, max_length=500)
+    status_code: int | None = None
+    is_active: bool | None = None
+    notes: str | None = Field(default=None, max_length=1000)
 
 
 class RedirectBatchRequest(SchemaBase):

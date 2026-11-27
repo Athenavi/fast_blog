@@ -47,7 +47,7 @@ class FeedService:
         *,
         page: int = 1,
         page_size: int = 20,
-        event_types: Optional[Sequence[str]] = None,
+        event_types: Sequence[str] | None = None,
     ) -> tuple[list[dict[str, Any]], int]:
         """关注的人产生的动态（新文章 / 点赞 / 评论），按时间倒序"""
         followed = list(
@@ -135,7 +135,7 @@ class FeedService:
 
     # ------------------------------------------------------------------ 内部
     @staticmethod
-    def _normalize_types(event_types: Optional[Sequence[str]]) -> tuple[str, ...]:
+    def _normalize_types(event_types: Sequence[str] | None) -> tuple[str, ...]:
         if not event_types:
             return EVENT_TYPES
         cleaned = tuple(str(item).strip().lower() for item in event_types if str(item).strip())
@@ -145,7 +145,7 @@ class FeedService:
         return cleaned or EVENT_TYPES
 
     @staticmethod
-    def _event_select(*, actor_ids: Optional[Sequence[int]], types: Sequence[str]):
+    def _event_select(*, actor_ids: Sequence[int] | None, types: Sequence[str]):
         """构造 ``UNION ALL`` 事件查询（列：event_type / at / actor_id / article_id / extra）
 
         始终返回 **subquery**（各部分内部先按 actor 过滤再 UNION，比外层过滤更省），

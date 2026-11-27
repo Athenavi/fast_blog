@@ -55,7 +55,7 @@ class BackupOpsService:
 
     # ------------------------------------------------------------------ 查询
     async def list_backups(
-        self, *, backup_type: Optional[str] = None, limit: Optional[int] = None
+        self, *, backup_type: str | None = None, limit: int | None = None
     ) -> list[dict]:
         items = await asyncio.to_thread(
             self._service.list_backups, backup_type, limit
@@ -91,8 +91,8 @@ class BackupOpsService:
     async def create_incremental(
         self,
         *,
-        base_path: Optional[str] = None,
-        tables: Optional[list[str]] = None,
+        base_path: str | None = None,
+        tables: list[str] | None = None,
         differential: bool = False,
     ) -> dict:
         """创建增量 / 差异备份（相对基准的**变化表数据快照**，不含结构）"""
@@ -144,7 +144,7 @@ class BackupOpsService:
     async def delete_backup(self, backup_path: str) -> bool:
         return bool(await asyncio.to_thread(self._service.delete_backup, backup_path))
 
-    async def cleanup(self, days_to_keep: Optional[int] = None) -> dict:
+    async def cleanup(self, days_to_keep: int | None = None) -> dict:
         result = await self._service.cleanup_old_backups(days=days_to_keep)
         return result or {}
 

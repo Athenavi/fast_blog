@@ -103,7 +103,7 @@ class SkillContext:
             user_id: int,
             request_id: str,
             parameters: dict[str, Any],
-            metadata: Optional[dict[str, Any]] = None,
+            metadata: dict[str, Any] | None = None,
     ):
         self.user_id = user_id
         self.request_id = request_id
@@ -329,7 +329,7 @@ class SkillRegistry:
         if category in self.categories and name in self.categories[category]:
             self.categories[category].remove(name)
 
-    def get_skill(self, name: str) -> Optional[BaseSkill]:
+    def get_skill(self, name: str) -> BaseSkill | None:
         """
         获取 Skill
         
@@ -343,8 +343,8 @@ class SkillRegistry:
 
     def list_skills(
             self,
-            category: Optional[SkillCategory] = None,
-            tag: Optional[str] = None,
+            category: SkillCategory | None = None,
+            tag: str | None = None,
     ) -> list[dict[str, Any]]:
         """
         列出 Skill

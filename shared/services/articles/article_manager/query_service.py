@@ -36,10 +36,10 @@ class ArticleQueryService:
         db: AsyncSession,
         page: int = 1,
         per_page: int = 10,
-        search: Optional[str] = None,
-        category_id: Optional[int] = None,
-        user_id: Optional[int] = None,
-        status: Optional[str] = None,
+        search: str | None = None,
+        category_id: int | None = None,
+        user_id: int | None = None,
+        status: str | None = None,
         include_sticky: bool = True,
         is_admin: bool = False
     ) -> tuple[list[Article], int]:
@@ -210,8 +210,8 @@ class ArticleQueryService:
         db: AsyncSession,
         article_id: int,
         is_sticky: bool,
-        sticky_until: Optional[datetime] = None
-    ) -> Optional[Article]:
+        sticky_until: datetime | None = None
+    ) -> Article | None:
         """
         切换文章粘性状态
 

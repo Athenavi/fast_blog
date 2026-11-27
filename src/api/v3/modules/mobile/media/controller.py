@@ -74,9 +74,9 @@ async def list_my_media(
     db: DBSession,
     page: PageDep,
     user=Depends(jwt_required_dependency),
-    folder_id: Optional[int] = Query(default=None),
-    mime_type: Optional[str] = Query(default=None, description="前缀匹配，如 image/"),
-    keyword: Optional[str] = Query(default=None),
+    folder_id: int | None = Query(default=None),
+    mime_type: str | None = Query(default=None, description="前缀匹配，如 image/"),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     query = MobileMediaQuery(
         page=page.page,

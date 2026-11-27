@@ -24,7 +24,7 @@ class MobileMessageCreate(SchemaBase):
     message_type: str = Field(
         default="text", max_length=50, description="消息类型（text/image/file 等）"
     )
-    attachment_url: Optional[str] = Field(
+    attachment_url: str | None = Field(
         default=None, max_length=500, description="附件 URL（图片/文件）"
     )
-    parent_message: Optional[int] = Field(default=None, description="父消息 ID（回复某条消息）")
+    parent_message: int | None = Field(default=None, description="父消息 ID（回复某条消息）")

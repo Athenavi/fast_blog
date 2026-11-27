@@ -20,16 +20,16 @@ def _loads_json(value):  # noqa: ANN001, ANN202 - pydantic validator
 
 class AIWorkflowOut(SchemaBase):
     id: int
-    user_id: Optional[int] = None
-    task_type: Optional[str] = None
-    input_data: Optional[dict] = None
-    output_data: Optional[dict] = None
-    model_used: Optional[str] = None
+    user_id: int | None = None
+    task_type: str | None = None
+    input_data: dict | None = None
+    output_data: dict | None = None
+    model_used: str | None = None
     tokens_used: int = 0
     status: str = "pending"
-    error_message: Optional[str] = None
-    created_at: Optional[datetime] = None
-    completed_at: Optional[datetime] = None
+    error_message: str | None = None
+    created_at: datetime | None = None
+    completed_at: datetime | None = None
 
     # JSON 字符串列：先解析再校验
     @field_validator("input_data", "output_data", mode="before")
@@ -44,6 +44,6 @@ class WorkflowExecute(SchemaBase):
     config_id: int = Field(description="使用哪个 AI 配置（凭据会被解密后用于调用）")
     task_type: str = Field(default="writing_assist", max_length=50, description="见 GET /task-types")
     input: str = Field(min_length=1, description="输入正文；task_type=custom 时就是提示词本身")
-    user_id: Optional[int] = Field(default=None, description="归属用户；缺省记为配置的归属用户")
-    target_lang: Optional[str] = Field(default=None, max_length=50, description="translate 任务的目标语言")
-    max_tokens: Optional[int] = Field(default=None, ge=1, le=128000, description="缺省用配置里的值")
+    user_id: int | None = Field(default=None, description="归属用户；缺省记为配置的归属用户")
+    target_lang: str | None = Field(default=None, max_length=50, description="translate 任务的目标语言")
+    max_tokens: int | None = Field(default=None, ge=1, le=128000, description="缺省用配置里的值")

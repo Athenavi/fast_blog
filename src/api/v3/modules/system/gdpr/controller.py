@@ -35,9 +35,9 @@ async def list_consents(
     _perm=AuthControl(codes.GDPR_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    user_id: Optional[int] = Query(default=None),
-    consent_type: Optional[str] = Query(default=None),
-    granted: Optional[bool] = Query(default=None),
+    user_id: int | None = Query(default=None),
+    consent_type: str | None = Query(default=None),
+    granted: bool | None = Query(default=None),
 ) -> dict:
     items, total = await gdpr_service.list_consents(
         db, page=page, page_size=page_size, user_id=user_id,

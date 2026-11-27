@@ -86,7 +86,7 @@ async def article_markdown(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.ARTICLE_VIEW),
-    language: Optional[str] = Query(default=None, max_length=20, description="语言代码，如 zh-CN"),
+    language: str | None = Query(default=None, max_length=20, description="语言代码，如 zh-CN"),
     include_title: bool = Query(default=True, description="是否在正文前加一级标题"),
 ):
     """从真表 ``article_content`` 取正文，交给源 ``send_chunk_md`` 流式导出为 ``.md`` 附件

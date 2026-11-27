@@ -28,14 +28,14 @@ MAX_DAYS = 90
 class CustomReportRequest(SchemaBase):
     metrics: list[str] = Field(min_length=1, description="要包含的指标块")
     days: int = Field(default=30, ge=MIN_DAYS, le=MAX_DAYS)
-    filters: Optional[dict] = Field(default=None, description="附加过滤条件（原样回显，便于前端定位）")
+    filters: dict | None = Field(default=None, description="附加过滤条件（原样回显，便于前端定位）")
 
 
 class ReportExportRequest(SchemaBase):
     report_type: str = Field(description="content / user-activity / traffic / custom")
     format: str = Field(default="json", description="json / csv")
     days: int = Field(default=30, ge=MIN_DAYS, le=MAX_DAYS)
-    metrics: Optional[list[str]] = Field(default=None, description="report_type=custom 时必填")
+    metrics: list[str] | None = Field(default=None, description="report_type=custom 时必填")
 
 
 # ---------------------------------------------------------------- 定时报表
@@ -43,35 +43,35 @@ class ScheduledReportCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=255)
     report_type: str = Field(min_length=1, max_length=50)
     frequency: str = Field(default="daily", max_length=20)
-    metrics: Optional[list[str]] = Field(default=None, description="custom 类型需要")
+    metrics: list[str] | None = Field(default=None, description="custom 类型需要")
     days: int = Field(default=30, ge=MIN_DAYS, le=MAX_DAYS)
     export_format: str = Field(default="json", max_length=10)
     is_active: bool = True
 
 
 class ScheduledReportUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    report_type: Optional[str] = Field(default=None, min_length=1, max_length=50)
-    frequency: Optional[str] = Field(default=None, max_length=20)
-    metrics: Optional[list[str]] = None
-    days: Optional[int] = Field(default=None, ge=MIN_DAYS, le=MAX_DAYS)
-    export_format: Optional[str] = Field(default=None, max_length=10)
-    is_active: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=255)
+    report_type: str | None = Field(default=None, min_length=1, max_length=50)
+    frequency: str | None = Field(default=None, max_length=20)
+    metrics: list[str] | None = None
+    days: int | None = Field(default=None, ge=MIN_DAYS, le=MAX_DAYS)
+    export_format: str | None = Field(default=None, max_length=10)
+    is_active: bool | None = None
 
 
 class ScheduledReportOut(SchemaBase):
     id: int
-    name: Optional[str] = None
-    report_type: Optional[str] = None
-    frequency: Optional[str] = None
-    metrics: Optional[list[str]] = None
+    name: str | None = None
+    report_type: str | None = None
+    frequency: str | None = None
+    metrics: list[str] | None = None
     days: int = 30
-    export_format: Optional[str] = None
+    export_format: str | None = None
     is_active: bool = True
-    last_run_at: Optional[datetime] = None
-    next_run_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    last_run_at: datetime | None = None
+    next_run_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
     @field_validator("metrics", mode="before")
     @classmethod
@@ -91,8 +91,8 @@ class ReportHistoryOut(SchemaBase):
     """列表用：**不含 ``content``**（报表正文可能很大，只在下载接口返回）"""
 
     id: int
-    scheduled_report_id: Optional[int] = None
-    report_name: Optional[str] = None
-    report_type: Optional[str] = None
-    format: Optional[str] = None
-    generated_at: Optional[datetime] = None
+    scheduled_report_id: int | None = None
+    report_name: str | None = None
+    report_type: str | None = None
+    format: str | None = None
+    generated_at: datetime | None = None

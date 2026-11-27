@@ -22,28 +22,28 @@ class PointsAccountOut(SchemaBase):
     balance: int = 0
     total_earned: int = 0
     total_spent: int = 0
-    last_checkin_at: Optional[datetime] = Field(default=None, description="最后签到时间")
+    last_checkin_at: datetime | None = Field(default=None, description="最后签到时间")
     checked_in_today: bool = Field(default=False, description="今天是否已签到")
-    updated_at: Optional[datetime] = None
+    updated_at: datetime | None = None
 
 
 class PointsTransactionOut(SchemaBase):
     id: int
-    user_id: Optional[int] = None
-    amount: Optional[int] = None
-    balance_after: Optional[int] = None
-    action: Optional[str] = None
-    description: Optional[str] = None
-    reference_id: Optional[int] = None
-    reference_type: Optional[str] = None
-    created_at: Optional[datetime] = None
+    user_id: int | None = None
+    amount: int | None = None
+    balance_after: int | None = None
+    action: str | None = None
+    description: str | None = None
+    reference_id: int | None = None
+    reference_type: str | None = None
+    created_at: datetime | None = None
 
 
 class PointsRuleOut(SchemaBase):
     id: int
-    action: Optional[str] = None
-    points: Optional[int] = None
-    description: Optional[str] = None
+    action: str | None = None
+    points: int | None = None
+    description: str | None = None
     daily_limit: int = 0
     is_active: bool = True
     sort_order: int = 0
@@ -52,17 +52,17 @@ class PointsRuleOut(SchemaBase):
 class PointsRuleUpdate(SchemaBase):
     """只允许改这几个字段 —— ``action`` 是规则主键语义，创建后锁定"""
 
-    points: Optional[int] = None
-    description: Optional[str] = Field(default=None, max_length=255)
-    daily_limit: Optional[int] = Field(default=None, ge=0)
-    is_active: Optional[bool] = None
-    sort_order: Optional[int] = None
+    points: int | None = None
+    description: str | None = Field(default=None, max_length=255)
+    daily_limit: int | None = Field(default=None, ge=0)
+    is_active: bool | None = None
+    sort_order: int | None = None
 
 
 class LeaderboardItem(SchemaBase):
     rank: int
     user_id: int
-    username: Optional[str] = None
+    username: str | None = None
     balance: int = 0
 
 
@@ -71,13 +71,13 @@ class ExchangeRuleOut(SchemaBase):
 
     action: str
     cost: int
-    description: Optional[str] = None
+    description: str | None = None
     is_active: bool = True
 
 
 class ExchangeRequest(SchemaBase):
     action: str = Field(min_length=1, max_length=50, description="兑换项标识（exchange: 开头）")
-    plan_id: Optional[int] = Field(
+    plan_id: int | None = Field(
         default=None, description="兑换 VIP 时必填：目标套餐 ID（服务端据此真实开通订阅）"
     )
 
@@ -85,7 +85,7 @@ class ExchangeRequest(SchemaBase):
 class PointsGrantRequest(SchemaBase):
     user_id: int
     amount: int = Field(gt=0, le=100000, description="变动数额（正数）")
-    reason: Optional[str] = Field(default=None, max_length=255)
+    reason: str | None = Field(default=None, max_length=255)
 
 
 class PointsStatsOut(SchemaBase):

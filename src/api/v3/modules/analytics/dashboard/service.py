@@ -158,7 +158,7 @@ class DashboardService:
         ]
 
     async def top_articles(
-        self, db: AsyncSession, *, limit: int = 10, days: Optional[int] = None
+        self, db: AsyncSession, *, limit: int = 10, days: int | None = None
     ) -> list[dict]:
         """按浏览量排行（可按最近 N 天过滤创建时间）"""
         conditions = [Article.status == STATUS_PUBLISHED]

@@ -184,7 +184,7 @@ class PluginMarketService:
 
         return categories
 
-    def get_plugin_detail(self, plugin_slug: str) -> Optional[dict[str, Any]]:
+    def get_plugin_detail(self, plugin_slug: str) -> dict[str, Any] | None:
         """
         获取插件详细信息
         

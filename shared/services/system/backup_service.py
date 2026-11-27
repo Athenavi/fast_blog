@@ -697,7 +697,7 @@ class BackupService:
         return compressed_path
 
     # ==================== 加密（备份内含整库数据，默认加密落盘） ====================
-    def _encrypt_if_configured(self, file_path: str) -> Optional[str]:
+    def _encrypt_if_configured(self, file_path: str) -> str | None:
         """按配置就地加密备份文件；返回密文路径，未启用时返回 ``None``"""
         if not self.config.get('encrypt_backups', True):
             return None
@@ -742,7 +742,7 @@ class BackupService:
         with open(metadata_path, 'w', encoding='utf-8') as f:
             json.dump(metadata, f, ensure_ascii=False, indent=2)
 
-    def _load_metadata(self, backup_path: str) -> Optional[dict[str, Any]]:
+    def _load_metadata(self, backup_path: str) -> dict[str, Any] | None:
         """加载备份元数据"""
         metadata_path = backup_path + '.meta.json'
         if os.path.exists(metadata_path):
@@ -751,7 +751,7 @@ class BackupService:
         return None
 
     # ==================== 路径 / 校验和（公共基础设施） ====================
-    def resolve_backup_path(self, backup_path: str) -> Optional[str]:
+    def resolve_backup_path(self, backup_path: str) -> str | None:
         """把入参解析成**备份目录内**的真实路径；越界返回 ``None``
 
         API 收的 ``backup_path`` 来自列表回显，有三种形态：绝对路径、``./backups/...``
@@ -877,7 +877,7 @@ class BackupService:
             await conn.close()
         return fingerprints
 
-    def _pick_base_backup(self, base_path: str = None) -> Optional[dict[str, Any]]:
+    def _pick_base_backup(self, base_path: str = None) -> dict[str, Any] | None:
         """挑基准备份：优先入参，否则取最近一次带表指纹的数据库全量备份"""
         if base_path:
             resolved = self.resolve_backup_path(base_path)
@@ -1184,7 +1184,7 @@ class BackupService:
         result['valid'] = all(item['passed'] for item in checks)
         return result
 
-    def _load_full_metadata(self, directory: str) -> Optional[dict[str, Any]]:
+    def _load_full_metadata(self, directory: str) -> dict[str, Any] | None:
         metadata_path = os.path.join(directory, 'metadata.json')
         if not os.path.exists(metadata_path):
             return None

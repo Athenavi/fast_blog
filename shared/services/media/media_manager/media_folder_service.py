@@ -57,7 +57,7 @@ class MediaFolderService:
         db: AsyncSession,
         user_id: int,
         name: str,
-        parent_id: Optional[int] = None,
+        parent_id: int | None = None,
         description: str = "",
         is_public: bool = True
     ) -> dict[str, Any]:
@@ -159,7 +159,7 @@ class MediaFolderService:
         self,
         db: AsyncSession,
         user_id: int,
-        parent_id: Optional[int] = None
+        parent_id: int | None = None
     ) -> list[dict[str, Any]]:
         """获取文件夹列表（扁平结构）"""
         try:
@@ -177,7 +177,7 @@ class MediaFolderService:
         db: AsyncSession,
         folder_id: int,
         user_id: int
-    ) -> Optional[dict[str, Any]]:
+    ) -> dict[str, Any] | None:
         """获取文件夹详情"""
         try:
             query = select(MediaFolder).where(MediaFolder.id == folder_id, MediaFolder.user == user_id)
@@ -281,7 +281,7 @@ class MediaFolderService:
         self,
         db: AsyncSession,
         media_ids: list[int],
-        folder_id: Optional[int],
+        folder_id: int | None,
         user_id: int
     ) -> dict[str, Any]:
         """移动媒体文件到文件夹"""
@@ -306,7 +306,7 @@ class MediaFolderService:
         self,
         db: AsyncSession,
         media_ids: list[int],
-        folder_id: Optional[int],
+        folder_id: int | None,
         user_id: int
     ) -> dict[str, Any]:
         """

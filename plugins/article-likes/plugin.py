@@ -87,7 +87,7 @@ class ArticleLikesPlugin(BasePlugin):
             session.close()
 
     @requires_capability("read:article-likes")
-    def status(self, article_id: int, user_id: Optional[int] = 0) -> dict[str, Any]:
+    def status(self, article_id: int, user_id: int | None = 0) -> dict[str, Any]:
         session = self._get_session()
         try:
             liked = bool(user_id and session.query(LikeModel).filter_by(user_id=user_id, article_id=article_id).first())

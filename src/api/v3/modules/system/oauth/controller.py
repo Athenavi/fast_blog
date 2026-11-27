@@ -64,7 +64,7 @@ async def authorize_url(
     provider: str,
     db: DBSession,
     _current: CurrentUser,
-    redirect_uri: Optional[str] = Query(default=None, description="回调地址；缺省用配置里的值"),
+    redirect_uri: str | None = Query(default=None, description="回调地址；缺省用配置里的值"),
 ) -> dict:
     """真实拼接授权 URL（含 scope / 带签名的 state / PKCE 的 S256 challenge）。
 
@@ -86,7 +86,7 @@ async def callback_get(
     user: OptionalUser,
     code: str = Query(..., description="厂商返回的授权码"),
     state: str = Query(..., description="授权时下发的 state"),
-    code_verifier: Optional[str] = Query(default=None, description="PKCE 校验串"),
+    code_verifier: str | None = Query(default=None, description="PKCE 校验串"),
     remember_me: bool = Query(default=False, description="是否签发 refresh token"),
 ) -> dict:
     """校验 state → 真实换令牌 → 拉用户信息 → 绑定/建号 → 签发登录态（并写入登录 cookie）。

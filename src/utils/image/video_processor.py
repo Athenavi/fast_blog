@@ -33,7 +33,7 @@ def _safe_parse_framerate(r_frame_rate: str) -> float:
 class VideoProcessor:
     """视频处理器，使用ffmpeg进行视频处理"""
 
-    def __init__(self, ffmpeg_path: Optional[str] = None):
+    def __init__(self, ffmpeg_path: str | None = None):
         """
         初始化视频处理器
 
@@ -70,7 +70,7 @@ class VideoProcessor:
         except (FileNotFoundError, subprocess.TimeoutExpired):
             return False
 
-    def get_video_info(self, video_path: str) -> Optional[dict[str, Any]]:
+    def get_video_info(self, video_path: str) -> dict[str, Any] | None:
         """
         获取视频信息
 
@@ -200,8 +200,8 @@ class VideoProcessor:
             output_path: str,
             preset: str = 'medium',
             crf: int = 23,
-            max_width: Optional[int] = None,
-            max_height: Optional[int] = None,
+            max_width: int | None = None,
+            max_height: int | None = None,
             audio_bitrate: str = '128k',
             video_codec: str = 'libx264',
             container: str = 'mp4'
@@ -319,7 +319,7 @@ class VideoProcessor:
             self,
             input_path: str,
             output_dir: str,
-            resolutions: Optional[list[dict[str, int]]] = None
+            resolutions: list[dict[str, int]] | None = None
     ) -> list[dict[str, Any]]:
         """
         生成多种分辨率的视频版本
@@ -446,7 +446,7 @@ class VideoProcessor:
             self,
             video_path: str,
             output_path: str,
-            duration: Optional[float] = None,
+            duration: float | None = None,
             fps: int = 10,
             width: int = 480
     ) -> bool:

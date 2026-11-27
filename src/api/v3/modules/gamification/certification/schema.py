@@ -41,19 +41,19 @@ class CertTypeOut(SchemaBase):
 
 class CertificationDocumentOut(SchemaBase):
     id: int
-    file_name: Optional[str] = None
+    file_name: str | None = None
     file_url: str
-    file_type: Optional[str] = None
+    file_type: str | None = None
     file_size: int = 0
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
 
 class CertificationDocumentIn(SchemaBase):
     """材料**只提交媒体库里的文件引用**（不在这里传二进制）"""
 
     file_url: str = Field(min_length=1, max_length=500)
-    file_name: Optional[str] = Field(default=None, max_length=255)
-    file_type: Optional[str] = Field(default=None, max_length=50)
+    file_name: str | None = Field(default=None, max_length=255)
+    file_type: str | None = Field(default=None, max_length=50)
     file_size: int = Field(default=0, ge=0)
 
 
@@ -62,23 +62,23 @@ class CertificationOut(SchemaBase):
 
     id: int
     user_id: int
-    username: Optional[str] = None
+    username: str | None = None
     cert_type: str
-    cert_type_name: Optional[str] = None
+    cert_type_name: str | None = None
     status: str
-    real_name: Optional[str] = None
-    organization: Optional[str] = None
-    position: Optional[str] = None
-    department: Optional[str] = None
+    real_name: str | None = None
+    organization: str | None = None
+    position: str | None = None
+    department: str | None = None
     work_years: int = 0
-    intro: Optional[str] = None
-    achievements: Optional[str] = None
-    portfolio_url: Optional[str] = None
-    applied_at: Optional[datetime] = None
-    reviewed_at: Optional[datetime] = None
-    review_comment: Optional[str] = None
-    issued_at: Optional[datetime] = None
-    expires_at: Optional[datetime] = None
+    intro: str | None = None
+    achievements: str | None = None
+    portfolio_url: str | None = None
+    applied_at: datetime | None = None
+    reviewed_at: datetime | None = None
+    review_comment: str | None = None
+    issued_at: datetime | None = None
+    expires_at: datetime | None = None
     is_expired: bool = False
     documents: list[CertificationDocumentOut] = Field(default_factory=list)
 
@@ -86,54 +86,54 @@ class CertificationOut(SchemaBase):
 class CertificationApplyRequest(SchemaBase):
     cert_type: str = Field(min_length=1, max_length=50)
     real_name: str = Field(min_length=1, max_length=100)
-    id_number: Optional[str] = Field(default=None, max_length=64, description="证件号（仅审核用，不回显）")
-    phone: Optional[str] = Field(default=None, max_length=32)
-    email: Optional[str] = Field(default=None, max_length=255)
-    organization: Optional[str] = Field(default=None, max_length=255)
-    position: Optional[str] = Field(default=None, max_length=100)
-    department: Optional[str] = Field(default=None, max_length=100)
+    id_number: str | None = Field(default=None, max_length=64, description="证件号（仅审核用，不回显）")
+    phone: str | None = Field(default=None, max_length=32)
+    email: str | None = Field(default=None, max_length=255)
+    organization: str | None = Field(default=None, max_length=255)
+    position: str | None = Field(default=None, max_length=100)
+    department: str | None = Field(default=None, max_length=100)
     work_years: int = Field(default=0, ge=0, le=80)
-    intro: Optional[str] = Field(default=None, max_length=2000)
-    achievements: Optional[str] = Field(default=None, max_length=4000)
-    portfolio_url: Optional[str] = Field(default=None, max_length=500)
+    intro: str | None = Field(default=None, max_length=2000)
+    achievements: str | None = Field(default=None, max_length=4000)
+    portfolio_url: str | None = Field(default=None, max_length=500)
     documents: list[CertificationDocumentIn] = Field(default_factory=list, max_length=MAX_DOCUMENTS)
 
 
 class CertificationUpdateRequest(SchemaBase):
     """待审状态下可补充 / 修改的资料（``cert_type`` 也可改）"""
 
-    cert_type: Optional[str] = Field(default=None, max_length=50)
-    real_name: Optional[str] = Field(default=None, max_length=100)
-    id_number: Optional[str] = Field(default=None, max_length=64)
-    phone: Optional[str] = Field(default=None, max_length=32)
-    email: Optional[str] = Field(default=None, max_length=255)
-    organization: Optional[str] = Field(default=None, max_length=255)
-    position: Optional[str] = Field(default=None, max_length=100)
-    department: Optional[str] = Field(default=None, max_length=100)
-    work_years: Optional[int] = Field(default=None, ge=0, le=80)
-    intro: Optional[str] = Field(default=None, max_length=2000)
-    achievements: Optional[str] = Field(default=None, max_length=4000)
-    portfolio_url: Optional[str] = Field(default=None, max_length=500)
+    cert_type: str | None = Field(default=None, max_length=50)
+    real_name: str | None = Field(default=None, max_length=100)
+    id_number: str | None = Field(default=None, max_length=64)
+    phone: str | None = Field(default=None, max_length=32)
+    email: str | None = Field(default=None, max_length=255)
+    organization: str | None = Field(default=None, max_length=255)
+    position: str | None = Field(default=None, max_length=100)
+    department: str | None = Field(default=None, max_length=100)
+    work_years: int | None = Field(default=None, ge=0, le=80)
+    intro: str | None = Field(default=None, max_length=2000)
+    achievements: str | None = Field(default=None, max_length=4000)
+    portfolio_url: str | None = Field(default=None, max_length=500)
 
 
 class CertificationReviewRequest(SchemaBase):
     approve: bool = Field(description="true = 通过，false = 驳回")
-    comment: Optional[str] = Field(default=None, max_length=500)
+    comment: str | None = Field(default=None, max_length=500)
 
 
 class CertificationActionRequest(SchemaBase):
     """撤销 / 撤回等只带一句说明的动作"""
 
-    comment: Optional[str] = Field(default=None, max_length=500)
+    comment: str | None = Field(default=None, max_length=500)
 
 
 class CertificationReviewOut(SchemaBase):
     id: int
     certification_id: int
-    reviewer_id: Optional[int] = None
-    action: Optional[str] = None
-    comment: Optional[str] = None
-    created_at: Optional[datetime] = None
+    reviewer_id: int | None = None
+    action: str | None = None
+    comment: str | None = None
+    created_at: datetime | None = None
 
 
 class CertificationStatsOut(SchemaBase):

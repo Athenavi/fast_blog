@@ -57,8 +57,8 @@ router = APIRouter(prefix="/backup", tags=["ops-backup"], route_class=OperationL
 async def list_backups(
     _current: CurrentUser,
     _perm=AuthControl(codes.BACKUP_VIEW),
-    backup_type: Optional[str] = Query(default=None, description="full / database / files"),
-    limit: Optional[int] = Query(default=None, ge=1, le=500),
+    backup_type: str | None = Query(default=None, description="full / database / files"),
+    limit: int | None = Query(default=None, ge=1, le=500),
 ) -> dict:
     items = await backup_ops_service.list_backups(backup_type=backup_type, limit=limit)
     return resp.success_page(items, len(items), 1, len(items) or 1)
@@ -187,7 +187,7 @@ async def upload_backup_to_cloud(
 async def cleanup_backups(
     _current: CurrentUser,
     _perm=AuthControl(codes.BACKUP_DELETE),
-    days_to_keep: Optional[int] = Query(default=None, ge=1, le=3650),
+    days_to_keep: int | None = Query(default=None, ge=1, le=3650),
 ) -> dict:
     return resp.success(await backup_ops_service.cleanup(days_to_keep), msg="清理完成")
 

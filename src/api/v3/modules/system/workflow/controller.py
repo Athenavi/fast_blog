@@ -122,7 +122,7 @@ async def create_instance(
 async def list_instances(
     db: DBSession,
     _current: CurrentUser,
-    status: Optional[str] = Query(default=None, description="按状态过滤，如 running / pending_approval"),
+    status: str | None = Query(default=None, description="按状态过滤，如 running / pending_approval"),
     limit: int = Query(default=50, ge=1, le=500),
     _perm=AuthControl(codes.SETTING_VIEW),
 ) -> dict:
@@ -157,7 +157,7 @@ async def approve_instance(
     db: DBSession,
     current: CurrentUser,
     instance_id: str = Path(..., min_length=1),
-    payload: Optional[WorkflowApproval] = Body(default=None),
+    payload: WorkflowApproval | None = Body(default=None),
     _perm=AuthControl(codes.SETTING_EDIT),
 ) -> dict:
     comment = payload.comment if payload else None
@@ -174,7 +174,7 @@ async def reject_instance(
     db: DBSession,
     current: CurrentUser,
     instance_id: str = Path(..., min_length=1),
-    payload: Optional[WorkflowApproval] = Body(default=None),
+    payload: WorkflowApproval | None = Body(default=None),
     _perm=AuthControl(codes.SETTING_EDIT),
 ) -> dict:
     comment = payload.comment if payload else None
@@ -201,7 +201,7 @@ async def cancel_instance(
 async def workflow_history(
     db: DBSession,
     _current: CurrentUser,
-    instance_id: Optional[str] = Query(default=None, description="只看某个实例的历史"),
+    instance_id: str | None = Query(default=None, description="只看某个实例的历史"),
     limit: int = Query(default=100, ge=1, le=500),
     _perm=AuthControl(codes.SETTING_VIEW),
 ) -> dict:

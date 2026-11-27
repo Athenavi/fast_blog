@@ -29,14 +29,14 @@ class V3Error(Exception):
 
     code: int = resp.CODE_BAD_REQUEST
     msg: str = "操作失败"
-    http_status: Optional[int] = None
+    http_status: int | None = None
 
     def __init__(
         self,
-        msg: Optional[str] = None,
+        msg: str | None = None,
         *,
-        code: Optional[int] = None,
-        http_status: Optional[int] = None,
+        code: int | None = None,
+        http_status: int | None = None,
         data: Any = None,
     ) -> None:
         self.msg = msg or self.msg

@@ -69,6 +69,6 @@ async def top_articles(
     _current: CurrentUser,
     _perm=AuthControl(codes.DASHBOARD_VIEW),
     limit: int = Query(default=10, ge=1, le=100),
-    days: Optional[int] = Query(default=None, ge=1, le=365),
+    days: int | None = Query(default=None, ge=1, le=365),
 ) -> dict:
     return resp.success(await dashboard_service.top_articles(db, limit=limit, days=days))

@@ -52,7 +52,7 @@ class InternalLinkService:
         return keywords
     
     def find_related_articles(self, keywords: list[str], all_articles: list[dict[str, Any]], 
-                             exclude_id: Optional[int] = None) -> list[dict[str, Any]]:
+                             exclude_id: int | None = None) -> list[dict[str, Any]]:
         """
         根据关键词查找相关文章
         

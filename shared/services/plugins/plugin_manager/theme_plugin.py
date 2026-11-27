@@ -85,7 +85,7 @@ class ThemePlugin(BasePlugin):
                 return {}
         return {}
 
-    def get_screenshot_path(self) -> Optional[str]:
+    def get_screenshot_path(self) -> str | None:
         """获取主题截图路径（相对 plugins/<slug>/ 的路径）"""
         metadata = self.get_theme_json_path()
         if metadata.exists():

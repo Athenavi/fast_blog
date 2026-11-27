@@ -26,9 +26,9 @@ class PermissionService:
         self,
         db: AsyncSession,
         *,
-        resource_type: Optional[str] = None,
-        keyword: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        resource_type: str | None = None,
+        keyword: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[Capability], int]:
         return await capability_crud.list(
             db,
@@ -73,7 +73,7 @@ class PermissionService:
     async def cache_stats(self) -> dict:
         return permission_cache_stats()
 
-    async def invalidate_cache(self, user_id: Optional[int] = None) -> None:
+    async def invalidate_cache(self, user_id: int | None = None) -> None:
         """失效权限缓存：传 ``user_id`` 失效单个用户，否则清空全部"""
         if user_id is None:
             await invalidate_all()

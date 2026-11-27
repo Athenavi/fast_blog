@@ -146,9 +146,9 @@ async def list_comments(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.COMMENT_VIEW),
-    article_id: Optional[int] = Query(default=None),
-    user_id: Optional[int] = Query(default=None),
-    is_approved: Optional[bool] = Query(default=None),
+    article_id: int | None = Query(default=None),
+    user_id: int | None = Query(default=None),
+    is_approved: bool | None = Query(default=None),
 ) -> dict:
     items, total = await comment_service.list_comments(
         db,

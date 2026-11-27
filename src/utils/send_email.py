@@ -55,7 +55,7 @@ def get_mail_config():
     return config
 
 
-async def api_mail(user_id, body_content, site_name='系统通知', recipient: Optional[str] = None):
+async def api_mail(user_id, body_content, site_name='系统通知', recipient: str | None = None):
     config = get_mail_config()
 
     subject = f'{site_name} - 通知邮件'

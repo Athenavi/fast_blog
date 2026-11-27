@@ -136,9 +136,9 @@ async def list_scheduled(
     _perm=AuthControl(codes.REPORT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    report_type: Optional[str] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    report_type: str | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await report_service.list_scheduled(
         db,
@@ -211,9 +211,9 @@ async def list_history(
     _perm=AuthControl(codes.REPORT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    report_type: Optional[str] = Query(default=None),
-    scheduled_report_id: Optional[int] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    report_type: str | None = Query(default=None),
+    scheduled_report_id: int | None = Query(default=None),
 ) -> dict:
     items, total = await report_service.list_history(
         db,

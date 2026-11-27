@@ -34,4 +34,4 @@ class WorkflowInstanceCreate(SchemaBase):
 class WorkflowApproval(SchemaBase):
     """审批（通过 / 拒绝）时附带的说明"""
 
-    comment: Optional[str] = Field(default=None, max_length=500, description="审批意见")
+    comment: str | None = Field(default=None, max_length=500, description="审批意见")

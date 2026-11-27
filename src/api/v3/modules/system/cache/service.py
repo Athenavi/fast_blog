@@ -54,10 +54,10 @@ class CacheAdminService:
         await multi_level_cache.warmup(keys_data)
         return len(keys_data)
 
-    async def get(self, key: str) -> Optional[Any]:
+    async def get(self, key: str) -> Any | None:
         return await multi_level_cache.get(key)
 
-    async def set(self, key: str, value: Any, ttl: Optional[int] = None) -> None:
+    async def set(self, key: str, value: Any, ttl: int | None = None) -> None:
         await multi_level_cache.set(key, value, ttl)
 
     async def delete(self, key: str) -> None:

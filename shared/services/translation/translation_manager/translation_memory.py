@@ -189,7 +189,7 @@ class TranslationMemoryService:
             logger.error("Failed to import translation memory: %s", e)
             return False
     
-    def clear_memory(self, language_pair: Optional[str] = None):
+    def clear_memory(self, language_pair: str | None = None):
         """清除翻译记忆"""
         if language_pair:
             self.memory.pop(language_pair, None)

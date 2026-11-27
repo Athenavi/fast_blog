@@ -11,23 +11,23 @@ SUPPORTED_PROVIDERS = ("cloudflare", "aws_cloudfront", "aliyun_cdn", "tencent_cd
 
 class CDNConfigPayload(SchemaBase):
     provider: str = Field(description="提供商：cloudflare/aws_cloudfront/aliyun_cdn/tencent_cdn/custom")
-    domain: Optional[str] = Field(default=None, max_length=255, description="加速域名")
-    cdn_url: Optional[str] = Field(default=None, max_length=500, description="CDN 资源前缀 URL")
-    api_token: Optional[str] = Field(default=None, description="API 凭据（入参），落库前脱敏；留空保持原值")
-    zone_id: Optional[str] = Field(default=None, max_length=100)
-    settings: Optional[dict] = Field(default=None, description="缓存/压缩等开关（JSON）")
+    domain: str | None = Field(default=None, max_length=255, description="加速域名")
+    cdn_url: str | None = Field(default=None, max_length=500, description="CDN 资源前缀 URL")
+    api_token: str | None = Field(default=None, description="API 凭据（入参），落库前脱敏；留空保持原值")
+    zone_id: str | None = Field(default=None, max_length=100)
+    settings: dict | None = Field(default=None, description="缓存/压缩等开关（JSON）")
     is_active: bool = Field(default=False, description="是否启用 CDN 静态资源前缀")
 
 
 class CDNConfigOut(SchemaBase):
-    provider: Optional[str] = None
-    domain: Optional[str] = None
-    cdn_url: Optional[str] = None
+    provider: str | None = None
+    domain: str | None = None
+    cdn_url: str | None = None
     has_api_token: bool = False
-    zone_id: Optional[str] = None
-    settings: Optional[dict] = None
+    zone_id: str | None = None
+    settings: dict | None = None
     is_active: bool = False
-    updated_at: Optional[str] = None
+    updated_at: str | None = None
 
 
 class CDNPurgePayload(SchemaBase):
@@ -42,7 +42,7 @@ class CDNPurgeResult(SchemaBase):
 
     provider: str
     success: bool = True
-    status_code: Optional[int] = None
+    status_code: int | None = None
     purge_everything: bool = False
     urls: list[str] = Field(default_factory=list)
-    message: Optional[str] = None
+    message: str | None = None

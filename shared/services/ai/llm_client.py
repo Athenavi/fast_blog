@@ -37,7 +37,7 @@ class LLMClient:
         self.model = os.environ.get("LLM_MODEL", "gpt-3.5-turbo")
         self.max_tokens = int(os.environ.get("LLM_MAX_TOKENS", "2000"))
         self.temperature = float(os.environ.get("LLM_TEMPERATURE", "0.7"))
-        self._available: Optional[bool] = None
+        self._available: bool | None = None
 
     def _get_api_key(self) -> str:
         """每次调用时从环境变量读取 API key，避免内存中持续残留"""

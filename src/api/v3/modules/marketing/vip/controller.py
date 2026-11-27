@@ -57,7 +57,7 @@ async def list_plans(
     _perm=AuthControl(codes.VIP_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     items, total = await vip_service.list_plans(db, page=page, page_size=page_size, keyword=keyword)
     return resp.success_page(items, total, page, page_size)
@@ -103,7 +103,7 @@ async def list_features(
     _perm=AuthControl(codes.VIP_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     items, total = await vip_service.list_features(db, page=page, page_size=page_size, keyword=keyword)
     return resp.success_page(items, total, page, page_size)
@@ -149,8 +149,8 @@ async def list_subscriptions(
     _perm=AuthControl(codes.VIP_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    user_id: Optional[int] = Query(default=None),
-    status: Optional[int] = Query(default=None, description="0 进行中 / 1 已过期 / 2 已取消"),
+    user_id: int | None = Query(default=None),
+    status: int | None = Query(default=None, description="0 进行中 / 1 已过期 / 2 已取消"),
 ) -> dict:
     items, total = await vip_service.list_subscriptions(
         db, page=page, page_size=page_size, user_id=user_id, status=status

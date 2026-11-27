@@ -18,20 +18,20 @@ PageBlocks = list[dict[str, Any]]
 
 
 class PageBuilderCreate(SchemaBase):
-    title: Optional[str] = Field(default=None, max_length=255)
+    title: str | None = Field(default=None, max_length=255)
     slug: str = Field(min_length=1, max_length=255, description="页面路径标识，创建后锁定")
     blocks_data: PageBlocks = Field(default_factory=list, description="拖拽块布局数据（块对象数组）")
-    template_name: Optional[str] = Field(default=None, max_length=100)
+    template_name: str | None = Field(default=None, max_length=100)
     is_published: bool = False
 
 
 class PageBuilderUpdate(SchemaBase):
     """更新模型：无 ``slug`` 字段 —— slug 创建后锁定，不允许改"""
 
-    title: Optional[str] = Field(default=None, max_length=255)
-    blocks_data: Optional[PageBlocks] = None
-    template_name: Optional[str] = Field(default=None, max_length=100)
-    is_published: Optional[bool] = None
+    title: str | None = Field(default=None, max_length=255)
+    blocks_data: PageBlocks | None = None
+    template_name: str | None = Field(default=None, max_length=100)
+    is_published: bool | None = None
 
 
 class PageBuilderPublishRequest(SchemaBase):
@@ -40,13 +40,13 @@ class PageBuilderPublishRequest(SchemaBase):
 
 class PageBuilderOut(SchemaBase):
     id: int
-    title: Optional[str] = None
-    slug: Optional[str] = None
+    title: str | None = None
+    slug: str | None = None
     blocks_data: PageBlocks = Field(default_factory=list)
-    template_name: Optional[str] = None
+    template_name: str | None = None
     is_published: bool = False
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
     @field_validator("blocks_data", mode="before")
     @classmethod

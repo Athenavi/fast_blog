@@ -181,7 +181,7 @@ class ScheduledPublishService:
             self,
             limit: int = 50,
             offset: int = 0,
-            user_id: Optional[int] = None
+            user_id: int | None = None
     ) -> list[dict]:
         """
         获取待发布的文章列表
@@ -232,7 +232,7 @@ class ScheduledPublishService:
             for article, username in rows
         ]
 
-    async def get_upcoming_publishes(self, hours: int = 24, user_id: Optional[int] = None) -> list[dict]:
+    async def get_upcoming_publishes(self, hours: int = 24, user_id: int | None = None) -> list[dict]:
         """
         获取即将发布的文章（未来N小时内）
         

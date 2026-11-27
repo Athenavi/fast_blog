@@ -48,7 +48,7 @@ logger = get_logger("mobile.vip")
 MAX_PENDING_ORDERS = 20
 
 
-def _parse_dt(value: Any) -> Optional[datetime]:
+def _parse_dt(value: Any) -> datetime | None:
     """``MembershipService`` 返回的是 isoformat 字符串，这里统一转成 datetime"""
     if isinstance(value, datetime):
         return value
@@ -60,7 +60,7 @@ def _parse_dt(value: Any) -> Optional[datetime]:
     return None
 
 
-def _days_left(expires_at: Optional[datetime]) -> int:
+def _days_left(expires_at: datetime | None) -> int:
     if expires_at is None:
         return 0
     return max((expires_at - datetime.now()).days, 0)
@@ -190,7 +190,7 @@ class MobileVipService:
 
     # ------------------------------------------------------------ 网关回调
     async def handle_callback(
-        self, db: AsyncSession, *, provider: str, payload: dict, headers: Optional[dict] = None
+        self, db: AsyncSession, *, provider: str, payload: dict, headers: dict | None = None
     ) -> dict:
         """网关回调：**验签通过**才把订单置为 paid 并开通订阅（重复投递幂等）"""
         result = await payment_flow_service.handle_callback(
@@ -317,7 +317,7 @@ class MobileVipService:
         db: AsyncSession,
         user_id: int,
         *,
-        article_id: Optional[int] = None,
+        article_id: int | None = None,
         required_level: int = 0,
     ) -> dict:
         """内容访问判定：给了 ``article_id`` 就以文章自身的 VIP 设置为准"""

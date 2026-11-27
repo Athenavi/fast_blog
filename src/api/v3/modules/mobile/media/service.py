@@ -36,9 +36,9 @@ class MobileMediaService:
         *,
         page: int = 1,
         page_size: int = 24,
-        folder_id: Optional[int] = None,
-        mime_type: Optional[str] = None,
-        keyword: Optional[str] = None,
+        folder_id: int | None = None,
+        mime_type: str | None = None,
+        keyword: str | None = None,
     ) -> tuple[list[dict], int]:
         return await media_service.list_media(
             db,

@@ -5,7 +5,7 @@ from typing import Optional
 from starlette.responses import StreamingResponse
 
 
-def send_chunk_md(content: str, aid: str, iso: Optional[str] = None):
+def send_chunk_md(content: str, aid: str, iso: str | None = None):
     # 生成安全的文件名
     safe_date = re.sub(r'[^\w\-.]', '_', str(datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S")))
     if iso:

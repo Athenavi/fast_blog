@@ -84,8 +84,8 @@ class AdminMenuService:
         self,
         db: AsyncSession,
         *,
-        is_active: Optional[bool] = None,
-        keyword: Optional[str] = None,
+        is_active: bool | None = None,
+        keyword: str | None = None,
     ) -> list[dict]:
         menus, _total = await admin_menu_crud.list(
             db,
@@ -98,7 +98,7 @@ class AdminMenuService:
         )
         return [_menu_out(menu) for menu in menus]
 
-    async def tree(self, db: AsyncSession, *, is_active: Optional[bool] = None) -> list[dict]:
+    async def tree(self, db: AsyncSession, *, is_active: bool | None = None) -> list[dict]:
         return build_tree(await self.list_menus(db, is_active=is_active))
 
     async def get_menu(self, db: AsyncSession, menu_id: int) -> AdminMenu:
@@ -233,9 +233,9 @@ class AdminMenuService:
         by_id: dict[int, AdminMenu] = {menu.id: menu for menu in menus}
         by_code = {menu.code: menu for menu in menus if menu.code}
 
-        code_cache: dict[int, Optional[str]] = {}
+        code_cache: dict[int, str | None] = {}
 
-        def code_of(menu_id: int) -> Optional[str]:
+        def code_of(menu_id: int) -> str | None:
             if menu_id not in code_cache:
                 menu = by_id.get(menu_id)
                 code_cache[menu_id] = menu.code if menu is not None else None

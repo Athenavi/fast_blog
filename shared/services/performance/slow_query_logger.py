@@ -42,9 +42,9 @@ class SlowQueryLogger:
             self,
             sql: str,
             duration: float,
-            params: Optional[dict[str, Any]] = None,
-            table: Optional[str] = None,
-            query_type: Optional[str] = None,
+            params: dict[str, Any] | None = None,
+            table: str | None = None,
+            query_type: str | None = None,
     ):
         """
         记录查询
@@ -81,8 +81,8 @@ class SlowQueryLogger:
             self,
             limit: int = 50,
             hours: int = 24,
-            table: Optional[str] = None,
-            query_type: Optional[str] = None,
+            table: str | None = None,
+            query_type: str | None = None,
     ) -> list[dict[str, Any]]:
         """
         获取慢查询列表
@@ -290,7 +290,7 @@ class SlowQueryLogger:
 
         return suggestions
 
-    def _analyze_query(self, query: dict[str, Any]) -> Optional[dict[str, str]]:
+    def _analyze_query(self, query: dict[str, Any]) -> dict[str, str] | None:
         """
         分析单个查询并生成建议
 

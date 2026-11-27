@@ -35,7 +35,7 @@ class WebPushSubscriptionIn(SchemaBase):
 
     endpoint: str = Field(min_length=1, max_length=1000, description="推送服务 endpoint（https）")
     keys: SubscriptionKeys = Field(description="客户端公钥材料")
-    user_agent: Optional[str] = Field(default=None, max_length=512, description="登记时的 UA")
+    user_agent: str | None = Field(default=None, max_length=512, description="登记时的 UA")
 
 
 class WebPushUnsubscribeIn(SchemaBase):
@@ -43,8 +43,8 @@ class WebPushUnsubscribeIn(SchemaBase):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    subscription_id: Optional[str] = Field(default=None, max_length=64, description="订阅 ID")
-    endpoint: Optional[str] = Field(default=None, max_length=1000, description="推送 endpoint")
+    subscription_id: str | None = Field(default=None, max_length=64, description="订阅 ID")
+    endpoint: str | None = Field(default=None, max_length=1000, description="推送 endpoint")
 
 
 class WebPushSendIn(SchemaBase):
@@ -55,9 +55,9 @@ class WebPushSendIn(SchemaBase):
     user_id: int = Field(description="目标用户 ID")
     title: str = Field(min_length=1, max_length=200, description="通知标题")
     body: str = Field(min_length=1, max_length=2000, description="通知内容")
-    icon: Optional[str] = Field(default=None, max_length=500)
-    badge: Optional[str] = Field(default=None, max_length=500)
-    data: Optional[dict[str, Any]] = Field(default=None, description="附加数据")
+    icon: str | None = Field(default=None, max_length=500)
+    badge: str | None = Field(default=None, max_length=500)
+    data: dict[str, Any] | None = Field(default=None, description="附加数据")
 
 
 class WebPushBroadcastIn(SchemaBase):
@@ -67,9 +67,9 @@ class WebPushBroadcastIn(SchemaBase):
 
     title: str = Field(min_length=1, max_length=200)
     body: str = Field(min_length=1, max_length=2000)
-    icon: Optional[str] = Field(default=None, max_length=500)
-    badge: Optional[str] = Field(default=None, max_length=500)
-    data: Optional[dict[str, Any]] = Field(default=None)
+    icon: str | None = Field(default=None, max_length=500)
+    badge: str | None = Field(default=None, max_length=500)
+    data: dict[str, Any] | None = Field(default=None)
     max_users: int = Field(default=500, ge=1, le=5000, description="单次广播覆盖的用户上限")
 
 
@@ -87,9 +87,9 @@ class WebPushSubscriptionOut(SchemaBase):
 
     id: str
     endpoint: str
-    user_agent: Optional[str] = None
-    created_at: Optional[datetime] = None
-    last_sent_at: Optional[datetime] = None
+    user_agent: str | None = None
+    created_at: datetime | None = None
+    last_sent_at: datetime | None = None
     send_count: int = 0
     fail_count: int = 0
 
@@ -97,11 +97,11 @@ class WebPushSubscriptionOut(SchemaBase):
 class WebPushSendResult(SchemaBase):
     """单用户 / 单端点推送的结果明细。"""
 
-    subscription_id: Optional[str] = None
-    endpoint: Optional[str] = None
+    subscription_id: str | None = None
+    endpoint: str | None = None
     success: bool = False
-    status: Optional[int] = None
-    error: Optional[str] = None
+    status: int | None = None
+    error: str | None = None
 
 
 class WebPushSendResponse(SchemaBase):
@@ -118,10 +118,10 @@ class WebPushVapidOut(SchemaBase):
     """VAPID 公钥下发。``configured`` 为 False 表示后端尚未配置好推送。"""
 
     configured: bool = False
-    public_key: Optional[str] = None
-    subject: Optional[str] = None
+    public_key: str | None = None
+    subject: str | None = None
     webpush_available: bool = False
-    reason: Optional[str] = None
+    reason: str | None = None
 
 
 class WebPushStatsOut(SchemaBase):

@@ -8,7 +8,7 @@ API 响应字段过滤工具
 from typing import Dict, List, Optional, Union
 
 
-def filter_fields(data: Union[dict, list], fields_param: Optional[str] = None) -> Union[dict, list]:
+def filter_fields(data: Union[dict, list], fields_param: str | None = None) -> Union[dict, list]:
     """
     根据 fields 参数过滤数据
     

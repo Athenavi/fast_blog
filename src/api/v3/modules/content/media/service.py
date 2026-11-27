@@ -63,7 +63,7 @@ def media_thumbnail_url(media_id: int) -> str:
     return MEDIA_THUMBNAIL_URL_TEMPLATE.format(media_id=media_id)
 
 
-def _thumbnail_url(media) -> Optional[str]:
+def _thumbnail_url(media) -> str | None:
     """缩略图 URL：只要有 ``thumbnail_path`` 就按 v3 契约给出。
 
     不直接信任库里存的值 —— 早期上传链路写的是 ``/api/v1/media/thumbnail/{id}``
@@ -177,13 +177,13 @@ class MediaService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        folder_id: Optional[int] = None,
-        mime_type: Optional[str] = None,
-        user_id: Optional[int] = None,
-        is_public: Optional[bool] = None,
-        category: Optional[str] = None,
-        order_by: Optional[str] = None,
+        keyword: str | None = None,
+        folder_id: int | None = None,
+        mime_type: str | None = None,
+        user_id: int | None = None,
+        is_public: bool | None = None,
+        category: str | None = None,
+        order_by: str | None = None,
         order: str = "desc",
         scope_user: Any = None,
     ) -> tuple[list[dict], int]:
@@ -385,7 +385,7 @@ class MediaService:
 
     # ------------------------------------------------------------------ 文件夹
     async def list_folders(
-        self, db: AsyncSession, *, user_id: Optional[int] = None, is_public: Optional[bool] = None
+        self, db: AsyncSession, *, user_id: int | None = None, is_public: bool | None = None
     ) -> list[dict]:
         folders, _total = await media_folder_crud.list(
             db,
@@ -398,12 +398,12 @@ class MediaService:
         return [_folder_out(folder) for folder in folders]
 
     async def folder_tree(
-        self, db: AsyncSession, *, user_id: Optional[int] = None, is_public: Optional[bool] = None
+        self, db: AsyncSession, *, user_id: int | None = None, is_public: bool | None = None
     ) -> list[dict]:
         return build_folder_tree(await self.list_folders(db, user_id=user_id, is_public=is_public))
 
     async def create_folder(
-        self, db: AsyncSession, payload: MediaFolderCreate, *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: MediaFolderCreate, *, user_id: int | None = None
     ) -> dict:
         if payload.parent_id is not None:
             parent = await media_folder_crud.get(db, payload.parent_id)

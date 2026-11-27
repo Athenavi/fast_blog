@@ -45,7 +45,7 @@ from src.api.v3.modules.analytics.tracking.service import tracking_service
 router = APIRouter(prefix="/tracking", tags=["analytics-tracking"], route_class=OperationLogRoute)
 
 
-def _client_ip(request: Request) -> Optional[str]:
+def _client_ip(request: Request) -> str | None:
     """客户端 IP（统一实现，见 ``shared.utils.client_ip``）"""
     from shared.utils.client_ip import get_client_ip
 

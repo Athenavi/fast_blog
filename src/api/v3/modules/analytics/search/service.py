@@ -21,13 +21,13 @@ MAX_LIMIT = 200
 class SearchAnalyticsService:
     """搜索行为分析"""
 
-    def _since(self, days: Optional[int]) -> Optional[datetime]:
+    def _since(self, days: int | None) -> datetime | None:
         if not days:
             return None
         days = max(1, min(int(days), MAX_DAYS))
         return datetime.now() - timedelta(days=days)
 
-    async def summary(self, db: AsyncSession, *, days: Optional[int] = None) -> dict:
+    async def summary(self, db: AsyncSession, *, days: int | None = None) -> dict:
         since = self._since(days)
         base = select(func.count()).select_from(SearchHistory)
         if since is not None:
@@ -53,7 +53,7 @@ class SearchAnalyticsService:
         }
 
     async def popular(
-        self, db: AsyncSession, *, limit: int = 20, days: Optional[int] = None
+        self, db: AsyncSession, *, limit: int = 20, days: int | None = None
     ) -> list[dict]:
         since = self._since(days)
         stmt = select(
@@ -78,7 +78,7 @@ class SearchAnalyticsService:
         ]
 
     async def zero_result(
-        self, db: AsyncSession, *, limit: int = 20, days: Optional[int] = None
+        self, db: AsyncSession, *, limit: int = 20, days: int | None = None
     ) -> list[dict]:
         since = self._since(days)
         stmt = select(SearchHistory.keyword.label("keyword"), func.count().label("count")).where(

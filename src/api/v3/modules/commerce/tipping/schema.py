@@ -49,30 +49,30 @@ class TipConfigOut(SchemaBase):
 class TipCreateRequest(SchemaBase):
     author_id: int
     amount: int = Field(ge=MIN_TIP_CENTS, le=MAX_TIP_CENTS, description="打赏金额（分）")
-    article_id: Optional[int] = None
-    message: Optional[str] = Field(default=None, max_length=255)
-    provider: Optional[str] = Field(default=None, max_length=32)
-    return_url: Optional[str] = Field(default=None, max_length=500)
-    cancel_url: Optional[str] = Field(default=None, max_length=500)
-    notify_url: Optional[str] = Field(default=None, max_length=500)
+    article_id: int | None = None
+    message: str | None = Field(default=None, max_length=255)
+    provider: str | None = Field(default=None, max_length=32)
+    return_url: str | None = Field(default=None, max_length=500)
+    cancel_url: str | None = Field(default=None, max_length=500)
+    notify_url: str | None = Field(default=None, max_length=500)
 
 
 class TipOut(SchemaBase):
     id: int
     user_id: int
-    username: Optional[str] = None
+    username: str | None = None
     author_id: int
-    author_name: Optional[str] = None
-    article_id: Optional[int] = None
+    author_name: str | None = None
+    article_id: int | None = None
     amount: int
     amount_yuan: float
-    message: Optional[str] = None
+    message: str | None = None
     status: str
-    order_no: Optional[str] = None
-    provider: Optional[str] = None
-    transaction_id: Optional[str] = None
-    paid_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
+    order_no: str | None = None
+    provider: str | None = None
+    transaction_id: str | None = None
+    paid_at: datetime | None = None
+    created_at: datetime | None = None
 
 
 class TipCreateResult(SchemaBase):
@@ -83,7 +83,7 @@ class TipCreateResult(SchemaBase):
 class TipRankingItem(SchemaBase):
     rank: int
     author_id: int
-    username: Optional[str] = None
+    username: str | None = None
     total: int = Field(description="累计收到（分）")
     count: int = Field(description="打赏笔数")
 
@@ -111,28 +111,28 @@ class WithdrawCreateRequest(SchemaBase):
 class WithdrawalOut(SchemaBase):
     id: int
     user_id: int
-    username: Optional[str] = None
+    username: str | None = None
     amount: int
     fee: int = 0
     actual_amount: int = 0
-    method: Optional[str] = None
-    account_name: Optional[str] = None
+    method: str | None = None
+    account_name: str | None = None
     status: str
-    reviewed_at: Optional[datetime] = None
-    review_comment: Optional[str] = None
-    paid_at: Optional[datetime] = None
-    transaction_id: Optional[str] = None
-    created_at: Optional[datetime] = None
+    reviewed_at: datetime | None = None
+    review_comment: str | None = None
+    paid_at: datetime | None = None
+    transaction_id: str | None = None
+    created_at: datetime | None = None
 
 
 class WithdrawalReviewRequest(SchemaBase):
     approve: bool
-    comment: Optional[str] = Field(default=None, max_length=500)
+    comment: str | None = Field(default=None, max_length=500)
 
 
 class WithdrawalPaidRequest(SchemaBase):
     transaction_id: str = Field(min_length=1, max_length=128, description="打款流水号")
-    comment: Optional[str] = Field(default=None, max_length=500)
+    comment: str | None = Field(default=None, max_length=500)
 
 
 class TipStatsOut(SchemaBase):

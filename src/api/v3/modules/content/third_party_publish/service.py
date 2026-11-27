@@ -77,7 +77,7 @@ def _log_out(row: PublishLog) -> dict:
     return PublishLogOut.model_validate(row, from_attributes=True).model_dump(mode="json")
 
 
-def _load_snapshot(raw: Optional[str]) -> Optional[dict]:
+def _load_snapshot(raw: str | None) -> dict | None:
     if not raw:
         return None
     try:
@@ -96,9 +96,9 @@ class PublishChannelService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        platform: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        platform: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await publish_channel_crud.list(
             db,
@@ -113,7 +113,7 @@ class PublishChannelService:
         return _channel_out(await self._channel_or_404(db, channel_id))
 
     async def create_channel(
-        self, db: AsyncSession, payload: PublishChannelCreate, *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: PublishChannelCreate, *, user_id: int | None = None
     ) -> dict:
         if await publish_channel_crud.exists(db, platform=payload.platform, name=payload.name):
             raise ConflictError(f"该平台下已存在同名渠道: {payload.name}")
@@ -208,9 +208,9 @@ class PublishTaskService:
         *,
         page: int = 1,
         page_size: int = 20,
-        article_id: Optional[int] = None,
-        channel_id: Optional[int] = None,
-        status: Optional[str] = None,
+        article_id: int | None = None,
+        channel_id: int | None = None,
+        status: str | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await publish_task_crud.list(
             db,
@@ -245,7 +245,7 @@ class PublishTaskService:
 
     # ------------------------------------------------------------ 写
     async def create_task(
-        self, db: AsyncSession, payload: PublishTaskCreate, *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: PublishTaskCreate, *, user_id: int | None = None
     ) -> tuple[dict, bool]:
         """创建发布任务并**立即尝试执行**；返回 ``(任务详情, 是否新建)``
 

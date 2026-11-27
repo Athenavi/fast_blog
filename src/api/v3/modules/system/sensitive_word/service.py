@@ -60,10 +60,10 @@ class SensitiveWordService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        level: Optional[int] = None,
-        category: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        level: int | None = None,
+        category: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         stmt = select(SensitiveWord).order_by(
             SensitiveWord.created_at.desc(), SensitiveWord.id.desc()

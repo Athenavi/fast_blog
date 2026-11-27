@@ -23,7 +23,7 @@ class PageCacheService:
     支持基于URL、用户角色等的缓存策略
     """
 
-    def __init__(self, cache: Optional[MultiLevelCache] = None):
+    def __init__(self, cache: MultiLevelCache | None = None):
         """
         初始化页面缓存服务
         
@@ -35,7 +35,7 @@ class PageCacheService:
         self.default_ttl = 300  # 5分钟默认TTL
 
     def _generate_cache_key(self, url: str, user_role: str = "anonymous",
-                            params: Optional[dict[str, Any]] = None) -> str:
+                            params: dict[str, Any] | None = None) -> str:
         """
         生成页面缓存键
         
@@ -63,7 +63,7 @@ class PageCacheService:
         return f"{self.cache_prefix}{hash_key}"
 
     async def get_page(self, url: str, user_role: str = "anonymous",
-                       params: Optional[dict[str, Any]] = None) -> Optional[str]:
+                       params: dict[str, Any] | None = None) -> str | None:
         """
         获取缓存的页面内容
         
@@ -86,8 +86,8 @@ class PageCacheService:
         return None
 
     async def set_page(self, url: str, content: str, user_role: str = "anonymous",
-                       params: Optional[dict[str, Any]] = None,
-                       ttl: Optional[int] = None) -> None:
+                       params: dict[str, Any] | None = None,
+                       ttl: int | None = None) -> None:
         """
         缓存页面内容
         
@@ -107,7 +107,7 @@ class PageCacheService:
         logger.info(f"[PageCache] SET: {url} (role: {user_role}, ttl: {ttl}s)")
 
     async def invalidate_page(self, url: str, user_role: str = "anonymous",
-                              params: Optional[dict[str, Any]] = None) -> None:
+                              params: dict[str, Any] | None = None) -> None:
         """
         使页面缓存失效
         
@@ -200,7 +200,7 @@ class PageCacheService:
         return True
 
     def get_cache_info(self, url: str, user_role: str = "anonymous",
-                       params: Optional[dict[str, Any]] = None) -> dict[str, Any]:
+                       params: dict[str, Any] | None = None) -> dict[str, Any]:
         """
         获取缓存信息
         

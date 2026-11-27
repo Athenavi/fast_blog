@@ -67,7 +67,7 @@ class PageService:
     """CMS 页面管理"""
 
     @staticmethod
-    def _validate_status(status: Optional[int]) -> None:
+    def _validate_status(status: int | None) -> None:
         if status is not None and status not in (STATUS_DRAFT, STATUS_PUBLISHED):
             raise BadRequestError("status 只能是 0（草稿）或 1（已发布）")
 
@@ -77,10 +77,10 @@ class PageService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        status: Optional[int] = None,
-        parent_id: Optional[int] = None,
-        order_by: Optional[str] = None,
+        keyword: str | None = None,
+        status: int | None = None,
+        parent_id: int | None = None,
+        order_by: str | None = None,
         order: str = "asc",
         scope_user: Any = None,
     ) -> tuple[list[dict], int]:
@@ -107,7 +107,7 @@ class PageService:
         return _out(page, with_content=True)
 
     async def create_page(
-        self, db: AsyncSession, payload: PageCreate, *, author_id: Optional[int] = None
+        self, db: AsyncSession, payload: PageCreate, *, author_id: int | None = None
     ) -> dict:
         self._validate_status(payload.status)
         if payload.slug and await page_crud.exists(db, slug=payload.slug):

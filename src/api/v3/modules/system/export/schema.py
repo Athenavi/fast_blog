@@ -19,9 +19,9 @@ class ExportPreviewRequest(SchemaBase):
         min_length=1, max_length=50, description="导出资源名（见 /export/templates）"
     )
     limit: int = Field(default=20, ge=1, le=200, description="预览行数")
-    keyword: Optional[str] = Field(default=None, max_length=200, description="关键词模糊过滤")
-    start: Optional[datetime] = Field(default=None, description="时间范围起点（含）")
-    end: Optional[datetime] = Field(default=None, description="时间范围终点（含）")
+    keyword: str | None = Field(default=None, max_length=200, description="关键词模糊过滤")
+    start: datetime | None = Field(default=None, description="时间范围起点（含）")
+    end: datetime | None = Field(default=None, description="时间范围终点（含）")
 
     def filters_dict(self) -> dict[str, Any]:
         """整理成 service 层 ``filters`` 结构"""

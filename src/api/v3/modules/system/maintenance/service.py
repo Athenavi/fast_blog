@@ -52,7 +52,7 @@ ALLOWED_PATH_PREFIXES: tuple[str, ...] = (
 )
 
 
-def parse_iso(value: Optional[str]) -> Optional[datetime]:
+def parse_iso(value: str | None) -> datetime | None:
     """解析 ISO 时间（兼容 ``Z`` 结尾与无时区），失败返回 None"""
     if not value:
         return None
@@ -88,7 +88,7 @@ class MaintenanceService:
         return {**DEFAULT_CONFIG, **{k: v for k, v in stored.items() if k in DEFAULT_CONFIG}}
 
     async def save_config(
-        self, db: AsyncSession, payload: dict[str, Any], *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: dict[str, Any], *, user_id: int | None = None
     ) -> dict[str, Any]:
         """保存配置（未知键、非法时间、非法 retry_after 一律 400）"""
         from shared.models.system.system_settings import SystemSettings
@@ -153,8 +153,8 @@ class MaintenanceService:
 
     # ------------------------------------------------------------------ 状态
     @staticmethod
-    def evaluate(config: dict[str, Any], *, client_ip: Optional[str] = None,
-                 now: Optional[datetime] = None) -> dict[str, Any]:
+    def evaluate(config: dict[str, Any], *, client_ip: str | None = None,
+                 now: datetime | None = None) -> dict[str, Any]:
         """**纯计算**当前是否处于维护（不写配置）"""
         now = now or datetime.now(timezone.utc)
         merged = {**DEFAULT_CONFIG, **config}
@@ -178,7 +178,7 @@ class MaintenanceService:
             "checked_at": now.isoformat(),
         }
 
-    async def status(self, db: AsyncSession, *, client_ip: Optional[str] = None) -> dict[str, Any]:
+    async def status(self, db: AsyncSession, *, client_ip: str | None = None) -> dict[str, Any]:
         return self.evaluate(await self.get_config(db), client_ip=client_ip)
 
     # ------------------------------------------------------------------ 操作
@@ -186,10 +186,10 @@ class MaintenanceService:
         self,
         db: AsyncSession,
         *,
-        message: Optional[str] = None,
-        whitelist_ips: Optional[list[str]] = None,
-        retry_after: Optional[int] = None,
-        user_id: Optional[int] = None,
+        message: str | None = None,
+        whitelist_ips: list[str] | None = None,
+        retry_after: int | None = None,
+        user_id: int | None = None,
     ) -> dict[str, Any]:
         payload: dict[str, Any] = {"enabled": True}
         if message:
@@ -200,11 +200,11 @@ class MaintenanceService:
             payload["retry_after"] = retry_after
         return await self.save_config(db, payload, user_id=user_id)
 
-    async def disable(self, db: AsyncSession, *, user_id: Optional[int] = None) -> dict[str, Any]:
+    async def disable(self, db: AsyncSession, *, user_id: int | None = None) -> dict[str, Any]:
         return await self.save_config(db, {"enabled": False}, user_id=user_id)
 
     async def update_message(
-        self, db: AsyncSession, message: str, *, user_id: Optional[int] = None
+        self, db: AsyncSession, message: str, *, user_id: int | None = None
     ) -> dict[str, Any]:
         if not (message or "").strip():
             raise BadRequestError("维护提示语不能为空")
@@ -216,8 +216,8 @@ class MaintenanceService:
         *,
         start: str,
         end: str,
-        message: Optional[str] = None,
-        user_id: Optional[int] = None,
+        message: str | None = None,
+        user_id: int | None = None,
     ) -> dict[str, Any]:
         """设置定时维护窗口（到点自动生效/失效，无需再改配置）"""
         payload: dict[str, Any] = {"scheduled_start": start, "scheduled_end": end}
@@ -226,7 +226,7 @@ class MaintenanceService:
         return await self.save_config(db, payload, user_id=user_id)
 
     async def add_whitelist_ip(
-        self, db: AsyncSession, ip: str, *, user_id: Optional[int] = None
+        self, db: AsyncSession, ip: str, *, user_id: int | None = None
     ) -> dict[str, Any]:
         target = (ip or "").strip()
         if not target:
@@ -239,7 +239,7 @@ class MaintenanceService:
         return await self.save_config(db, {"whitelist_ips": whitelist}, user_id=user_id)
 
     async def remove_whitelist_ip(
-        self, db: AsyncSession, ip: str, *, user_id: Optional[int] = None
+        self, db: AsyncSession, ip: str, *, user_id: int | None = None
     ) -> dict[str, Any]:
         target = (ip or "").strip()
         config = await self.get_config(db)

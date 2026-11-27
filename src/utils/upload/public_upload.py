@@ -51,7 +51,7 @@ def _read_bytes(path: str) -> bytes:
 class FileProcessor:
     """文件处理器，统一处理文件上传逻辑"""
 
-    def __init__(self, user_id: int, allowed_mimes: Optional[set] = None,
+    def __init__(self, user_id: int, allowed_mimes: set | None = None,
                  allowed_size: int = 10 * 1024 * 1024):
         self.user_id = user_id
         self.allowed_mimes = allowed_mimes or {'image/jpeg', 'image/png'}
@@ -597,7 +597,7 @@ class ChunkedUploadProcessor:
         os.makedirs(self.temp_dir, exist_ok=True)
 
     async def init_upload(self, filename: str, total_size: int, total_chunks: int,
-                          file_hash: Optional[str] = None, existing_upload_id: Optional[str] = None,
+                          file_hash: str | None = None, existing_upload_id: str | None = None,
                           db: AsyncSession = Depends(get_async_db)) -> dict:
         """初始化上传任务，支持断点续传"""
         try:
@@ -652,7 +652,7 @@ class ChunkedUploadProcessor:
 
     async def _check_resume_upload(self, upload_id: str, filename: str,
                                    total_size: int, total_chunks: int,
-                                   db: AsyncSession) -> Optional[dict]:
+                                   db: AsyncSession) -> dict | None:
         """检查是否可以断点续传"""
         stmt = select(UploadTask).where(
             UploadTask.id == upload_id,
@@ -685,7 +685,7 @@ class ChunkedUploadProcessor:
 
     async def _check_file_exists(self, file_hash: str, filename: str,
                                  file_size: int,
-                                 db: AsyncSession) -> Optional[dict]:
+                                 db: AsyncSession) -> dict | None:
         """检查文件是否已存在"""
         stmt = select(FileHash).where(
             FileHash.hash == file_hash,
@@ -714,7 +714,7 @@ class ChunkedUploadProcessor:
         return None
 
     async def _find_resumable_task(self, filename: str,
-                                   db: AsyncSession) -> Optional[dict]:
+                                   db: AsyncSession) -> dict | None:
         """查找可恢复的上传任务"""
         stmt = select(UploadTask).where(
             UploadTask.user_id == self.user_id,
@@ -798,7 +798,7 @@ class ChunkedUploadProcessor:
             return {'success': False, 'error': str(e)}
 
     async def _get_upload_task(self, upload_id: str,
-                               db: AsyncSession) -> Optional[UploadTask]:
+                               db: AsyncSession) -> UploadTask | None:
         """获取上传任务"""
         stmt = select(UploadTask).where(
             UploadTask.id == upload_id,

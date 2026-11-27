@@ -115,7 +115,7 @@ _SOCIAL_HOSTS = (
 )
 
 
-def _classify_referrer(referrer: Optional[str]) -> str:
+def _classify_referrer(referrer: str | None) -> str:
     """把 referrer 归类为 direct / organic_search / social / referral"""
     if not referrer:
         return "direct"
@@ -129,7 +129,7 @@ def _classify_referrer(referrer: Optional[str]) -> str:
     return "referral"
 
 
-def _next_run_at(frequency: str, base: Optional[datetime] = None) -> datetime:
+def _next_run_at(frequency: str, base: datetime | None = None) -> datetime:
     """下次执行时间：daily=次日 00:00 / weekly=+7 天 00:00 / monthly=下月 1 日 00:00"""
     base = base or datetime.now()
     if frequency == "weekly":
@@ -146,7 +146,7 @@ def _next_run_at(frequency: str, base: Optional[datetime] = None) -> datetime:
     return target.replace(hour=0, minute=0, second=0, microsecond=0)
 
 
-def _dump_metrics(metrics: Optional[list[str]]) -> Optional[str]:
+def _dump_metrics(metrics: list[str] | None) -> str | None:
     return json.dumps(metrics, ensure_ascii=False) if metrics else None
 
 
@@ -521,8 +521,8 @@ class ReportService:
         *,
         report_type: str,
         days: int = 30,
-        metrics: Optional[list[str]] = None,
-        filters: Optional[dict] = None,
+        metrics: list[str] | None = None,
+        filters: dict | None = None,
     ) -> dict:
         if report_type not in REPORT_TYPES:
             raise BadRequestError(
@@ -540,9 +540,9 @@ class ReportService:
         self,
         db: AsyncSession,
         *,
-        metrics: Optional[list[str]],
+        metrics: list[str] | None,
         days: int,
-        filters: Optional[dict] = None,
+        filters: dict | None = None,
     ) -> dict:
         if not metrics:
             raise BadRequestError("自定义报表必须指定 metrics")
@@ -618,9 +618,9 @@ class ReportService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        report_type: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        report_type: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await scheduled_report_crud.list(
             db,
@@ -740,9 +740,9 @@ class ReportService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        report_type: Optional[str] = None,
-        scheduled_report_id: Optional[int] = None,
+        keyword: str | None = None,
+        report_type: str | None = None,
+        scheduled_report_id: int | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await report_history_crud.list(
             db,

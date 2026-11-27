@@ -17,8 +17,8 @@ class PaginationParams:
             self,
             page: int = Query(1, ge=1, description="页码（从1开始）"),
             per_page: int = Query(20, ge=1, le=100, description="每页数量（1-100）"),
-            sort_by: Optional[str] = Query(None, description="排序字段，如: created_at,updated_at"),
-            sort_order: Optional[str] = Query("desc", regex="^(asc|desc)$", description="排序方向: asc或desc"),
+            sort_by: str | None = Query(None, description="排序字段，如: created_at,updated_at"),
+            sort_order: str | None = Query("desc", regex="^(asc|desc)$", description="排序方向: asc或desc"),
     ):
         self.page = page
         self.per_page = per_page
@@ -52,7 +52,7 @@ def create_pagination_response(
         total: int,
         page: int,
         per_page: int,
-        additional_data: Optional[dict[str, Any]] = None
+        additional_data: dict[str, Any] | None = None
 ) -> dict[str, Any]:
     """
     创建标准化的分页响应
@@ -88,10 +88,10 @@ def create_pagination_response(
 
 
 def parse_sort_params(
-        sort_by: Optional[str],
+        sort_by: str | None,
         sort_order: str = "desc",
-        allowed_fields: Optional[list[str]] = None
-) -> tuple[Optional[str], str]:
+        allowed_fields: list[str] | None = None
+) -> tuple[str | None, str]:
     """
     解析排序参数
 
@@ -129,7 +129,7 @@ class CursorPagination:
 
     def __init__(
             self,
-            cursor: Optional[str] = Query(None, description="游标（上一页最后一条记录的ID或时间戳）"),
+            cursor: str | None = Query(None, description="游标（上一页最后一条记录的ID或时间戳）"),
             limit: int = Query(20, ge=1, le=100, description="每页数量"),
             sort_by: str = Query("id", description="排序字段"),
             sort_order: str = Query("desc", regex="^(asc|desc)$", description="排序方向"),
@@ -158,7 +158,7 @@ class CursorPagination:
             self,
             data: list[Any],
             has_more: bool,
-            next_cursor: Optional[str] = None
+            next_cursor: str | None = None
     ) -> dict[str, Any]:
         """
         创建游标分页响应

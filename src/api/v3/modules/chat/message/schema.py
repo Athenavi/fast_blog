@@ -23,10 +23,10 @@ class ChatMessageCreate(SchemaBase):
     message_type: str = Field(
         default="text", max_length=50, description="消息类型（text/image/file/system）"
     )
-    attachment_url: Optional[str] = Field(
+    attachment_url: str | None = Field(
         default=None, max_length=500, description="附件 URL（图片/文件）"
     )
-    parent_message: Optional[int] = Field(default=None, description="引用的消息 ID（回复）")
+    parent_message: int | None = Field(default=None, description="引用的消息 ID（回复）")
 
 
 class ChatMessageOut(SchemaBase):
@@ -39,13 +39,13 @@ class ChatMessageOut(SchemaBase):
     id: int
     group_id: int
     user_id: int
-    username: Optional[str] = None
+    username: str | None = None
     content: str
-    message_type: Optional[str] = None
-    attachment_url: Optional[str] = None
-    parent_message: Optional[int] = None
+    message_type: str | None = None
+    attachment_url: str | None = None
+    parent_message: int | None = None
     is_deleted: bool = False
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
 
 class MyChatGroupOut(SchemaBase):
@@ -55,9 +55,9 @@ class MyChatGroupOut(SchemaBase):
     """
 
     id: int
-    name: Optional[str] = None
-    avatar: Optional[str] = None
-    description: Optional[str] = None
+    name: str | None = None
+    avatar: str | None = None
+    description: str | None = None
     member_count: int = 0
-    last_message_at: Optional[datetime] = None
-    role: Optional[str] = None
+    last_message_at: datetime | None = None
+    role: str | None = None

@@ -47,7 +47,7 @@ def _definition_out(row: BadgeDefinition) -> dict:
     return BadgeOut.model_validate(row, from_attributes=True).model_dump(mode="json")
 
 
-def _user_badge_out(record: UserBadge, definition: Optional[BadgeDefinition]) -> dict:
+def _user_badge_out(record: UserBadge, definition: BadgeDefinition | None) -> dict:
     return UserBadgeOut(
         badge_key=record.badge_key,
         name=getattr(definition, "name", None),
@@ -114,7 +114,7 @@ class BadgeService:
         )
         return {row.badge_key: row for row in rows}
 
-    async def available(self, db: AsyncSession, *, category: Optional[str] = None) -> list[dict]:
+    async def available(self, db: AsyncSession, *, category: str | None = None) -> list[dict]:
         """全部可获得勋章（公开）"""
         definitions = await self._definitions(db)
         return [
@@ -192,7 +192,7 @@ class BadgeService:
         user_id: int,
         definition: BadgeDefinition,
         *,
-        awarded_by: Optional[int],
+        awarded_by: int | None,
     ) -> dict:
         now = datetime.now()
         record = await user_badge_crud.create(

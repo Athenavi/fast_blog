@@ -41,11 +41,11 @@ class ApiTokenOut(SchemaBase):
     name: str
     token_prefix: str
     scopes: list[str]
-    user_id: Optional[int] = None
-    expires_at: Optional[datetime] = None
-    last_used_at: Optional[datetime] = None
+    user_id: int | None = None
+    expires_at: datetime | None = None
+    last_used_at: datetime | None = None
     is_active: bool
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
 
 class ApiTokenCreated(ApiTokenOut):

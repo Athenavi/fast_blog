@@ -47,7 +47,7 @@ class MeilisearchService:
     所以重配置必然重置客户端、索引句柄与这个标记。
     """
 
-    def __init__(self, host: Optional[str] = None, api_key: Optional[str] = None):
+    def __init__(self, host: str | None = None, api_key: str | None = None):
         """
         初始化 Meilisearch 客户端（懒加载）
 
@@ -58,7 +58,7 @@ class MeilisearchService:
         self.host = (host or os.getenv("MEILISEARCH_HOST") or DEFAULT_HOST).strip()
         self.api_key = api_key if api_key is not None else os.getenv("MEILISEARCH_API_KEY", "")
         self.api_key = (self.api_key or "").strip()
-        self._client: Optional[AsyncClient] = None  # 懒加载：首次访问时才创建
+        self._client: AsyncClient | None = None  # 懒加载：首次访问时才创建
         self.index_name = (os.getenv("MEILISEARCH_INDEX_NAME") or DEFAULT_INDEX_NAME).strip() or DEFAULT_INDEX_NAME
         self.index = None
         #: 初始化失败后短路：避免每次请求都重复等待网络超时
@@ -74,8 +74,8 @@ class MeilisearchService:
         self,
         *,
         host: str,
-        api_key: Optional[str] = None,
-        index_name: Optional[str] = None,
+        api_key: str | None = None,
+        index_name: str | None = None,
         enabled: bool = True,
     ) -> None:
         """运行时重配置（后台保存连接配置后立即调用）
@@ -324,17 +324,17 @@ class MeilisearchService:
             self,
             query: str,
         *,
-            category_id: Optional[int] = None,
-            author_id: Optional[int] = None,
-            date_from: Optional[datetime] = None,
-            date_to: Optional[datetime] = None,
+            category_id: int | None = None,
+            author_id: int | None = None,
+            date_from: datetime | None = None,
+            date_to: datetime | None = None,
             status: str = "published",
             page: int = 1,
             per_page: int = 20,
         sort_by: str = "relevance",
-        site_id: Optional[int] = None,
-        vip_level: Optional[int] = None,
-    ) -> Optional[dict[str, Any]]:
+        site_id: int | None = None,
+        vip_level: int | None = None,
+    ) -> dict[str, Any] | None:
         """
         搜索文章
 

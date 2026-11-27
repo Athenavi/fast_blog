@@ -55,7 +55,7 @@ EXPIRING_SOON_DAYS = 30
 _TYPE_NAMES = dict(CERT_TYPES)
 
 
-def _type_name(code: Optional[str]) -> Optional[str]:
+def _type_name(code: str | None) -> str | None:
     if not code:
         return None
     return _TYPE_NAMES.get(code, code)
@@ -98,7 +98,7 @@ class CertificationService:
         row: ExpertCertification,
         *,
         with_documents: bool = False,
-        usernames: Optional[dict[int, str]] = None,
+        usernames: dict[int, str] | None = None,
     ) -> dict:
         names = usernames if usernames is not None else await self._usernames(db, [row.user_id])
         payload = CertificationOut(
@@ -134,8 +134,8 @@ class CertificationService:
         cert_id: int,
         action: str,
         *,
-        reviewer_id: Optional[int] = None,
-        comment: Optional[str] = None,
+        reviewer_id: int | None = None,
+        comment: str | None = None,
     ) -> None:
         now = datetime.now()
         await certification_review_crud.create(
@@ -150,7 +150,7 @@ class CertificationService:
             },
         )
 
-    async def _latest(self, db: AsyncSession, user_id: int) -> Optional[ExpertCertification]:
+    async def _latest(self, db: AsyncSession, user_id: int) -> ExpertCertification | None:
         rows, _total = await expert_certification_crud.list(
             db, page=1, page_size=0, filters={"user_id": user_id}
         )
@@ -159,7 +159,7 @@ class CertificationService:
         return max(rows, key=lambda row: (row.applied_at or datetime.min, row.id))
 
     # ------------------------------------------------------------ 前台
-    async def mine(self, db: AsyncSession, user_id: int) -> Optional[dict]:
+    async def mine(self, db: AsyncSession, user_id: int) -> dict | None:
         row = await self._latest(db, user_id)
         if row is None:
             return None
@@ -250,7 +250,7 @@ class CertificationService:
         self,
         db: AsyncSession,
         *,
-        cert_type: Optional[str] = None,
+        cert_type: str | None = None,
         page: int = 1,
         page_size: int = 20,
     ) -> tuple[list[dict], int]:

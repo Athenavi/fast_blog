@@ -39,7 +39,7 @@ from src.api.v3.modules.content.media.schema import (
 )
 from src.api.v3.modules.content.media.service import media_service
 
-def _scoped_user_id(requested: Optional[int], user: Any) -> Optional[int]:
+def _scoped_user_id(requested: int | None, user: Any) -> int | None:
     """``user_id`` 过滤参数的服务端校验。
 
     普通用户只能看自己；管理员要按他人过滤，需持 ``media:edit_others``
@@ -102,8 +102,8 @@ async def list_folders(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.MEDIA_VIEW),
-    user_id: Optional[int] = Query(default=None),
-    is_public: Optional[bool] = Query(default=None),
+    user_id: int | None = Query(default=None),
+    is_public: bool | None = Query(default=None),
 ) -> dict:
     folders = await media_service.list_folders(
         db, user_id=_scoped_user_id(user_id, _current), is_public=is_public
@@ -116,7 +116,7 @@ async def folder_tree(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.MEDIA_VIEW),
-    user_id: Optional[int] = Query(default=None),
+    user_id: int | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await media_service.folder_tree(db, user_id=_scoped_user_id(user_id, _current))
@@ -172,11 +172,11 @@ async def list_media(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.MEDIA_VIEW),
-    folder_id: Optional[int] = Query(default=None),
-    mime_type: Optional[str] = Query(default=None),
-    user_id: Optional[int] = Query(default=None),
-    is_public: Optional[bool] = Query(default=None),
-    category: Optional[str] = Query(default=None),
+    folder_id: int | None = Query(default=None),
+    mime_type: str | None = Query(default=None),
+    user_id: int | None = Query(default=None),
+    is_public: bool | None = Query(default=None),
+    category: str | None = Query(default=None),
 ) -> dict:
     items, total = await media_service.list_media(
         db,

@@ -29,7 +29,7 @@ class SearchConfigOut(SchemaBase):
 
     #: 环境变量侧的取值（只给 host，不给 key 的值，只给"有没有"）。
     #: 作用：管理员改完配置发现没生效时，能立刻看出"数据库里没配、用的是环境变量"。
-    env_host: Optional[str] = None
+    env_host: str | None = None
     env_has_api_key: bool = False
 
 
@@ -39,7 +39,7 @@ class SearchConfigUpdate(SchemaBase):
     enabled: bool = Field(default=True, description="关闭后搜索回退数据库")
     host: str = Field(min_length=1, max_length=255, description="如 http://127.0.0.1:7700")
     index_name: str = Field(default="articles", min_length=1, max_length=100)
-    api_key: Optional[str] = Field(
+    api_key: str | None = Field(
         default=None, max_length=255, description="留空表示保持原值，不修改已保存的密钥"
     )
     clear_api_key: bool = Field(default=False, description="显式清空密钥（与'留空'区分）")
@@ -54,8 +54,8 @@ class SearchTestOut(SchemaBase):
 
     ok: bool
     message: str
-    version: Optional[str] = None
-    latency_ms: Optional[int] = None
+    version: str | None = None
+    latency_ms: int | None = None
 
 
 class SearchReindexOut(SchemaBase):

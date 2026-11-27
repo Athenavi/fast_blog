@@ -74,7 +74,7 @@ class MenuService:
         self,
         db: AsyncSession,
         *,
-        is_active: Optional[bool] = None,
+        is_active: bool | None = None,
         with_items: bool = True,
     ) -> list[dict]:
         menus, _total = await menu_crud.list(
@@ -192,7 +192,7 @@ class MenuService:
         await db.commit()
         return [_item_out(item) for item in await self._items_of(db, menu_id)]
 
-    async def tree(self, db: AsyncSession, menu_id: Optional[int] = None) -> list[dict]:
+    async def tree(self, db: AsyncSession, menu_id: int | None = None) -> list[dict]:
         """菜单项树（供前端动态路由使用）"""
         if menu_id is not None:
             return (await self.get_menu(db, menu_id))["items"]
@@ -203,7 +203,7 @@ class MenuService:
             for menu in menus
         ]
 
-    async def public_tree(self, db: AsyncSession, slug: str) -> Optional[dict]:
+    async def public_tree(self, db: AsyncSession, slug: str) -> dict | None:
         """前台导航：按 ``slug`` 取启用菜单的树（菜单不存在返回 None）
 
         能力来自旧的 ``src/utils/menu_builder.get_menu_tree_by_slug``，那份实现用的是

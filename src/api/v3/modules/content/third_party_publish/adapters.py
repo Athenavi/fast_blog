@@ -30,14 +30,14 @@ class PublishPayload:
 
     article_id: int
     title: str
-    slug: Optional[str] = None
-    excerpt: Optional[str] = None
-    content: Optional[str] = None
+    slug: str | None = None
+    excerpt: str | None = None
+    content: str | None = None
     #: 站内相对链接（如 ``/articles/hello``）；是否转绝对地址由适配器按平台要求处理
-    url: Optional[str] = None
-    author: Optional[str] = None
+    url: str | None = None
+    author: str | None = None
     tags: list[str] = field(default_factory=list)
-    published_at: Optional[str] = None
+    published_at: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -74,7 +74,7 @@ class ChannelConfig:
     id: int
     name: str
     platform: str
-    endpoint: Optional[str] = None
+    endpoint: str | None = None
     credentials: dict[str, Any] = field(default_factory=dict)
 
     def to_safe_dict(self) -> dict[str, Any]:
@@ -92,17 +92,17 @@ class PublishResult:
     """适配器返回结果"""
 
     success: bool
-    external_id: Optional[str] = None
-    external_url: Optional[str] = None
-    message: Optional[str] = None
+    external_id: str | None = None
+    external_url: str | None = None
+    message: str | None = None
 
     @classmethod
     def ok(
         cls,
         *,
-        external_id: Optional[str] = None,
-        external_url: Optional[str] = None,
-        message: Optional[str] = None,
+        external_id: str | None = None,
+        external_url: str | None = None,
+        message: str | None = None,
     ) -> "PublishResult":
         return cls(True, external_id=external_id, external_url=external_url, message=message)
 
@@ -142,7 +142,7 @@ def register_adapter(adapter: PublishAdapter) -> None:
     ADAPTERS[platform] = adapter
 
 
-def get_adapter(platform: str) -> Optional[PublishAdapter]:
+def get_adapter(platform: str) -> PublishAdapter | None:
     """取适配器；未实现返回 ``None``（调用方据此如实失败）"""
     return ADAPTERS.get(str(platform or "").strip())
 

@@ -11,13 +11,13 @@ from src.api.v3.core.base_schema import SchemaBase
 class MenuItemOut(SchemaBase):
     id: int
     menu_id: int
-    parent_id: Optional[int] = None
+    parent_id: int | None = None
     title: str
-    url: Optional[str] = None
-    target: Optional[str] = None
+    url: str | None = None
+    target: str | None = None
     order_index: int = 0
     is_active: bool = True
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
     children: list["MenuItemOut"] = Field(default_factory=list)
 
 
@@ -28,41 +28,41 @@ class MenuOut(SchemaBase):
     id: int
     name: str
     slug: str
-    description: Optional[str] = None
+    description: str | None = None
     is_active: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
     items: list[MenuItemOut] = Field(default_factory=list)
 
 
 class MenuCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=100)
     slug: str = Field(min_length=1, max_length=100)
-    description: Optional[str] = None
+    description: str | None = None
 
 
 class MenuUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    description: Optional[str] = None
-    is_active: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    description: str | None = None
+    is_active: bool | None = None
 
 
 class MenuItemCreate(SchemaBase):
     title: str = Field(min_length=1, max_length=200)
-    url: Optional[str] = Field(default=None, max_length=500)
-    parent_id: Optional[int] = None
+    url: str | None = Field(default=None, max_length=500)
+    parent_id: int | None = None
     target: str = Field(default="_self")
     order_index: int = 0
     is_active: bool = True
 
 
 class MenuItemUpdate(SchemaBase):
-    title: Optional[str] = Field(default=None, min_length=1, max_length=200)
-    url: Optional[str] = Field(default=None, max_length=500)
-    parent_id: Optional[int] = None
-    target: Optional[str] = None
-    order_index: Optional[int] = None
-    is_active: Optional[bool] = None
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    url: str | None = Field(default=None, max_length=500)
+    parent_id: int | None = None
+    target: str | None = None
+    order_index: int | None = None
+    is_active: bool | None = None
 
 
 class MenuItemOrder(SchemaBase):

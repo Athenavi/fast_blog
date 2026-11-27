@@ -42,7 +42,7 @@ def _looks_like_host(segment: str) -> bool:
     return "." in segment or ":" in segment or segment.lower().startswith("localhost")
 
 
-def normalize_path(value: Optional[str]) -> str:
+def normalize_path(value: str | None) -> str:
     """把「源站 URL 或路径」归一成站点内路径（去协议/域名/查询/hash，折叠斜杠，去尾斜杠）
 
     ``https://old.example.com/2020/hello/?utm=x`` → ``/2020/hello``
@@ -73,9 +73,9 @@ class RedirectService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        is_active: Optional[bool] = None,
-        source: Optional[str] = None,
+        keyword: str | None = None,
+        is_active: bool | None = None,
+        source: str | None = None,
     ) -> tuple[list[dict[str, Any]], int]:
         conditions: list[Any] = []
         if keyword:
@@ -143,7 +143,7 @@ class RedirectService:
 
     # ------------------------------------------------------------------ 写入
     async def create_redirect(
-        self, db: AsyncSession, payload: dict[str, Any], *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: dict[str, Any], *, user_id: int | None = None
     ) -> dict[str, Any]:
         from_path = normalize_path(payload.get("from_path"))
         if not from_path or from_path == "/":
@@ -223,10 +223,10 @@ class RedirectService:
         db: AsyncSession,
         items: list[dict[str, Any]],
         *,
-        user_id: Optional[int] = None,
+        user_id: int | None = None,
         overwrite: bool = True,
         source: str = "manual",
-        source_reference: Optional[str] = None,
+        source_reference: str | None = None,
     ) -> dict[str, int]:
         """批量导入（对应 v2 的 ``bulk_import``）；``overwrite=False`` 时已存在的路径按跳过计数"""
         created = updated = skipped = 0
@@ -319,8 +319,8 @@ class RedirectService:
         db: AsyncSession,
         item: Any,
         article: Any,
-        config: Optional[dict[str, Any]] = None,
-    ) -> Optional[dict[str, Any]]:
+        config: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
         """迁移导入的单篇钩子：源站链接 → 新文章路径
 
         兼容 WXR 的 ``WXRItem.link`` 与 ``importers.ImportArticle.source_url``。
@@ -381,7 +381,7 @@ class RedirectService:
         return status_code
 
     @staticmethod
-    async def _find_by_path(db: AsyncSession, from_path: str) -> Optional[SeoRedirect]:
+    async def _find_by_path(db: AsyncSession, from_path: str) -> SeoRedirect | None:
         return (
             await db.execute(
                 select(SeoRedirect).where(SeoRedirect.from_path == from_path).limit(1)

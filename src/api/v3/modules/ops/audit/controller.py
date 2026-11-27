@@ -29,8 +29,8 @@ async def export_audit_logs(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.AUDIT_EXPORT),
-    date_from: Optional[datetime] = Query(default=None, alias="from", description="起始时间（含）"),
-    date_to: Optional[datetime] = Query(default=None, alias="to", description="结束时间（含）"),
+    date_from: datetime | None = Query(default=None, alias="from", description="起始时间（含）"),
+    date_to: datetime | None = Query(default=None, alias="to", description="结束时间（含）"),
     fmt: str = Query(default="csv", alias="format", pattern="^(csv|json)$", description="导出格式"),
     limit: int = Query(default=5000, ge=1, le=50000, description="最多导出条数"),
 ) -> Response:

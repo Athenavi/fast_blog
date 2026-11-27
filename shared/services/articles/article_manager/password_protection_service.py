@@ -46,7 +46,7 @@ class PasswordProtectionService:
     async def set_article_password(
         db: AsyncSession,
         article_id: int,
-        password: Optional[str] = None
+        password: str | None = None
     ) -> dict[str, Any]:
         """
         设置文章密码
@@ -128,7 +128,7 @@ class PasswordProtectionService:
     async def check_article_access(
         db: AsyncSession,
         article_id: int,
-        session_token: Optional[str] = None
+        session_token: str | None = None
     ) -> dict[str, Any]:
         """
         检查文章访问权限

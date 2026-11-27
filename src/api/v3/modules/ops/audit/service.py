@@ -47,8 +47,8 @@ class AuditExportService:
         self,
         db: AsyncSession,
         *,
-        date_from: Optional[datetime] = None,
-        date_to: Optional[datetime] = None,
+        date_from: datetime | None = None,
+        date_to: datetime | None = None,
         limit: int = 5000,
     ) -> list[dict[str, Any]]:
         """按时间区间取审计记录（升序，便于人工比对）"""
@@ -88,8 +88,8 @@ class AuditExportService:
         self,
         db: AsyncSession,
         *,
-        date_from: Optional[datetime] = None,
-        date_to: Optional[datetime] = None,
+        date_from: datetime | None = None,
+        date_to: datetime | None = None,
         fmt: str = "csv",
         limit: int = 5000,
     ) -> tuple[bytes, str, str]:

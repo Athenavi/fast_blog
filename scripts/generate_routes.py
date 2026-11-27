@@ -470,7 +470,7 @@ class RouteGenerator:
 
         return sorted(list(imports))
 
-    def _model_import_path(self, model_name: str, all_models: dict) -> Optional[str]:
+    def _model_import_path(self, model_name: str, all_models: dict) -> str | None:
         """模型名 → 导入路径（``shared.models.<module>.<file>``）；无法解析返回 None"""
         target = (all_models or {}).get(model_name) or {}
         module = target.get('module')
@@ -519,7 +519,7 @@ class RouteGenerator:
         plain_indexes = [ix for ix in all_indexes if not ix.get('unique')]
         return plain_indexes, unique_constraints
 
-    def _model_file_stem(self, model_name: str, model_def: Optional[dict] = None) -> str:
+    def _model_file_stem(self, model_name: str, model_def: dict | None = None) -> str:
         """模型文件的模块名。
 
         派生规则（驼峰转下划线）并非总是成立（例如 ``CollaborationInvite`` 的文件叫

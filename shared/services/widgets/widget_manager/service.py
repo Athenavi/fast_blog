@@ -45,9 +45,9 @@ class WidgetService:
             self,
             area: str,
             widget_type: str,
-            config: Optional[dict] = None,
-            position: Optional[int] = None,
-            conditions: Optional[dict] = None
+            config: dict | None = None,
+            position: int | None = None,
+            conditions: dict | None = None
     ) -> dict[str, Any]:
         """注册小部件到指定位置"""
         try:
@@ -79,7 +79,7 @@ class WidgetService:
     async def get_widgets_for_area(
             self,
             area: str,
-            context: Optional[dict] = None
+            context: dict | None = None
     ) -> list[dict[str, Any]]:
         """获取指定区域的小部件列表"""
         from src.utils.database.unified_manager import db_manager
@@ -197,7 +197,7 @@ class WidgetService:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    def get_widget_types(self, category: Optional[str] = None) -> list[dict[str, Any]]:
+    def get_widget_types(self, category: str | None = None) -> list[dict[str, Any]]:
         """获取小部件类型列表"""
         types = []
         for key, info in self.widget_types.items():
@@ -222,7 +222,7 @@ class WidgetService:
             'max_widgets': info.get('max_widgets')
         } for key, info in self.widget_areas.items()]
 
-    def render_widget(self, widget: dict[str, Any], context: Optional[dict] = None) -> str:
+    def render_widget(self, widget: dict[str, Any], context: dict | None = None) -> str:
         """渲染小部件为HTML(带缓存)"""
         widget_type = widget.get('type')
         config = widget.get('config', {})
@@ -244,7 +244,7 @@ class WidgetService:
 
         return html
 
-    def _generate_cache_key(self, widget: dict[str, Any], context: Optional[dict] = None) -> str:
+    def _generate_cache_key(self, widget: dict[str, Any], context: dict | None = None) -> str:
         """生成Widget缓存键"""
         key_data = {
             'id': widget.get('id'),
@@ -288,10 +288,10 @@ class WidgetService:
             area: str,
             widget_type: str,
             config: dict[str, Any],
-            title: Optional[str] = None,
+            title: str | None = None,
             order_index: int = 0,
-            conditions: Optional[dict] = None
-    ) -> Optional[WidgetInstance]:
+            conditions: dict | None = None
+    ) -> WidgetInstance | None:
         """保存Widget实例到数据库"""
         try:
             widget = WidgetInstance(

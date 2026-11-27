@@ -9,7 +9,7 @@ app = typer.Typer(help="数据库迁移")
 
 @app.command("run")
 def run_migrations(
-    message: Optional[str] = typer.Option(None, "--message", "-m", help="迁移说明"),
+    message: str | None = typer.Option(None, "--message", "-m", help="迁移说明"),
     autogenerate: bool = typer.Option(True, "--autogenerate/--no-autogenerate", help="自动生成迁移脚本"),
 ):
     """执行数据库迁移"""

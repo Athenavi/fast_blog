@@ -25,7 +25,7 @@ def format_tool_result(
     tool_name: str,
     raw_text: str,
     success: bool = True,
-    error_msg: Optional[str] = None,
+    error_msg: str | None = None,
 ) -> str:
     """将 MCP 工具原始输出格式化为结构化 Markdown。
 

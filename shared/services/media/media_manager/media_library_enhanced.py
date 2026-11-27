@@ -30,12 +30,12 @@ class MediaLibraryService:
         db: AsyncSession,
         page: int = 1,
         per_page: int = 20,
-        media_type: Optional[str] = None,
-        search_query: Optional[str] = None,
-        date_from: Optional[str] = None,
-        date_to: Optional[str] = None,
-        min_size: Optional[int] = None,
-        max_size: Optional[int] = None,
+        media_type: str | None = None,
+        search_query: str | None = None,
+        date_from: str | None = None,
+        date_to: str | None = None,
+        min_size: int | None = None,
+        max_size: int | None = None,
         sort_by: str = "created_at",
         sort_order: str = "desc"
     ) -> dict[str, Any]:

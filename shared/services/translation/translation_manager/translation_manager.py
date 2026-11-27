@@ -193,7 +193,7 @@ class TranslationManager:
         
         return pending[:limit]
     
-    def export_translations(self, locale: str, format: str = "json") -> Optional[str]:
+    def export_translations(self, locale: str, format: str = "json") -> str | None:
         """导出翻译文件"""
         translation_file = self.translations_dir / locale / f"{DEFAULT_DOMAIN}.json"
         

@@ -37,7 +37,7 @@ router = APIRouter(prefix="/edge", tags=["system-edge"], route_class=OperationLo
 async def list_functions(
     db: DBSession,
     _current: CurrentUser,
-    path: Optional[str] = Query(default=None, description="按此路径预览命中的函数"),
+    path: str | None = Query(default=None, description="按此路径预览命中的函数"),
     _perm=AuthControl(codes.INTEGRATION_VIEW),
 ) -> dict:
     return resp.success(await edge_function_service.list_functions(db, path=path))
@@ -85,7 +85,7 @@ async def validate_function(
     name: str,
     db: DBSession,
     _current: CurrentUser,
-    payload: Optional[EdgeFunctionValidateRequest] = Body(
+    payload: EdgeFunctionValidateRequest | None = Body(
         default=None, description="可选：临时校验尚未保存的代码（编辑器场景）"
     ),
     _perm=AuthControl(codes.INTEGRATION_EDIT),

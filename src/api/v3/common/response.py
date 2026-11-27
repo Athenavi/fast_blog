@@ -33,8 +33,8 @@ class ResponseModel(BaseModel):
 
     code: int = CODE_SUCCESS
     msg: str = "success"
-    data: Optional[Any] = None
-    pagination: Optional[dict] = None
+    data: Any | None = None
+    pagination: dict | None = None
 
 
 class Pagination(BaseModel):
@@ -57,7 +57,7 @@ def success(
     msg: str = "success",
     *,
     code: int = CODE_SUCCESS,
-    pagination: Optional[dict] = None,
+    pagination: dict | None = None,
 ) -> dict:
     """构造成功响应"""
     return ResponseModel(code=code, msg=msg, data=data, pagination=pagination).model_dump()

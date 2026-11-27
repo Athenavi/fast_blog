@@ -24,7 +24,7 @@ from src.api.v3.core.permission.cache import (
 
 logger = get_logger("permission.invalidate")
 
-_subscriber_task: Optional[asyncio.Task] = None
+_subscriber_task: asyncio.Task | None = None
 _subscriber_running = False
 
 
@@ -91,7 +91,7 @@ async def _subscribe_forever() -> None:
         _subscriber_running = False
 
 
-def start_invalidate_subscriber() -> Optional[asyncio.Task]:
+def start_invalidate_subscriber() -> asyncio.Task | None:
     """以后台任务启动失效订阅（幂等，持引用防 GC）"""
     global _subscriber_task
     if _subscriber_task is not None and not _subscriber_task.done():

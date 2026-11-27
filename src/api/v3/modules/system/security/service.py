@@ -61,7 +61,7 @@ class SecurityService:
 
     async def list_attempts(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        username: Optional[str] = None, is_success: Optional[bool] = None,
+        username: str | None = None, is_success: bool | None = None,
     ) -> tuple[list[dict], int]:
         stmt = select(LoginAttempt).order_by(LoginAttempt.created_at.desc(), LoginAttempt.id.desc())
         count_stmt = select(func.count()).select_from(LoginAttempt)

@@ -177,7 +177,7 @@ class AuthService:
             data["refresh_token"] = refresh_token
         return data
 
-    async def refresh(self, refresh_token: Optional[str]) -> dict:
+    async def refresh(self, refresh_token: str | None) -> dict:
         """用 refresh token 换新令牌"""
         if not refresh_token:
             raise BadRequestError("未提供刷新令牌")
@@ -240,7 +240,7 @@ class AuthService:
             db, user, remember_me=remember_me, ip=ip, user_agent=user_agent
         )
 
-    async def logout(self, token: Optional[str], user: UserModel) -> None:
+    async def logout(self, token: str | None, user: UserModel) -> None:
         """登出：当前令牌入黑名单 + 该用户全部令牌失效 + 撤销会话记录"""
         from src.api.v3.core.security import revoke_token, revoke_user_tokens
 

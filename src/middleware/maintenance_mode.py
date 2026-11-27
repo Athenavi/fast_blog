@@ -26,7 +26,7 @@ logger = get_logger("middleware.maintenance")
 #: 配置缓存时长（秒）
 CACHE_TTL_SECONDS = 5.0
 
-_cache: tuple[float, Optional[dict[str, Any]]] = (0.0, None)
+_cache: tuple[float, dict[str, Any] | None] = (0.0, None)
 
 
 def invalidate_cache() -> None:

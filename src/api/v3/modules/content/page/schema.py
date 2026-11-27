@@ -15,52 +15,52 @@ class PageOut(SchemaBase):
     """列表用：不含正文"""
 
     id: int
-    title: Optional[str] = None
-    slug: Optional[str] = None
-    excerpt: Optional[str] = None
-    template: Optional[str] = None
-    status: Optional[int] = None
-    author_id: Optional[int] = None
-    parent_id: Optional[int] = None
+    title: str | None = None
+    slug: str | None = None
+    excerpt: str | None = None
+    template: str | None = None
+    status: int | None = None
+    author_id: int | None = None
+    parent_id: int | None = None
     order_index: int = 0
-    meta_title: Optional[str] = None
-    meta_description: Optional[str] = None
-    meta_keywords: Optional[str] = None
-    published_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    meta_title: str | None = None
+    meta_description: str | None = None
+    meta_keywords: str | None = None
+    published_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class PageDetailOut(PageOut):
-    content: Optional[str] = None
+    content: str | None = None
 
 
 class PageCreate(SchemaBase):
     title: str = Field(min_length=1, max_length=255)
-    slug: Optional[str] = Field(default=None, max_length=255)
-    content: Optional[str] = None
-    excerpt: Optional[str] = Field(default=None, max_length=255)
-    template: Optional[str] = Field(default=None, max_length=255)
+    slug: str | None = Field(default=None, max_length=255)
+    content: str | None = None
+    excerpt: str | None = Field(default=None, max_length=255)
+    template: str | None = Field(default=None, max_length=255)
     status: int = Field(default=STATUS_DRAFT, description="0 草稿 / 1 已发布")
-    parent_id: Optional[int] = None
+    parent_id: int | None = None
     order_index: int = 0
-    meta_title: Optional[str] = Field(default=None, max_length=255)
-    meta_description: Optional[str] = Field(default=None, max_length=255)
-    meta_keywords: Optional[str] = Field(default=None, max_length=255)
+    meta_title: str | None = Field(default=None, max_length=255)
+    meta_description: str | None = Field(default=None, max_length=255)
+    meta_keywords: str | None = Field(default=None, max_length=255)
 
 
 class PageUpdate(SchemaBase):
-    title: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    slug: Optional[str] = Field(default=None, max_length=255)
-    content: Optional[str] = None
-    excerpt: Optional[str] = Field(default=None, max_length=255)
-    template: Optional[str] = Field(default=None, max_length=255)
-    status: Optional[int] = None
-    parent_id: Optional[int] = None
-    order_index: Optional[int] = None
-    meta_title: Optional[str] = None
-    meta_description: Optional[str] = None
-    meta_keywords: Optional[str] = None
+    title: str | None = Field(default=None, min_length=1, max_length=255)
+    slug: str | None = Field(default=None, max_length=255)
+    content: str | None = None
+    excerpt: str | None = Field(default=None, max_length=255)
+    template: str | None = Field(default=None, max_length=255)
+    status: int | None = None
+    parent_id: int | None = None
+    order_index: int | None = None
+    meta_title: str | None = None
+    meta_description: str | None = None
+    meta_keywords: str | None = None
 
 
 class PagePublishRequest(SchemaBase):

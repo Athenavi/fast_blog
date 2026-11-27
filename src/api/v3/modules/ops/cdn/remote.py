@@ -253,7 +253,7 @@ def aws_cloudfront_headers(
     path: str,
     payload: bytes,
     now: datetime,
-    session_token: Optional[str] = None,
+    session_token: str | None = None,
 ) -> dict[str, str]:
     """构造 CloudFront ``CreateInvalidation`` 的 SigV4 签名请求头（纯函数）"""
     service = "cloudfront"
@@ -744,7 +744,7 @@ async def _tencent_preheat(config: dict[str, Any], token: str, urls: list[str]) 
 
 # ---------------------------------------------------------------- 公共 HTTP 辅助
 async def _post_json(
-    url: str, body: dict[str, Any], *, headers: Optional[dict[str, str]] = None
+    url: str, body: dict[str, Any], *, headers: dict[str, str] | None = None
 ) -> dict[str, Any]:
     try:
         async with httpx.AsyncClient(timeout=REMOTE_TIMEOUT) as client:

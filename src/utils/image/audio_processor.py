@@ -8,7 +8,7 @@ from typing import Optional, Tuple
 from src.unified_logger import default_logger as logger
 
 
-def extract_audio_cover(audio_path: str) -> Optional[bytes]:
+def extract_audio_cover(audio_path: str) -> bytes | None:
     """
     从音频文件中提取封面图片
 

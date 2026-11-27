@@ -194,7 +194,7 @@ async def article_schema(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.SEO_VIEW),
-    base_url: Optional[str] = Query(default=None, max_length=500, description="覆盖站点基址"),
+    base_url: str | None = Query(default=None, max_length=500, description="覆盖站点基址"),
 ) -> dict:
     """按 ``article_seo.schema_org_enabled`` / ``schema_org_type`` 生成 Article（或 Person）+ 面包屑"""
     return resp.success(await schema_org_service.for_article(db, article_id, base_url=base_url))

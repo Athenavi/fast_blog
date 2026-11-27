@@ -12,31 +12,31 @@ from src.api.v3.core.base_schema import SchemaBase
 class MigrationTaskCreate(SchemaBase):
     task_name: str = Field(min_length=1, max_length=200)
     source_platform: str = Field(max_length=50, description="来源平台（wordpress/jekyll/hexo…）")
-    config: Optional[dict] = Field(default=None, description="任务配置（JSON，由导入器解释）")
+    config: dict | None = Field(default=None, description="任务配置（JSON，由导入器解释）")
     total_items: int = Field(default=0, ge=0)
 
 
 class MigrationTaskUpdate(SchemaBase):
-    task_name: Optional[str] = Field(default=None, min_length=1, max_length=200)
-    config: Optional[dict] = None
-    total_items: Optional[int] = Field(default=None, ge=0)
+    task_name: str | None = Field(default=None, min_length=1, max_length=200)
+    config: dict | None = None
+    total_items: int | None = Field(default=None, ge=0)
 
 
 class MigrationTaskOut(SchemaBase):
     id: int
-    task_name: Optional[str] = None
-    source_platform: Optional[str] = None
-    status: Optional[str] = None
-    config: Optional[dict] = None
+    task_name: str | None = None
+    source_platform: str | None = None
+    status: str | None = None
+    config: dict | None = None
     progress: int = 0
     total_items: int = 0
     migrated_items: int = 0
-    error_message: Optional[str] = None
-    started_at: Optional[datetime] = None
-    completed_at: Optional[datetime] = None
-    created_by: Optional[int] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    error_message: str | None = None
+    started_at: datetime | None = None
+    completed_at: datetime | None = None
+    created_by: int | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
     @field_validator("config", mode="before")
     @classmethod
@@ -53,8 +53,8 @@ class MigrationTaskOut(SchemaBase):
 class MigrationLogOut(SchemaBase):
     id: int
     task_id: int
-    log_level: Optional[str] = None
-    message: Optional[str] = None
-    item_type: Optional[str] = None
-    item_id: Optional[int] = None
-    created_at: Optional[datetime] = None
+    log_level: str | None = None
+    message: str | None = None
+    item_type: str | None = None
+    item_id: int | None = None
+    created_at: datetime | None = None

@@ -140,7 +140,7 @@ class ThemeOpsService:
 
     # ------------------------------------------------------------------ 变更
     async def update_config(
-        self, *, settings: dict[str, Any], component_slots: Optional[dict[str, Any]] = None
+        self, *, settings: dict[str, Any], component_slots: dict[str, Any] | None = None
     ) -> dict:
         plugin = await self._active_plugin()
 
@@ -186,7 +186,7 @@ class ThemeOpsService:
         }
 
     async def update_theme_config(
-        self, slug: str, *, settings: dict[str, Any], component_slots: Optional[dict[str, Any]] = None
+        self, slug: str, *, settings: dict[str, Any], component_slots: dict[str, Any] | None = None
     ) -> dict:
         """保存按 slug 的主题配置（写法与 v2 一致：槽位落 ``settings._componentSlots``）"""
         plugin = await self._plugin_by_slug(slug)

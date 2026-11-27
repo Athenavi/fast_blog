@@ -41,7 +41,7 @@ def _parse_extra_headers(raw: Any) -> dict[str, str]:
     return {str(key): str(value) for key, value in data.items()}
 
 
-def _dump_extra_headers(value: Any) -> Optional[str]:
+def _dump_extra_headers(value: Any) -> str | None:
     if value is None:
         return None
     if isinstance(value, str):
@@ -99,8 +99,8 @@ class AIConfigService:
 
     async def list_configs(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        user_id: Optional[int] = None, provider: Optional[str] = None,
-        is_active: Optional[bool] = None, keyword: Optional[str] = None,
+        user_id: int | None = None, provider: str | None = None,
+        is_active: bool | None = None, keyword: str | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await ai_config_crud.list(
             db, page=page, page_size=page_size, keyword=keyword,

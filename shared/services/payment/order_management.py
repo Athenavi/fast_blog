@@ -348,7 +348,7 @@ class OrderManager:
             shipping_address: dict[str, Any] = None,
             billing_address: dict[str, Any] = None,
             notes: str = ""
-    ) -> Optional[Order]:
+    ) -> Order | None:
         """
         从购物车创建订单
 
@@ -424,7 +424,7 @@ class OrderManager:
 
         return order
 
-    def get_order(self, order_id: str) -> Optional[Order]:
+    def get_order(self, order_id: str) -> Order | None:
         """获取订单"""
         return self.orders.get(order_id)
 
@@ -559,7 +559,7 @@ class OrderManager:
             self,
             order_id: str,
             amount: float = None
-    ) -> Optional[dict[str, Any]]:
+    ) -> dict[str, Any] | None:
         """
         退款
 

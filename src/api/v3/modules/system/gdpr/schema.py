@@ -10,13 +10,13 @@ from src.api.v3.core.base_schema import SchemaBase
 
 class GDPRConsentOut(SchemaBase):
     id: int
-    user_id: Optional[int] = None
-    consent_type: Optional[str] = None
+    user_id: int | None = None
+    consent_type: str | None = None
     granted: bool = False
-    details: Optional[str] = None
-    ip_address: Optional[str] = None
-    user_agent: Optional[str] = None
-    created_at: Optional[datetime] = None
+    details: str | None = None
+    ip_address: str | None = None
+    user_agent: str | None = None
+    created_at: datetime | None = None
 
 
 class GDPRStatsOut(SchemaBase):
@@ -33,4 +33,4 @@ class GDPRConsentCreate(SchemaBase):
         default="cookies", max_length=50, description="同意类型：cookies / analytics / marketing"
     )
     granted: bool = Field(description="true=同意，false=撤回")
-    details: Optional[str] = Field(default=None, max_length=2000, description="附加说明")
+    details: str | None = Field(default=None, max_length=2000, description="附加说明")

@@ -89,7 +89,7 @@ def resolve_package(filename: str) -> Path:
     return path
 
 
-def _iso(timestamp: float) -> Optional[str]:
+def _iso(timestamp: float) -> str | None:
     from datetime import datetime
 
     try:

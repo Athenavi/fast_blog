@@ -85,7 +85,7 @@ class SupervisorService:
     """进程监督（ops 域，无独立表）"""
 
     # ------------------------------------------------------------ 登记读取 / 保存
-    async def _load(self, db: AsyncSession) -> tuple[list[dict], Optional[str]]:
+    async def _load(self, db: AsyncSession) -> tuple[list[dict], str | None]:
         """读登记项；返回 ``(processes, updated_at)``"""
         try:
             setting = await setting_service.get_setting(db, CONFIG_KEY)

@@ -111,7 +111,7 @@ PKCE_PROVIDERS = frozenset({"github", "google"})
 # =====================================================================================
 # 纯函数（无 DB / 无网络；可被 ``_pending_test_oauth.py`` 直接单测）
 # =====================================================================================
-def get_provider(provider: str) -> Optional[dict[str, str]]:
+def get_provider(provider: str) -> dict[str, str] | None:
     """取提供方元数据；不支持返回 ``None``（纯函数）"""
     return PROVIDERS.get(str(provider or "").strip().lower())
 
@@ -135,7 +135,7 @@ def generate_state(
     secret: str,
     *,
     ttl_seconds: int = STATE_TTL_SECONDS,
-    now: Optional[float] = None,
+    now: float | None = None,
 ) -> str:
     """生成带签名与签发时间的 ``state``（纯函数）
 
@@ -155,7 +155,7 @@ def verify_state(
     secret: str,
     *,
     ttl_seconds: int = STATE_TTL_SECONDS,
-    now: Optional[float] = None,
+    now: float | None = None,
 ) -> bool:
     """校验 ``state``：结构、提供方一致、签名、有效期（纯函数，返回布尔）"""
     if not state or not isinstance(state, str):
@@ -203,7 +203,7 @@ def build_authorize_url(
     redirect_uri: str,
     state: str,
     *,
-    code_challenge: Optional[str] = None,
+    code_challenge: str | None = None,
 ) -> str:
     """构造授权跳转 URL（纯函数）
 
@@ -239,7 +239,7 @@ def build_token_request(
     client_secret: str,
     redirect_uri: str,
     *,
-    code_verifier: Optional[str] = None,
+    code_verifier: str | None = None,
 ) -> dict[str, str]:
     """构造"授权码换令牌"的请求体（纯函数，供真实 ``httpx`` 调用使用）
 
@@ -320,7 +320,7 @@ def normalize_user_info(provider: str, raw_data: dict) -> dict[str, Any]:
     return dict(raw)
 
 
-def parse_providers_config(setting_value: Optional[str]) -> dict[str, Any]:
+def parse_providers_config(setting_value: str | None) -> dict[str, Any]:
     """把 ``system_settings`` 里的字符串值解析成配置字典（纯函数；损坏即回退空字典）"""
     if not setting_value:
         return {}
@@ -331,7 +331,7 @@ def parse_providers_config(setting_value: Optional[str]) -> dict[str, Any]:
     return parsed if isinstance(parsed, dict) else {}
 
 
-def provider_credentials(config: dict[str, Any], provider: str) -> Optional[dict[str, str]]:
+def provider_credentials(config: dict[str, Any], provider: str) -> dict[str, str] | None:
     """从配置字典取出某提供方的凭据（纯函数）
 
     结构：``{"github": {"client_id": "...", "client_secret": "...", "redirect_uri": "..."}}``。
@@ -350,7 +350,7 @@ def provider_credentials(config: dict[str, Any], provider: str) -> Optional[dict
     return {"client_id": client_id, "client_secret": client_secret, "redirect_uri": redirect_uri}
 
 
-def _clip(value: Any, limit: int) -> Optional[str]:
+def _clip(value: Any, limit: int) -> str | None:
     """按列宽截断字符串（``None`` 原样返回）"""
     if value is None:
         return None
@@ -435,7 +435,7 @@ class OAuthService:
         ]
 
     async def build_authorize_url(
-        self, db: AsyncSession, provider: str, *, redirect_uri: Optional[str] = None
+        self, db: AsyncSession, provider: str, *, redirect_uri: str | None = None
     ) -> dict:
         """生成授权跳转信息（真实拼接 scope / state / PKCE challenge）"""
         provider = str(provider or "").strip().lower()
@@ -448,8 +448,8 @@ class OAuthService:
             )
 
         state = generate_state(provider, settings.SECRET_KEY)
-        verifier: Optional[str] = None
-        challenge: Optional[str] = None
+        verifier: str | None = None
+        challenge: str | None = None
         if provider in PKCE_PROVIDERS:
             verifier = generate_code_verifier()
             challenge = code_challenge_s256(verifier)
@@ -475,8 +475,8 @@ class OAuthService:
         *,
         code: str,
         state: str,
-        code_verifier: Optional[str] = None,
-        current_user_id: Optional[int] = None,
+        code_verifier: str | None = None,
+        current_user_id: int | None = None,
         remember_me: bool = False,
         ip: str = "unknown",
         user_agent: str = "",
@@ -583,7 +583,7 @@ class OAuthService:
 
     # ------------------------------------------------------------ 真实外部调用（HTTP）
     async def _exchange_token(
-        self, provider: str, code: str, creds: dict[str, str], code_verifier: Optional[str]
+        self, provider: str, code: str, creds: dict[str, str], code_verifier: str | None
     ) -> dict[str, Any]:
         meta = require_provider(provider)
         data = build_token_request(
@@ -614,7 +614,7 @@ class OAuthService:
         access = token["access_token"]
         headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
         params: dict[str, str] = {}
-        qq_openid: Optional[str] = None
+        qq_openid: str | None = None
 
         if provider in {"github", "google"}:
             headers["Authorization"] = f"Bearer {access}"
@@ -697,7 +697,7 @@ class OAuthService:
             raise BadRequestError(f"QQ 未返回 openid：{_clip(text, 200)}")
         return str(openid)
 
-    async def _fetch_github_primary_email(self, access_token: str) -> Optional[str]:
+    async def _fetch_github_primary_email(self, access_token: str) -> str | None:
         """GitHub：GET /user/emails 取已验证主邮箱（失败一律返回 None，不阻断登录）"""
         try:
             async with httpx.AsyncClient(timeout=DEFAULT_TIMEOUT) as client:
@@ -741,7 +741,7 @@ class OAuthService:
         db: AsyncSession,
         info: dict[str, Any],
         provider: str,
-        current_user_id: Optional[int],
+        current_user_id: int | None,
     ) -> tuple[User, bool]:
         """定位要绑定的本地用户：优先登录用户 → 同邮箱用户 → 新建（返回 ``(user, created)``）"""
         if current_user_id is not None:
@@ -800,7 +800,7 @@ class OAuthService:
     def _binding_fields(token: dict[str, Any], info: dict[str, Any], now: datetime) -> dict[str, Any]:
         """组装要落到 ``oauth_accounts`` 的字段（超长按列宽截断并记警告）"""
         expires_in = token.get("expires_in")
-        token_expires_at: Optional[datetime] = None
+        token_expires_at: datetime | None = None
         if expires_in:
             try:
                 token_expires_at = now + timedelta(seconds=int(expires_in))

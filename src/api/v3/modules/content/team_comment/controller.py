@@ -69,8 +69,8 @@ async def comment_statistics(
     db: DBSession,
     _current: CurrentUser,
     _perm=_VIEW,
-    content_type: Optional[str] = Query(default=None),
-    content_id: Optional[int] = Query(default=None),
+    content_type: str | None = Query(default=None),
+    content_id: int | None = Query(default=None),
 ) -> dict:
     """按内容对象（可选）统计：总数 / 已解决 / 未解决 / 各作者计数"""
     return resp.success(

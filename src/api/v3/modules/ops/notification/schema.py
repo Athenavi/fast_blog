@@ -10,13 +10,13 @@ from src.api.v3.core.base_schema import SchemaBase
 
 class NotificationOut(SchemaBase):
     id: int
-    recipient: Optional[int] = Field(default=None, description="接收人 id（即当前用户）")
-    type: Optional[str] = None
-    title: Optional[str] = None
-    message: Optional[str] = None
+    recipient: int | None = Field(default=None, description="接收人 id（即当前用户）")
+    type: str | None = None
+    title: str | None = None
+    message: str | None = None
     is_read: bool = False
-    read_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
+    read_at: datetime | None = None
+    created_at: datetime | None = None
 
 
 class UnreadCountOut(SchemaBase):

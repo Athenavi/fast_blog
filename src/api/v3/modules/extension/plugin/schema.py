@@ -10,19 +10,19 @@ from src.api.v3.core.base_schema import SchemaBase
 class PluginOut(SchemaBase):
     """插件信息（字段随 ``BasePlugin.get_info()`` 变化，保持宽松）"""
 
-    slug: Optional[str] = None
-    name: Optional[str] = None
-    version: Optional[str] = None
-    description: Optional[str] = None
-    author: Optional[str] = None
-    category: Optional[str] = None
-    icon: Optional[str] = None
-    is_active: Optional[bool] = None
-    is_installed: Optional[bool] = None
-    capabilities: Optional[list[str]] = None
-    tags: Optional[list[str]] = None
-    settings: Optional[dict[str, Any]] = None
-    settings_schema: Optional[Any] = None
+    slug: str | None = None
+    name: str | None = None
+    version: str | None = None
+    description: str | None = None
+    author: str | None = None
+    category: str | None = None
+    icon: str | None = None
+    is_active: bool | None = None
+    is_installed: bool | None = None
+    capabilities: list[str] | None = None
+    tags: list[str] | None = None
+    settings: dict[str, Any] | None = None
+    settings_schema: Any | None = None
     model_config = {"extra": "allow"}
 
 
@@ -40,7 +40,7 @@ class PluginActionRequest(SchemaBase):
 class PluginSettingsOut(SchemaBase):
     slug: str
     settings: dict[str, Any] = Field(default_factory=dict)
-    settings_schema: Optional[Any] = None
+    settings_schema: Any | None = None
 
 
 class PluginScanOut(SchemaBase):
@@ -52,4 +52,4 @@ class PluginActionOut(SchemaBase):
     slug: str
     action: str
     success: bool = True
-    detail: Optional[str] = None
+    detail: str | None = None

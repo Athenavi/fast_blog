@@ -58,11 +58,11 @@ async def public_articles(
     db: DBSession,
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    category_id: Optional[int] = Query(default=None),
-    tag: Optional[str] = Query(default=None),
-    keyword: Optional[str] = Query(default=None),
-    post_type: Optional[str] = Query(default=None),
-    user_id: Optional[int] = Query(default=None, description="只看某位作者的公开文章"),
+    category_id: int | None = Query(default=None),
+    tag: str | None = Query(default=None),
+    keyword: str | None = Query(default=None),
+    post_type: str | None = Query(default=None),
+    user_id: int | None = Query(default=None, description="只看某位作者的公开文章"),
     exclude_vip: bool = Query(
         default=False, description="排除仅 VIP 可见的文章（作者主页文章列表用）"
     ),
@@ -102,7 +102,7 @@ async def public_article_detail(
     article_id: int,
     db: DBSession,
     viewer: OptionalUser,
-    language_code: Optional[str] = Query(default=None),
+    language_code: str | None = Query(default=None),
 ) -> dict:
     """VIP 文章（`is_vip_only`）对未授权者**不返回正文**（`locked=True` + 摘要）"""
     return resp.success(
@@ -117,7 +117,7 @@ async def public_article_by_slug(
     slug: str,
     db: DBSession,
     viewer: OptionalUser,
-    language_code: Optional[str] = Query(default=None),
+    language_code: str | None = Query(default=None),
 ) -> dict:
     """同上：VIP 文章只给摘要，正文要走带授权的正文端点"""
     return resp.success(
@@ -160,12 +160,12 @@ async def list_articles(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.ARTICLE_VIEW),
-    status: Optional[int] = Query(default=None, description="-1 删除 / 0 草稿 / 1 已发布"),
-    category_id: Optional[int] = Query(default=None),
-    user_id: Optional[int] = Query(default=None),
-    post_type: Optional[str] = Query(default=None),
-    is_featured: Optional[bool] = Query(default=None),
-    is_sticky: Optional[bool] = Query(default=None),
+    status: int | None = Query(default=None, description="-1 删除 / 0 草稿 / 1 已发布"),
+    category_id: int | None = Query(default=None),
+    user_id: int | None = Query(default=None),
+    post_type: str | None = Query(default=None),
+    is_featured: bool | None = Query(default=None),
+    is_sticky: bool | None = Query(default=None),
 ) -> dict:
     items, total = await article_service.list_articles(
         db,
@@ -208,7 +208,7 @@ async def create_article(
 async def public_preview_article(
     token: str,
     db: DBSession,
-    x_preview_password: Optional[str] = Header(
+    x_preview_password: str | None = Header(
         default=None,
         alias="X-Preview-Password",
         description="预览口令（仅当令牌设置了口令时需要）",
@@ -271,7 +271,7 @@ async def get_article(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.ARTICLE_VIEW),
-    language_code: Optional[str] = Query(default=None),
+    language_code: str | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await article_service.get_article(

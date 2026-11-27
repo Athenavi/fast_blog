@@ -74,7 +74,7 @@ def _save_snapshot(old_ver: str, new_ver: str, old_migration: str, backup_file: 
     return snap
 
 
-def _load_snapshot() -> Optional[dict]:
+def _load_snapshot() -> dict | None:
     if SNAPSHOT_FILE.exists():
         return json.loads(SNAPSHOT_FILE.read_text(encoding="utf-8"))
     return None
@@ -334,7 +334,7 @@ def do_rollback():
 
 @app.command()
 def upgrade(
-    to: Optional[str] = typer.Option(None, "--to", help="目标版本号（默认自动计算）"),
+    to: str | None = typer.Option(None, "--to", help="目标版本号（默认自动计算）"),
     dry_run: bool = typer.Option(False, "--dry-run", help="仅预览升级步骤，不执行"),
     force: bool = typer.Option(False, "--force", help="跳过预检查强制升级"),
 ):

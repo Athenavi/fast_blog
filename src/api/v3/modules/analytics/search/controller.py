@@ -28,7 +28,7 @@ async def search_summary(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.SEARCH_VIEW),
-    days: Optional[int] = Query(default=None, ge=1, le=365),
+    days: int | None = Query(default=None, ge=1, le=365),
 ) -> dict:
     return resp.success(await search_analytics_service.summary(db, days=days))
 
@@ -39,7 +39,7 @@ async def popular_keywords(
     _current: CurrentUser,
     _perm=AuthControl(codes.SEARCH_VIEW),
     limit: int = Query(default=20, ge=1, le=200),
-    days: Optional[int] = Query(default=None, ge=1, le=365),
+    days: int | None = Query(default=None, ge=1, le=365),
 ) -> dict:
     return resp.success(await search_analytics_service.popular(db, limit=limit, days=days))
 
@@ -50,7 +50,7 @@ async def zero_result_keywords(
     _current: CurrentUser,
     _perm=AuthControl(codes.SEARCH_VIEW),
     limit: int = Query(default=20, ge=1, le=200),
-    days: Optional[int] = Query(default=None, ge=1, le=365),
+    days: int | None = Query(default=None, ge=1, le=365),
 ) -> dict:
     return resp.success(await search_analytics_service.zero_result(db, limit=limit, days=days))
 

@@ -22,8 +22,8 @@ class GDPRService:
 
     async def list_consents(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        user_id: Optional[int] = None, consent_type: Optional[str] = None,
-        granted: Optional[bool] = None,
+        user_id: int | None = None, consent_type: str | None = None,
+        granted: bool | None = None,
     ) -> tuple[list[dict], int]:
         stmt = select(GDPR_MODEL).order_by(GDPR_MODEL.created_at.desc(), GDPR_MODEL.id.desc())
         count_stmt = select(func.count()).select_from(GDPR_MODEL)
@@ -71,10 +71,10 @@ class GDPRService:
         *,
         consent_type: str,
         granted: bool,
-        details: Optional[str] = None,
-        user_id: Optional[int] = None,
-        ip_address: Optional[str] = None,
-        user_agent: Optional[str] = None,
+        details: str | None = None,
+        user_id: int | None = None,
+        ip_address: str | None = None,
+        user_agent: str | None = None,
     ) -> dict:
         """记录一次同意 / 撤回（写 ``gdpr_consents``）
 

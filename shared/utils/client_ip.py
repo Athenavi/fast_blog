@@ -44,7 +44,7 @@ TRUSTED_PROXY_NETWORKS: tuple[_IPNetwork, ...] = (
 )
 
 
-def parse_ip(value: Optional[str]) -> Optional[_IPAddress]:
+def parse_ip(value: str | None) -> _IPAddress | None:
     """把单个候选字符串解析成 IP 对象；不合法返回 ``None``。
 
     兼容两种常见写法：
@@ -72,17 +72,17 @@ def _is_trusted(addr: _IPAddress) -> bool:
     return any(addr in net for net in TRUSTED_PROXY_NETWORKS if net.version == addr.version)
 
 
-def is_trusted_proxy(host: Optional[str]) -> bool:
+def is_trusted_proxy(host: str | None) -> bool:
     """直连方是否属于可信代理网段"""
     addr = parse_ip(host)
     return addr is not None and _is_trusted(addr)
 
 
 def resolve_client_ip(
-    direct_host: Optional[str],
+    direct_host: str | None,
     *,
-    x_real_ip: Optional[str] = None,
-    x_forwarded_for: Optional[str] = None,
+    x_real_ip: str | None = None,
+    x_forwarded_for: str | None = None,
 ) -> str:
     """纯函数：给定直连地址与两个代理头，返回应采信的客户端 IP。
 

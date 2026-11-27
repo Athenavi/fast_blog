@@ -43,7 +43,7 @@ MAX_VALUE_LENGTH = 255
 
 # ---------------------------------------------------------------- 定义解析
 
-def parse_fields(raw: Optional[str]) -> list[dict]:
+def parse_fields(raw: str | None) -> list[dict]:
     """解析定义文本；空或非法返回空列表（是否报错由调用方决定）。"""
     if not raw:
         return []
@@ -63,7 +63,7 @@ def dump_fields(fields: Iterable[dict]) -> str:
     return json.dumps(list(fields), ensure_ascii=False, sort_keys=True)
 
 
-def _as_number(value: Any, key: str, bound: str) -> Optional[float]:
+def _as_number(value: Any, key: str, bound: str) -> float | None:
     try:
         return float(value)
     except (TypeError, ValueError) as exc:

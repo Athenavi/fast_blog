@@ -13,7 +13,7 @@ app = typer.Typer(help="数据库备份与恢复")
 
 @app.command("create")
 def create_backup(
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="备份文件路径"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="备份文件路径"),
     compress: bool = typer.Option(True, "--compress/--no-compress", help="是否压缩"),
 ):
     """创建数据库备份"""

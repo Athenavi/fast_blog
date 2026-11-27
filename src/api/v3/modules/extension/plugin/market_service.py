@@ -32,7 +32,7 @@ _DOWNLOAD_TIMEOUT = 30.0
 class MarketClient:
     """远程市场访问封装（每次调用现开连接，不共享长连接状态）"""
 
-    def __init__(self, base_url: Optional[str] = None, *, timeout: float = _API_TIMEOUT) -> None:
+    def __init__(self, base_url: str | None = None, *, timeout: float = _API_TIMEOUT) -> None:
         raw = base_url if base_url is not None else os.environ.get("PLUGIN_MARKETPLACE_URL", "")
         self.base_url = (raw or "").strip().rstrip("/")
         self.timeout = timeout
@@ -51,7 +51,7 @@ class MarketClient:
             )
         return self.base_url
 
-    async def _get(self, path: str, params: Optional[dict[str, Any]] = None) -> httpx.Response:
+    async def _get(self, path: str, params: dict[str, Any] | None = None) -> httpx.Response:
         base = self._require_configured()
         url = f"{base}{path}"
         try:
@@ -65,7 +65,7 @@ class MarketClient:
             raise BadRequestError(f"插件市场返回 {response.status_code}（{url}）")
         return response
 
-    async def _get_json(self, path: str, params: Optional[dict[str, Any]] = None) -> Any:
+    async def _get_json(self, path: str, params: dict[str, Any] | None = None) -> Any:
         response = await self._get(path, params)
         try:
             body = response.json()

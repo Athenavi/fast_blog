@@ -32,7 +32,7 @@ class MobileAuthService:
         remember_me: bool = True,
         ip: str = "unknown",
         user_agent: str = "",
-        user: Optional[UserModel] = None,
+        user: UserModel | None = None,
     ) -> dict:
         data = await auth_service.login(
             db,

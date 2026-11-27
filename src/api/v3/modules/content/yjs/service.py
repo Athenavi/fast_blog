@@ -122,7 +122,7 @@ def next_revision_number(existing: Iterable[Any]) -> int:
 
 
 def content_changed(
-    previous_hash: Optional[str], previous_content: Optional[str], html: str
+    previous_hash: str | None, previous_content: str | None, html: str
 ) -> bool:
     """正文是否发生变化（**纯函数**）
 
@@ -147,7 +147,7 @@ def room_state(clients: Any) -> str:
     return "crowded" if count > CROWDED_ROOM_CLIENTS else "active"
 
 
-def pick_room(rooms: Iterable[Any], document_id: int) -> Optional[dict]:
+def pick_room(rooms: Iterable[Any], document_id: int) -> dict | None:
     """从本进程房间快照里挑出指定文档（**纯函数**）；不存在返回 ``None``"""
     for room in rooms or []:
         if isinstance(room, dict) and room.get("document_id") == document_id:
@@ -171,7 +171,7 @@ def invite_is_usable(invite: Any, *, now: datetime) -> bool:
     return not (max_uses and use_count >= max_uses)
 
 
-def diff_summary(previous: Optional[str], current: str) -> dict:
+def diff_summary(previous: str | None, current: str) -> dict:
     """前后两版正文的变更摘要（**纯函数**）：字符增量 / 是否新建 / 是否清空 / 是否相同"""
     before = previous or ""
     after = current or ""
@@ -186,7 +186,7 @@ def diff_summary(previous: Optional[str], current: str) -> dict:
 
 
 # ================================================================== 只读视图构造（行 → dict）
-def _revision_out(row: ArticleRevision, *, author_name: Optional[str] = None) -> dict:
+def _revision_out(row: ArticleRevision, *, author_name: str | None = None) -> dict:
     return RevisionOut(
         id=row.id,
         article_id=row.article_id,
@@ -215,7 +215,7 @@ class YjsDocumentService:
 
     async def _content_row(
         self, db: AsyncSession, article_id: int
-    ) -> Optional[ArticleContent]:
+    ) -> ArticleContent | None:
         """当前正文行（``article_content`` 允许一篇文章多行多语言，这里取最小 id 那行）"""
         return (
             (
@@ -232,7 +232,7 @@ class YjsDocumentService:
 
     async def _latest_revision(
         self, db: AsyncSession, article_id: int
-    ) -> Optional[ArticleRevision]:
+    ) -> ArticleRevision | None:
         """最近写入的一条修订（按自增 id 倒序，比 revision_number 更能代表"最后写入"）"""
         return (
             (
@@ -249,7 +249,7 @@ class YjsDocumentService:
 
     async def _revision_by_number(
         self, db: AsyncSession, article_id: int, revision_number: int
-    ) -> Optional[ArticleRevision]:
+    ) -> ArticleRevision | None:
         return (
             (
                 await db.execute(
@@ -268,7 +268,7 @@ class YjsDocumentService:
 
     async def _max_revision_number(
         self, db: AsyncSession, article_id: int
-    ) -> Optional[int]:
+    ) -> int | None:
         return (
             await db.execute(
                 select(func.max(ArticleRevision.revision_number)).where(
@@ -282,9 +282,9 @@ class YjsDocumentService:
         db: AsyncSession,
         article_id: int,
         revision_number: int,
-        user_id: Optional[int] = None,
+        user_id: int | None = None,
         *,
-        invite_code: Optional[str] = None,
+        invite_code: str | None = None,
     ) -> dict:
         """删除指定修订。
 
@@ -402,8 +402,8 @@ class YjsDocumentService:
         return {int(uid): name for uid, name in rows}
 
     async def _invite_for(
-        self, db: AsyncSession, article_id: int, invite_code: Optional[str]
-    ) -> Optional[CollaborationInvite]:
+        self, db: AsyncSession, article_id: int, invite_code: str | None
+    ) -> CollaborationInvite | None:
         """按邀请码取一条**仍可用**且指向该文档的邀请；不可用 / 不匹配 → ``None``"""
         if not invite_code:
             return None
@@ -416,8 +416,8 @@ class YjsDocumentService:
     async def require_access(
         db: AsyncSession,
         article_id: int,
-        user_id: Optional[int],
-        invite_code: Optional[str] = None,
+        user_id: int | None,
+        invite_code: str | None = None,
     ) -> None:
         """**读准入**：作者本人，或持指向该文档的有效邀请码（复用 collaboration 的判定）
 
@@ -429,8 +429,8 @@ class YjsDocumentService:
         self,
         db: AsyncSession,
         article_id: int,
-        user_id: Optional[int],
-        invite_code: Optional[str] = None,
+        user_id: int | None,
+        invite_code: str | None = None,
     ) -> Article:
         """**写准入**：作者本人，或持 ``permission='edit'`` 的有效邀请码
 
@@ -477,7 +477,7 @@ class YjsDocumentService:
         document_id: int,
         user_id: int,
         *,
-        invite_code: Optional[str] = None,
+        invite_code: str | None = None,
     ) -> dict:
         """单房间详情：连接数（进程内）+ 该文档的真实版本统计（真表）"""
         await self.require_access(db, document_id, user_id, invite_code)
@@ -513,9 +513,9 @@ class YjsDocumentService:
         self,
         db: AsyncSession,
         article_id: int,
-        user_id: Optional[int],
+        user_id: int | None,
         *,
-        invite_code: Optional[str] = None,
+        invite_code: str | None = None,
     ) -> dict:
         """我在该文档上的访问权（**结构化返回，不抛 403**，便于前端给出准确提示）
 
@@ -554,7 +554,7 @@ class YjsDocumentService:
         article_id: int,
         user_id: int,
         *,
-        invite_code: Optional[str] = None,
+        invite_code: str | None = None,
     ) -> dict:
         """文档协作者来源：作者 + 仍有效的协作邀请（真表 ``collaboration_invites``）
 
@@ -616,7 +616,7 @@ class YjsDocumentService:
         article_id: int,
         user_id: int,
         *,
-        invite_code: Optional[str] = None,
+        invite_code: str | None = None,
         page: int = 1,
         page_size: int = 20,
     ) -> tuple[list[dict], int]:
@@ -661,7 +661,7 @@ class YjsDocumentService:
         revision_number: int,
         user_id: int,
         *,
-        invite_code: Optional[str] = None,
+        invite_code: str | None = None,
     ) -> dict:
         """单个版本详情（含正文；超过 ``MAX_CONTENT_CHARS`` 时截断返回并标记）"""
         await self.require_access(db, article_id, user_id, invite_code)
@@ -695,7 +695,7 @@ class YjsDocumentService:
         payload: SnapshotRequest,
         user_id: int,
         *,
-        invite_code: Optional[str] = None,
+        invite_code: str | None = None,
     ) -> dict:
         """保存前端上报的正文快照：更新 ``article_content`` + **追加**一条 ``article_revisions``
 
@@ -782,7 +782,7 @@ class YjsDocumentService:
         payload: RestoreRequest,
         user_id: int,
         *,
-        invite_code: Optional[str] = None,
+        invite_code: str | None = None,
     ) -> dict:
         """回滚到某历史版本：把该版本正文写回 ``article_content``，并**追加**一条新修订
 

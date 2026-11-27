@@ -61,7 +61,7 @@ class VipService:
 
     # ------------------------------------------------------------ 套餐
     async def list_plans(
-        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: Optional[str] = None
+        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: str | None = None
     ) -> tuple[list[dict], int]:
         rows, total = await vip_plan_crud.list(db, page=page, page_size=page_size, keyword=keyword)
         return [_plan_out(r) for r in rows], total
@@ -97,7 +97,7 @@ class VipService:
 
     # ------------------------------------------------------------ 权益
     async def list_features(
-        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: Optional[str] = None
+        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: str | None = None
     ) -> tuple[list[dict], int]:
         rows, total = await vip_feature_crud.list(db, page=page, page_size=page_size, keyword=keyword)
         return [_feature_out(r) for r in rows], total
@@ -132,8 +132,8 @@ class VipService:
         *,
         page: int = 1,
         page_size: int = 20,
-        user_id: Optional[int] = None,
-        status: Optional[int] = None,
+        user_id: int | None = None,
+        status: int | None = None,
     ) -> tuple[list[dict], int]:
         filters = {}
         if user_id is not None:

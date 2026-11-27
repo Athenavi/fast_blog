@@ -31,15 +31,15 @@ class AIWritingAssistantService:
     """AI 写作助手服务（基于 LLM）"""
 
     def __init__(self):
-        self._llm: Optional[LLMClient] = None
+        self._llm: LLMClient | None = None
 
     @property
-    def llm(self) -> Optional[LLMClient]:
+    def llm(self) -> LLMClient | None:
         if self._llm is None:
             self._llm = llm_client
         return self._llm
 
-    async def _call_llm(self, system_prompt: str, user_text: str) -> Optional[dict]:
+    async def _call_llm(self, system_prompt: str, user_text: str) -> dict | None:
         client = self.llm
         if not client or not client.is_available:
             return None
@@ -59,7 +59,7 @@ class AIWritingAssistantService:
             logger.warning(f"[AIWritingAssistant] LLM call failed: {e}")
             return None
 
-    async def _call_llm_text(self, system_prompt: str, user_text: str) -> Optional[str]:
+    async def _call_llm_text(self, system_prompt: str, user_text: str) -> str | None:
         client = self.llm
         if not client or not client.is_available:
             return None

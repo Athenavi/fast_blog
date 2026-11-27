@@ -34,8 +34,8 @@ async def list_records(
     _perm=AuthControl(codes.APPROVAL_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    content_type: Optional[str] = Query(default=None),
-    status: Optional[str] = Query(default=None, description="pending / approved / rejected"),
+    content_type: str | None = Query(default=None),
+    status: str | None = Query(default=None, description="pending / approved / rejected"),
 ) -> dict:
     items, total = await approval_service.list_records(
         db, page=page, page_size=page_size, content_type=content_type, status=status

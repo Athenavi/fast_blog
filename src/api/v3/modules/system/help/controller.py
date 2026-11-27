@@ -108,7 +108,7 @@ async def delete_topic(
 async def field_tooltip(
     db: DBSession,
     field: str = Query(..., min_length=1, max_length=100, description="字段名，如 slug"),
-    context: Optional[str] = Query(default="general", max_length=100, description="上下文，如 article_editor"),
+    context: str | None = Query(default="general", max_length=100, description="上下文，如 article_editor"),
 ) -> dict:
     text = await help_service.field_tooltip(db, field, context or "general")
     return resp.success({"field": field, "context": context or "general", "tooltip": text})
@@ -116,6 +116,6 @@ async def field_tooltip(
 
 @router.get("/videos", response_model=ResponseModel, summary="视频教程（公开）")
 async def video_tutorials(
-    topic: Optional[str] = Query(default=None, max_length=100),
+    topic: str | None = Query(default=None, max_length=100),
 ) -> dict:
     return resp.success(help_service.videos(topic))

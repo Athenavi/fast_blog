@@ -38,10 +38,10 @@ async def list_words(
     _perm=AuthControl(codes.SENSITIVE_WORD_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    level: Optional[int] = Query(default=None, ge=1, le=3),
-    category: Optional[str] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    level: int | None = Query(default=None, ge=1, le=3),
+    category: str | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await sensitive_word_module_service.list_words(
         db,

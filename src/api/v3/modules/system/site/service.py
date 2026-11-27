@@ -35,7 +35,7 @@ class SiteService:
 
     async def list_sites(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        keyword: Optional[str] = None, is_active: Optional[bool] = None,
+        keyword: str | None = None, is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await site_crud.list(
             db, page=page, page_size=page_size, keyword=keyword, filters={"is_active": is_active}

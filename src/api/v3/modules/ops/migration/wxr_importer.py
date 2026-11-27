@@ -65,7 +65,7 @@ class WXRCategory:
 
     nicename: str
     name: str
-    parent_nicename: Optional[str] = None
+    parent_nicename: str | None = None
 
 
 @dataclass
@@ -80,8 +80,8 @@ class WXRItem:
     content: str
     excerpt: str
     creator: str
-    post_date: Optional[str]
-    link: Optional[str]
+    post_date: str | None
+    link: str | None
     categories: list[tuple[str, str, str]] = field(default_factory=list)
 
     def names_for(self, domain: str) -> list[str]:
@@ -97,7 +97,7 @@ class WXRItem:
 class WXRFeed:
     """解析结果"""
 
-    version: Optional[str]
+    version: str | None
     title: str
     categories: list[WXRCategory] = field(default_factory=list)
     tags: list[WXRCategory] = field(default_factory=list)
@@ -114,8 +114,8 @@ class ImportLog:
 
     level: str
     message: str
-    item_type: Optional[str] = None
-    item_id: Optional[int] = None
+    item_type: str | None = None
+    item_id: int | None = None
 
 
 @dataclass
@@ -138,7 +138,7 @@ class ImportStats:
 
 
 # ---------------------------------------------------------------- 解析
-def _find_text(node: ET.Element, path: str) -> Optional[str]:
+def _find_text(node: ET.Element, path: str) -> str | None:
     found = node.find(path, NS)
     if found is None or found.text is None:
         return None
@@ -208,7 +208,7 @@ def parse_wxr(raw: bytes | str) -> WXRFeed:
     )
 
 
-def parse_wxr_datetime(value: Optional[str]) -> Optional[datetime]:
+def parse_wxr_datetime(value: str | None) -> datetime | None:
     """解析 WXR 时间（``2024-01-02 03:04:05`` 为主，兼容 ISO 与 RFC822）"""
     if not value:
         return None
@@ -220,7 +220,7 @@ def parse_wxr_datetime(value: Optional[str]) -> Optional[datetime]:
     return None
 
 
-def _safe_int(value: str) -> Optional[int]:
+def _safe_int(value: str) -> int | None:
     try:
         return int(value)
     except (TypeError, ValueError):
@@ -233,11 +233,9 @@ class WXRImporter:
 
     def __init__(
         self,
-        default_author_id: Optional[int] = None,
+        default_author_id: int | None = None,
         *,
-        on_article_imported: Optional[
-            Callable[[AsyncSession, WXRItem, Article], Awaitable[None]]
-        ] = None,
+        on_article_imported: Callable[[AsyncSession, WXRItem, Article], Awaitable[None]] | None = None,
     ) -> None:
         #: WXR 里的作者在本站匹配不到时使用的作者（一般是任务创建者）
         self.default_author_id = default_author_id
@@ -249,8 +247,8 @@ class WXRImporter:
         db: AsyncSession,
         feed: WXRFeed,
         *,
-        on_progress: Optional[Callable[[ImportStats, list[ImportLog]], Awaitable[None]]] = None,
-        should_cancel: Optional[Callable[[], bool]] = None,
+        on_progress: Callable[[ImportStats, list[ImportLog]], Awaitable[None]] | None = None,
+        should_cancel: Callable[[], bool] | None = None,
     ) -> tuple[ImportStats, list[ImportLog]]:
         """执行导入，返回 ``(统计, 日志)``
 
@@ -263,7 +261,7 @@ class WXRImporter:
         logs: list[ImportLog] = []
         category_cache: dict[str, int] = {}
         category_rows: dict[str, Category] = {}
-        author_cache: dict[str, Optional[int]] = {}
+        author_cache: dict[str, int | None] = {}
 
         if feed.version:
             await self._emit(logs, on_progress, stats,
@@ -353,7 +351,7 @@ class WXRImporter:
     @staticmethod
     async def _emit(
         logs: list[ImportLog],
-        on_progress: Optional[Callable[[ImportStats, list[ImportLog]], Awaitable[None]]],
+        on_progress: Callable[[ImportStats, list[ImportLog]], Awaitable[None]] | None,
         stats: ImportStats,
         log: ImportLog,
     ) -> None:
@@ -369,7 +367,7 @@ class WXRImporter:
         item: WXRItem,
         category_cache: dict[str, int],
         category_rows: dict[str, Category],
-        author_cache: dict[str, Optional[int]],
+        author_cache: dict[str, int | None],
     ) -> tuple[str, ImportLog]:
         """导入一条 post，返回 ``(outcome, log)``"""
         item_ref = ImportLog("", "", item_type=item.post_type, item_id=_safe_int(item.post_id))
@@ -491,9 +489,9 @@ class WXRImporter:
         self,
         db: AsyncSession,
         creator: str,
-        cache: dict[str, Optional[int]],
+        cache: dict[str, int | None],
         notes: list[str],
-    ) -> Optional[int]:
+    ) -> int | None:
         """把 WXR 作者映射到本地用户；映射不到就退回任务创建者并**在日志里说明**"""
         if not creator:
             if self.default_author_id is not None:
@@ -519,7 +517,7 @@ class WXRImporter:
         slugs: list[str],
         cache: dict[str, int],
         rows: dict[str, Category],
-    ) -> Optional[int]:
+    ) -> int | None:
         """取 item 的第一个分类（不存在则新建）"""
         if not names:
             return None

@@ -115,7 +115,7 @@ class HreflangGenerator:
         self,
         url: str,
         translations: dict[str, str],
-        lastmod: Optional[str] = None,
+        lastmod: str | None = None,
         changefreq: str = "weekly",
         priority: float = 0.8
     ) -> dict[str, Any]:
@@ -222,7 +222,7 @@ class HreflangGenerator:
             ]
         ]
     
-    def _detect_language_from_url(self, url: str) -> Optional[str]:
+    def _detect_language_from_url(self, url: str) -> str | None:
         """从URL检测语言"""
         # 简单的语言检测逻辑
         # 实际项目中应该更复杂
@@ -256,7 +256,7 @@ class HreflangGenerator:
         pattern = r'^https?://[^\s/$.?#].[^\s]*$'
         return bool(re.match(pattern, url))
     
-    def _extract_domain(self, url: str) -> Optional[str]:
+    def _extract_domain(self, url: str) -> str | None:
         """从URL提取域名"""
         try:
             from urllib.parse import urlparse

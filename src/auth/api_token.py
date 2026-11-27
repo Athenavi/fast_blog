@@ -49,9 +49,9 @@ class Principal:
 
     user: Any
     #: None = JWT 会话（用用户全部权限）；集合 = API 令牌（权限收窄到该集合）
-    scopes: Optional[frozenset[str]]
+    scopes: frozenset[str] | None
     source: str  # "jwt" | "api_key"
-    token_id: Optional[int] = None
+    token_id: int | None = None
 
 
 # ---------------------------------------------------------------- 生成与校验
@@ -79,7 +79,7 @@ def generate_token() -> tuple[str, str, str]:
     return plaintext, prefix, _hash(secret)
 
 
-def split_token(raw: str) -> Optional[tuple[str, str]]:
+def split_token(raw: str) -> tuple[str, str] | None:
     """解析明文为 ``(prefix, secret)``；格式非法返回 ``None``。"""
     parts = (raw or "").strip().split("_")
     if len(parts) != 3:
@@ -95,7 +95,7 @@ def scopes_to_text(scopes: Any) -> str:
     return json.dumps(sorted({str(s) for s in scopes if str(s).strip()}), ensure_ascii=False)
 
 
-def scopes_from_text(text: Optional[str]) -> frozenset[str]:
+def scopes_from_text(text: str | None) -> frozenset[str]:
     """入库文本 → 权限码集合；任何异常一律返回空集合（fail-closed）"""
     if not text:
         return frozenset()
@@ -108,7 +108,7 @@ def scopes_from_text(text: Optional[str]) -> frozenset[str]:
     return frozenset(str(item) for item in data if isinstance(item, str) and item.strip())
 
 
-async def authenticate_api_key(db: AsyncSession, raw: str) -> Optional[ApiToken]:
+async def authenticate_api_key(db: AsyncSession, raw: str) -> ApiToken | None:
     """校验明文令牌，返回可用记录；任何失败返回 ``None``。"""
     parsed = split_token(raw)
     if parsed is None:

@@ -21,7 +21,7 @@ EMAIL_PATTERN = re.compile(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')
 ALLOWED_PROFILE_FIELDS = {'profile_picture', 'bio', 'locale', 'profile_private'}
 
 
-async def get_user_by_id(db: AsyncSession, user_id: int) -> Optional[UserModel]:
+async def get_user_by_id(db: AsyncSession, user_id: int) -> UserModel | None:
     """
     通过 ID 获取用户
     
@@ -36,7 +36,7 @@ async def get_user_by_id(db: AsyncSession, user_id: int) -> Optional[UserModel]:
     return result.scalar_one_or_none()
 
 
-async def get_user_by_username(db: AsyncSession, username: str) -> Optional[UserModel]:
+async def get_user_by_username(db: AsyncSession, username: str) -> UserModel | None:
     """
     通过用户名获取用户
     
@@ -51,7 +51,7 @@ async def get_user_by_username(db: AsyncSession, username: str) -> Optional[User
     return result.scalar_one_or_none()
 
 
-async def get_user_by_email(db: AsyncSession, email: str) -> Optional[UserModel]:
+async def get_user_by_email(db: AsyncSession, email: str) -> UserModel | None:
     """
     通过邮箱获取用户
     
@@ -66,7 +66,7 @@ async def get_user_by_email(db: AsyncSession, email: str) -> Optional[UserModel]
     return result.scalar_one_or_none()
 
 
-async def get_user_by_username_or_email(db: AsyncSession, identifier: str) -> Optional[UserModel]:
+async def get_user_by_username_or_email(db: AsyncSession, identifier: str) -> UserModel | None:
     """
     通过用户名或邮箱获取用户（自动判断）
     
@@ -156,7 +156,7 @@ async def update_user_profile(
         db: AsyncSession,
         user_id: int,
         **kwargs
-) -> Optional[UserModel]:
+) -> UserModel | None:
     """
     更新用户资料
     
@@ -286,8 +286,8 @@ async def activate_user(db: AsyncSession, user_id: int) -> bool:
 
 async def count_users(
         db: AsyncSession,
-        is_active: Optional[bool] = None,
-        is_superuser: Optional[bool] = None
+        is_active: bool | None = None,
+        is_superuser: bool | None = None
 ) -> int:
     """
     统计用户数量
@@ -317,8 +317,8 @@ async def search_users(
         keyword: str,
         page: int = 1,
         per_page: int = 10,
-        is_active: Optional[bool] = None,
-        is_superuser: Optional[bool] = None
+        is_active: bool | None = None,
+        is_superuser: bool | None = None
 ) -> tuple[list[UserModel], int]:
     """
     搜索用户

@@ -19,20 +19,20 @@ class SecurityOverviewOut(SchemaBase):
 
 class LoginAttemptOut(SchemaBase):
     id: int
-    username: Optional[str] = None
-    ip_address: Optional[str] = None
-    user_agent: Optional[str] = None
+    username: str | None = None
+    ip_address: str | None = None
+    user_agent: str | None = None
     is_success: bool = False
-    failure_reason: Optional[str] = None
-    created_at: Optional[datetime] = None
+    failure_reason: str | None = None
+    created_at: datetime | None = None
 
 
 class BlacklistOut(SchemaBase):
     id: int
-    token_identifier: Optional[str] = None
-    reason: Optional[str] = None
-    expires_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
+    token_identifier: str | None = None
+    reason: str | None = None
+    expires_at: datetime | None = None
+    created_at: datetime | None = None
 
 
 class SecurityReportArchiveRequest(SchemaBase):
@@ -44,14 +44,14 @@ class SecurityReportArchiveRequest(SchemaBase):
 class AnomalyThresholdUpdate(SchemaBase):
     """异常行为检测阈值（增量更新；未提供的项保持原值，未知项会被拒绝）"""
 
-    brute_force_failures: Optional[int] = Field(default=None, ge=1, le=1000)
-    brute_force_window_minutes: Optional[int] = Field(default=None, ge=1, le=1440)
-    spray_usernames: Optional[int] = Field(default=None, ge=2, le=1000)
-    spray_window_minutes: Optional[int] = Field(default=None, ge=1, le=1440)
-    unusual_hour_start: Optional[int] = Field(default=None, ge=0, le=23)
-    unusual_hour_end: Optional[int] = Field(default=None, ge=0, le=23)
-    unusual_hour_logins: Optional[int] = Field(default=None, ge=1, le=1000)
-    unusual_hour_window_hours: Optional[int] = Field(default=None, ge=1, le=720)
-    rate_abuse_actions: Optional[int] = Field(default=None, ge=1, le=100000)
-    rate_abuse_window_minutes: Optional[int] = Field(default=None, ge=1, le=1440)
-    max_items: Optional[int] = Field(default=None, ge=1, le=500)
+    brute_force_failures: int | None = Field(default=None, ge=1, le=1000)
+    brute_force_window_minutes: int | None = Field(default=None, ge=1, le=1440)
+    spray_usernames: int | None = Field(default=None, ge=2, le=1000)
+    spray_window_minutes: int | None = Field(default=None, ge=1, le=1440)
+    unusual_hour_start: int | None = Field(default=None, ge=0, le=23)
+    unusual_hour_end: int | None = Field(default=None, ge=0, le=23)
+    unusual_hour_logins: int | None = Field(default=None, ge=1, le=1000)
+    unusual_hour_window_hours: int | None = Field(default=None, ge=1, le=720)
+    rate_abuse_actions: int | None = Field(default=None, ge=1, le=100000)
+    rate_abuse_window_minutes: int | None = Field(default=None, ge=1, le=1440)
+    max_items: int | None = Field(default=None, ge=1, le=500)

@@ -55,8 +55,8 @@ async def list_attempts(
     _perm=AuthControl(codes.SECURITY_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    username: Optional[str] = Query(default=None),
-    is_success: Optional[bool] = Query(default=None),
+    username: str | None = Query(default=None),
+    is_success: bool | None = Query(default=None),
 ) -> dict:
     items, total = await security_service.list_attempts(
         db, page=page, page_size=page_size, username=username, is_success=is_success
@@ -124,7 +124,7 @@ async def security_report_history(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.SECURITY_VIEW),
-    report_type: Optional[str] = Query(default=None, description="weekly / monthly"),
+    report_type: str | None = Query(default=None, description="weekly / monthly"),
     limit: int = Query(default=10, ge=1, le=50),
 ) -> dict:
     return resp.success(

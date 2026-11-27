@@ -22,8 +22,8 @@ class PageQuery(BaseModel):
 
     page: int = Field(default=1, ge=1, description="页码，从 1 开始")
     page_size: int = Field(default=20, ge=1, le=200, description="每页条数")
-    keyword: Optional[str] = Field(default=None, description="模糊搜索关键词")
-    order_by: Optional[str] = Field(default=None, description="排序字段名（须为模型列名）")
+    keyword: str | None = Field(default=None, description="模糊搜索关键词")
+    order_by: str | None = Field(default=None, description="排序字段名（须为模型列名）")
     order: Literal["asc", "desc"] = Field(default="desc", description="排序方向")
 
     @property
@@ -34,7 +34,7 @@ class PageQuery(BaseModel):
 class SortQuery(BaseModel):
     """仅排序查询依赖"""
 
-    order_by: Optional[str] = Field(default=None, description="排序字段名（须为模型列名）")
+    order_by: str | None = Field(default=None, description="排序字段名（须为模型列名）")
     order: Literal["asc", "desc"] = Field(default="desc", description="排序方向")
 
 

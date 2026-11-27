@@ -32,8 +32,8 @@ router = APIRouter(prefix="/skill", tags=["ai-skill"], route_class=OperationLogR
 async def list_skills(
     _current: CurrentUser,
     _perm=AuthControl(codes.AI_WORKFLOW_VIEW),
-    category: Optional[str] = Query(default=None, description="按分类过滤"),
-    keyword: Optional[str] = Query(default=None, description="按名称 / 描述模糊搜索"),
+    category: str | None = Query(default=None, description="按分类过滤"),
+    keyword: str | None = Query(default=None, description="按名称 / 描述模糊搜索"),
 ) -> dict:
     items = registry.list_skills(category=category, keyword=keyword)
     return resp.success({"total": len(items), "items": items})

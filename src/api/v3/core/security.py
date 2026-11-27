@@ -43,7 +43,7 @@ def get_token_blacklist():
 def issue_token(
     subject: str,
     token_type: str = "access",
-    expires_delta: Optional[timedelta] = None,
+    expires_delta: timedelta | None = None,
 ) -> str:
     """签发 token（``token_type`` 为 access / refresh / temp_2fa）"""
     now = datetime.now(timezone.utc)
@@ -140,7 +140,7 @@ async def decode_token_async(token: str) -> dict:
     return payload
 
 
-def extract_token(request: Request) -> Optional[str]:
+def extract_token(request: Request) -> str | None:
     """从请求取 access token：优先 Bearer，其次 cookie（与 v2 行为一致）"""
     auth = request.headers.get("Authorization")
     if auth and auth.startswith("Bearer "):
@@ -194,7 +194,7 @@ async def authenticate_user(
     db: AsyncSession,
     identifier: str,
     password: str,
-) -> Optional[UserModel]:
+) -> UserModel | None:
     """按用户名或邮箱校验密码，成功返回用户，失败返回 None"""
     from src.utils.security.password_validator import verify_password
 

@@ -38,8 +38,8 @@ async def list_shortcodes(
     _perm=AuthControl(codes.SHORTCODE_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await shortcode_service.list_shortcodes(
         db, page=page, page_size=page_size, keyword=keyword, is_active=is_active

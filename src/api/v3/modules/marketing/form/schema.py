@@ -12,36 +12,36 @@ from src.api.v3.core.base_schema import SchemaBase
 class FormCreate(SchemaBase):
     title: str = Field(min_length=1, max_length=200)
     slug: str = Field(min_length=1, max_length=100, pattern="^[a-z0-9_-]+$")
-    description: Optional[str] = None
+    description: str | None = None
     status: str = Field(default="draft", pattern="^(draft|published|closed)$")
-    submit_message: Optional[str] = Field(default=None, max_length=500)
+    submit_message: str | None = Field(default=None, max_length=500)
     email_notification: bool = False
-    notification_email: Optional[str] = Field(default=None, max_length=200)
+    notification_email: str | None = Field(default=None, max_length=200)
     store_submissions: bool = True
 
 
 class FormUpdate(SchemaBase):
-    title: Optional[str] = Field(default=None, min_length=1, max_length=200)
-    description: Optional[str] = None
-    status: Optional[str] = Field(default=None, pattern="^(draft|published|closed)$")
-    submit_message: Optional[str] = Field(default=None, max_length=500)
-    email_notification: Optional[bool] = None
-    notification_email: Optional[str] = Field(default=None, max_length=200)
-    store_submissions: Optional[bool] = None
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    description: str | None = None
+    status: str | None = Field(default=None, pattern="^(draft|published|closed)$")
+    submit_message: str | None = Field(default=None, max_length=500)
+    email_notification: bool | None = None
+    notification_email: str | None = Field(default=None, max_length=200)
+    store_submissions: bool | None = None
 
 
 class FormOut(SchemaBase):
     id: int
-    title: Optional[str] = None
-    slug: Optional[str] = None
-    description: Optional[str] = None
-    status: Optional[str] = None
-    submit_message: Optional[str] = None
+    title: str | None = None
+    slug: str | None = None
+    description: str | None = None
+    status: str | None = None
+    submit_message: str | None = None
     email_notification: bool = False
-    notification_email: Optional[str] = None
+    notification_email: str | None = None
     store_submissions: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class FormFieldCreate(SchemaBase):
@@ -50,57 +50,57 @@ class FormFieldCreate(SchemaBase):
         default="text",
         pattern="^(text|textarea|email|number|select|checkbox|radio|date)$",
     )
-    placeholder: Optional[str] = Field(default=None, max_length=200)
-    help_text: Optional[str] = Field(default=None, max_length=500)
+    placeholder: str | None = Field(default=None, max_length=200)
+    help_text: str | None = Field(default=None, max_length=500)
     required: bool = False
-    options: Optional[str] = Field(default=None, max_length=500, description="select/checkbox/radio 的选项，逗号分隔")
-    validation_rules: Optional[str] = Field(default=None, max_length=200)
-    default_value: Optional[str] = Field(default=None, max_length=200)
+    options: str | None = Field(default=None, max_length=500, description="select/checkbox/radio 的选项，逗号分隔")
+    validation_rules: str | None = Field(default=None, max_length=200)
+    default_value: str | None = Field(default=None, max_length=200)
     order_index: int = Field(default=0, ge=0)
     is_active: bool = True
 
 
 class FormFieldUpdate(SchemaBase):
-    label: Optional[str] = Field(default=None, min_length=1, max_length=200)
-    field_type: Optional[str] = Field(
+    label: str | None = Field(default=None, min_length=1, max_length=200)
+    field_type: str | None = Field(
         default=None, pattern="^(text|textarea|email|number|select|checkbox|radio|date)$"
     )
-    placeholder: Optional[str] = Field(default=None, max_length=200)
-    help_text: Optional[str] = Field(default=None, max_length=500)
-    required: Optional[bool] = None
-    options: Optional[str] = Field(default=None, max_length=500)
-    validation_rules: Optional[str] = Field(default=None, max_length=200)
-    default_value: Optional[str] = Field(default=None, max_length=200)
-    order_index: Optional[int] = Field(default=None, ge=0)
-    is_active: Optional[bool] = None
+    placeholder: str | None = Field(default=None, max_length=200)
+    help_text: str | None = Field(default=None, max_length=500)
+    required: bool | None = None
+    options: str | None = Field(default=None, max_length=500)
+    validation_rules: str | None = Field(default=None, max_length=200)
+    default_value: str | None = Field(default=None, max_length=200)
+    order_index: int | None = Field(default=None, ge=0)
+    is_active: bool | None = None
 
 
 class FormFieldOut(SchemaBase):
     id: int
     form_id: int
-    label: Optional[str] = None
-    field_type: Optional[str] = None
-    placeholder: Optional[str] = None
-    help_text: Optional[str] = None
+    label: str | None = None
+    field_type: str | None = None
+    placeholder: str | None = None
+    help_text: str | None = None
     required: bool = False
-    options: Optional[str] = None
-    validation_rules: Optional[str] = None
-    default_value: Optional[str] = None
+    options: str | None = None
+    validation_rules: str | None = None
+    default_value: str | None = None
     order_index: int = 0
     is_active: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class FormSubmissionOut(SchemaBase):
     id: int
     form_id: int
-    data: Optional[dict] = None
-    ip_address: Optional[str] = None
-    user_agent: Optional[str] = None
-    user_id: Optional[int] = None
-    status: Optional[str] = None
-    created_at: Optional[datetime] = None
+    data: dict | None = None
+    ip_address: str | None = None
+    user_agent: str | None = None
+    user_id: int | None = None
+    status: str | None = None
+    created_at: datetime | None = None
 
     @field_validator("data", mode="before")
     @classmethod

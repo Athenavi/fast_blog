@@ -8,8 +8,8 @@ from src.api.v3.core.base_schema import SchemaBase
 
 
 class MobileLoginRequest(SchemaBase):
-    username: Optional[str] = Field(default=None, description="用户名")
-    email: Optional[str] = Field(default=None, description="邮箱")
+    username: str | None = Field(default=None, description="用户名")
+    email: str | None = Field(default=None, description="邮箱")
     password: str = Field(min_length=1)
     remember_me: bool = Field(default=True, description="移动端默认签发 refresh token")
 
@@ -21,12 +21,12 @@ class MobileRegisterRequest(SchemaBase):
 
 
 class MobileTokenOut(SchemaBase):
-    access_token: Optional[str] = None
-    refresh_token: Optional[str] = None
+    access_token: str | None = None
+    refresh_token: str | None = None
     token_type: str = "bearer"
-    expires_in: Optional[int] = None
-    user_id: Optional[int] = None
-    username: Optional[str] = None
+    expires_in: int | None = None
+    user_id: int | None = None
+    username: str | None = None
     requires_2fa: bool = False
-    temp_token: Optional[str] = None
-    message: Optional[str] = None
+    temp_token: str | None = None
+    message: str | None = None

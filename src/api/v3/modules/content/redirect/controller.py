@@ -40,9 +40,9 @@ async def list_redirects(
     _current: CurrentUser,
     _perm=AuthControl(codes.SEO_VIEW),
     page: PageDep = None,
-    keyword: Optional[str] = Query(default=None, description="按源/目标路径模糊搜索"),
-    is_active: Optional[bool] = Query(default=None),
-    source: Optional[str] = Query(default=None, description="manual / migration"),
+    keyword: str | None = Query(default=None, description="按源/目标路径模糊搜索"),
+    is_active: bool | None = Query(default=None),
+    source: str | None = Query(default=None, description="manual / migration"),
 ) -> dict:
     items, total = await redirect_service.list_redirects(
         db, page=page.page, page_size=page.page_size, keyword=keyword, is_active=is_active, source=source

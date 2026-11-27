@@ -58,7 +58,7 @@ def _repetition_ratio(text: str, chunk: int = 4) -> float:
 
 
 def moderate_text(
-    text: str, *, words: Optional[list[dict[str, Any]]] = None
+    text: str, *, words: list[dict[str, Any]] | None = None
 ) -> dict[str, Any]:
     """纯函数：给文本打分并给出可解释原因（不触碰 DB，便于测试与复用）
 
@@ -148,7 +148,7 @@ class ContentModerationService:
     """内容审核：词库读取（带缓存）+ 打分 + 评论字段组装"""
 
     def __init__(self) -> None:
-        self._cache: Optional[tuple[datetime, list[dict[str, Any]]]] = None
+        self._cache: tuple[datetime, list[dict[str, Any]]] | None = None
 
     async def load_words(self, db: AsyncSession, *, force: bool = False) -> list[dict[str, Any]]:
         """读取启用中的敏感词（进程内短 TTL 缓存；``force=True`` 强制刷新）"""

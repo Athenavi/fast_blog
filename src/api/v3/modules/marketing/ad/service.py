@@ -35,7 +35,7 @@ class AdService:
 
     # ------------------------------------------------------------ 广告位
     async def list_placements(
-        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: Optional[str] = None
+        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: str | None = None
     ) -> tuple[list[dict], int]:
         rows, total = await ad_placement_crud.list(db, page=page, page_size=page_size, keyword=keyword)
         return [_to_dict(r, AdPlacementOut) for r in rows], total
@@ -76,9 +76,9 @@ class AdService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        placement_id: Optional[int] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        placement_id: int | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         filters = {}
         if placement_id is not None:

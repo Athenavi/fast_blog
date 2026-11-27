@@ -48,8 +48,8 @@ class MobileArticleService:
         *,
         page: int = 1,
         page_size: int = 20,
-        status: Optional[int] = None,
-        keyword: Optional[str] = None,
+        status: int | None = None,
+        keyword: str | None = None,
     ) -> tuple[list[dict], int]:
         return await article_service.list_articles(
             db,
@@ -125,7 +125,7 @@ class MobileArticleService:
 
     # ------------------------------------------------------------ VIP 正文
     async def gated_content(
-        self, db: AsyncSession, user, article_id: int, *, language_code: Optional[str] = None
+        self, db: AsyncSession, user, article_id: int, *, language_code: str | None = None
     ) -> dict:
         """VIP 文章的正文（仅登录；等级达标或作者本人可读）
 

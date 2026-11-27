@@ -46,7 +46,7 @@ async def list_licenses(
     _perm=AuthControl(codes.ENTERPRISE_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     items, total = await enterprise_license_service.list_licenses(
         db, page=page, page_size=page_size, keyword=keyword
@@ -96,7 +96,7 @@ async def list_policies(
     _perm=AuthControl(codes.ENTERPRISE_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     items, total = await data_retention_policy_service.list_policies(
         db, page=page, page_size=page_size, keyword=keyword

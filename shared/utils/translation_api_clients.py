@@ -165,7 +165,7 @@ class TranslationServiceManager:
 
     def translate(self, text: str, target_lang: str,
                   source_lang: str = 'auto',
-                 provider: Optional[str] = None) -> dict[str, Any]:
+                 provider: str | None = None) -> dict[str, Any]:
         """
         使用指定或默认提供商翻译
 

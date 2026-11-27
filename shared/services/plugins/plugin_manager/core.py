@@ -332,7 +332,7 @@ class PluginManager:
                     plugins.append(item.name)
         return plugins
 
-    def load_plugin(self, plugin_slug: str) -> Optional[BasePlugin]:
+    def load_plugin(self, plugin_slug: str) -> BasePlugin | None:
         """加载单个插件"""
         import importlib.util
         import sys
@@ -464,7 +464,7 @@ class PluginManager:
             logger.error(f"[PluginManager] Failed to update settings: {str(e)}")
             return False
 
-    def get_plugin(self, plugin_slug: str) -> Optional[BasePlugin]:
+    def get_plugin(self, plugin_slug: str) -> BasePlugin | None:
         """获取插件实例"""
         return self.plugins.get(plugin_slug)
 
@@ -476,7 +476,7 @@ class PluginManager:
         """获取所有已安装插件的信息"""
         return [p.get_info() for p in self.plugins.values()]
 
-    def get_active_theme_plugin(self) -> Optional[BasePlugin]:
+    def get_active_theme_plugin(self) -> BasePlugin | None:
         """获取当前激活的主题插件（category='theme' 且 active 的插件）"""
         for plugin in self.plugins.values():
             if plugin.active:

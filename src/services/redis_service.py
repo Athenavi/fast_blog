@@ -15,7 +15,7 @@ from src.unified_logger import default_logger as logger
 class RedisService:
     """Redis 缓存服务"""
 
-    def __init__(self, url: Optional[str] = None):
+    def __init__(self, url: str | None = None):
         if url is None:
             # 从环境变量读取 Redis 配置（与 extensions.py / token_blacklist.py 保持一致）
             redis_host = os.environ.get('REDIS_HOST', 'localhost')
@@ -28,7 +28,7 @@ class RedisService:
                 self.url = f"redis://{redis_host}:{redis_port}/{redis_db}"
         else:
             self.url = url
-        self._redis: Optional[aioredis.Redis] = None
+        self._redis: aioredis.Redis | None = None
 
     async def connect(self):
         """连接到 Redis"""
@@ -64,7 +64,7 @@ class RedisService:
 
     # ==================== 基本操作 ====================
 
-    async def get(self, key: str) -> Optional[Any]:
+    async def get(self, key: str) -> Any | None:
         """获取缓存值"""
         try:
             value = await self.redis.get(key)
@@ -84,7 +84,7 @@ class RedisService:
             self,
             key: str,
             value: Any,
-            expire: Optional[Union[int, timedelta]] = None,
+            expire: Union[int, timedelta] | None = None,
     ) -> bool:
         """设置缓存值"""
         try:
@@ -151,7 +151,7 @@ class RedisService:
             logger.error(f"Redis MGET 错误: {e}")
             return []
 
-    async def mset(self, mapping: dict, expire: Optional[int] = None) -> bool:
+    async def mset(self, mapping: dict, expire: int | None = None) -> bool:
         """批量设置"""
         try:
             # 序列化所有值
@@ -286,7 +286,7 @@ class RedisService:
             self,
             key: str,
             fallback_func,
-            expire: Optional[int] = 300,
+            expire: int | None = 300,
     ) -> Any:
         """
         获取缓存，如果不存在则执行回调函数并缓存结果

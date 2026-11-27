@@ -69,7 +69,7 @@ class UpdateHistoryManager:
         """获取最近的更新记录"""
         return self.history_data.get('updates', [])[:limit]
     
-    def get_last(self) -> Optional[dict]:
+    def get_last(self) -> dict | None:
         """获取最后一次更新记录"""
         updates = self.history_data.get('updates', [])
         return updates[0] if updates else None

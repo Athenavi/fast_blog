@@ -50,7 +50,7 @@ class AnomalyDetector:
             ip_address: str,
             username: str,
             success: bool,
-            timestamp: Optional[datetime] = None
+            timestamp: datetime | None = None
     ):
         """
         记录登录尝试
@@ -80,8 +80,8 @@ class AnomalyDetector:
             self,
             user_id: int,
             action: str,
-            details: Optional[dict[str, Any]] = None,
-            timestamp: Optional[datetime] = None
+            details: dict[str, Any] | None = None,
+            timestamp: datetime | None = None
     ):
         """
         记录用户活动
@@ -110,7 +110,7 @@ class AnomalyDetector:
     def record_access(
             self,
             ip_address: str,
-            timestamp: Optional[datetime] = None
+            timestamp: datetime | None = None
     ):
         """
         记录访问
@@ -137,7 +137,7 @@ class AnomalyDetector:
     def get_anomalies(
             self,
             hours: int = 24,
-            anomaly_type: Optional[str] = None
+            anomaly_type: str | None = None
     ) -> list[dict[str, Any]]:
         """
         获取异常事件

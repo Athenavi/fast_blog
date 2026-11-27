@@ -32,7 +32,7 @@ async def _sync_category_articles_count(db, category_id: int) -> None:
 
 
 
-async def get_article_by_id(db: AsyncSession, article_id: int) -> Optional[Article]:
+async def get_article_by_id(db: AsyncSession, article_id: int) -> Article | None:
     """
     通过 ID 获取文章
 
@@ -104,7 +104,7 @@ async def get_article_count_by_user(
 async def get_article_with_content(
     db: AsyncSession,
     article_id: int
-) -> Optional[tuple[Article, Optional[ArticleContent]]]:
+) -> tuple[Article, ArticleContent | None] | None:
     """
     获取文章及其内容（使用 JOIN 优化查询）
 
@@ -178,10 +178,10 @@ async def create_article(
     user_id: int,
     title: str,
     content: str,
-    category_id: Optional[int] = None,
+    category_id: int | None = None,
     excerpt: str = "",
-    cover_image: Optional[str] = None,
-    tags: Optional[str] = None,
+    cover_image: str | None = None,
+    tags: str | None = None,
     is_vip_only: bool = False,
     hidden: bool = False,
     **kwargs
@@ -259,9 +259,9 @@ async def create_article(
 async def update_article(
     db: AsyncSession,
     article_id: int,
-    user_id: Optional[int] = None,
+    user_id: int | None = None,
     **kwargs
-) -> Optional[Article]:
+) -> Article | None:
     """
     更新文章
 
@@ -355,7 +355,7 @@ async def update_article_content(
     return True
 
 
-async def delete_article(db: AsyncSession, article_id: int, user_id: Optional[int] = None) -> bool:
+async def delete_article(db: AsyncSession, article_id: int, user_id: int | None = None) -> bool:
     """
     删除文章（包括内容和修订历史）
 
@@ -453,8 +453,8 @@ async def increment_article_views(db: AsyncSession, article_id: int) -> bool:
 async def search_articles(
     db: AsyncSession,
     keyword: str,
-    category_id: Optional[int] = None,
-    user_id: Optional[int] = None,
+    category_id: int | None = None,
+    user_id: int | None = None,
     page: int = 1,
     per_page: int = 10,
     hidden: bool = False,

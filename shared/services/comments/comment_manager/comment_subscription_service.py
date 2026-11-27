@@ -19,7 +19,7 @@ class CommentSubscriptionService:
         db: AsyncSession,
         article_id: int,
         email: str,
-        user_id: Optional[int] = None,
+        user_id: int | None = None,
         notify_type: str = 'new_comment'
     ) -> dict[str, Any]:
         """订阅文章评论"""
@@ -139,7 +139,7 @@ class CommentSubscriptionService:
     async def get_article_subscribers(
         db: AsyncSession,
         article_id: int,
-        notify_type: Optional[str] = None
+        notify_type: str | None = None
     ) -> list[dict[str, str]]:
         """获取文章的订阅者列表（用于发送通知）"""
         query = select(CommentSubscription).where(

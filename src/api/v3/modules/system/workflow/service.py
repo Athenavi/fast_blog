@@ -107,7 +107,7 @@ def _node_targets(node: dict[str, Any]) -> list[str]:
     return [target] if target else []
 
 
-def _find_entry_node(nodes: list[dict[str, Any]]) -> Optional[str]:
+def _find_entry_node(nodes: list[dict[str, Any]]) -> str | None:
     """入度为 0 的入口节点 id（定义已校验通过时恰有一个）"""
     referenced: set = set()
     ids: list[str] = []
@@ -447,7 +447,7 @@ class WorkflowEngineService:
         workflow_id: str,
         definition: dict[str, Any],
         *,
-        user_id: Optional[int] = None,
+        user_id: int | None = None,
     ) -> dict[str, Any]:
         """注册 / 覆盖一个工作流定义（先 ``validate_definition``，非法直接 400）"""
         workflow_id = validate_workflow_id(workflow_id)
@@ -511,7 +511,7 @@ class WorkflowEngineService:
         return instances, -1
 
     # -------------------------------------------------- 实例
-    async def create_instance(self, db: AsyncSession, workflow_id: str, context: Optional[dict[str, Any]] = None) -> \
+    async def create_instance(self, db: AsyncSession, workflow_id: str, context: dict[str, Any] | None = None) -> \
     dict[str, Any]:
         """基于已注册的定义创建一个实例（状态 ``pending``）"""
         workflow_id = validate_workflow_id(workflow_id)
@@ -672,13 +672,13 @@ class WorkflowEngineService:
 
     # -------------------------------------------------- 审批
     async def approve(
-        self, db: AsyncSession, instance_id: str, *, comment: Optional[str] = None, user_id: Optional[int] = None
+        self, db: AsyncSession, instance_id: str, *, comment: str | None = None, user_id: int | None = None
     ) -> dict[str, Any]:
         """通过当前审批节点并从其 ``next`` 继续执行"""
         return await self._resume_approval(db, instance_id, approved=True, comment=comment, user_id=user_id)
 
     async def reject(
-        self, db: AsyncSession, instance_id: str, *, comment: Optional[str] = None, user_id: Optional[int] = None
+        self, db: AsyncSession, instance_id: str, *, comment: str | None = None, user_id: int | None = None
     ) -> dict[str, Any]:
         """拒绝审批：实例置为 ``failed``（审批不通过是真实的失败，不是静默通过）"""
         return await self._resume_approval(db, instance_id, approved=False, comment=comment, user_id=user_id)
@@ -689,8 +689,8 @@ class WorkflowEngineService:
         instance_id: str,
         *,
         approved: bool,
-        comment: Optional[str],
-        user_id: Optional[int],
+        comment: str | None,
+        user_id: int | None,
     ) -> dict[str, Any]:
         instances, index = await self._find_instance(db, instance_id)
         if index < 0:
@@ -760,7 +760,7 @@ class WorkflowEngineService:
         return instances[index]
 
     async def list_instances(
-        self, db: AsyncSession, *, status: Optional[str] = None, limit: int = 50
+        self, db: AsyncSession, *, status: str | None = None, limit: int = 50
     ) -> list[dict[str, Any]]:
         """列出实例（可按状态过滤），按创建时间倒序、截断到 ``limit``"""
         if status is not None and status not in (*INSTANCE_STATUS, STATUS_PENDING_APPROVAL):
@@ -773,7 +773,7 @@ class WorkflowEngineService:
         return instances[:size]
 
     async def history(
-        self, db: AsyncSession, *, instance_id: Optional[str] = None, limit: int = 100
+        self, db: AsyncSession, *, instance_id: str | None = None, limit: int = 100
     ) -> list[dict[str, Any]]:
         """汇总执行历史事件（可按实例过滤），按时间倒序、截断到 ``limit``"""
         size = _normalize_limit(limit)

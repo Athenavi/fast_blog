@@ -20,19 +20,19 @@ class SEOAnalyzeRequest(SchemaBase):
 
 class SEOAnalyzeResult(SchemaBase):
     overall_score: float = 0.0
-    grade: Optional[str] = None
+    grade: str | None = None
     metrics: dict[str, Any] = Field(default_factory=dict)
     suggestions: list[str] = Field(default_factory=list)
-    analyzed_at: Optional[str] = None
+    analyzed_at: str | None = None
 
 
 class ArticleSEOItem(SchemaBase):
     article_id: int
-    title: Optional[str] = None
-    slug: Optional[str] = None
-    status: Optional[int] = None
+    title: str | None = None
+    slug: str | None = None
+    status: int | None = None
     score: float = 0.0
-    grade: Optional[str] = None
+    grade: str | None = None
     suggestion_count: int = 0
     top_suggestions: list[str] = Field(default_factory=list)
 
@@ -63,8 +63,8 @@ class KeywordItem(SchemaBase):
 
 class OrphanArticle(SchemaBase):
     article_id: int
-    title: Optional[str] = None
-    slug: Optional[str] = None
+    title: str | None = None
+    slug: str | None = None
     inbound_links: int = 0
 
 

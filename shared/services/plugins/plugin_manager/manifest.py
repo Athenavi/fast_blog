@@ -31,7 +31,7 @@ class PluginCapability(BaseModel):
     """
     resource: str = Field(..., description="资源类型")
     action: str = Field(..., description="操作类型")
-    description: Optional[str] = Field(None, description="能力描述")
+    description: str | None = Field(None, description="能力描述")
 
     @field_validator('resource')
     @classmethod
@@ -60,7 +60,7 @@ class PluginCapability(BaseModel):
 class PluginDependency(BaseModel):
     """插件依赖"""
     name: str = Field(..., description="依赖包名称")
-    version: Optional[str] = Field(None, description="版本要求，如 >=1.0.0")
+    version: str | None = Field(None, description="版本要求，如 >=1.0.0")
     optional: bool = Field(False, description="是否可选依赖")
 
 
@@ -68,12 +68,12 @@ class PluginSettingsField(BaseModel):
     """插件设置字段定义"""
     type: str = Field(..., description="字段类型: text, number, boolean, select, textarea")
     label: str = Field(..., description="显示标签")
-    default: Optional[Any] = Field(None, description="默认值")
+    default: Any | None = Field(None, description="默认值")
     required: bool = Field(False, description="是否必填")
-    options: Optional[list[str]] = Field(None, description="选项列表（用于select类型）")
-    help: Optional[str] = Field(None, description="帮助文本")
-    min: Optional[float] = Field(None, description="最小值（用于number类型）")
-    max: Optional[float] = Field(None, description="最大值（用于number类型）")
+    options: list[str] | None = Field(None, description="选项列表（用于select类型）")
+    help: str | None = Field(None, description="帮助文本")
+    min: float | None = Field(None, description="最小值（用于number类型）")
+    max: float | None = Field(None, description="最大值（用于number类型）")
 
 
 class PluginManifest(BaseModel):
@@ -92,19 +92,19 @@ class PluginManifest(BaseModel):
 
     # 作者信息
     author: str = Field(..., description="作者名称")
-    author_url: Optional[str] = Field(None, description="作者网站")
-    author_email: Optional[str] = Field(None, description="作者邮箱")
+    author_url: str | None = Field(None, description="作者网站")
+    author_email: str | None = Field(None, description="作者邮箱")
 
     # 插件信息
-    plugin_url: Optional[str] = Field(None, description="插件主页")
-    documentation_url: Optional[str] = Field(None, description="文档地址")
-    icon: Optional[str] = Field(None, description="图标（emoji或URL）")
-    category: Optional[str] = Field(None, description="分类")
+    plugin_url: str | None = Field(None, description="插件主页")
+    documentation_url: str | None = Field(None, description="文档地址")
+    icon: str | None = Field(None, description="图标（emoji或URL）")
+    category: str | None = Field(None, description="分类")
 
     # 许可和状态
     license: str = Field("MIT", description="许可证")
-    rating: Optional[float] = Field(None, ge=0, le=5, description="评分（0-5）")
-    installs: Optional[int] = Field(None, ge=0, description="安装次数")
+    rating: float | None = Field(None, ge=0, le=5, description="评分（0-5）")
+    installs: int | None = Field(None, ge=0, description="安装次数")
 
     # 兼容性要求
     requires: dict[str, str] = Field(
@@ -153,9 +153,9 @@ class PluginManifest(BaseModel):
     )
 
     # 市场信息
-    changelog: Optional[str] = Field(None, description="更新日志")
-    download_url: Optional[str] = Field(None, description="下载地址")
-    screenshot: Optional[str] = Field(None, description="主截图路径（主题专用）")
+    changelog: str | None = Field(None, description="更新日志")
+    download_url: str | None = Field(None, description="下载地址")
+    screenshot: str | None = Field(None, description="主截图路径（主题专用）")
     screenshots: list[str] = Field(
         default_factory=list,
         description="截图URL列表"
@@ -171,7 +171,7 @@ class PluginManifest(BaseModel):
 
     # 文件路径
     main_file: str = Field("plugin.py", description="主文件路径")
-    readme_file: Optional[str] = Field(None, description="README文件路径")
+    readme_file: str | None = Field(None, description="README文件路径")
 
     model_config = ConfigDict(
         json_schema_extra={
@@ -208,7 +208,7 @@ class ManifestValidator:
     """
 
     @staticmethod
-    def validate_file(manifest_path: Path) -> tuple[bool, str, Optional[PluginManifest]]:
+    def validate_file(manifest_path: Path) -> tuple[bool, str, PluginManifest | None]:
         """
         验证插件清单文件
         
@@ -376,7 +376,7 @@ class DependencyResolver:
             return True, f"Python {current_version} (未严格验证)"
 
     @staticmethod
-    def check_package_installed(package_name: str, required_version: Optional[str] = None) -> tuple[bool, str]:
+    def check_package_installed(package_name: str, required_version: str | None = None) -> tuple[bool, str]:
         """
         检查 Python 包是否已安装且版本满足要求
         

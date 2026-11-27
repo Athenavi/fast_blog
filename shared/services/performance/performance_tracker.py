@@ -31,8 +31,8 @@ class PagePerformanceTracker:
             url: str,
             user_agent: str,
             performance_metrics: dict[str, Any],
-            core_web_vitals: Optional[dict[str, float]] = None,
-            custom_timings: Optional[dict[str, float]] = None
+            core_web_vitals: dict[str, float] | None = None,
+            custom_timings: dict[str, float] | None = None
     ) -> dict[str, Any]:
         """
         记录性能数据
@@ -344,7 +344,7 @@ class PagePerformanceTracker:
             self,
             records: list[dict[str, Any]],
             metric_path: str
-    ) -> Optional[float]:
+    ) -> float | None:
         """
         计算平均值
         

@@ -40,7 +40,7 @@ def _log(message: str) -> None:
     print(f"[mcp] {message}", file=sys.stderr, flush=True)
 
 
-async def build_stdio_ctx() -> Optional[UserCtx]:
+async def build_stdio_ctx() -> UserCtx | None:
     """用 ``FASTBLOG_MCP_TOKEN`` 构造上下文；没有令牌或校验失败返回 ``None``"""
     raw = (os.environ.get(TOKEN_ENV) or "").strip()
     if not raw:
@@ -60,7 +60,7 @@ async def build_stdio_ctx() -> Optional[UserCtx]:
 
         principal = principal_from_token(row, user)
         codes = await load_codes(db, user.id)
-        scopes: Optional[frozenset[str]] = principal.scopes
+        scopes: frozenset[str] | None = principal.scopes
         _log(
             f"已认证 user={getattr(user, 'username', user.id)} "
             f"权限码={len(codes)} 令牌 scopes={'全部' if scopes is None else len(scopes)}"
@@ -75,7 +75,7 @@ async def build_stdio_ctx() -> Optional[UserCtx]:
         )
 
 
-async def handle_line(line: str, ctx: Optional[UserCtx]) -> Optional[str]:
+async def handle_line(line: str, ctx: UserCtx | None) -> str | None:
     """处理一行输入，返回应写到 stdout 的内容（``None`` = 无需响应，如通知）。
 
     单独抽出来是为了可测：HTTP 端点的行为与它保持一致（同一 ``handle_request``）。

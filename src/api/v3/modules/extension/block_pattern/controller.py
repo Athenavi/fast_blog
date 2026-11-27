@@ -36,8 +36,8 @@ async def list_patterns(
     _perm=AuthControl(codes.BLOCK_PATTERN_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    category: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    category: str | None = Query(default=None),
 ) -> dict:
     items, total = await block_pattern_service.list_patterns(
         db, page=page, page_size=page_size, keyword=keyword, category=category

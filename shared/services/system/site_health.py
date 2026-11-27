@@ -24,7 +24,7 @@ class SiteHealthService:
         # 项目根目录 = site_health.py 向上 4 层: shared/services/system/site_health.py → project root
         self.base_dir = Path(__file__).resolve().parent.parent.parent.parent
 
-    async def run_full_check(self, db: Optional[AsyncSession] = None) -> dict[str, Any]:
+    async def run_full_check(self, db: AsyncSession | None = None) -> dict[str, Any]:
         """
         运行完整的健康检查
 
@@ -105,7 +105,7 @@ class SiteHealthService:
         
         return results
     
-    async def check_database(self, db: Optional[AsyncSession] = None) -> list[dict[str, Any]]:
+    async def check_database(self, db: AsyncSession | None = None) -> list[dict[str, Any]]:
         """检查数据库状态（真实执行一次 ``SELECT 1``）"""
         results = []
 
@@ -252,7 +252,7 @@ class SiteHealthService:
         
         return results
     
-    async def generate_report(self, format: str = 'json', db: Optional[AsyncSession] = None) -> str:
+    async def generate_report(self, format: str = 'json', db: AsyncSession | None = None) -> str:
         """
         生成健康检查报告
 

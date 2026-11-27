@@ -66,7 +66,7 @@ class LoginSecurityService:
             return {'status': 'error', 'message': str(e)}
 
     async def check_account_locked_async(self, username: str, db: AsyncSession = None) -> tuple[
-        bool, Optional[datetime]]:
+        bool, datetime | None]:
         """
         异步检查账户是否被锁定（基于用户名）
 

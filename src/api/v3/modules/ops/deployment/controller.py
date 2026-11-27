@@ -41,8 +41,8 @@ async def list_scripts(
     _perm=AuthControl(codes.DEPLOYMENT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    script_type: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    script_type: str | None = Query(default=None),
 ) -> dict:
     items, total = await deployment_service.list_scripts(
         db, page=page, page_size=page_size, keyword=keyword, script_type=script_type
@@ -91,8 +91,8 @@ async def list_logs(
     _perm=AuthControl(codes.DEPLOYMENT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    script_id: Optional[int] = Query(default=None),
-    status: Optional[str] = Query(default=None),
+    script_id: int | None = Query(default=None),
+    status: str | None = Query(default=None),
 ) -> dict:
     items, total = await deployment_service.list_logs(
         db, page=page, page_size=page_size, script_id=script_id, status=status

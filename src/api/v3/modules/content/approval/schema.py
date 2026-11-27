@@ -18,28 +18,28 @@ class ApprovalRecordCreate(SchemaBase):
 
 class ApprovalRecordOut(SchemaBase):
     id: int
-    content_type: Optional[str] = None
-    content_id: Optional[int] = None
-    applicant_id: Optional[int] = None
+    content_type: str | None = None
+    content_id: int | None = None
+    applicant_id: int | None = None
     current_level: int = 1
     max_level: int = 1
-    status: Optional[str] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    completed_at: Optional[datetime] = None
+    status: str | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    completed_at: datetime | None = None
 
 
 class ApprovalStepOut(SchemaBase):
     id: int
     record_id: int
     level: int
-    approver_id: Optional[int] = None
-    action: Optional[str] = None
-    comment: Optional[str] = None
-    reviewed_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
+    approver_id: int | None = None
+    action: str | None = None
+    comment: str | None = None
+    reviewed_at: datetime | None = None
+    created_at: datetime | None = None
 
 
 class ApprovalDecisionRequest(SchemaBase):
     action: str = Field(pattern="^(approve|reject)$", description="approve 通过 / reject 驳回")
-    comment: Optional[str] = None
+    comment: str | None = None

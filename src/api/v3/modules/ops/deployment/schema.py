@@ -18,36 +18,36 @@ from src.api.v3.core.base_schema import SchemaBase
 
 class DeploymentScriptCreate(SchemaBase):
     content: str = Field(min_length=1, description="脚本内容")
-    name: Optional[str] = Field(default=None, max_length=255)
-    script_type: Optional[str] = Field(default=None, max_length=50)
-    version: Optional[str] = Field(default=None, max_length=20)
-    description: Optional[str] = Field(default=None)
-    parameters: Optional[Union[dict, list]] = Field(default=None, description="参数定义（对象/数组）")
+    name: str | None = Field(default=None, max_length=255)
+    script_type: str | None = Field(default=None, max_length=50)
+    version: str | None = Field(default=None, max_length=20)
+    description: str | None = Field(default=None)
+    parameters: Union[dict, list] | None = Field(default=None, description="参数定义（对象/数组）")
     is_active: bool = True
 
 
 class DeploymentScriptUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, max_length=255)
-    script_type: Optional[str] = Field(default=None, max_length=50)
-    content: Optional[str] = Field(default=None, min_length=1)
-    version: Optional[str] = Field(default=None, max_length=20)
-    description: Optional[str] = Field(default=None)
-    parameters: Optional[Union[dict, list]] = None
-    is_active: Optional[bool] = None
+    name: str | None = Field(default=None, max_length=255)
+    script_type: str | None = Field(default=None, max_length=50)
+    content: str | None = Field(default=None, min_length=1)
+    version: str | None = Field(default=None, max_length=20)
+    description: str | None = Field(default=None)
+    parameters: Union[dict, list] | None = None
+    is_active: bool | None = None
 
 
 class DeploymentScriptOut(SchemaBase):
     id: int
-    name: Optional[str] = None
-    script_type: Optional[str] = None
+    name: str | None = None
+    script_type: str | None = None
     content: str
-    version: Optional[str] = None
-    description: Optional[str] = None
-    parameters: Optional[Union[dict, list]] = None
+    version: str | None = None
+    description: str | None = None
+    parameters: Union[dict, list] | None = None
     is_active: bool = True
-    created_by: Optional[int] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_by: int | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
     @field_validator("parameters", mode="before")
     @classmethod
@@ -66,11 +66,11 @@ class DeploymentScriptOut(SchemaBase):
 
 class DeploymentLogOut(SchemaBase):
     id: int
-    script_id: Optional[int] = None
-    user_id: Optional[int] = None
-    status: Optional[str] = None
-    output: Optional[str] = None
-    error_message: Optional[str] = None
-    started_at: Optional[datetime] = None
-    completed_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
+    script_id: int | None = None
+    user_id: int | None = None
+    status: str | None = None
+    output: str | None = None
+    error_message: str | None = None
+    started_at: datetime | None = None
+    completed_at: datetime | None = None
+    created_at: datetime | None = None

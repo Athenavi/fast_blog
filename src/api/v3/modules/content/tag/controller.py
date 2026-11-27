@@ -97,7 +97,7 @@ async def list_tags(
     _perm=AuthControl(codes.TAG_VIEW),
     limit: int = Query(default=200, ge=1, le=1000),
     min_count: int = Query(default=1, ge=1),
-    keyword: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     items, total = await tag_service.list_tags(
         db, limit=limit, keyword=keyword, min_count=min_count

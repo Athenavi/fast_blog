@@ -77,8 +77,8 @@ class DraftPreviewService:
             self,
             article_id: int,
             expires_hours: int = 24,
-            password: Optional[str] = None,
-            max_views: Optional[int] = None
+            password: str | None = None,
+            max_views: int | None = None
     ) -> str:
         """
         生成草稿预览令牌
@@ -126,8 +126,8 @@ class DraftPreviewService:
     def validate_preview_token(
             self,
             token: str,
-            password: Optional[str] = None
-    ) -> Optional[dict[str, Any]]:
+            password: str | None = None
+    ) -> dict[str, Any] | None:
         """
         验证预览令牌
         
@@ -242,7 +242,7 @@ class DraftPreviewService:
         logger.info(f"清理了 {len(expired_tokens)} 个过期预览令牌")
         return len(expired_tokens)
 
-    def get_token_stats(self, token: str) -> Optional[dict[str, Any]]:
+    def get_token_stats(self, token: str) -> dict[str, Any] | None:
         """
         获取令牌的统计信息
         

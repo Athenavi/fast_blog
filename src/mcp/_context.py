@@ -24,7 +24,7 @@ class UserCtx:
     #: 真实三段权限码（``module_{域}:{模块}:{动作}``）
     permission_codes: frozenset[str] = field(default_factory=frozenset)
     #: API Token 的 scopes；``None`` 表示走的是用户会话（不做额外收窄）
-    token_scopes: Optional[frozenset[str]] = None
+    token_scopes: frozenset[str] | None = None
 
     def effective_codes(self) -> frozenset[str]:
         """实际生效的权限码。
@@ -38,15 +38,15 @@ class UserCtx:
         return codes & frozenset(self.token_scopes)
 
 
-_user_ctx: ContextVar[Optional[UserCtx]] = ContextVar("_mcp_user_ctx", default=None)
+_user_ctx: ContextVar[UserCtx | None] = ContextVar("_mcp_user_ctx", default=None)
 
 
-def set_user_ctx(user: Optional[UserCtx]) -> None:
+def set_user_ctx(user: UserCtx | None) -> None:
     """设置在当前请求上下文中执行的用户"""
     _user_ctx.set(user)
 
 
-def get_user_ctx() -> Optional[UserCtx]:
+def get_user_ctx() -> UserCtx | None:
     """获取当前请求的用户上下文"""
     return _user_ctx.get()
 

@@ -51,8 +51,8 @@ async def list_settings(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.SETTING_VIEW),
-    is_public: Optional[bool] = Query(default=None),
-    keyword: Optional[str] = Query(default=None),
+    is_public: bool | None = Query(default=None),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     items = await setting_service.list_settings(db, is_public=is_public, keyword=keyword)
     return resp.success_page(items, len(items), 1, len(items) or 1)

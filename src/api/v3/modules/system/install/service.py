@@ -23,7 +23,7 @@ from src.api.v3.core.logger import get_logger
 logger = get_logger("system.install")
 
 
-def _alembic_head() -> Optional[str]:
+def _alembic_head() -> str | None:
     """读 alembic 脚本目录的 head（**不连数据库**）"""
     try:
         from alembic.config import Config

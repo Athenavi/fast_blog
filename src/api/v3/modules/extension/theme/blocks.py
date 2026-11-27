@@ -78,7 +78,7 @@ ALLOWED_BLOCKS: dict[str, str] = {
 }
 
 
-def _safe_prop(value: Any) -> Optional[Any]:
+def _safe_prop(value: Any) -> Any | None:
     """把 prop 值规整为可安全渲染的类型；不安全则丢弃（返回 None）
 
     允许标量（str/int/float/bool/None）与**一层**列表（如 columns 的标签数组）；
@@ -113,7 +113,7 @@ def _normalize_props(raw: Any) -> dict[str, Any]:
     return props
 
 
-def _normalize_node(raw: Any, depth: int, counter: list[int], warnings: list[str]) -> Optional[dict[str, Any]]:
+def _normalize_node(raw: Any, depth: int, counter: list[int], warnings: list[str]) -> dict[str, Any] | None:
     """归一化单个区块节点（递归）；不可用时返回 None"""
     if not isinstance(raw, dict):
         return None

@@ -55,8 +55,8 @@ async def list_categories(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.CATEGORY_VIEW),
-    is_visible: Optional[bool] = Query(default=None),
-    keyword: Optional[str] = Query(default=None),
+    is_visible: bool | None = Query(default=None),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     items = await category_service.list_categories(db, is_visible=is_visible, keyword=keyword)
     return resp.success_page(items, len(items), 1, len(items) or 1)
@@ -67,7 +67,7 @@ async def category_tree(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.CATEGORY_VIEW),
-    is_visible: Optional[bool] = Query(default=None),
+    is_visible: bool | None = Query(default=None),
 ) -> dict:
     return resp.success(await category_service.tree(db, is_visible=is_visible))
 

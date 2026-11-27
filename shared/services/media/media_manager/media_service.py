@@ -40,7 +40,7 @@ class MediaService:
     4. EXIF数据提取和处理
     """
 
-    def __init__(self, media_dir: Optional[str] = None):
+    def __init__(self, media_dir: str | None = None):
         self.media_dir = Path(media_dir) if media_dir else _DEFAULT_MEDIA_ROOT
         self.media_dir.mkdir(parents=True, exist_ok=True)
 
@@ -78,7 +78,7 @@ class MediaService:
 
     # ==================== 分类和标签（SQLAlchemy async） ====================
 
-    def _parse_tags(self, tags_str: Optional[str]) -> list[str]:
+    def _parse_tags(self, tags_str: str | None) -> list[str]:
         """解析标签字符串为列表"""
         if not tags_str:
             return []
@@ -123,7 +123,7 @@ class MediaService:
             logger.error(f"移除标签失败: {e}")
             return False
 
-    async def get_media_by_tag(self, db: AsyncSession, tag: str, user_id: Optional[int] = None) -> list[dict[str, Any]]:
+    async def get_media_by_tag(self, db: AsyncSession, tag: str, user_id: int | None = None) -> list[dict[str, Any]]:
         """根据标签获取媒体"""
         try:
             query = select(Media).where(Media.tags.contains(tag))
@@ -136,7 +136,7 @@ class MediaService:
             logger.error(f"查询标签媒体失败: {e}")
             return []
 
-    async def get_all_tags(self, db: AsyncSession, user_id: Optional[int] = None) -> list[str]:
+    async def get_all_tags(self, db: AsyncSession, user_id: int | None = None) -> list[str]:
         """获取所有标签"""
         try:
             query = select(Media.tags).where(
@@ -258,7 +258,7 @@ class MediaService:
             logger.error(f"提取EXIF失败: {e}")
             return {}
 
-    def _parse_gps_info(self, gps_info: dict) -> Optional[dict[str, float]]:
+    def _parse_gps_info(self, gps_info: dict) -> dict[str, float] | None:
         """解析GPS信息"""
         try:
             return {
@@ -268,7 +268,7 @@ class MediaService:
         except (TypeError, IndexError, ValueError):
             return None
 
-    def remove_exif(self, input_path: str, output_path: Optional[str] = None) -> bool:
+    def remove_exif(self, input_path: str, output_path: str | None = None) -> bool:
         """
         移除EXIF数据(保护隐私)
         使用 PIL 保存时清除 EXIF 但不重编码像素数据

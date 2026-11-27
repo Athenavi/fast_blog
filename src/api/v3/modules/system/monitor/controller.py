@@ -137,11 +137,11 @@ async def list_alerts(
     _perm=AuthControl(codes.MONITOR_VIEW),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=200),
-    keyword: Optional[str] = Query(default=None),
-    alert_type: Optional[str] = Query(default=None),
-    severity: Optional[str] = Query(default=None),
-    is_resolved: Optional[bool] = Query(default=None),
-    source: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    alert_type: str | None = Query(default=None),
+    severity: str | None = Query(default=None),
+    is_resolved: bool | None = Query(default=None),
+    source: str | None = Query(default=None),
 ) -> dict:
     items, total = await monitoring_alert_service.list_alerts(
         db,
@@ -227,12 +227,12 @@ async def list_metrics(
     _perm=AuthControl(codes.MONITOR_VIEW),
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=200),
-    keyword: Optional[str] = Query(default=None),
-    metric_name: Optional[str] = Query(default=None),
-    metric_type: Optional[str] = Query(default=None),
-    site_id: Optional[int] = Query(default=None),
-    start: Optional[datetime] = Query(default=None),
-    end: Optional[datetime] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    metric_name: str | None = Query(default=None),
+    metric_type: str | None = Query(default=None),
+    site_id: int | None = Query(default=None),
+    start: datetime | None = Query(default=None),
+    end: datetime | None = Query(default=None),
 ) -> dict:
     items, total = await monitoring_metric_service.list_metrics(
         db,
@@ -265,8 +265,8 @@ async def metric_series(
     _perm=AuthControl(codes.MONITOR_VIEW),
     metric_name: str = Query(description="指标名称"),
     bucket: str = Query(default="hour", description="minute / hour / day"),
-    start: Optional[datetime] = Query(default=None),
-    end: Optional[datetime] = Query(default=None),
+    start: datetime | None = Query(default=None),
+    end: datetime | None = Query(default=None),
 ) -> dict:
     return resp.success(
         await monitoring_metric_service.series(
@@ -305,8 +305,8 @@ async def list_sla_reports(
     _perm=AuthControl(codes.MONITOR_VIEW),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=200),
-    license_id: Optional[int] = Query(default=None),
-    is_compliant: Optional[bool] = Query(default=None),
+    license_id: int | None = Query(default=None),
+    is_compliant: bool | None = Query(default=None),
 ) -> dict:
     items, total = await sla_service.list_reports(
         db, page=page, page_size=page_size, license_id=license_id, is_compliant=is_compliant
@@ -386,8 +386,8 @@ async def list_slow_queries(
     _perm=AuthControl(codes.MONITOR_VIEW),
     limit: int = Query(default=50, ge=1, le=500),
     hours: int = Query(default=24, ge=1, le=720),
-    table: Optional[str] = Query(default=None, description="按表名过滤"),
-    query_type: Optional[str] = Query(default=None, description="按语句类型过滤（SELECT/UPDATE…）"),
+    table: str | None = Query(default=None, description="按表名过滤"),
+    query_type: str | None = Query(default=None, description="按语句类型过滤（SELECT/UPDATE…）"),
 ) -> dict:
     """慢查询明细 + 汇总统计 + 优化建议
 
@@ -498,8 +498,8 @@ async def list_alert_channels(
     _perm=AuthControl(codes.MONITOR_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    platform: Optional[str] = Query(default=None, description="telegram/discord/slack/webhook/email"),
-    is_active: Optional[bool] = Query(default=None),
+    platform: str | None = Query(default=None, description="telegram/discord/slack/webhook/email"),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await alert_channel_service.list_channels(
         db, page=page, page_size=page_size, platform=platform, is_active=is_active

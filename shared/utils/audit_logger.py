@@ -84,7 +84,7 @@ class AuditLogger:
             action_type: AuditActionType,
             resource: str,
             status: AuditStatus = AuditStatus.SUCCESS,
-            details: Optional[dict[str, Any]] = None,
+            details: dict[str, Any] | None = None,
             severity: str = "info"
     ):
         """
@@ -185,10 +185,10 @@ class AuditLogger:
 
     def get_logs(
             self,
-            plugin_slug: Optional[str] = None,
-            action_type: Optional[str] = None,
-            start_time: Optional[str] = None,
-            end_time: Optional[str] = None,
+            plugin_slug: str | None = None,
+            action_type: str | None = None,
+            start_time: str | None = None,
+            end_time: str | None = None,
             limit: int = 100
     ) -> list[dict[str, Any]]:
         """
@@ -304,7 +304,7 @@ audit_logger = AuditLogger()
 def audit_action(
         action_type: AuditActionType,
         resource: str,
-        details: Optional[dict[str, Any]] = None
+        details: dict[str, Any] | None = None
 ):
     """
     装饰器：自动审计插件操作

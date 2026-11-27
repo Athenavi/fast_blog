@@ -44,9 +44,9 @@ class WidgetService:
         self,
         db: AsyncSession,
         *,
-        area: Optional[str] = None,
-        widget_type: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        area: str | None = None,
+        widget_type: str | None = None,
+        is_active: bool | None = None,
     ) -> list[dict]:
         widgets, _total = await widget_crud.list(
             db,

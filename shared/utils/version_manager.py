@@ -13,7 +13,7 @@ from typing import Dict, Optional
 class VersionManager:
     """版本管理器（JSON 格式优先，向后兼容 configparser）"""
 
-    def __init__(self, version_file_path: Optional[str] = None):
+    def __init__(self, version_file_path: str | None = None):
         if version_file_path is None:
             current = Path(os.path.dirname(os.path.abspath(__file__)))
             project_root = current.parent.parent

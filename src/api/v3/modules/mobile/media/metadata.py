@@ -41,7 +41,7 @@ def build_audio_metadata(media) -> dict:
     return result
 
 
-def extract_cover_from_audio(media) -> Optional[bytes]:
+def extract_cover_from_audio(media) -> bytes | None:
     """从音频文件中提取封面图片"""
     try:
         from src.utils.image.audio_processor import extract_audio_cover

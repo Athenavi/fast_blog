@@ -31,7 +31,7 @@ def _primary(locale: str) -> str:
     return locale.split("-", 1)[0].lower()
 
 
-def normalize_locale(raw: Optional[str], *, default: Optional[str] = None) -> str:
+def normalize_locale(raw: str | None, *, default: str | None = None) -> str:
     """规范化 locale：``zh-cn`` → ``zh-CN``；空值返回 ``default``（未给则空串）。
 
     只做"大小写与常见别名"归一，不引入语言数据库 —— 未知标签原样返回主语言形态。
@@ -48,7 +48,7 @@ def normalize_locale(raw: Optional[str], *, default: Optional[str] = None) -> st
     return _ALIASES.get(lowered.lower(), lowered)
 
 
-def fallback_chain(locale: Optional[str], *, default: str = DEFAULT_LOCALE) -> list[str]:
+def fallback_chain(locale: str | None, *, default: str = DEFAULT_LOCALE) -> list[str]:
     """构建回退链（去重保序）：``zh-CN`` → ``['zh-CN', 'zh', 'zh-CN默认']``。
 
     规则：
@@ -78,7 +78,7 @@ def fallback_chain(locale: Optional[str], *, default: str = DEFAULT_LOCALE) -> l
     return ordered
 
 
-def parse_accept_language(header: Optional[str], *, limit: int = 5) -> list[str]:
+def parse_accept_language(header: str | None, *, limit: int = 5) -> list[str]:
     """解析 ``Accept-Language``：按 q 值降序返回规范化 locale 列表。
 
     不实现通配 ``*``（无意义）；q=0 表示显式拒绝，会被跳过。
@@ -118,8 +118,8 @@ def parse_accept_language(header: Optional[str], *, limit: int = 5) -> list[str]
 
 
 def resolve_requested_locale(
-    explicit: Optional[str],
-    accept_language: Optional[str],
+    explicit: str | None,
+    accept_language: str | None,
     *,
     default: str = DEFAULT_LOCALE,
 ) -> list[str]:
@@ -148,7 +148,7 @@ def resolve_requested_locale(
     return chain
 
 
-def pick_locale(available: Iterable[Optional[str]], chain: Iterable[str]) -> Optional[str]:
+def pick_locale(available: Iterable[str | None], chain: Iterable[str]) -> str | None:
     """从"已有语言集合"里按链挑第一个命中的语言；都不命中返回 ``None``。
 
     语言比较大小写不敏感（``zh-cn`` 与 ``zh-CN`` 视为同一语言）。

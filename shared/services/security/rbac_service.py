@@ -204,7 +204,7 @@ class RBACService:
     # ------------------------------------------------------------
 
     async def assign_role(
-        self, db: AsyncSession, user_id: int, role_slug: str, assigned_by: Optional[int] = None
+        self, db: AsyncSession, user_id: int, role_slug: str, assigned_by: int | None = None
     ) -> bool:
         """为用户分配角色（幂等）"""
         role_result = await db.execute(select(Role).where(Role.slug == role_slug))

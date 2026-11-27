@@ -20,10 +20,10 @@ class FollowUserBrief(SchemaBase):
     """关注关系里的用户摘要（不含权限/管理字段）"""
 
     id: int
-    username: Optional[str] = None
-    email: Optional[str] = None
+    username: str | None = None
+    email: str | None = None
     is_active: bool = True
-    created_at: Optional[datetime] = Field(default=None, description="注册时间")
+    created_at: datetime | None = Field(default=None, description="注册时间")
     #: 当前登录者是否关注了 TA
     is_following: bool = False
     #: 与当前登录者是否互相关注
@@ -34,7 +34,7 @@ class FollowItem(SchemaBase):
     """一条关注关系（粉丝 / 关注列表项）"""
 
     user: FollowUserBrief
-    created_at: Optional[datetime] = Field(default=None, description="关注 / 被关注时间")
+    created_at: datetime | None = Field(default=None, description="关注 / 被关注时间")
 
 
 class FollowStats(SchemaBase):

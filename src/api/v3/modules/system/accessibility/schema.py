@@ -10,15 +10,15 @@ from src.api.v3.core.base_schema import SchemaBase
 class AccessibilityConfigUpdate(SchemaBase):
     """无障碍配置（全部可选，只更新传入的项）"""
 
-    keyboard_navigation: Optional[bool] = None
-    screen_reader_support: Optional[bool] = None
-    high_contrast_mode: Optional[bool] = None
-    font_size: Optional[str] = Field(
+    keyboard_navigation: bool | None = None
+    screen_reader_support: bool | None = None
+    high_contrast_mode: bool | None = None
+    font_size: str | None = Field(
         default=None, max_length=20, description="small / medium / large / x-large"
     )
-    reduce_motion: Optional[bool] = None
-    focus_visible: Optional[bool] = None
-    skip_links: Optional[bool] = None
+    reduce_motion: bool | None = None
+    focus_visible: bool | None = None
+    skip_links: bool | None = None
 
 
 class AriaRequest(SchemaBase):

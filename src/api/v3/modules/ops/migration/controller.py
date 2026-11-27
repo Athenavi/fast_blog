@@ -39,8 +39,8 @@ async def list_tasks(
     _perm=AuthControl(codes.MIGRATION_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    status: Optional[str] = Query(default=None, description="pending/running/completed/cancelled/failed"),
+    keyword: str | None = Query(default=None),
+    status: str | None = Query(default=None, description="pending/running/completed/cancelled/failed"),
 ) -> dict:
     items, total = await migration_service.list_tasks(
         db, page=page, page_size=page_size, keyword=keyword, status=status

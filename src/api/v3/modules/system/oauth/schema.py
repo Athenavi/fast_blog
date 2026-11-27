@@ -29,9 +29,9 @@ class AuthorizeUrlOut(SchemaBase):
     authorize_url: str
     state: str
     redirect_uri: str
-    code_verifier: Optional[str] = None
-    code_challenge: Optional[str] = None
-    code_challenge_method: Optional[str] = None
+    code_verifier: str | None = None
+    code_challenge: str | None = None
+    code_challenge_method: str | None = None
 
 
 class CallbackRequest(SchemaBase):
@@ -39,7 +39,7 @@ class CallbackRequest(SchemaBase):
 
     code: str = Field(min_length=1, max_length=2048, description="厂商返回的授权码")
     state: str = Field(min_length=1, max_length=512, description="授权时下发的 state（防 CSRF）")
-    code_verifier: Optional[str] = Field(
+    code_verifier: str | None = Field(
         default=None, max_length=128, description="PKCE 校验串（调用方在授权时拿到）"
     )
     remember_me: bool = Field(default=False, description="是否签发 refresh token")
@@ -49,12 +49,12 @@ class BindingOut(SchemaBase):
     """本人已绑定的第三方账号（脱敏：只返回是否已存到 token）"""
 
     id: int
-    provider: Optional[str] = None
-    provider_user_id: Optional[str] = None
+    provider: str | None = None
+    provider_user_id: str | None = None
     has_token: bool = False
-    token_expires_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    token_expires_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class CallbackResultOut(SchemaBase):
@@ -62,10 +62,10 @@ class CallbackResultOut(SchemaBase):
 
     provider: str
     user_id: int
-    username: Optional[str] = None
+    username: str | None = None
     bound: bool = True
     created_user: bool = False
-    access_token: Optional[str] = None
-    refresh_token: Optional[str] = None
+    access_token: str | None = None
+    refresh_token: str | None = None
     token_type: str = "bearer"
-    expires_in: Optional[int] = None
+    expires_in: int | None = None

@@ -20,10 +20,10 @@ from src.api.v3.core.permission.loader import load_codes
 class GraphQLContext:
     request: Any
     db: Any
-    viewer: Optional[Any] = None
-    principal: Optional[Any] = None
+    viewer: Any | None = None
+    principal: Any | None = None
     #: 分类批量加载器（每个请求一个实例；见 graphql/loaders.py）
-    category_loader: Optional[Any] = None
+    category_loader: Any | None = None
 
     async def require(self, *codes: str) -> Any:
         """校验当前身份是否满足 ``codes``（ANY 语义）；不满足抛 GraphQL 错误。

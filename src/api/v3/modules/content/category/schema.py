@@ -11,16 +11,16 @@ from src.api.v3.core.base_schema import SchemaBase
 class CategoryOut(SchemaBase):
     id: int
     name: str
-    slug: Optional[str] = None
-    description: Optional[str] = None
-    parent_id: Optional[int] = None
+    slug: str | None = None
+    description: str | None = None
+    parent_id: int | None = None
     sort_order: int = 0
-    icon: Optional[str] = None
-    color: Optional[str] = None
+    icon: str | None = None
+    color: str | None = None
     is_visible: bool = True
     articles_count: int = 0
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
     children: list["CategoryOut"] = Field(default_factory=list)
 
 
@@ -29,24 +29,24 @@ CategoryOut.model_rebuild()
 
 class CategoryCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=100)
-    slug: Optional[str] = Field(default=None, max_length=255)
-    description: Optional[str] = Field(default=None, max_length=255)
-    parent_id: Optional[int] = None
+    slug: str | None = Field(default=None, max_length=255)
+    description: str | None = Field(default=None, max_length=255)
+    parent_id: int | None = None
     sort_order: int = 0
-    icon: Optional[str] = Field(default=None, max_length=255)
-    color: Optional[str] = Field(default=None, max_length=255)
+    icon: str | None = Field(default=None, max_length=255)
+    color: str | None = Field(default=None, max_length=255)
     is_visible: bool = True
 
 
 class CategoryUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    slug: Optional[str] = Field(default=None, max_length=255)
-    description: Optional[str] = Field(default=None, max_length=255)
-    parent_id: Optional[int] = None
-    sort_order: Optional[int] = None
-    icon: Optional[str] = None
-    color: Optional[str] = None
-    is_visible: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    slug: str | None = Field(default=None, max_length=255)
+    description: str | None = Field(default=None, max_length=255)
+    parent_id: int | None = None
+    sort_order: int | None = None
+    icon: str | None = None
+    color: str | None = None
+    is_visible: bool | None = None
 
 
 class CategoryMergeRequest(SchemaBase):

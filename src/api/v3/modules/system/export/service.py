@@ -176,7 +176,7 @@ EXPORT_RESOURCES: dict[str, dict[str, Any]] = {
 }
 
 
-def _resolve_limit(limit: Optional[int]) -> int:
+def _resolve_limit(limit: int | None) -> int:
     """校验并归一化导出 / 预览行数上限"""
     if limit is None:
         return MAX_EXPORT_ROWS
@@ -283,7 +283,7 @@ class ExportService:
         *,
         limit: int = MAX_EXPORT_ROWS,
         offset: int = 0,
-        filters: Optional[dict[str, Any]] = None,
+        filters: dict[str, Any] | None = None,
     ) -> list[dict[str, Any]]:
         """从**真表**取数，返回 ``list[dict]``（键为真实列名）"""
         limit = _resolve_limit(limit)
@@ -308,7 +308,7 @@ class ExportService:
         resource: str,
         *,
         limit: int = MAX_EXPORT_ROWS,
-        filters: Optional[dict[str, Any]] = None,
+        filters: dict[str, Any] | None = None,
     ) -> tuple[bytes, int]:
         """取数并渲染 CSV，返回 ``(csv_bytes, 行数)``"""
         spec = self.spec(resource)
@@ -321,7 +321,7 @@ class ExportService:
         resource: str,
         *,
         limit: int = DEFAULT_PREVIEW_ROWS,
-        filters: Optional[dict[str, Any]] = None,
+        filters: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """返回前 N 行 JSON（含列定义），供前端预览"""
         spec = self.spec(resource)

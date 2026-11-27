@@ -154,9 +154,9 @@ class SensitiveWordService:
             word: str,
             level: int = 1,
             action: str = 'block',
-            replacement: Optional[str] = None,
-            category: Optional[str] = None,
-            created_by: Optional[int] = None
+            replacement: str | None = None,
+            category: str | None = None,
+            created_by: int | None = None
     ) -> SensitiveWord:
         """
         添加敏感词
@@ -237,12 +237,12 @@ class SensitiveWordService:
     async def update_sensitive_word(
             self,
             word_id: int,
-            level: Optional[int] = None,
-            action: Optional[str] = None,
-            replacement: Optional[str] = None,
-            category: Optional[str] = None,
-            is_active: Optional[bool] = None
-    ) -> Optional[SensitiveWord]:
+            level: int | None = None,
+            action: str | None = None,
+            replacement: str | None = None,
+            category: str | None = None,
+            is_active: bool | None = None
+    ) -> SensitiveWord | None:
         """
         更新敏感词
         
@@ -288,9 +288,9 @@ class SensitiveWordService:
 
     async def get_sensitive_words(
             self,
-            level: Optional[int] = None,
-            category: Optional[str] = None,
-            is_active: Optional[bool] = None,
+            level: int | None = None,
+            category: str | None = None,
+            is_active: bool | None = None,
             page: int = 1,
             per_page: int = 50
     ) -> dict:
@@ -348,7 +348,7 @@ class SensitiveWordService:
                 'pages': pages
             }
 
-    async def batch_import_words(self, words: list[dict], created_by: Optional[int] = None) -> dict:
+    async def batch_import_words(self, words: list[dict], created_by: int | None = None) -> dict:
         """
         批量导入敏感词
         

@@ -31,7 +31,7 @@ class EmailService:
             to_email: str,
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None
+            text_content: str | None = None
     ) -> bool:
         """
         发送邮件
@@ -84,7 +84,7 @@ class EmailService:
             emails: list[str],
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None
+            text_content: str | None = None
     ) -> dict:
         """
         批量发送邮件
@@ -124,7 +124,7 @@ class EmailService:
             to_email: str,
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None,
+            text_content: str | None = None,
     ) -> bool:
         """异步发送（SMTP 是阻塞 IO，放到线程池执行，避免卡住事件循环）"""
         return await asyncio.to_thread(
@@ -136,7 +136,7 @@ class EmailService:
             emails: list[str],
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None,
+            text_content: str | None = None,
     ) -> dict:
         """异步批量发送（整批一次放进线程池）"""
         return await asyncio.to_thread(

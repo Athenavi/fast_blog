@@ -121,7 +121,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-async def _resolve_user(db: Any, args: argparse.Namespace) -> Optional[Any]:
+async def _resolve_user(db: Any, args: argparse.Namespace) -> Any | None:
     """按 --user-id / --username 取用户；都没有则取 id 最小的用户（第一个用户）"""
     from sqlalchemy import select
 
@@ -213,7 +213,7 @@ async def _seed(args: argparse.Namespace) -> int:
         to_add_menus = sorted(target_menu_ids - existing_menu_ids)
 
         # ---------------- 角色数据范围
-        scope_change: Optional[tuple[Any, int]] = None
+        scope_change: tuple[Any, int] | None = None
         if not args.keep_data_scope and role.data_scope != args.data_scope:
             scope_change = (role.data_scope, args.data_scope)
 
@@ -313,7 +313,7 @@ async def _post_write(user_id: int, args: argparse.Namespace) -> None:
     )
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     _load_all_models()
 

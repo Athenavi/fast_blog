@@ -187,9 +187,9 @@ class CDNService:
             self,
             name: str,
             cdn_url: str,
-            api_endpoint: Optional[str] = None,
-            api_key: Optional[str] = None,
-            settings: Optional[dict[str, Any]] = None
+            api_endpoint: str | None = None,
+            api_key: str | None = None,
+            settings: dict[str, Any] | None = None
     ) -> dict[str, Any]:
         """
         配置自定义CDN
@@ -223,7 +223,7 @@ class CDNService:
             'config': self._sanitize_config(config),
         }
 
-    def get_cdn_config(self, provider: Optional[str] = None) -> dict[str, Any]:
+    def get_cdn_config(self, provider: str | None = None) -> dict[str, Any]:
         """
         获取CDN配置
 
@@ -257,7 +257,7 @@ class CDNService:
     def purge_cache(
             self,
             provider: str,
-            urls: Optional[list[str]] = None,
+            urls: list[str] | None = None,
             purge_all: bool = False
     ) -> dict[str, Any]:
         """

@@ -48,7 +48,7 @@ DEFAULT_INDEX_NAME = "articles"
 STATUS_PUBLISHED = 1
 
 
-def parse_meili_config(setting_value: Optional[str]) -> dict:
+def parse_meili_config(setting_value: str | None) -> dict:
     """把 ``system_settings`` 里的字符串值解析成配置字典（纯函数；损坏即回退空字典）
 
     与 ``oauth.parse_providers_config`` 同一写法：解析失败不当异常抛，

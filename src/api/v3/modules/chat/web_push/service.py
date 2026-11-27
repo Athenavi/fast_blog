@@ -90,7 +90,7 @@ def _import_webpush() -> Any:
         return None
 
 
-def _b64url_decode(value: str) -> Optional[bytes]:
+def _b64url_decode(value: str) -> bytes | None:
     """宽松的 base64url 解码（自动补齐 padding）；失败返回 ``None``"""
     if not value or not isinstance(value, str):
         return None
@@ -102,7 +102,7 @@ def _b64url_decode(value: str) -> Optional[bytes]:
         return None
 
 
-def is_valid_vapid_public_key(key: Optional[str]) -> bool:
+def is_valid_vapid_public_key(key: str | None) -> bool:
     """校验 VAPID 公钥形状（**纯函数**）
 
     VAPID 公钥是一段 base64url 编码的 **uncompressed P-256 公钥**：解码后应为 65 字节
@@ -113,8 +113,8 @@ def is_valid_vapid_public_key(key: Optional[str]) -> bool:
 
 
 def is_push_configured(
-    public_key: Optional[str],
-    private_key: Optional[str],
+    public_key: str | None,
+    private_key: str | None,
     *,
     webpush_available: bool,
 ) -> bool:
@@ -169,7 +169,7 @@ def load_web_push_config() -> WebPushConfig:
 # ============================================================
 # 纯函数：订阅结构 / 载荷 / 清理 / 统计
 # ============================================================
-def subscription_issue(subscription: Any) -> Optional[str]:
+def subscription_issue(subscription: Any) -> str | None:
     """返回订阅数据的**第一个**问题；合法时返回 ``None``（**纯函数**）
 
     校验：是 dict、``endpoint`` 是 https、``keys`` 含非空 ``p256dh`` 与 ``auth``。
@@ -201,7 +201,7 @@ def build_subscription_record(
     *,
     subscription_id: str,
     now_iso: str,
-    user_agent: Optional[str] = None,
+    user_agent: str | None = None,
 ) -> dict:
     """由合法订阅数据构造一条落库记录（**纯函数**，时间由调用方注入）
 
@@ -227,10 +227,10 @@ def build_payload(
     title: str,
     body: str,
     *,
-    icon: Optional[str] = None,
-    badge: Optional[str] = None,
-    data: Optional[dict] = None,
-    timestamp: Optional[str] = None,
+    icon: str | None = None,
+    badge: str | None = None,
+    data: dict | None = None,
+    timestamp: str | None = None,
 ) -> dict:
     """构造通知 payload（**纯函数**，与 v2 结构一致；时间由调用方注入）"""
     return {
@@ -250,7 +250,7 @@ def payload_digest(payload: Any) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def subscription_age_days(record: dict, now: datetime) -> Optional[float]:
+def subscription_age_days(record: dict, now: datetime) -> float | None:
     """订阅已存在的天数（**纯函数**，``now`` 由调用方注入；解析失败返回 ``None``）"""
     created = record.get("created_at") if isinstance(record, dict) else None
     if not created:
@@ -307,7 +307,7 @@ def push_to_endpoint(
     record: dict,
     payload: dict,
     config: WebPushConfig,
-) -> tuple[bool, Optional[int], Optional[str]]:
+) -> tuple[bool, int | None, str | None]:
     """向单条订阅真实发送（**纯函数**，不发 DB 写；同步阻塞，调用方用线程池）
 
     返回 ``(success, status_code, error)``：
@@ -351,7 +351,7 @@ def storage_key(user_id: int) -> str:
     return f"{STORAGE_PREFIX}{user_id}"
 
 
-def _user_id_of_key(key: str) -> Optional[int]:
+def _user_id_of_key(key: str) -> int | None:
     """从 ``chat.web_push.subscriptions.{id}`` 解析 user_id（非法返回 ``None``）"""
     if not key or not key.startswith(STORAGE_PREFIX):
         return None
@@ -557,8 +557,8 @@ class WebPushService:
         db: AsyncSession,
         payload: WebPushSendIn,
         *,
-        config: Optional[WebPushConfig] = None,
-        operator_id: Optional[int] = None,
+        config: WebPushConfig | None = None,
+        operator_id: int | None = None,
     ) -> dict:
         """向单用户推送（管理端）。未配置 → 400；用户不存在 → 404；无订阅 → 空结果"""
         config = config or load_web_push_config()
@@ -604,8 +604,8 @@ class WebPushService:
         db: AsyncSession,
         payload: WebPushBroadcastIn,
         *,
-        config: Optional[WebPushConfig] = None,
-        operator_id: Optional[int] = None,
+        config: WebPushConfig | None = None,
+        operator_id: int | None = None,
     ) -> dict:
         """向**全部已有订阅**的用户广播推送（管理端）。未配置 → 400
 
@@ -663,7 +663,7 @@ class WebPushService:
 
     # ------------------------------------------------------------ 统计 / 清理
     async def stats(
-        self, db: AsyncSession, *, config: Optional[WebPushConfig] = None
+        self, db: AsyncSession, *, config: WebPushConfig | None = None
     ) -> dict:
         """订阅统计（真实从 ``system_settings`` 聚合）"""
         config = config or load_web_push_config()
@@ -709,7 +709,7 @@ class WebPushService:
         ).model_dump(mode="json")
 
     # ------------------------------------------------------------ VAPID 公钥下发
-    def vapid_public_key(self, *, config: Optional[WebPushConfig] = None) -> dict:
+    def vapid_public_key(self, *, config: WebPushConfig | None = None) -> dict:
         """下发 VAPID 公钥（公开信息）。未配置时 ``configured=False`` 并给出原因，**不编造公钥**"""
         config = config or load_web_push_config()
         return {

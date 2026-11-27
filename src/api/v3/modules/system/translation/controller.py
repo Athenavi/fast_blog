@@ -82,7 +82,7 @@ async def list_languages(db: DBSession) -> dict:
 @router.get("/languages/detect", response_model=ResponseModel, summary="语言识别（公开）")
 async def detect_language(
     db: DBSession,
-    accept_language: Optional[str] = Query(default=None, max_length=500, description="Accept-Language 请求头"),
+    accept_language: str | None = Query(default=None, max_length=500, description="Accept-Language 请求头"),
 ) -> dict:
     """真实回退链：按 q 权重降序 → 精确匹配 → 主语言匹配 → 默认语言"""
     return resp.success(await translation_service.detect(db, accept_language))
@@ -98,7 +98,7 @@ async def list_locales() -> dict:
 async def localize_time(
     dt: datetime = Query(..., description="要格式化的时间点（ISO 8601，无时区按 UTC 处理）"),
     locale: str = Query(default="en-US", max_length=20, description="区域，如 zh-CN"),
-    timezone_name: Optional[str] = Query(default=None, alias="timezone", max_length=50, description="覆盖区域默认时区"),
+    timezone_name: str | None = Query(default=None, alias="timezone", max_length=50, description="覆盖区域默认时区"),
 ) -> dict:
     """真实计算：日期 / 时间 / 日期时间 / 相对时间（按区域模板与时区转换）"""
     from src.api.v3.modules.system.translation.service import localize
@@ -111,8 +111,8 @@ async def localize_time(
 async def get_entry(
     db: DBSession,
     key: str = Query(..., min_length=1, max_length=255, description="词条键"),
-    locale: Optional[str] = Query(default=None, max_length=20, description="语言；缺省用默认语言"),
-    default: Optional[str] = Query(default=None, max_length=200_000, description="回退文本"),
+    locale: str | None = Query(default=None, max_length=20, description="语言；缺省用默认语言"),
+    default: str | None = Query(default=None, max_length=200_000, description="回退文本"),
 ) -> dict:
     """回退链：指定语言 → 默认语言 → ``default``/键本身，返回命中的来源层级"""
     return resp.success(await translation_service.get_entry(db, key, locale, default))
@@ -309,7 +309,7 @@ async def memory_suggest(
     source_text: str = Query(..., min_length=1, max_length=200_000, description="待翻译原文"),
     source_lang: str = Query(..., min_length=1, max_length=20),
     target_lang: str = Query(..., min_length=1, max_length=20),
-    threshold: Optional[float] = Query(default=None, ge=0.0, le=1.0, description="相似度阈值，缺省用设置值"),
+    threshold: float | None = Query(default=None, ge=0.0, le=1.0, description="相似度阈值，缺省用设置值"),
     limit: int = Query(default=10, ge=1, le=100),
     _perm=AuthControl(codes.SETTING_VIEW),
 ) -> dict:
@@ -357,7 +357,7 @@ async def memory_add(
 async def memory_clear(
     db: DBSession,
     _current: CurrentUser,
-    language_pair: Optional[str] = Query(default=None, max_length=50, description="仅清空该语言对，如 en_zh-CN"),
+    language_pair: str | None = Query(default=None, max_length=50, description="仅清空该语言对，如 en_zh-CN"),
     _perm=AuthControl(codes.SETTING_EDIT),
 ) -> dict:
     """不带 ``language_pair`` 时清空整个记忆库"""

@@ -139,7 +139,7 @@ def normalize_options(options: Any) -> dict[str, Any]:
 
 
 def merge_default_options(
-    options: Optional[dict[str, Any]] = None
+    options: dict[str, Any] | None = None
 ) -> dict[str, Any]:
     """把用户已存的选项合并到默认值之上（未知键原样保留）
 

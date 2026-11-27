@@ -53,7 +53,7 @@ class LLMSettings:
     api_url: str
     api_key: str = ""
     model: str = ""
-    api_version: Optional[str] = None
+    api_version: str | None = None
     extra_headers: dict[str, str] = field(default_factory=dict)
     max_tokens: int = 1024
 
@@ -109,7 +109,7 @@ def _error_message(payload: Any, fallback: str) -> str:
     return fallback
 
 
-async def _post(url: str, body: dict, headers: dict, params: Optional[dict] = None) -> dict:
+async def _post(url: str, body: dict, headers: dict, params: dict | None = None) -> dict:
     try:
         async with httpx.AsyncClient(timeout=LLM_TIMEOUT) as client:
             resp = await client.post(url, json=body, headers=headers, params=params or {})
@@ -134,7 +134,7 @@ async def _post(url: str, body: dict, headers: dict, params: Optional[dict] = No
 
 
 async def _call_openai(
-    settings: LLMSettings, *, system: Optional[str], prompt: str, max_tokens: int, temperature: Optional[float]
+    settings: LLMSettings, *, system: str | None, prompt: str, max_tokens: int, temperature: float | None
 ) -> LLMResult:
     messages: list[dict[str, str]] = []
     if system:
@@ -182,7 +182,7 @@ async def _call_openai(
 
 
 async def _call_anthropic(
-    settings: LLMSettings, *, system: Optional[str], prompt: str, max_tokens: int, temperature: Optional[float]
+    settings: LLMSettings, *, system: str | None, prompt: str, max_tokens: int, temperature: float | None
 ) -> LLMResult:
     body: dict[str, Any] = {
         "model": settings.model,
@@ -227,9 +227,9 @@ async def complete(
     settings: LLMSettings,
     *,
     prompt: str,
-    system: Optional[str] = None,
-    max_tokens: Optional[int] = None,
-    temperature: Optional[float] = None,
+    system: str | None = None,
+    max_tokens: int | None = None,
+    temperature: float | None = None,
 ) -> LLMResult:
     """按 provider 选协议真实调用一次（失败一律抛 ``BadRequestError`` 并带上厂商原因）"""
     if not (prompt or "").strip():

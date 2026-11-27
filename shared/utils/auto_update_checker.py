@@ -22,7 +22,7 @@ class AutoUpdateChecker:
         self.current_version = "0.0.0"
         self.last_check_time = None
 
-    async def check_github_releases(self) -> Optional[dict]:
+    async def check_github_releases(self) -> dict | None:
         """检查 GitHub Releases 获取最新版本"""
         try:
             url = f"https://api.github.com/repos/{self.github_repo}/releases/latest"
@@ -52,7 +52,7 @@ class AutoUpdateChecker:
             logger.error(f"检查 GitHub Releases 失败：{e}")
             return None
 
-    async def check_local_releases(self) -> Optional[str]:
+    async def check_local_releases(self) -> str | None:
         """检查本地 releases 目录的最新版本"""
         try:
             from pathlib import Path

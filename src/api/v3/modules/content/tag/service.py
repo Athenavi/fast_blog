@@ -58,7 +58,7 @@ class TagService:
         db: AsyncSession,
         *,
         limit: int = 200,
-        keyword: Optional[str] = None,
+        keyword: str | None = None,
         min_count: int = 1,
     ) -> tuple[list[dict], int]:
         counter = await self.aggregate(db)

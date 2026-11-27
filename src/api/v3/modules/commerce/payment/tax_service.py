@@ -48,7 +48,7 @@ def _money(value: Any) -> Decimal:
     return Decimal(str(value or 0)).quantize(_CENTS, rounding=ROUND_HALF_UP)
 
 
-def validate_vat_number(vat_number: Optional[str]) -> bool:
+def validate_vat_number(vat_number: str | None) -> bool:
     """校验 EU VAT 号格式（2 位国家码前缀 + 8~12 位字母数字）"""
     text = (vat_number or "").strip().upper().replace(" ", "").replace("-", "")
     if not _VAT_RE.match(text):
@@ -65,9 +65,9 @@ class TaxService:
         db: AsyncSession,
         *,
         country: str,
-        region: Optional[str] = None,
-        tax_type: Optional[str] = None,
-        at: Optional[datetime] = None,
+        region: str | None = None,
+        tax_type: str | None = None,
+        at: datetime | None = None,
     ) -> dict[str, Any]:
         """按国家/地区/税种匹配当前生效税率
 
@@ -126,10 +126,10 @@ class TaxService:
         *,
         amount: Any,
         country: str,
-        region: Optional[str] = None,
-        tax_type: Optional[str] = None,
+        region: str | None = None,
+        tax_type: str | None = None,
         inclusive: bool = False,
-        vat_number: Optional[str] = None,
+        vat_number: str | None = None,
     ) -> dict[str, Any]:
         """计算一笔金额的税额
 
@@ -179,7 +179,7 @@ class TaxService:
         *,
         items: list[dict[str, Any]],
         country: str,
-        region: Optional[str] = None,
+        region: str | None = None,
         inclusive: bool = False,
     ) -> dict[str, Any]:
         """多行项目税务摘要（按实际命中税率分组，便于对账）"""
@@ -222,7 +222,7 @@ class TaxService:
 
     # ------------------------------------------------------------------ 报表
     async def report(
-        self, db: AsyncSession, *, days: int = 30, currency: Optional[str] = None
+        self, db: AsyncSession, *, days: int = 30, currency: str | None = None
     ) -> dict[str, Any]:
         """周期税务报表：税率配置清单 + 已结算交易总额（按币种）"""
         since = datetime.now() - timedelta(days=days)

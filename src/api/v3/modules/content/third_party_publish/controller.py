@@ -74,9 +74,9 @@ async def list_channels(
     _perm=AuthControl(codes.THIRD_PARTY_PUBLISH_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    platform: Optional[str] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    platform: str | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await publish_channel_service.list_channels(
         db,
@@ -155,9 +155,9 @@ async def list_tasks(
     _perm=AuthControl(codes.THIRD_PARTY_PUBLISH_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    article_id: Optional[int] = Query(default=None),
-    channel_id: Optional[int] = Query(default=None),
-    status: Optional[str] = Query(default=None, description="pending/publishing/success/failed"),
+    article_id: int | None = Query(default=None),
+    channel_id: int | None = Query(default=None),
+    status: str | None = Query(default=None, description="pending/publishing/success/failed"),
 ) -> dict:
     items, total = await publish_task_service.list_tasks(
         db,

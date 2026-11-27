@@ -63,8 +63,8 @@ class ShopService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        keyword: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict[str, Any]], int]:
         conditions = []
         if keyword:
@@ -235,7 +235,7 @@ class ShopService:
 
     # ------------------------------------------------------------------ 购物车
     async def _get_or_create_cart(
-        self, db: AsyncSession, *, user_id: Optional[int], session_id: Optional[str]
+        self, db: AsyncSession, *, user_id: int | None, session_id: str | None
     ) -> Cart:
         if user_id is None and not session_id:
             raise BadRequestError("需要 user_id 或 session_id 之一")
@@ -250,7 +250,7 @@ class ShopService:
         return cart
 
     async def view_cart(
-        self, db: AsyncSession, *, user_id: Optional[int] = None, session_id: Optional[str] = None
+        self, db: AsyncSession, *, user_id: int | None = None, session_id: str | None = None
     ) -> dict[str, Any]:
         """购物车内容（含每项小计与合计）"""
         cart = await self._get_or_create_cart(db, user_id=user_id, session_id=session_id)
@@ -262,8 +262,8 @@ class ShopService:
         *,
         product_id: int,
         quantity: int = 1,
-        user_id: Optional[int] = None,
-        session_id: Optional[str] = None,
+        user_id: int | None = None,
+        session_id: str | None = None,
     ) -> dict[str, Any]:
         """加入购物车（同商品累加；库存不足直接拒绝）"""
         if quantity < 1:
@@ -311,8 +311,8 @@ class ShopService:
         item_id: int,
         *,
         quantity: int,
-        user_id: Optional[int] = None,
-        session_id: Optional[str] = None,
+        user_id: int | None = None,
+        session_id: str | None = None,
     ) -> dict[str, Any]:
         item = await db.get(CartItem, item_id)
         if item is None:
@@ -335,8 +335,8 @@ class ShopService:
         db: AsyncSession,
         item_id: int,
         *,
-        user_id: Optional[int] = None,
-        session_id: Optional[str] = None,
+        user_id: int | None = None,
+        session_id: str | None = None,
     ) -> dict[str, Any]:
         item = await db.get(CartItem, item_id)
         if item is None:
@@ -347,7 +347,7 @@ class ShopService:
         return await self._cart_out(db, cart)
 
     async def clear_cart(
-        self, db: AsyncSession, *, user_id: Optional[int] = None, session_id: Optional[str] = None
+        self, db: AsyncSession, *, user_id: int | None = None, session_id: str | None = None
     ) -> dict[str, Any]:
         cart = await self._get_or_create_cart(db, user_id=user_id, session_id=session_id)
         await db.execute(CartItem.__table__.delete().where(CartItem.cart_id == cart.id))
@@ -403,7 +403,7 @@ class ShopService:
         *,
         user_id: int,
         payload: dict[str, Any],
-        session_id: Optional[str] = None,
+        session_id: str | None = None,
     ) -> dict[str, Any]:
         """下单：校验并扣减库存 → 写订单与明细 → 清空对应购物车项
 
@@ -509,8 +509,8 @@ class ShopService:
         *,
         page: int = 1,
         page_size: int = 20,
-        status: Optional[str] = None,
-        user_id: Optional[int] = None,
+        status: str | None = None,
+        user_id: int | None = None,
         scope_user: Any = None,
     ) -> tuple[list[dict[str, Any]], int]:
         conditions = []
@@ -573,7 +573,7 @@ class ShopService:
         allowed: Sequence[str],
         target: str,
         scope_user: Any = None,
-        extra: Optional[dict[str, Any]] = None,
+        extra: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         order = await db.get(Order, order_id)
         if order is None:
@@ -595,7 +595,7 @@ class ShopService:
         return await self.get_order(db, order.id)
 
     async def mark_paid(
-        self, db: AsyncSession, order_id: int, *, transaction_id: Optional[str] = None, scope_user: Any = None
+        self, db: AsyncSession, order_id: int, *, transaction_id: str | None = None, scope_user: Any = None
     ) -> dict[str, Any]:
         """标记已支付（记录支付流水号与时间）"""
         return await self._transition(
@@ -616,8 +616,8 @@ class ShopService:
         db: AsyncSession,
         *,
         order_number: str,
-        paid_cents: Optional[int] = None,
-        transaction_id: Optional[str] = None,
+        paid_cents: int | None = None,
+        transaction_id: str | None = None,
     ) -> bool:
         """支付回调的落单入口：按订单号把 ``pending`` 订单置 paid。
 
@@ -698,7 +698,7 @@ class ShopService:
         order_id: int,
         *,
         restore_stock: bool = False,
-        reason: Optional[str] = None,
+        reason: str | None = None,
         scope_user: Any = None,
     ) -> dict[str, Any]:
         """标记退款（可选同时回滚库存，用于退货退款）"""

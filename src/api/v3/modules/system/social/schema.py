@@ -12,15 +12,15 @@ class OAuthAccountOut(SchemaBase):
     """令牌字段脱敏：只返回是否已取到 token"""
 
     id: int
-    user_id: Optional[int] = None
-    provider: Optional[str] = None
-    provider_user_id: Optional[str] = None
+    user_id: int | None = None
+    provider: str | None = None
+    provider_user_id: str | None = None
     has_token: bool = False
-    token_expires_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    token_expires_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class OAuthAccountQuery(SchemaBase):
-    user_id: Optional[int] = None
-    provider: Optional[str] = Field(default=None, max_length=50)
+    user_id: int | None = None
+    provider: str | None = Field(default=None, max_length=50)

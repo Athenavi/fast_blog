@@ -27,7 +27,7 @@ REQUEST_CACHE_ATTR = "_perm_cache"
 
 
 # ---------------------------------------------------------------- 请求级
-def get_request_codes(request: Any) -> Optional[frozenset[str]]:
+def get_request_codes(request: Any) -> frozenset[str] | None:
     return getattr(getattr(request, "state", None), REQUEST_CACHE_ATTR, None)
 
 
@@ -57,7 +57,7 @@ class MemoryCodeCache:
         self._misses = 0
         self._invalidations = 0
 
-    async def get(self, user_id: int) -> Optional[frozenset[str]]:
+    async def get(self, user_id: int) -> frozenset[str] | None:
         async with self._lock:
             entry = self._store.get(user_id)
             if entry is None:
@@ -72,13 +72,13 @@ class MemoryCodeCache:
             self._hits += 1
             return codes
 
-    async def set(self, user_id: int, codes: frozenset[str], ttl: Optional[int] = None) -> None:
+    async def set(self, user_id: int, codes: frozenset[str], ttl: int | None = None) -> None:
         async with self._lock:
             if len(self._store) >= self._maxsize:
                 self._store.popitem(last=False)
             self._store[user_id] = (time.monotonic() + (ttl or self._ttl), codes)
 
-    async def invalidate(self, user_id: Optional[int] = None) -> int:
+    async def invalidate(self, user_id: int | None = None) -> int:
         """失效单个用户；``None`` 表示清空全部。返回受影响条目数"""
         async with self._lock:
             if user_id is None:
@@ -161,7 +161,7 @@ def _decode(raw: Any) -> frozenset[str]:
     return frozenset({str(raw)})
 
 
-async def redis_get_codes(user_id: int) -> Optional[frozenset[str]]:
+async def redis_get_codes(user_id: int) -> frozenset[str] | None:
     redis = get_redis()
     if redis is None:
         return None
@@ -197,7 +197,7 @@ async def redis_delete_codes(user_id: int) -> None:
         logger.warning("Redis 删除权限缓存失败 user=%s：%s", user_id, exc)
 
 
-async def redis_publish_invalidate(user_id: Optional[int]) -> None:
+async def redis_publish_invalidate(user_id: int | None) -> None:
     """广播失效：``None`` 表示清空全部（各进程收到后清本进程内存）
 
     注意：`redis_service` 是封装类，**原生客户端在 `.redis` 属性上**；

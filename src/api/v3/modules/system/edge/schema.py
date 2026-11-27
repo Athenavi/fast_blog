@@ -45,4 +45,4 @@ class EdgeFunctionValidateRequest(SchemaBase):
     不传 body 则校验**已保存**的定义。
     """
 
-    code: Optional[str] = Field(default=None, max_length=1_048_576)
+    code: str | None = Field(default=None, max_length=1_048_576)

@@ -33,8 +33,8 @@ class HttpCacheMiddleware(BaseHTTPMiddleware):
             enable_etag: bool = True,
             enable_last_modified: bool = True,
             default_cache_ttl: int = 300,
-            skip_paths: Optional[list[str]] = None,
-            skip_methods: Optional[list[str]] = None,
+            skip_paths: list[str] | None = None,
+            skip_methods: list[str] | None = None,
             cache_public_only: bool = True,
     ):
         """
@@ -173,7 +173,7 @@ class HttpCacheMiddleware(BaseHTTPMiddleware):
         dt = datetime.fromtimestamp(timestamp, tz=timezone.utc)
         return dt.strftime('%a, %d %b %Y %H:%M:%S GMT')
 
-    def _parse_http_datetime(self, date_string: str) -> Optional[float]:
+    def _parse_http_datetime(self, date_string: str) -> float | None:
         """
         解析 HTTP 日期字符串
 
@@ -206,9 +206,9 @@ class HttpCacheMiddleware(BaseHTTPMiddleware):
     def _check_conditional_request(
             self,
             request: Request,
-            etag: Optional[str],
-            last_modified: Optional[str]
-    ) -> Optional[Response]:
+            etag: str | None,
+            last_modified: str | None
+    ) -> Response | None:
         """
         检查条件请求
 
@@ -258,8 +258,8 @@ class HttpCacheMiddleware(BaseHTTPMiddleware):
             self,
             response: Response,
             request: Request,
-            etag: Optional[str] = None,
-            last_modified: Optional[str] = None,
+            etag: str | None = None,
+            last_modified: str | None = None,
             response_body: bytes = b'',
             is_head: bool = False,
     ) -> Response:

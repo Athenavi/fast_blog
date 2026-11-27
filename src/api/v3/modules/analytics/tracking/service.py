@@ -64,7 +64,7 @@ _PLATFORMS: tuple[tuple[str, re.Pattern], ...] = (
 )
 
 
-def parse_user_agent(ua: Optional[str]) -> dict[str, Optional[str]]:
+def parse_user_agent(ua: str | None) -> dict[str, str | None]:
     """轻量 UA 解析：设备类型 / 浏览器 / 操作系统（识别不到就返回 None）"""
     text = (ua or "").strip()
     if not text:
@@ -82,7 +82,7 @@ def parse_user_agent(ua: Optional[str]) -> dict[str, Optional[str]]:
     return {"device_type": device, "browser": browser, "platform": platform}
 
 
-def _trim(value: Optional[str], limit: int) -> Optional[str]:
+def _trim(value: str | None, limit: int) -> str | None:
     if value is None:
         return None
     return value[:limit]
@@ -104,14 +104,14 @@ class TrackingService:
         db: AsyncSession,
         *,
         page_url: str,
-        page_title: Optional[str] = None,
-        referrer: Optional[str] = None,
-        session_id: Optional[str] = None,
-        user_id: Optional[int] = None,
-        ip_address: Optional[str] = None,
-        user_agent: Optional[str] = None,
-        country: Optional[str] = None,
-        city: Optional[str] = None,
+        page_title: str | None = None,
+        referrer: str | None = None,
+        session_id: str | None = None,
+        user_id: int | None = None,
+        ip_address: str | None = None,
+        user_agent: str | None = None,
+        country: str | None = None,
+        city: str | None = None,
     ) -> dict[str, Any]:
         """记录一次页面浏览（写 ``page_views``，含 UA 解析结果）"""
         parsed = parse_user_agent(user_agent)
@@ -140,12 +140,12 @@ class TrackingService:
         db: AsyncSession,
         *,
         activity_type: str,
-        target_type: Optional[str] = None,
-        target_id: Optional[int] = None,
-        details: Optional[str] = None,
-        user_id: Optional[int] = None,
-        ip_address: Optional[str] = None,
-        user_agent: Optional[str] = None,
+        target_type: str | None = None,
+        target_id: int | None = None,
+        details: str | None = None,
+        user_id: int | None = None,
+        ip_address: str | None = None,
+        user_agent: str | None = None,
     ) -> dict[str, Any]:
         """记录一次用户行为事件（写 ``user_activities``）
 
@@ -173,7 +173,7 @@ class TrackingService:
         *,
         keyword: str,
         results_count: int = 0,
-        user_id: Optional[int] = None,
+        user_id: int | None = None,
     ) -> dict[str, Any]:
         """记录一次搜索（写 ``search_history``，用于热门词与零结果率）"""
         row = SearchHistory(
@@ -192,10 +192,10 @@ class TrackingService:
         db: AsyncSession,
         *,
         ad_id: int,
-        user_id: Optional[int] = None,
-        ip_address: Optional[str] = None,
-        user_agent: Optional[str] = None,
-        page_url: Optional[str] = None,
+        user_id: int | None = None,
+        ip_address: str | None = None,
+        user_agent: str | None = None,
+        page_url: str | None = None,
     ) -> dict[str, Any]:
         """记录广告曝光（写 ``ad_impressions``）"""
         await self._assert_ad_exists(db, ad_id)
@@ -217,10 +217,10 @@ class TrackingService:
         db: AsyncSession,
         *,
         ad_id: int,
-        user_id: Optional[int] = None,
-        ip_address: Optional[str] = None,
-        user_agent: Optional[str] = None,
-        referrer: Optional[str] = None,
+        user_id: int | None = None,
+        ip_address: str | None = None,
+        user_agent: str | None = None,
+        referrer: str | None = None,
     ) -> dict[str, Any]:
         """记录广告点击（写 ``ad_clicks``）"""
         await self._assert_ad_exists(db, ad_id)

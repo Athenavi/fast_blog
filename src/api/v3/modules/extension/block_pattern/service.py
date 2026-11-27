@@ -23,7 +23,7 @@ class BlockPatternService:
 
     async def list_patterns(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        keyword: Optional[str] = None, category: Optional[str] = None,
+        keyword: str | None = None, category: str | None = None,
     ) -> tuple[list[dict], int]:
         filters = {"category": category} if category else {}
         rows, total = await block_pattern_crud.list(

@@ -13,7 +13,7 @@ class ApiResponse(BaseModel):
     """通用 API 响应模型（legacy 形状，v2 时代统一错误响应沿用）"""
 
     success: bool
-    data: Optional[Any] = None
-    message: Optional[str] = None
-    error: Optional[str] = None
-    pagination: Optional[dict] = None
+    data: Any | None = None
+    message: str | None = None
+    error: str | None = None
+    pagination: dict | None = None

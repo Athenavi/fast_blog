@@ -57,7 +57,7 @@ def _msg_key(msg: dict) -> str:
 async def call_llm(
     cfg: LLMConfig,
     messages: list[dict[str, Any]],
-    tools: Optional[list[dict]] = None,
+    tools: list[dict] | None = None,
 ) -> dict[str, Any]:
     """Call an OpenAI-compatible LLM endpoint. Returns the response JSON."""
     body: dict[str, Any] = {

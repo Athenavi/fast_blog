@@ -32,7 +32,7 @@ def _to_log_out(row) -> dict:
     return DeploymentLogOut.model_validate(row, from_attributes=True).model_dump(mode="json")
 
 
-def _dump_parameters(value: Any) -> Optional[str]:
+def _dump_parameters(value: Any) -> str | None:
     """入参对象 → 落库 JSON 字符串；None 透传（更新语义为「清空」）"""
     if value is None:
         return None
@@ -49,8 +49,8 @@ class DeploymentService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        script_type: Optional[str] = None,
+        keyword: str | None = None,
+        script_type: str | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await deployment_script_crud.list(
             db,
@@ -62,7 +62,7 @@ class DeploymentService:
         return [_to_script_out(r) for r in rows], total
 
     async def create_script(
-        self, db: AsyncSession, payload: DeploymentScriptCreate, *, created_by: Optional[int] = None
+        self, db: AsyncSession, payload: DeploymentScriptCreate, *, created_by: int | None = None
     ) -> dict:
         data = payload.model_dump()
         data["parameters"] = _dump_parameters(data.get("parameters"))
@@ -102,8 +102,8 @@ class DeploymentService:
         *,
         page: int = 1,
         page_size: int = 20,
-        script_id: Optional[int] = None,
-        status: Optional[str] = None,
+        script_id: int | None = None,
+        status: str | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await deployment_log_crud.list(
             db, page=page, page_size=page_size, filters={"script_id": script_id, "status": status}

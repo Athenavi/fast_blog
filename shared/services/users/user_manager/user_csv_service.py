@@ -32,7 +32,7 @@ class UserCSVService:
     def export_users_to_csv(
         self,
         users: list[dict[str, Any]],
-        fields: Optional[list[str]] = None,
+        fields: list[str] | None = None,
         encoding: str = 'utf-8-sig'  # UTF-8 with BOM for Excel
     ) -> str:
         """
@@ -80,7 +80,7 @@ class UserCSVService:
     def parse_csv_import(
         self,
         csv_content: str,
-        column_mapping: Optional[dict[str, str]] = None
+        column_mapping: dict[str, str] | None = None
     ) -> dict[str, Any]:
         """
         解析CSV导入文件

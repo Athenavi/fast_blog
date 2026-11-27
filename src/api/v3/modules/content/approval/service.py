@@ -37,7 +37,7 @@ class ApprovalService:
 
     async def list_records(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        content_type: Optional[str] = None, status: Optional[str] = None,
+        content_type: str | None = None, status: str | None = None,
     ) -> tuple[list[dict], int]:
         filters = {}
         if content_type:

@@ -53,7 +53,7 @@ class PluginAuditLogger:
             plugin_slug: str,
             capability: str,
             granted: bool,
-            context: Optional[dict[str, Any]] = None
+            context: dict[str, Any] | None = None
     ):
         """
         记录权限检查
@@ -100,7 +100,7 @@ class PluginAuditLogger:
             method: str = "GET",
             success: bool = True,
             duration_ms: float = 0,
-            context: Optional[dict[str, Any]] = None
+            context: dict[str, Any] | None = None
     ):
         """
         记录API调用
@@ -144,7 +144,7 @@ class PluginAuditLogger:
             resource_id: str,
             action: str,
             success: bool = True,
-            context: Optional[dict[str, Any]] = None
+            context: dict[str, Any] | None = None
     ):
         """
         记录资源访问
@@ -180,10 +180,10 @@ class PluginAuditLogger:
 
     def get_audit_logs(
             self,
-            plugin_slug: Optional[str] = None,
-            action_type: Optional[str] = None,
-            start_time: Optional[datetime] = None,
-            end_time: Optional[datetime] = None,
+            plugin_slug: str | None = None,
+            action_type: str | None = None,
+            start_time: datetime | None = None,
+            end_time: datetime | None = None,
             limit: int = 100
     ) -> list[dict[str, Any]]:
         """
@@ -239,7 +239,7 @@ class PluginAuditLogger:
 
     def get_permission_statistics(
             self,
-            plugin_slug: Optional[str] = None
+            plugin_slug: str | None = None
     ) -> dict[str, Any]:
         """
         获取权限使用统计

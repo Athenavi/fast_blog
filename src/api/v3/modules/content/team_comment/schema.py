@@ -19,8 +19,8 @@ class TeamCommentCreate(SchemaBase):
     content_type: str = Field(min_length=1, max_length=50, description="内容对象类型，如 article / page")
     content_id: int = Field(description="内容对象 ID")
     text: str = Field(min_length=1, max_length=TEXT_MAX_LENGTH, description="评论正文")
-    parent_id: Optional[int] = Field(default=None, description="父评论 ID（支持嵌套回复）")
-    mentions: Optional[list[int]] = Field(default=None, description="@ 提及的用户 ID 列表")
+    parent_id: int | None = Field(default=None, description="父评论 ID（支持嵌套回复）")
+    mentions: list[int] | None = Field(default=None, description="@ 提及的用户 ID 列表")
 
 
 class TeamCommentUpdate(SchemaBase):
@@ -33,18 +33,18 @@ class TeamCommentOut(SchemaBase):
     """团队评论输出（``children`` 用于线程树；``mentions`` 是解析后的整数列表）"""
 
     id: int
-    content_type: Optional[str] = None
-    content_id: Optional[int] = None
-    author_id: Optional[int] = None
-    author_name: Optional[str] = None
-    parent_id: Optional[int] = None
-    text: Optional[str] = None
+    content_type: str | None = None
+    content_id: int | None = None
+    author_id: int | None = None
+    author_name: str | None = None
+    parent_id: int | None = None
+    text: str | None = None
     mentions: list[int] = Field(default_factory=list)
     is_resolved: bool = False
-    resolved_by: Optional[int] = None
-    resolved_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    resolved_by: int | None = None
+    resolved_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
     children: list["TeamCommentOut"] = Field(default_factory=list)
 
 

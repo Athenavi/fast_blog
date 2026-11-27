@@ -76,7 +76,7 @@ async def load_codes(
     db: AsyncSession,
     user_id: int,
     *,
-    request: Optional[Any] = None,
+    request: Any | None = None,
 ) -> frozenset[str]:
     """按 request.state → 内存 → Redis → DB 的顺序读取权限码，并回填各级缓存"""
     if request is not None:

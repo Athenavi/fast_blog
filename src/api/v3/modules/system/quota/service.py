@@ -73,14 +73,14 @@ def is_unlimited(limit: Any) -> bool:
     return limit is None or limit == 0
 
 
-def quota_percent(usage: Optional[int], limit: Any) -> Optional[float]:
+def quota_percent(usage: int | None, limit: Any) -> float | None:
     """用量占上限的百分比（四舍五入两位）；用量未知或不限配额时返回 ``None``"""
     if usage is None or is_unlimited(limit):
         return None
     return round(usage / limit * 100, 2)
 
 
-def quota_remaining(usage: Optional[int], limit: Any) -> Optional[int]:
+def quota_remaining(usage: int | None, limit: Any) -> int | None:
     """剩余可用量（不为负）；用量未知或不限配额时返回 ``None``"""
     if usage is None or is_unlimited(limit):
         return None
@@ -93,8 +93,8 @@ def summarize(quota: dict[str, Any], usage: dict[str, Any]) -> dict[str, Any]:
     - ``exceeded``：用量**已达或超过**上限（``>= limit``）的资源，意味着无法再增；
     - 用量为 ``None``（该资源无法统计）不计入 ``exceeded``，对应项也返回 ``None``。
     """
-    remaining: dict[str, Optional[int]] = {}
-    usage_percent: dict[str, Optional[float]] = {}
+    remaining: dict[str, int | None] = {}
+    usage_percent: dict[str, float | None] = {}
     exceeded: list[str] = []
     for resource in RESOURCE_TYPES:
         limit = quota.get(resource)
@@ -136,7 +136,7 @@ def parse_settings(raw: Any) -> dict[str, Any]:
     return parsed if isinstance(parsed, dict) else {}
 
 
-def resolve_quota(settings: Optional[dict[str, Any]]) -> dict[str, Any]:
+def resolve_quota(settings: dict[str, Any] | None) -> dict[str, Any]:
     """由 ``site.settings`` 解析出的 dict 得到完整配额
 
     已知键以存量值为准（``null`` 表示不限），未知键忽略，非法值（负数 / 非整数 / 布尔）
@@ -164,7 +164,7 @@ def ensure_resource_type(resource_type: Any) -> str:
     return str(resource_type)
 
 
-def validate_quota_update(quotas: Any) -> dict[str, Optional[int]]:
+def validate_quota_update(quotas: Any) -> dict[str, int | None]:
     """校验并归一化一份配额更新（未知键 / 负值 / 非整数一律 ``BadRequestError``）
 
     合法值为**非负整数**（``0`` 表示不限）或 ``null``（不限）。布尔值被明确拒绝
@@ -179,7 +179,7 @@ def validate_quota_update(quotas: Any) -> dict[str, Optional[int]]:
             f"未知的配额项：{unknown}（可选：{list(RESOURCE_TYPES)}）"
         )
 
-    clean: dict[str, Optional[int]] = {}
+    clean: dict[str, int | None] = {}
     for key, value in quotas.items():
         if value is None:
             clean[key] = None

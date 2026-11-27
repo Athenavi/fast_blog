@@ -11,9 +11,9 @@ class CapabilityOut(SchemaBase):
     id: int
     code: str
     name: str
-    description: Optional[str] = None
-    resource_type: Optional[str] = None
-    action: Optional[str] = None
+    description: str | None = None
+    resource_type: str | None = None
+    action: str | None = None
     is_active: bool = True
 
 
@@ -35,4 +35,4 @@ class PermissionCheckResult(SchemaBase):
 class CacheStatsOut(SchemaBase):
     memory: dict = Field(default_factory=dict)
     redis: dict = Field(default_factory=dict)
-    detail: Optional[dict] = None
+    detail: dict | None = None

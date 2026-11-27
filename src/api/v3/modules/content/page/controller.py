@@ -64,8 +64,8 @@ async def list_pages(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.PAGE_VIEW),
-    status: Optional[int] = Query(default=None),
-    parent_id: Optional[int] = Query(default=None),
+    status: int | None = Query(default=None),
+    parent_id: int | None = Query(default=None),
 ) -> dict:
     items, total = await page_service.list_pages(
         db,

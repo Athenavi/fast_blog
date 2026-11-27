@@ -40,7 +40,7 @@ class ChatGroupService:
     # ------------------------------------------------------------ 群
     async def list_groups(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        keyword: Optional[str] = None, is_active: Optional[bool] = None,
+        keyword: str | None = None, is_active: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await chat_group_crud.list(
             db, page=page, page_size=page_size, keyword=keyword, filters={"is_active": is_active}
@@ -83,7 +83,7 @@ class ChatGroupService:
     # ------------------------------------------------------------ 成员
     async def list_members(
         self, db: AsyncSession, group_id: int, *, page: int = 1, page_size: int = 50,
-        role: Optional[str] = None,
+        role: str | None = None,
     ) -> tuple[list[dict], int]:
         if await chat_group_crud.get(db, group_id) is None:
             raise NotFoundError("群聊不存在")

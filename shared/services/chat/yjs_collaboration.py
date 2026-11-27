@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 class YjsDocument:
     """Yjs 协作文档 - 管理单个文档的协作状态"""
 
-    def __init__(self, document_id: str, article_id: Optional[int] = None):
+    def __init__(self, document_id: str, article_id: int | None = None):
         self.document_id = document_id
         self.article_id = article_id
         self.clients: dict[str, WebSocket] = {}  # {client_id: websocket}
@@ -37,7 +37,7 @@ class YjsDocument:
 
         # 自动保存配置
         self.auto_save_interval = 30  # 秒
-        self._auto_save_task: Optional[asyncio.Task] = None
+        self._auto_save_task: asyncio.Task | None = None
 
     def add_client(self, client_id: str, websocket: WebSocket):
         """添加客户端连接"""
@@ -50,7 +50,7 @@ class YjsDocument:
         # 清理感知状态
         self.awareness.pop(client_id, None)
 
-    async def broadcast_binary(self, data: bytes, exclude: Optional[str] = None):
+    async def broadcast_binary(self, data: bytes, exclude: str | None = None):
         """广播二进制更新给所有连接的客户端"""
         disconnected = []
 
@@ -66,7 +66,7 @@ class YjsDocument:
         for client_id in disconnected:
             self.remove_client(client_id)
 
-    async def broadcast_awareness(self, awareness_state: dict, exclude: Optional[str] = None):
+    async def broadcast_awareness(self, awareness_state: dict, exclude: str | None = None):
         """广播感知状态（光标等）"""
         disconnected = []
 
@@ -127,7 +127,7 @@ class YjsCollaborationService:
     def __init__(self):
         self.documents: dict[str, YjsDocument] = {}
 
-    def get_or_create_document(self, document_id: str, article_id: Optional[int] = None) -> YjsDocument:
+    def get_or_create_document(self, document_id: str, article_id: int | None = None) -> YjsDocument:
         """获取或创建 Yjs 文档"""
         if document_id not in self.documents:
             doc = YjsDocument(document_id, article_id)

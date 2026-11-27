@@ -119,11 +119,11 @@ class RedirectManager:
     def update_redirect(
         self,
         redirect_id: int,
-        source_url: Optional[str] = None,
-        target_url: Optional[str] = None,
-        redirect_type: Optional[int] = None,
-        enabled: Optional[bool] = None,
-        note: Optional[str] = None
+        source_url: str | None = None,
+        target_url: str | None = None,
+        redirect_type: int | None = None,
+        enabled: bool | None = None,
+        note: str | None = None
     ) -> dict[str, Any]:
         """
         更新重定向规则
@@ -226,7 +226,7 @@ class RedirectManager:
             "total_pages": (total + per_page - 1) // per_page
         }
     
-    def test_redirect(self, url: str) -> Optional[dict[str, Any]]:
+    def test_redirect(self, url: str) -> dict[str, Any] | None:
         """
         测试URL是否需要重定向
         
@@ -401,7 +401,7 @@ class RedirectManager:
         
         return suggestions
     
-    def _find_redirect_by_id(self, redirect_id: int) -> Optional[dict[str, Any]]:
+    def _find_redirect_by_id(self, redirect_id: int) -> dict[str, Any] | None:
         """根据ID查找重定向规则"""
         for redirect in self.redirects:
             if redirect['id'] == redirect_id:

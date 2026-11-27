@@ -43,7 +43,7 @@ class ImageVersionManager:
     def generate_versions(
             self,
             image_path: str,
-            sizes: Optional[list[str]] = None,
+            sizes: list[str] | None = None,
             quality: int = 85,
             backup_original: bool = True
     ) -> dict[str, str]:
@@ -235,7 +235,7 @@ class ImageVersionManager:
     def cleanup_versions(
             self,
             image_path: str,
-            sizes: Optional[list[str]] = None
+            sizes: list[str] | None = None
     ) -> list[str]:
         """
         清理指定图片的所有版本
@@ -274,7 +274,7 @@ class ImageVersionManager:
             self,
             image_path: str,
             size_name: str
-    ) -> Optional[str]:
+    ) -> str | None:
         """
         获取指定版本的文件路径
 

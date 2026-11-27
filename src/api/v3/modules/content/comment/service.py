@@ -101,11 +101,11 @@ class CommentService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        article_id: Optional[int] = None,
-        user_id: Optional[int] = None,
-        is_approved: Optional[bool] = None,
-        order_by: Optional[str] = None,
+        keyword: str | None = None,
+        article_id: int | None = None,
+        user_id: int | None = None,
+        is_approved: bool | None = None,
+        order_by: str | None = None,
         order: str = "desc",
         scope_user: Any = None,
     ) -> tuple[list[dict], int]:
@@ -144,8 +144,8 @@ class CommentService:
         payload: CommentCreate,
         *,
         user=None,
-        ip: Optional[str] = None,
-        user_agent: Optional[str] = None,
+        ip: str | None = None,
+        user_agent: str | None = None,
         auto_approve: bool = False,
     ) -> dict:
         if await db.scalar(select(Article.id).where(Article.id == payload.article_id)) is None:

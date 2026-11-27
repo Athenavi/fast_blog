@@ -41,13 +41,13 @@ class LogService:
         *,
         page: int = 1,
         page_size: int = 50,
-        user_id: Optional[int] = None,
-        action: Optional[str] = None,
-        level: Optional[str] = None,
-        resource_type: Optional[str] = None,
-        keyword: Optional[str] = None,
-        start_date: Optional[datetime] = None,
-        end_date: Optional[datetime] = None,
+        user_id: int | None = None,
+        action: str | None = None,
+        level: str | None = None,
+        resource_type: str | None = None,
+        keyword: str | None = None,
+        start_date: datetime | None = None,
+        end_date: datetime | None = None,
     ) -> tuple[list[dict], int]:
         result = await audit_log_service.get_logs(
             db,
@@ -98,13 +98,13 @@ class LogService:
         return [_as_dict(user) for user in (users or [])]
 
     async def user_login_history(
-        self, username: str, *, limit: int = 50, db: Optional[AsyncSession] = None
+        self, username: str, *, limit: int = 50, db: AsyncSession | None = None
     ) -> list[dict]:
         history = await login_security_service.get_login_history_async(username, limit=limit, db=db)
         return [_as_dict(item) for item in (history or [])]
 
     async def user_security_stats(
-        self, username: str, *, db: Optional[AsyncSession] = None
+        self, username: str, *, db: AsyncSession | None = None
     ) -> dict[str, Any]:
         stats = await login_security_service.get_security_stats_async(username, db=db)
         return stats if isinstance(stats, dict) else {}

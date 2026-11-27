@@ -60,7 +60,7 @@ class SecurityReportService:
         return int((await db.execute(stmt)).scalar() or 0)
 
     async def _group(
-        self, db: AsyncSession, column, *conditions, limit: Optional[int] = None
+        self, db: AsyncSession, column, *conditions, limit: int | None = None
     ) -> dict[str, int]:
         stmt = select(column, func.count()).where(*conditions).group_by(column)
         stmt = stmt.order_by(func.count().desc())
@@ -176,7 +176,7 @@ class SecurityReportService:
             )
         return report
 
-    async def history(self, db: AsyncSession, *, report_type: Optional[str] = None, limit: int = 10):
+    async def history(self, db: AsyncSession, *, report_type: str | None = None, limit: int = 10):
         """从 ``report_history`` 表读安全报表历史（不返回 ``content`` 正文）"""
         types: Any = (WEEKLY_TYPE, MONTHLY_TYPE)
         if report_type:

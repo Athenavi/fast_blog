@@ -15,14 +15,14 @@ from src.api.v3.modules.content.custom_post_type.field_spec import (
 class CustomPostTypeCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=100)
     slug: str = Field(min_length=1, max_length=100, pattern="^[a-z0-9_-]+$")
-    description: Optional[str] = Field(default=None, max_length=255)
-    supports: Optional[str] = Field(default=None, max_length=255,
+    description: str | None = Field(default=None, max_length=255)
+    supports: str | None = Field(default=None, max_length=255,
                                     description="支持的功能（逗号分隔：title,editor,thumbnail…）")
     has_archive: bool = False
-    menu_icon: Optional[str] = Field(default=None, max_length=100)
+    menu_icon: str | None = Field(default=None, max_length=100)
     menu_position: int = Field(default=0, ge=0)
     is_active: bool = True
-    fields: Optional[str] = Field(
+    fields: str | None = Field(
         default=None,
         max_length=4000,
         description="字段定义（JSON 数组文本）：key/type/label/required/options…；非法定义直接 400",
@@ -36,14 +36,14 @@ class CustomPostTypeCreate(SchemaBase):
 
 
 class CustomPostTypeUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    description: Optional[str] = Field(default=None, max_length=255)
-    supports: Optional[str] = Field(default=None, max_length=255)
-    has_archive: Optional[bool] = None
-    menu_icon: Optional[str] = Field(default=None, max_length=100)
-    menu_position: Optional[int] = Field(default=None, ge=0)
-    is_active: Optional[bool] = None
-    fields: Optional[str] = Field(default=None, max_length=4000)
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    description: str | None = Field(default=None, max_length=255)
+    supports: str | None = Field(default=None, max_length=255)
+    has_archive: bool | None = None
+    menu_icon: str | None = Field(default=None, max_length=100)
+    menu_position: int | None = Field(default=None, ge=0)
+    is_active: bool | None = None
+    fields: str | None = Field(default=None, max_length=4000)
 
     @field_validator("fields")
     @classmethod
@@ -53,17 +53,17 @@ class CustomPostTypeUpdate(SchemaBase):
 
 class CustomPostTypeOut(SchemaBase):
     id: int
-    name: Optional[str] = None
-    slug: Optional[str] = None
-    description: Optional[str] = None
-    supports: Optional[str] = None
+    name: str | None = None
+    slug: str | None = None
+    description: str | None = None
+    supports: str | None = None
     has_archive: bool = False
-    menu_icon: Optional[str] = None
+    menu_icon: str | None = None
     menu_position: int = 0
     is_active: bool = True
-    fields: Optional[str] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    fields: str | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class CustomFieldValuesUpdate(SchemaBase):

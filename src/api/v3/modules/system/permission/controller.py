@@ -43,9 +43,9 @@ async def list_capabilities(
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.PERMISSION_VIEW),
-    resource_type: Optional[str] = Query(default=None, description="按资源类型过滤，如 article"),
-    keyword: Optional[str] = Query(default=None, description="按 code/name 模糊搜索"),
-    is_active: Optional[bool] = Query(default=None),
+    resource_type: str | None = Query(default=None, description="按资源类型过滤，如 article"),
+    keyword: str | None = Query(default=None, description="按 code/name 模糊搜索"),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     caps, total = await permission_service.list_capabilities(
         db, resource_type=resource_type, keyword=keyword, is_active=is_active
@@ -92,7 +92,7 @@ async def cache_stats(
 async def invalidate_cache(
     _current: CurrentUser,
     _perm=AuthControl(codes.PERMISSION_EDIT),
-    user_id: Optional[int] = Query(default=None, description="留空表示清空全部缓存"),
+    user_id: int | None = Query(default=None, description="留空表示清空全部缓存"),
 ) -> dict:
     await permission_service.invalidate_cache(user_id)
     return resp.success(None, msg="缓存已失效")

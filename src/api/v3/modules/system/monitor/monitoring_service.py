@@ -44,7 +44,7 @@ from src.api.v3.modules.system.monitor.schema import (
 MAX_PAGE_SIZE = 200
 
 
-def _dump_json(value) -> Optional[str]:
+def _dump_json(value) -> str | None:
     return json.dumps(value, ensure_ascii=False) if value else None
 
 
@@ -86,11 +86,11 @@ class MonitoringAlertService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        alert_type: Optional[str] = None,
-        severity: Optional[str] = None,
-        is_resolved: Optional[bool] = None,
-        source: Optional[str] = None,
+        keyword: str | None = None,
+        alert_type: str | None = None,
+        severity: str | None = None,
+        is_resolved: bool | None = None,
+        source: str | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await monitoring_alert_crud.list(
             db,
@@ -219,12 +219,12 @@ class MonitoringMetricService:
         *,
         page: int = 1,
         page_size: int = 50,
-        keyword: Optional[str] = None,
-        metric_name: Optional[str] = None,
-        metric_type: Optional[str] = None,
-        site_id: Optional[int] = None,
-        start: Optional[datetime] = None,
-        end: Optional[datetime] = None,
+        keyword: str | None = None,
+        metric_name: str | None = None,
+        metric_type: str | None = None,
+        site_id: int | None = None,
+        start: datetime | None = None,
+        end: datetime | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await monitoring_metric_crud.list(
             db,
@@ -271,8 +271,8 @@ class MonitoringMetricService:
         *,
         metric_name: str,
         bucket: str = "hour",
-        start: Optional[datetime] = None,
-        end: Optional[datetime] = None,
+        start: datetime | None = None,
+        end: datetime | None = None,
     ) -> dict:
         """按名称聚合出**时间桶**序列（PostgreSQL ``date_trunc``）"""
         if bucket not in METRIC_BUCKETS:
@@ -326,8 +326,8 @@ class SLAService:
         *,
         page: int = 1,
         page_size: int = 20,
-        license_id: Optional[int] = None,
-        is_compliant: Optional[bool] = None,
+        license_id: int | None = None,
+        is_compliant: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await sla_report_crud.list(
             db,

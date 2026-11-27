@@ -28,7 +28,7 @@ class PluginDependencyManager:
         self._metadata_cache: dict[str, dict] = {}
         self._cache_enabled = True
 
-    def _get_metadata(self, plugin_slug: str) -> Optional[dict]:
+    def _get_metadata(self, plugin_slug: str) -> dict | None:
         """获取插件元数据（带缓存）"""
         if self._cache_enabled and plugin_slug in self._metadata_cache:
             return self._metadata_cache[plugin_slug]

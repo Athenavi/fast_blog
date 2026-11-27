@@ -49,8 +49,8 @@ class MediaEnhancementService:
     async def optimize_image(
             self,
             input_path: str,
-            output_path: Optional[str] = None,
-            config: Optional[dict] = None
+            output_path: str | None = None,
+            config: dict | None = None
     ) -> dict[str, Any]:
         """优化图片(压缩、调整大小)"""
         try:
@@ -93,8 +93,8 @@ class MediaEnhancementService:
     async def convert_to_webp(
             self,
             input_path: str,
-            output_path: Optional[str] = None,
-            config: Optional[dict] = None
+            output_path: str | None = None,
+            config: dict | None = None
     ) -> dict[str, Any]:
         """将图片转换为WebP格式"""
         try:
@@ -184,7 +184,7 @@ class MediaEnhancementService:
                 results['details'].append({'path': image_path, 'error': str(e)})
         return results
 
-    async def detect_duplicate(self, file_hash: str, db_session) -> Optional[dict[str, Any]]:
+    async def detect_duplicate(self, file_hash: str, db_session) -> dict[str, Any] | None:
         """检测重复文件(基于哈希)"""
         try:
             from sqlalchemy import select
@@ -218,7 +218,7 @@ class MediaEnhancementService:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    def remove_exif_data(self, input_path: str, output_path: Optional[str] = None) -> dict[str, Any]:
+    def remove_exif_data(self, input_path: str, output_path: str | None = None) -> dict[str, Any]:
         """移除EXIF数据(保护隐私) — 仅清除 EXIF 不重编码像素"""
         try:
             output_path = output_path or input_path

@@ -152,7 +152,7 @@ def route_matches(pattern: str, path: str) -> bool:
     return False
 
 
-def find_route(functions: dict[str, dict[str, Any]], path: str) -> Optional[str]:
+def find_route(functions: dict[str, dict[str, Any]], path: str) -> str | None:
     """返回**首个**匹配 ``path`` 的启用函数名（保持插入顺序，可预期）"""
     for name, definition in functions.items():
         if not definition.get("enabled", True):
@@ -426,7 +426,7 @@ class EdgeFunctionService:
         return dict(definition)
 
     # ------------------------------------------------------------ CRUD
-    async def list_functions(self, db: AsyncSession, *, path: Optional[str] = None) -> dict[str, Any]:
+    async def list_functions(self, db: AsyncSession, *, path: str | None = None) -> dict[str, Any]:
         functions = await self._load_functions(db)
         items = [self._summary(d) for d in functions.values()]
         result: dict[str, Any] = {"total": len(items), "items": items}
@@ -442,7 +442,7 @@ class EdgeFunctionService:
         return self._detail(definition)
 
     async def create_function(
-        self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: Any, *, user_id: int | None = None
     ) -> dict[str, Any]:
         platform = normalize_platform(payload.platform)
         functions = await self._load_functions(db)
@@ -493,7 +493,7 @@ class EdgeFunctionService:
 
     # ------------------------------------------------------------ 校验
     async def validate_function(
-        self, db: AsyncSession, name: str, *, override_code: Optional[str] = None
+        self, db: AsyncSession, name: str, *, override_code: str | None = None
     ) -> dict[str, Any]:
         """校验已保存（或临时覆盖）的代码，并给出产物摘要"""
         definition = (await self._load_functions(db)).get(name)

@@ -21,7 +21,7 @@ class SocialService:
 
     async def list_accounts(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        user_id: Optional[int] = None, provider: Optional[str] = None,
+        user_id: int | None = None, provider: str | None = None,
     ) -> tuple[list[dict], int]:
         stmt = select(OAuthAccount).order_by(OAuthAccount.id.desc())
         count_stmt = select(func.count()).select_from(OAuthAccount)

@@ -36,8 +36,8 @@ class PageBuilderService:
         *,
         page: int = 1,
         page_size: int = 20,
-        keyword: Optional[str] = None,
-        is_published: Optional[bool] = None,
+        keyword: str | None = None,
+        is_published: bool | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await page_builder_crud.list(
             db,

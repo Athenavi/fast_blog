@@ -44,8 +44,8 @@ class RoomDetailOut(RoomOut):
     """单房间详情：连接数（进程内）+ 版本统计（真表 ``article_revisions`` / ``article_content``）"""
 
     revision_count: int = 0
-    latest_revision_number: Optional[int] = None
-    latest_revision_at: Optional[datetime] = None
+    latest_revision_number: int | None = None
+    latest_revision_at: datetime | None = None
     content_chars: int = Field(default=0, description="当前正文（``article_content.content``）字符数")
     has_content: bool = False
 
@@ -55,21 +55,21 @@ class DocumentAccessOut(SchemaBase):
     """我在某份协同文档上的访问权（结构化返回，便于前端给出准确提示）"""
 
     document_id: int
-    title: Optional[str] = None
-    author_id: Optional[int] = None
+    title: str | None = None
+    author_id: int | None = None
     is_author: bool = False
     allowed: bool = Field(default=False, description="是否可进入该文档的协同编辑（读）")
     can_edit: bool = Field(default=False, description="是否可写入（作者或 permission=edit 的邀请）")
-    via: Optional[str] = Field(default=None, description="author / invite；无权限时为 None")
-    permission: Optional[str] = Field(default=None, description="邀请授予的权限：view / edit")
-    reason: Optional[str] = Field(default=None, description="判定依据（人类可读）")
+    via: str | None = Field(default=None, description="author / invite；无权限时为 None")
+    permission: str | None = Field(default=None, description="邀请授予的权限：view / edit")
+    reason: str | None = Field(default=None, description="判定依据（人类可读）")
 
 
 class AuthorOut(SchemaBase):
     """文档作者（协同关系的 owner）"""
 
-    user_id: Optional[int] = None
-    username: Optional[str] = None
+    user_id: int | None = None
+    username: str | None = None
     role: str = "owner"
     source: str = "author"
     can_edit: bool = True
@@ -82,12 +82,12 @@ class InviteCollaboratorOut(SchemaBase):
     """
 
     invite_id: int
-    invite_code: Optional[str] = Field(
+    invite_code: str | None = Field(
         default=None, description="邀请码（仅作者可见；非作者为 None）"
     )
-    permission: Optional[str] = Field(default=None, description="view / edit")
-    creator_id: Optional[int] = None
-    expires_at: Optional[datetime] = None
+    permission: str | None = Field(default=None, description="view / edit")
+    creator_id: int | None = None
+    expires_at: datetime | None = None
     max_uses: int = 0
     use_count: int = 0
     usable: bool = Field(default=True, description="当前是否仍可用（激活 / 未过期 / 未超次数）")
@@ -98,7 +98,7 @@ class CollaboratorsOut(SchemaBase):
     """文档的协作者来源：作者 + 仍有效的协作邀请"""
 
     document_id: int
-    author: Optional[AuthorOut] = None
+    author: AuthorOut | None = None
     invites: list[InviteCollaboratorOut] = Field(default_factory=list)
     invite_count: int = 0
 
@@ -108,23 +108,23 @@ class RevisionOut(SchemaBase):
     """版本列表项（**不含正文**，避免列表接口返回几百 KB）"""
 
     id: int
-    article_id: Optional[int] = None
-    revision_number: Optional[int] = None
-    title: Optional[str] = None
-    author_id: Optional[int] = None
-    author_name: Optional[str] = None
-    change_summary: Optional[str] = None
-    hash_code: Optional[str] = Field(default=None, description="正文 sha256（变更检测用）")
+    article_id: int | None = None
+    revision_number: int | None = None
+    title: str | None = None
+    author_id: int | None = None
+    author_name: str | None = None
+    change_summary: str | None = None
+    hash_code: str | None = Field(default=None, description="正文 sha256（变更检测用）")
     content_chars: int = 0
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
 
 class RevisionDetailOut(RevisionOut):
     """单个版本详情（含正文；超上限时截断返回并标记）"""
 
-    content: Optional[str] = None
+    content: str | None = None
     content_is_truncated: bool = False
-    stats: Optional[dict] = Field(default=None, description="html_stats 纯函数的结果")
+    stats: dict | None = Field(default=None, description="html_stats 纯函数的结果")
 
 
 # ---------------------------------------------------------------- 写：快照 / 回滚
@@ -138,7 +138,7 @@ class SnapshotRequest(SchemaBase):
         max_length=MAX_CONTENT_CHARS,
         description="富文本正文的 HTML 快照（完整入库，不做 v2 那样的 500 字符截断）",
     )
-    change_summary: Optional[str] = Field(default=None, max_length=255)
+    change_summary: str | None = Field(default=None, max_length=255)
     force: bool = Field(
         default=False, description="正文与最新修订一致时也强制新建一条修订（默认去重跳过）"
     )
@@ -149,10 +149,10 @@ class SnapshotResultOut(SchemaBase):
 
     document_id: int
     saved: bool = False
-    revision_number: Optional[int] = None
-    content_hash: Optional[str] = None
-    change: Optional[dict] = Field(default=None, description="diff_summary 纯函数的结果")
-    reason: Optional[str] = None
+    revision_number: int | None = None
+    content_hash: str | None = None
+    change: dict | None = Field(default=None, description="diff_summary 纯函数的结果")
+    reason: str | None = None
 
 
 class RestoreRequest(SchemaBase):
@@ -160,7 +160,7 @@ class RestoreRequest(SchemaBase):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=False)
 
-    change_summary: Optional[str] = Field(default=None, max_length=255)
+    change_summary: str | None = Field(default=None, max_length=255)
 
 
 class RestoreResultOut(SchemaBase):

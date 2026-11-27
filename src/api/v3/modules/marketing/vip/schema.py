@@ -11,38 +11,38 @@ from src.api.v3.core.base_schema import SchemaBase
 
 class VipPlanCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=100)
-    description: Optional[str] = Field(default=None, max_length=255)
+    description: str | None = Field(default=None, max_length=255)
     price: float = Field(ge=0)
-    original_price: Optional[float] = Field(default=None, ge=0)
+    original_price: float | None = Field(default=None, ge=0)
     duration_days: int = Field(ge=1, description="有效期天数")
     level: int = Field(default=1, ge=1)
-    features: Optional[list[str]] = Field(default=None, description="特权功能（JSON 列表）")
+    features: list[str] | None = Field(default=None, description="特权功能（JSON 列表）")
     is_active: bool = True
 
 
 class VipPlanUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    description: Optional[str] = Field(default=None, max_length=255)
-    price: Optional[float] = Field(default=None, ge=0)
-    original_price: Optional[float] = Field(default=None, ge=0)
-    duration_days: Optional[int] = Field(default=None, ge=1)
-    level: Optional[int] = Field(default=None, ge=1)
-    features: Optional[list[str]] = None
-    is_active: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    description: str | None = Field(default=None, max_length=255)
+    price: float | None = Field(default=None, ge=0)
+    original_price: float | None = Field(default=None, ge=0)
+    duration_days: int | None = Field(default=None, ge=1)
+    level: int | None = Field(default=None, ge=1)
+    features: list[str] | None = None
+    is_active: bool | None = None
 
 
 class VipPlanOut(SchemaBase):
     id: int
-    name: Optional[str] = None
-    description: Optional[str] = None
-    price: Optional[float] = None
-    original_price: Optional[float] = None
-    duration_days: Optional[int] = None
+    name: str | None = None
+    description: str | None = None
+    price: float | None = None
+    original_price: float | None = None
+    duration_days: int | None = None
     level: int = 1
-    features: Optional[list[str]] = None
+    features: list[str] | None = None
     is_active: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
     @field_validator("features", mode="before")
     @classmethod
@@ -59,27 +59,27 @@ class VipPlanOut(SchemaBase):
 class VipFeatureCreate(SchemaBase):
     code: str = Field(min_length=1, max_length=50, pattern="^[a-z0-9_.-]+$")
     name: str = Field(min_length=1, max_length=100)
-    description: Optional[str] = None
+    description: str | None = None
     required_level: int = Field(default=1, ge=1)
     is_active: bool = True
 
 
 class VipFeatureUpdate(SchemaBase):
-    code: Optional[str] = Field(default=None, min_length=1, max_length=50, pattern="^[a-z0-9_.-]+$")
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    description: Optional[str] = None
-    required_level: Optional[int] = Field(default=None, ge=1)
-    is_active: Optional[bool] = None
+    code: str | None = Field(default=None, min_length=1, max_length=50, pattern="^[a-z0-9_.-]+$")
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    description: str | None = None
+    required_level: int | None = Field(default=None, ge=1)
+    is_active: bool | None = None
 
 
 class VipFeatureOut(SchemaBase):
     id: int
-    code: Optional[str] = None
-    name: Optional[str] = None
-    description: Optional[str] = None
+    code: str | None = None
+    name: str | None = None
+    description: str | None = None
     required_level: int = 1
     is_active: bool = True
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
 
 
 class VipSubscriptionCreate(SchemaBase):
@@ -87,21 +87,21 @@ class VipSubscriptionCreate(SchemaBase):
 
     user_id: int
     plan_id: int
-    starts_at: Optional[datetime] = None
-    payment_amount: Optional[float] = None
-    transaction_id: Optional[str] = Field(default=None, max_length=255)
+    starts_at: datetime | None = None
+    payment_amount: float | None = None
+    transaction_id: str | None = Field(default=None, max_length=255)
 
 
 class VipSubscriptionOut(SchemaBase):
     id: int
-    user_id: Optional[int] = None
-    plan_id: Optional[int] = None
-    starts_at: Optional[datetime] = None
-    expires_at: Optional[datetime] = None
+    user_id: int | None = None
+    plan_id: int | None = None
+    starts_at: datetime | None = None
+    expires_at: datetime | None = None
     status: int = 0
-    payment_amount: Optional[float] = None
-    transaction_id: Optional[str] = None
-    created_at: Optional[datetime] = None
+    payment_amount: float | None = None
+    transaction_id: str | None = None
+    created_at: datetime | None = None
 
 
 # ---------------------------------------------------------------- 前台公开读（/vip 页）
@@ -114,11 +114,11 @@ class PublicPlanOut(SchemaBase):
     """
 
     id: int
-    name: Optional[str] = None
-    description: Optional[str] = None
-    price: Optional[float] = None
-    original_price: Optional[float] = None
-    duration_days: Optional[int] = None
+    name: str | None = None
+    description: str | None = None
+    price: float | None = None
+    original_price: float | None = None
+    duration_days: int | None = None
     level: int = 1
     features: list[str] = Field(default_factory=list)
 

@@ -15,15 +15,15 @@ MENU_TYPE_BUTTON = 3
 
 class AdminMenuOut(SchemaBase):
     id: int
-    code: Optional[str] = None
-    title: Optional[str] = None
-    parent_id: Optional[int] = None
+    code: str | None = None
+    title: str | None = None
+    parent_id: int | None = None
     menu_type: int = MENU_TYPE_MENU
-    permission_code: Optional[str] = None
+    permission_code: str | None = None
     sort_order: int = 0
     is_active: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
     children: list["AdminMenuOut"] = Field(default_factory=list)
 
 
@@ -35,9 +35,9 @@ class AdminMenuCreate(SchemaBase):
         min_length=1, max_length=100, description="菜单稳定标识（与前端路由 name/meta.menuCode 一致）"
     )
     title: str = Field(min_length=1, max_length=100, description="菜单名称")
-    parent_id: Optional[int] = None
+    parent_id: int | None = None
     menu_type: int = Field(default=MENU_TYPE_MENU, description="1 目录 / 2 菜单 / 3 按钮")
-    permission_code: Optional[str] = Field(
+    permission_code: str | None = Field(
         default=None, max_length=100, description="关联权限码（与 capabilities.code 同构）"
     )
     sort_order: int = 0
@@ -45,13 +45,13 @@ class AdminMenuCreate(SchemaBase):
 
 
 class AdminMenuUpdate(SchemaBase):
-    code: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    title: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    parent_id: Optional[int] = None
-    menu_type: Optional[int] = None
-    permission_code: Optional[str] = Field(default=None, max_length=100)
-    sort_order: Optional[int] = None
-    is_active: Optional[bool] = None
+    code: str | None = Field(default=None, min_length=1, max_length=100)
+    title: str | None = Field(default=None, min_length=1, max_length=100)
+    parent_id: int | None = None
+    menu_type: int | None = None
+    permission_code: str | None = Field(default=None, max_length=100)
+    sort_order: int | None = None
+    is_active: bool | None = None
 
 
 class RoleMenuAssign(SchemaBase):

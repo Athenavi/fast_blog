@@ -34,7 +34,7 @@ class ExifService:
         return value[0] + (value[1] / 60.0) + (value[2] / 3600.0)
     
     @staticmethod
-    def _get_gps_location(exif_data: dict) -> Optional[dict]:
+    def _get_gps_location(exif_data: dict) -> dict | None:
         """从 EXIF 数据中提取 GPS 坐标"""
         gps_info = exif_data.get('GPSInfo')
         if not gps_info:

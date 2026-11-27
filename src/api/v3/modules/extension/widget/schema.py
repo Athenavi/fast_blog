@@ -26,31 +26,31 @@ class WidgetOut(SchemaBase):
     id: int
     widget_type: str
     area: str
-    title: Optional[str] = None
-    config: Optional[Any] = None
+    title: str | None = None
+    config: Any | None = None
     order_index: int = 0
     is_active: bool = True
-    conditions: Optional[Any] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    conditions: Any | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class WidgetCreate(SchemaBase):
     widget_type: str = Field(min_length=1, max_length=50)
     area: str = Field(min_length=1, max_length=50)
-    title: Optional[str] = Field(default=None, max_length=255)
-    config: Optional[dict[str, Any]] = None
+    title: str | None = Field(default=None, max_length=255)
+    config: dict[str, Any] | None = None
     order_index: int = 0
     is_active: bool = True
-    conditions: Optional[dict[str, Any]] = None
+    conditions: dict[str, Any] | None = None
 
 
 class WidgetUpdate(SchemaBase):
-    title: Optional[str] = Field(default=None, max_length=255)
-    config: Optional[dict[str, Any]] = None
-    order_index: Optional[int] = None
-    is_active: Optional[bool] = None
-    conditions: Optional[dict[str, Any]] = None
+    title: str | None = Field(default=None, max_length=255)
+    config: dict[str, Any] | None = None
+    order_index: int | None = None
+    is_active: bool | None = None
+    conditions: dict[str, Any] | None = None
 
 
 class WidgetToggleRequest(SchemaBase):
@@ -67,16 +67,16 @@ class WidgetReorderRequest(SchemaBase):
 
 
 class WidgetTypeOut(SchemaBase):
-    type: Optional[str] = None
-    name: Optional[str] = None
-    description: Optional[str] = None
-    category: Optional[str] = None
-    config_schema: Optional[Any] = None
+    type: str | None = None
+    name: str | None = None
+    description: str | None = None
+    category: str | None = None
+    config_schema: Any | None = None
     model_config = {"extra": "allow"}
 
 
 class WidgetAreaOut(SchemaBase):
-    id: Optional[str] = None
-    name: Optional[str] = None
-    description: Optional[str] = None
+    id: str | None = None
+    name: str | None = None
+    description: str | None = None
     model_config = {"extra": "allow"}

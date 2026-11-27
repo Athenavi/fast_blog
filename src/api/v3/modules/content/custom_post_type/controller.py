@@ -39,7 +39,7 @@ async def list_types(
     _perm=AuthControl(codes.CPT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
+    keyword: str | None = Query(default=None),
 ) -> dict:
     items, total = await custom_post_type_service.list_types(
         db, page=page, page_size=page_size, keyword=keyword

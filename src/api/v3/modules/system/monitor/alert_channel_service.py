@@ -49,7 +49,7 @@ TIMEOUT_SECONDS = 10.0
 DEFAULT_TEMPLATE = "【{severity}】{title}\n{message}\n来源：{source}｜时间：{created_at}"
 
 
-def render_template(template: Optional[str], alert: MonitoringAlert) -> str:
+def render_template(template: str | None, alert: MonitoringAlert) -> str:
     """渲染通知模板
 
     ``notification_template`` 的模型注释写的是 JSON，但实际用途是文本模板：
@@ -97,8 +97,8 @@ class AlertChannelService:
         *,
         page: int = 1,
         page_size: int = 20,
-        platform: Optional[str] = None,
-        is_active: Optional[bool] = None,
+        platform: str | None = None,
+        is_active: bool | None = None,
     ) -> tuple[list[dict[str, Any]], int]:
         conditions: list[Any] = []
         if platform:
@@ -126,7 +126,7 @@ class AlertChannelService:
         return [self._channel_out(row) for row in rows], total
 
     async def create_channel(
-        self, db: AsyncSession, payload: dict[str, Any], *, site_id: Optional[int] = None
+        self, db: AsyncSession, payload: dict[str, Any], *, site_id: int | None = None
     ) -> dict[str, Any]:
         platform = str(payload.get("platform") or "").strip().lower()
         if platform not in PLATFORMS:
@@ -311,7 +311,7 @@ class AlertChannelService:
     # ------------------------------------------------------------------ 发送
     async def _send(
         self, db: AsyncSession, channel: NotificationIntegration, alert: MonitoringAlert
-    ) -> tuple[bool, Optional[int], str]:
+    ) -> tuple[bool, int | None, str]:
         """真实发送；返回 ``(成功, HTTP 状态码, 说明)``"""
         platform = (channel.platform or "").lower()
         text = render_template(channel.notification_template, alert)
@@ -330,7 +330,7 @@ class AlertChannelService:
     @staticmethod
     async def _send_telegram(
         channel: NotificationIntegration, text: str
-    ) -> tuple[bool, Optional[int], str]:
+    ) -> tuple[bool, int | None, str]:
         token = decrypt_secret(channel.bot_token or "")
         if not token:
             return False, None, "bot_token 缺失或无法解密"
@@ -347,7 +347,7 @@ class AlertChannelService:
         platform: str,
         alert: MonitoringAlert,
         text: str,
-    ) -> tuple[bool, Optional[int], str]:
+    ) -> tuple[bool, int | None, str]:
         if not channel.webhook_url:
             return False, None, "webhook_url 缺失"
         if platform == "discord":
@@ -378,7 +378,7 @@ class AlertChannelService:
         channel: NotificationIntegration,
         alert: MonitoringAlert,
         text: str,
-    ) -> tuple[bool, Optional[int], str]:
+    ) -> tuple[bool, int | None, str]:
         """邮件渠道：复用既有的邮件服务集成（SMTP 走线程池）"""
         from shared.services.notifications.email_service_integration import email_service_integration
 

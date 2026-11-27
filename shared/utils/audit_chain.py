@@ -72,7 +72,7 @@ def redact(data: Any, *, _depth: int = 0) -> Any:
     return data
 
 
-def dump_snapshot(data: Any) -> Optional[str]:
+def dump_snapshot(data: Any) -> str | None:
     """把快照序列化成 JSON 文本（含脱敏）；``None`` 原样返回"""
     if data is None:
         return None
@@ -86,19 +86,19 @@ def dump_snapshot(data: Any) -> Optional[str]:
 
 
 def compute_entry_hash(
-    prev_hash: Optional[str],
+    prev_hash: str | None,
     *,
-    user_id: Optional[int],
-    user_name: Optional[str],
-    action: Optional[str],
-    level: Optional[str],
-    resource_type: Optional[str],
+    user_id: int | None,
+    user_name: str | None,
+    action: str | None,
+    level: str | None,
+    resource_type: str | None,
     resource_id: Any,
-    description: Optional[str],
-    ip_address: Optional[str],
-    before_data: Optional[str],
-    after_data: Optional[str],
-    created_at: Optional[datetime],
+    description: str | None,
+    ip_address: str | None,
+    before_data: str | None,
+    after_data: str | None,
+    created_at: datetime | None,
 ) -> str:
     """计算一条审计记录的 ``entry_hash``"""
     payload: dict[str, Any] = {

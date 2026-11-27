@@ -85,7 +85,7 @@ def _extract_field(payload: Any, key: str, default: Any = None) -> Any:
     return getattr(payload, key, default)
 
 
-def _get_payload_str(payload: Any) -> Optional[str]:
+def _get_payload_str(payload: Any) -> str | None:
     """获取 payload 的描述字符串"""
     if isinstance(payload, dict):
         # 优先取 message，否则取 description，否则 None
@@ -105,7 +105,7 @@ async def _audit_log_handler(event_name: str, payload: Any) -> None:
     user_id = _extract_field(payload, "user_id") or _extract_field(payload, "author_id")
     user_name = _extract_field(payload, "user_name") or _extract_field(payload, "username")
     raw_resource_id = _extract_field(payload, "id") or _extract_field(payload, "article_id")
-    resource_id: Optional[str] = str(raw_resource_id) if raw_resource_id is not None else None
+    resource_id: str | None = str(raw_resource_id) if raw_resource_id is not None else None
     description = _get_payload_str(payload) or f"{action.value} {resource_type}"
 
     level = AuditLogLevel.CRITICAL if event_name in HIGH_SEVERITY_EVENTS else AuditLogLevel.INFO
@@ -129,7 +129,7 @@ async def _audit_log_handler(event_name: str, payload: Any) -> None:
         logger.error(f"[AuditLogSubscriber] Failed to log {event_name}: {e}")
 
 
-def register_audit_subscriber(eb: Optional[EventBus] = None) -> None:
+def register_audit_subscriber(eb: EventBus | None = None) -> None:
     """注册审计日志订阅者到 EventBus"""
     bus = eb or event_bus
 

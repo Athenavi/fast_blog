@@ -32,7 +32,7 @@ class CustomPostTypeService:
     """自定义内容类型（content 域）"""
 
     async def list_types(
-        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: Optional[str] = None
+        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: str | None = None
     ) -> tuple[list[dict], int]:
         rows, total = await custom_post_type_crud.list(
             db, page=page, page_size=page_size, keyword=keyword
@@ -96,7 +96,7 @@ class CustomPostTypeService:
         content_id: int,
         values: dict[str, Any],
         *,
-        user_id: Optional[int] = None,
+        user_id: int | None = None,
     ) -> dict:
         """写字段值：按类型定义校验/规范化后 upsert。
 

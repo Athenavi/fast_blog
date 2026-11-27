@@ -343,7 +343,7 @@ class TippingSystem:
 
     def create_withdrawal(self, user_id: int, amount: float,
                           payment_method: str = 'bank_transfer',
-                          account_info: Optional[dict] = None) -> dict:
+                          account_info: dict | None = None) -> dict:
         """
         创建提现申请
         

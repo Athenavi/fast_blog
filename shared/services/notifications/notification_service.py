@@ -71,9 +71,9 @@ class NotificationService:
     async def send_slack_notification(
             self,
             message: str,
-            title: Optional[str] = None,
+            title: str | None = None,
             color: str = "#36a64f",
-            fields: Optional[list[dict]] = None
+            fields: list[dict] | None = None
     ) -> bool:
         """
         发送 Slack 通知
@@ -133,9 +133,9 @@ class NotificationService:
     async def send_discord_notification(
             self,
             message: str,
-            title: Optional[str] = None,
+            title: str | None = None,
             color: int = 0x36a64f,
-            fields: Optional[list[dict]] = None
+            fields: list[dict] | None = None
     ) -> bool:
         """
         发送 Discord 通知
@@ -196,7 +196,7 @@ class NotificationService:
             self,
             subject: str,
             html_content: str,
-            to_emails: Optional[list[str]] = None
+            to_emails: list[str] | None = None
     ) -> bool:
         """
         发送邮件通知

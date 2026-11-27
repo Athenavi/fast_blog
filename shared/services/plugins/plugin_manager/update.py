@@ -87,7 +87,7 @@ class PluginUpdateManager:
 
 
 
-    def get_update_info(self, plugin_slug: str) -> Optional[dict[str, Any]]:
+    def get_update_info(self, plugin_slug: str) -> dict[str, Any] | None:
         """
         获取插件更新信息
         

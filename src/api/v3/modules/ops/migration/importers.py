@@ -117,13 +117,13 @@ class ImportArticle:
 
     title: str
     content: str = ""
-    slug: Optional[str] = None
+    slug: str | None = None
     status: str = "published"
-    created_at: Optional[datetime] = None
+    created_at: datetime | None = None
     categories: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
     #: 原站地址（有则导入后可据此生成 301 跳转）
-    source_url: Optional[str] = None
+    source_url: str | None = None
 
 
 @dataclass
@@ -163,7 +163,7 @@ def as_list(value: Any) -> list[str]:
     return result
 
 
-def as_datetime(value: Any) -> Optional[datetime]:
+def as_datetime(value: Any) -> datetime | None:
     """时间字段归一化：datetime / date / 时间戳 / 常见字符串格式 / RFC822"""
     if value is None or value == "":
         return None
@@ -197,7 +197,7 @@ def as_datetime(value: Any) -> Optional[datetime]:
     return None
 
 
-def as_status(value: Any, default: str = "draft") -> Optional[str]:
+def as_status(value: Any, default: str = "draft") -> str | None:
     """状态归一化；返回 ``None`` 表示无法识别（调用方按草稿处理并记日志）"""
     if value is None or value == "":
         return default
@@ -213,7 +213,7 @@ def as_status(value: Any, default: str = "draft") -> Optional[str]:
     return {"true": "published", "yes": "published", "false": "draft", "no": "draft"}.get(text)
 
 
-def pick(record: dict[str, Any], field_name: str, field_map: Optional[dict[str, Any]] = None) -> Any:
+def pick(record: dict[str, Any], field_name: str, field_map: dict[str, Any] | None = None) -> Any:
     """按「配置覆盖 → 默认候选名」顺序取字段值"""
     candidates: list[str] = []
     if field_map and field_map.get(field_name):
@@ -253,7 +253,7 @@ def split_front_matter(text: str) -> tuple[dict[str, Any], str]:
     return meta, parts[2].lstrip("\r\n")
 
 
-def parse_markdown_file(path: Path, *, base: Optional[Path] = None) -> ImportArticle:
+def parse_markdown_file(path: Path, *, base: Path | None = None) -> ImportArticle:
     text = path.read_text(encoding="utf-8", errors="replace")
     meta, body = split_front_matter(text)
 
@@ -419,11 +419,9 @@ class ArticleImporter:
 
     def __init__(
         self,
-        default_author_id: Optional[int] = None,
+        default_author_id: int | None = None,
         *,
-        on_article_imported: Optional[
-            Callable[[AsyncSession, ImportArticle, Article], Awaitable[None]]
-        ] = None,
+        on_article_imported: Callable[[AsyncSession, ImportArticle, Article], Awaitable[None]] | None = None,
     ) -> None:
         #: 源文件没有作者信息时使用的作者（一般是任务创建者）
         self.default_author_id = default_author_id
@@ -435,8 +433,8 @@ class ArticleImporter:
         db: AsyncSession,
         feed: ArticleFeed,
         *,
-        on_progress: Optional[Callable[[ImportStats, list[ImportLog]], Awaitable[None]]] = None,
-        should_cancel: Optional[Callable[[], bool]] = None,
+        on_progress: Callable[[ImportStats, list[ImportLog]], Awaitable[None]] | None = None,
+        should_cancel: Callable[[], bool] | None = None,
     ) -> tuple[ImportStats, list[ImportLog]]:
         stats = ImportStats(total=len(feed.items))
         logs: list[ImportLog] = []
@@ -491,7 +489,7 @@ class ArticleImporter:
     async def _emit(
         self,
         logs: list[ImportLog],
-        on_progress: Optional[Callable[[ImportStats, list[ImportLog]], Awaitable[None]]],
+        on_progress: Callable[[ImportStats, list[ImportLog]], Awaitable[None]] | None,
         stats: ImportStats,
         entry: ImportLog,
     ) -> None:
@@ -612,7 +610,7 @@ class ArticleImporter:
         names: list[str],
         cache: dict[str, int],
         rows: dict[str, Category],
-    ) -> Optional[int]:
+    ) -> int | None:
         """取第一个分类（不存在则新建），与 WXR 导入器同一策略"""
         if not names:
             return None
@@ -661,11 +659,9 @@ def build_import_job(
     platform: str,
     path: Path,
     config: dict[str, Any],
-    default_author_id: Optional[int] = None,
+    default_author_id: int | None = None,
     *,
-    on_article_imported: Optional[
-        Callable[[AsyncSession, ImportArticle, Article], Awaitable[None]]
-    ] = None,
+    on_article_imported: Callable[[AsyncSession, ImportArticle, Article], Awaitable[None]] | None = None,
 ):
     """返回 ``(feed, importer)``；wordpress 走既有的 WXR 通道，其余走 ``ArticleImporter``"""
     kind = IMPORTER_KINDS.get(platform)

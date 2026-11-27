@@ -19,10 +19,10 @@ class AIConfigCreate(SchemaBase):
         max_length=50,
         description="协议/厂商：openai 兼容系（deepseek/qwen/ollama/azure…）或 anthropic",
     )
-    api_version: Optional[str] = Field(
+    api_version: str | None = Field(
         default=None, max_length=100, description="Anthropic 的 anthropic-version / Azure 的 api-version"
     )
-    extra_headers: Optional[dict[str, Any]] = Field(
+    extra_headers: dict[str, Any] | None = Field(
         default=None, description="自定义请求头（如 Azure 的 api-key、自建网关鉴权）"
     )
     max_tokens: int = Field(default=1024, ge=1, le=128000)
@@ -31,42 +31,42 @@ class AIConfigCreate(SchemaBase):
 
 
 class AIConfigUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    api_url: Optional[str] = Field(default=None, min_length=1, max_length=500)
-    api_key: Optional[str] = Field(default=None, description="留空保持原值")
-    model: Optional[str] = Field(default=None, min_length=1, max_length=100)
-    provider: Optional[str] = Field(default=None, max_length=50)
-    api_version: Optional[str] = Field(default=None, max_length=100)
-    extra_headers: Optional[dict[str, Any]] = None
-    max_tokens: Optional[int] = Field(default=None, ge=1, le=128000)
-    is_active: Optional[bool] = None
-    sort_order: Optional[int] = Field(default=None, ge=0)
+    name: str | None = Field(default=None, min_length=1, max_length=100)
+    api_url: str | None = Field(default=None, min_length=1, max_length=500)
+    api_key: str | None = Field(default=None, description="留空保持原值")
+    model: str | None = Field(default=None, min_length=1, max_length=100)
+    provider: str | None = Field(default=None, max_length=50)
+    api_version: str | None = Field(default=None, max_length=100)
+    extra_headers: dict[str, Any] | None = None
+    max_tokens: int | None = Field(default=None, ge=1, le=128000)
+    is_active: bool | None = None
+    sort_order: int | None = Field(default=None, ge=0)
 
 
 class AIConfigOut(SchemaBase):
     id: int
     user_id: int
-    name: Optional[str] = None
-    api_url: Optional[str] = None
+    name: str | None = None
+    api_url: str | None = None
     has_api_key: bool = False
-    model: Optional[str] = None
-    provider: Optional[str] = None
-    api_version: Optional[str] = None
-    extra_headers: Optional[dict[str, Any]] = None
+    model: str | None = None
+    provider: str | None = None
+    api_version: str | None = None
+    extra_headers: dict[str, Any] | None = None
     max_tokens: int = 1024
     is_active: bool = False
     sort_order: int = 0
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class AIConfigTestOut(SchemaBase):
     """连接测试结果（真实调用一次 LLM）"""
 
     ok: bool = True
-    provider: Optional[str] = None
-    protocol: Optional[str] = None
-    model: Optional[str] = None
-    reply: Optional[str] = None
-    latency_ms: Optional[int] = None
+    provider: str | None = None
+    protocol: str | None = None
+    model: str | None = None
+    reply: str | None = None
+    latency_ms: int | None = None
     usage: dict[str, int] = Field(default_factory=dict)

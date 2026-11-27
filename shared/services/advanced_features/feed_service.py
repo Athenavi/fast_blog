@@ -42,7 +42,7 @@ async def _load_items(
     *,
     base_url: str,
     limit: int,
-    category_id: Optional[int],
+    category_id: int | None,
 ) -> list[FeedItem]:
     """取回 feed 条目（作者 / 分类 / 正文各一次批量查询）"""
     stmt = (
@@ -120,8 +120,8 @@ def _build_generator(
     *,
     base_url: str,
     feed_path: str,
-    title: Optional[str] = None,
-    description: Optional[str] = None,
+    title: str | None = None,
+    description: str | None = None,
 ) -> RSSFeedGenerator:
     return RSSFeedGenerator(
         title=title or DEFAULT_TITLE,
@@ -136,10 +136,10 @@ async def generate_rss_feed(
     db: AsyncSession,
     base_url: str = "http://localhost:8000",
     limit: int = 20,
-    category_id: Optional[int] = None,
+    category_id: int | None = None,
     *,
-    title: Optional[str] = None,
-    description: Optional[str] = None,
+    title: str | None = None,
+    description: str | None = None,
 ) -> str:
     """生成 RSS 2.0 订阅内容（失败时返回空串，由调用方决定响应）"""
     try:
@@ -160,10 +160,10 @@ async def generate_atom_feed(
     db: AsyncSession,
     base_url: str = "http://localhost:8000",
     limit: int = 20,
-    category_id: Optional[int] = None,
+    category_id: int | None = None,
     *,
-    title: Optional[str] = None,
-    description: Optional[str] = None,
+    title: str | None = None,
+    description: str | None = None,
 ) -> str:
     """生成 Atom 1.0 订阅内容（失败时返回空串）"""
     try:

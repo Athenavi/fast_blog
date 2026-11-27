@@ -30,7 +30,7 @@ from contextvars import ContextVar, Token
 from typing import Any, Optional, Tuple
 
 #: 当前请求所属站点 ID；None = 无站点上下文（不过滤）
-_current_site_id: ContextVar[Optional[int]] = ContextVar("fastblog_current_site_id", default=None)
+_current_site_id: ContextVar[int | None] = ContextVar("fastblog_current_site_id", default=None)
 
 #: 是否显式跨站点（超级管理员专用开关）
 _bypass_site_scope: ContextVar[bool] = ContextVar("fastblog_bypass_site_scope", default=False)
@@ -52,7 +52,7 @@ GLOBAL_TABLES = frozenset(
 
 
 def set_current_site(
-    site_id: Optional[int], *, bypass: bool = False
+    site_id: int | None, *, bypass: bool = False
 ) -> tuple[Token, Token]:
     """写入站点上下文；返回两个 token，调用方必须在 ``finally`` 里 :func:`reset_current_site`"""
     return (_current_site_id.set(site_id), _bypass_site_scope.set(bypass))
@@ -75,7 +75,7 @@ def set_site_bypass(value: bool) -> Token:
     return _bypass_site_scope.set(value)
 
 
-def get_current_site_id() -> Optional[int]:
+def get_current_site_id() -> int | None:
     return _current_site_id.get()
 
 
@@ -105,7 +105,7 @@ def is_site_scoped_model(model: Any) -> bool:
     return "site_id" in {column.key for column in columns}
 
 
-def site_filter_value(model: Any) -> Optional[int]:
+def site_filter_value(model: Any) -> int | None:
     """返回应当用哪个 site_id 过滤；``None`` 表示不注入条件
 
     三种情况返回 ``None``：模型不参与隔离、没有站点上下文、或已显式跨站点。

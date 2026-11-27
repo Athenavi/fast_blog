@@ -180,13 +180,13 @@ def register_data_scoped_models() -> dict[Any, str]:
     return _data_scoped_models
 
 
-def owner_field_of(model: Any) -> Optional[str]:
+def owner_field_of(model: Any) -> str | None:
     """取模型的归属字段名；未登记返回 None（明确表示"该模型不做数据级过滤"）"""
     return register_data_scoped_models().get(model)
 
 
 # ------------------------------------------------------------------ 缓存读写
-async def _cache_get(key: str) -> Optional[set[int]]:
+async def _cache_get(key: str) -> set[int] | None:
     client = native_client()
     if client is None:
         return None
@@ -277,7 +277,7 @@ async def resolve_custom_group_ids(db: AsyncSession, user_id: int) -> set[int]:
 
 
 # ------------------------------------------------------------------ 档位解析
-def _normalize_scopes(scopes: set[Optional[int]]) -> set[int]:
+def _normalize_scopes(scopes: set[int | None]) -> set[int]:
     """``NULL`` 视为 1（仅本人）；无任何档位时同样按 1 处理（最小授权）"""
     normalized = {int(scope) if scope is not None else DATA_SCOPE_SELF for scope in scopes}
     return normalized or {DATA_SCOPE_SELF}
@@ -461,7 +461,7 @@ async def ensure_write_in_scope(
     raise ForbiddenError(f"无权操作他人数据：需要 {others_code}")
 
 
-async def invalidate_scope_cache(user_id: Optional[int] = None) -> None:
+async def invalidate_scope_cache(user_id: int | None = None) -> None:
     """失效数据范围缓存（组/成员/角色变更后必须调用）
 
     ``user_id=None`` 时按前缀清理（组结构变更会影响多个用户）。

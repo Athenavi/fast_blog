@@ -33,8 +33,8 @@ class AIWorkflowService:
 
     async def list_workflows(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20,
-        user_id: Optional[int] = None, task_type: Optional[str] = None,
-        status: Optional[str] = None, keyword: Optional[str] = None,
+        user_id: int | None = None, task_type: str | None = None,
+        status: str | None = None, keyword: str | None = None,
     ) -> tuple[list[dict], int]:
         rows, total = await ai_workflow_crud.list(
             db, page=page, page_size=page_size, keyword=keyword,

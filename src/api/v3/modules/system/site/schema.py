@@ -23,38 +23,38 @@ class SiteCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=255)
     slug: str = Field(min_length=1, max_length=100, description="站点标识，创建后锁定")
     domain: str = Field(min_length=1, max_length=255, description="主域名")
-    additional_domains: Optional[list[str]] = Field(default=None, description="附加域名列表")
-    description: Optional[str] = None
-    logo_url: Optional[str] = Field(default=None, max_length=500)
-    favicon_url: Optional[str] = Field(default=None, max_length=500)
+    additional_domains: list[str] | None = Field(default=None, description="附加域名列表")
+    description: str | None = None
+    logo_url: str | None = Field(default=None, max_length=500)
+    favicon_url: str | None = Field(default=None, max_length=500)
     theme: str = Field(default="default", max_length=100)
     language: str = Field(default="en", max_length=10)
     timezone: str = Field(default="UTC", max_length=50)
-    settings: Optional[dict] = Field(default=None, description="站点设置（JSON）")
+    settings: dict | None = Field(default=None, description="站点设置（JSON）")
     is_active: bool = True
     is_default: bool = False
 
 
 class SiteUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    domain: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    additional_domains: Optional[list[str]] = None
-    description: Optional[str] = None
-    logo_url: Optional[str] = Field(default=None, max_length=500)
-    favicon_url: Optional[str] = Field(default=None, max_length=500)
-    theme: Optional[str] = Field(default=None, max_length=100)
-    language: Optional[str] = Field(default=None, max_length=10)
-    timezone: Optional[str] = Field(default=None, max_length=50)
-    settings: Optional[dict] = None
-    is_active: Optional[bool] = None
-    is_default: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=255)
+    domain: str | None = Field(default=None, min_length=1, max_length=255)
+    additional_domains: list[str] | None = None
+    description: str | None = None
+    logo_url: str | None = Field(default=None, max_length=500)
+    favicon_url: str | None = Field(default=None, max_length=500)
+    theme: str | None = Field(default=None, max_length=100)
+    language: str | None = Field(default=None, max_length=10)
+    timezone: str | None = Field(default=None, max_length=50)
+    settings: dict | None = None
+    is_active: bool | None = None
+    is_default: bool | None = None
 
 
 class SiteDomainsUpdate(SchemaBase):
     """站点域名配置（``additional_domains`` 存 JSON 数组，与既有约定一致）"""
 
-    domain: Optional[str] = Field(default=None, max_length=255, description="主域名")
-    additional_domains: Optional[list[str]] = Field(
+    domain: str | None = Field(default=None, max_length=255, description="主域名")
+    additional_domains: list[str] | None = Field(
         default=None, max_length=50, description="附加域名（按 Host 解析时一并匹配）"
     )
 
@@ -69,21 +69,21 @@ class SiteMemberCreate(SchemaBase):
 
 class SiteOut(SchemaBase):
     id: int
-    name: Optional[str] = None
-    slug: Optional[str] = None
-    domain: Optional[str] = None
-    additional_domains: Optional[list[str]] = None
-    description: Optional[str] = None
-    logo_url: Optional[str] = None
-    favicon_url: Optional[str] = None
-    theme: Optional[str] = None
-    language: Optional[str] = None
-    timezone: Optional[str] = None
-    settings: Optional[dict] = None
+    name: str | None = None
+    slug: str | None = None
+    domain: str | None = None
+    additional_domains: list[str] | None = None
+    description: str | None = None
+    logo_url: str | None = None
+    favicon_url: str | None = None
+    theme: str | None = None
+    language: str | None = None
+    timezone: str | None = None
+    settings: dict | None = None
     is_active: bool = True
     is_default: bool = False
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
     # JSON 字符串列：from_attributes 直灌 str 会 ValidationError，先解析
     @field_validator("additional_domains", "settings", mode="before")

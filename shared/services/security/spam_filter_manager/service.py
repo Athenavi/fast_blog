@@ -56,11 +56,11 @@ class SpamFilterService:
     def check_spam(
             self,
             content: str,
-            user_id: Optional[int] = None,
-            ip_address: Optional[str] = None,
-            user_agent: Optional[str] = None,
-            honeypot_data: Optional[dict[str, str]] = None,
-            submit_time: Optional[float] = None
+            user_id: int | None = None,
+            ip_address: str | None = None,
+            user_agent: str | None = None,
+            honeypot_data: dict[str, str] | None = None,
+            submit_time: float | None = None
     ) -> dict[str, Any]:
         """
         检查评论是否为垃圾评论

@@ -108,7 +108,7 @@ class MultiLevelCache:
         self.total_requests = 0
         self.total_hits = 0
 
-    async def get(self, key: str) -> Optional[Any]:
+    async def get(self, key: str) -> Any | None:
         """
         获取缓存值 (从L1 -> L2 -> L3逐级查找)
 
@@ -157,7 +157,7 @@ class MultiLevelCache:
 
         return None
 
-    async def set(self, key: str, value: Any, ttl: Optional[int] = None):
+    async def set(self, key: str, value: Any, ttl: int | None = None):
         """
         设置缓存值 (同时写入L1, L2, L3)
 
@@ -302,7 +302,7 @@ class MultiLevelCache:
 
     # ========== L1 内存缓存操作 ==========
 
-    def _get_from_memory(self, key: str) -> Optional[Any]:
+    def _get_from_memory(self, key: str) -> Any | None:
         """从内存缓存获取"""
         if CACHE_TOOLS_AVAILABLE:
             return self.memory_cache.get(key)
@@ -317,7 +317,7 @@ class MultiLevelCache:
                 return self.memory_cache[key]
             return None
 
-    def _set_to_memory(self, key: str, value: Any, ttl: Optional[int] = None):
+    def _set_to_memory(self, key: str, value: Any, ttl: int | None = None):
         """设置内存缓存"""
         if CACHE_TOOLS_AVAILABLE:
             self.memory_cache[key] = value
@@ -336,7 +336,7 @@ class MultiLevelCache:
 
     # ========== L2 Redis缓存操作（通过异步 redis_service） ==========
 
-    async def _get_from_redis(self, key: str) -> Optional[Any]:
+    async def _get_from_redis(self, key: str) -> Any | None:
         """从Redis获取"""
         try:
             return await self._redis_svc.get(key)
@@ -345,7 +345,7 @@ class MultiLevelCache:
             self.redis_stats['errors'] += 1
             return None
 
-    async def _set_to_redis(self, key: str, value: Any, ttl: Optional[int] = None):
+    async def _set_to_redis(self, key: str, value: Any, ttl: int | None = None):
         """设置Redis缓存"""
         try:
             if ttl is None:
@@ -364,7 +364,7 @@ class MultiLevelCache:
 
     # ========== L3 文件缓存操作 ==========
 
-    def _get_from_file(self, key: str) -> Optional[Any]:
+    def _get_from_file(self, key: str) -> Any | None:
         """从文件缓存获取"""
         try:
             file_path = self.file_cache_dir / self._generate_file_key(key)
@@ -399,7 +399,7 @@ class MultiLevelCache:
             self.file_cache_stats['errors'] += 1
             return None
 
-    def _set_to_file(self, key: str, value: Any, ttl: Optional[int] = None):
+    def _set_to_file(self, key: str, value: Any, ttl: int | None = None):
         """设置文件缓存"""
         try:
             if ttl is None:

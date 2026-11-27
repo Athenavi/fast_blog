@@ -44,10 +44,10 @@ RASTER_IMAGE_MIMES = frozenset({"image/jpeg", "image/png", "image/webp", "image/
 SUPPORTED_FORMATS = ("avif", "webp", "original")
 
 #: AVIF 可用性探测结果缓存（None = 尚未探测）
-_AVIF_SUPPORTED: Optional[bool] = None
+_AVIF_SUPPORTED: bool | None = None
 
 
-def is_image(mime: Optional[str]) -> bool:
+def is_image(mime: str | None) -> bool:
     """该 MIME 是否可派生栅格变体"""
     return (mime or "").lower() in RASTER_IMAGE_MIMES
 
@@ -66,7 +66,7 @@ def supports_avif() -> bool:
     return bool(_AVIF_SUPPORTED)
 
 
-def pick_format(accept: str, *, avif_ok: Optional[bool] = None) -> str:
+def pick_format(accept: str, *, avif_ok: bool | None = None) -> str:
     """按 ``Accept`` 选输出格式。
 
     规则（够用且可预测，不实现完整 q 值排序）：
@@ -108,7 +108,7 @@ def _encode(image: Image.Image, fmt: str, target: Path) -> None:
     logger.info("已生成图片变体 %s", target)
 
 
-def generate(source: Path, media_hash: str, name: str, fmt: str) -> Optional[Path]:
+def generate(source: Path, media_hash: str, name: str, fmt: str) -> Path | None:
     """生成（或复用）一个变体，返回其路径；失败返回 ``None``（调用方回落到原图）。
 
     - 目标已存在 → 直接返回（幂等）；
@@ -146,7 +146,7 @@ def generate(source: Path, media_hash: str, name: str, fmt: str) -> Optional[Pat
     return target
 
 
-def encode_bytes(source: Path, max_width: int, fmt: str) -> Optional[bytes]:
+def encode_bytes(source: Path, max_width: int, fmt: str) -> bytes | None:
     """内存版生成（测试与一次性场景用）"""
     try:
         with open_image_checked(source) as img:

@@ -148,7 +148,7 @@ class AccessibilityService:
         return {**DEFAULT_CONFIG, **{k: v for k, v in stored.items() if k in DEFAULT_CONFIG}}
 
     async def save_config(
-        self, db: AsyncSession, payload: dict[str, Any], *, user_id: Optional[int] = None
+        self, db: AsyncSession, payload: dict[str, Any], *, user_id: int | None = None
     ) -> dict[str, Any]:
         """保存配置到 ``system_settings``（未知键与非法字号直接 400）"""
         from shared.models.system.system_settings import SystemSettings
@@ -222,7 +222,7 @@ class AccessibilityService:
         ]
 
     @staticmethod
-    def aria_labels(element_type: str, context: Optional[dict[str, Any]] = None) -> dict[str, str]:
+    def aria_labels(element_type: str, context: dict[str, Any] | None = None) -> dict[str, str]:
         """常用元素类型的 ARIA 属性建议（``context`` 可覆盖默认标签）"""
         context = context or {}
         table: dict[str, dict[str, str]] = {

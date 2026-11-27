@@ -53,7 +53,7 @@ DEFAULT_THRESHOLDS: dict[str, Any] = {
 THRESHOLD_KEYS = frozenset(DEFAULT_THRESHOLDS)
 
 
-def _iso(value: Any) -> Optional[str]:
+def _iso(value: Any) -> str | None:
     return value.isoformat() if isinstance(value, datetime) else None
 
 
@@ -139,7 +139,7 @@ class AnomalyDetectionService:
 
     # ------------------------------------------------------------------ 检测
     async def detect(
-        self, db: AsyncSession, *, limit: Optional[int] = None, thresholds: Optional[dict[str, Any]] = None
+        self, db: AsyncSession, *, limit: int | None = None, thresholds: dict[str, Any] | None = None
     ) -> dict[str, Any]:
         """执行四类检测并汇总（全部来自真表聚合，无内存态）"""
         th = thresholds or await self.load_thresholds(db)

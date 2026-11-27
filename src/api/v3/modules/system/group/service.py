@@ -87,8 +87,8 @@ class GroupService:
         self,
         db: AsyncSession,
         *,
-        is_active: Optional[bool] = None,
-        keyword: Optional[str] = None,
+        is_active: bool | None = None,
+        keyword: str | None = None,
     ) -> list[dict]:
         groups, _total = await permission_group_crud.list(
             db,
@@ -102,7 +102,7 @@ class GroupService:
         counts = await self._member_counts(db, [group.id for group in groups])
         return [_group_out(group, member_count=counts.get(group.id, 0)) for group in groups]
 
-    async def tree(self, db: AsyncSession, *, is_active: Optional[bool] = None) -> list[dict]:
+    async def tree(self, db: AsyncSession, *, is_active: bool | None = None) -> list[dict]:
         return build_tree(await self.list_groups(db, is_active=is_active))
 
     async def get_group(self, db: AsyncSession, group_id: int) -> PermissionGroup:

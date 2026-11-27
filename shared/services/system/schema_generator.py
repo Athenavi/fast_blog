@@ -32,8 +32,8 @@ class SchemaGenerator:
         url: str,
         author_name: str,
         author_url: str = "",
-        publish_date: Optional[str] = None,
-        modified_date: Optional[str] = None,
+        publish_date: str | None = None,
+        modified_date: str | None = None,
         image_url: str = "",
         keywords: list[str] = None,
         category: str = ""

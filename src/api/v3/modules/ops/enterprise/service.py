@@ -33,7 +33,7 @@ def _policy_out(row) -> dict:
     return DataRetentionPolicyOut.model_validate(row, from_attributes=True).model_dump(mode="json")
 
 
-def _dump_features(features: Optional[list[str]]) -> Optional[str]:
+def _dump_features(features: list[str] | None) -> str | None:
     return json.dumps(features, ensure_ascii=False) if features else None
 
 
@@ -41,7 +41,7 @@ class EnterpriseLicenseService:
     """企业版许可证（ops 域）"""
 
     async def list_licenses(
-        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: Optional[str] = None
+        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: str | None = None
     ) -> tuple[list[dict], int]:
         rows, total = await enterprise_license_crud.list(
             db, page=page, page_size=page_size, keyword=keyword
@@ -90,7 +90,7 @@ class DataRetentionPolicyService:
     """数据保留策略（ops 域）"""
 
     async def list_policies(
-        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: Optional[str] = None
+        self, db: AsyncSession, *, page: int = 1, page_size: int = 20, keyword: str | None = None
     ) -> tuple[list[dict], int]:
         rows, total = await data_retention_policy_crud.list(
             db, page=page, page_size=page_size, keyword=keyword

@@ -47,13 +47,13 @@ class RevenueSharingService:
         self.db.refresh(config)
         return config
 
-    def get_sharing_config(self, revenue_type: str) -> Optional[RevenueSharingConfig]:
+    def get_sharing_config(self, revenue_type: str) -> RevenueSharingConfig | None:
         """获取分成配置"""
         return self.db.query(RevenueSharingConfig).filter(
             RevenueSharingConfig.revenue_type == revenue_type
         ).first()
 
-    def update_sharing_config(self, revenue_type: str, **kwargs) -> Optional[RevenueSharingConfig]:
+    def update_sharing_config(self, revenue_type: str, **kwargs) -> RevenueSharingConfig | None:
         """更新分成配置"""
         config = self.get_sharing_config(revenue_type)
         if not config:
@@ -105,7 +105,7 @@ class RevenueSharingService:
         self.db.refresh(record)
         return record
 
-    def confirm_revenue(self, record_id: int) -> Optional[RevenueRecord]:
+    def confirm_revenue(self, record_id: int) -> RevenueRecord | None:
         """确认收益"""
         record = self.db.query(RevenueRecord).filter(RevenueRecord.id == record_id).first()
         if not record:
@@ -154,7 +154,7 @@ class RevenueSharingService:
             stats.available_balance += earnings
             stats.updated_at = datetime.now()
 
-    def get_user_stats(self, user_id: int) -> Optional[UserRevenueStats]:
+    def get_user_stats(self, user_id: int) -> UserRevenueStats | None:
         """获取用户收益统计"""
         stats = self.db.query(UserRevenueStats).filter(
             UserRevenueStats.user_id == user_id
@@ -245,7 +245,7 @@ class RevenueSharingService:
         return payout
 
     def approve_payout(self, payout_id: int, admin_id: int,
-                       notes: str = None) -> Optional[PayoutRequest]:
+                       notes: str = None) -> PayoutRequest | None:
         """批准提现"""
         payout = self.db.query(PayoutRequest).filter(PayoutRequest.id == payout_id).first()
         if not payout:
@@ -269,7 +269,7 @@ class RevenueSharingService:
         return payout
 
     def complete_payout(self, payout_id: int, admin_id: int,
-                        notes: str = None) -> Optional[PayoutRequest]:
+                        notes: str = None) -> PayoutRequest | None:
         """完成提现"""
         payout = self.db.query(PayoutRequest).filter(PayoutRequest.id == payout_id).first()
         if not payout:
@@ -289,7 +289,7 @@ class RevenueSharingService:
         return payout
 
     def reject_payout(self, payout_id: int, admin_id: int,
-                      notes: str = None) -> Optional[PayoutRequest]:
+                      notes: str = None) -> PayoutRequest | None:
         """拒绝提现"""
         payout = self.db.query(PayoutRequest).filter(PayoutRequest.id == payout_id).first()
         if not payout:

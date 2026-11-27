@@ -52,7 +52,7 @@ async def cert_types() -> dict:
 @router.get("/experts", response_model=ResponseModel, summary="认证专家列表")
 async def list_experts(
     db: DBSession,
-    cert_type: Optional[str] = Query(default=None),
+    cert_type: str | None = Query(default=None),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
 ) -> dict:

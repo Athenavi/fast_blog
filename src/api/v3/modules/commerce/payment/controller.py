@@ -75,9 +75,9 @@ async def list_gateways(
     _perm=AuthControl(codes.PAYMENT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    provider: Optional[str] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    provider: str | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await payment_gateway_service.list_gateways(
         db,
@@ -142,12 +142,12 @@ async def list_transactions(
     _perm=AuthControl(codes.PAYMENT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None, description="订单号 / 第三方交易号"),
-    status: Optional[str] = Query(default=None),
-    payment_method: Optional[str] = Query(default=None),
-    currency: Optional[str] = Query(default=None),
-    user: Optional[int] = Query(default=None),
-    gateway: Optional[int] = Query(default=None),
+    keyword: str | None = Query(default=None, description="订单号 / 第三方交易号"),
+    status: str | None = Query(default=None),
+    payment_method: str | None = Query(default=None),
+    currency: str | None = Query(default=None),
+    user: int | None = Query(default=None),
+    gateway: int | None = Query(default=None),
 ) -> dict:
     items, total = await payment_transaction_service.list_transactions(
         db,
@@ -218,10 +218,10 @@ async def list_crypto(
     _perm=AuthControl(codes.PAYMENT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None, description="钱包地址 / 交易哈希 / 代币"),
-    blockchain: Optional[str] = Query(default=None),
-    status: Optional[str] = Query(default=None),
-    transaction: Optional[int] = Query(default=None),
+    keyword: str | None = Query(default=None, description="钱包地址 / 交易哈希 / 代币"),
+    blockchain: str | None = Query(default=None),
+    status: str | None = Query(default=None),
+    transaction: int | None = Query(default=None),
 ) -> dict:
     items, total = await crypto_payment_service.list_crypto(
         db,
@@ -277,11 +277,11 @@ async def list_tax_configs(
     _perm=AuthControl(codes.PAYMENT_VIEW),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
-    keyword: Optional[str] = Query(default=None),
-    country: Optional[str] = Query(default=None),
-    region: Optional[str] = Query(default=None),
-    tax_type: Optional[str] = Query(default=None),
-    is_active: Optional[bool] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    country: str | None = Query(default=None),
+    region: str | None = Query(default=None),
+    tax_type: str | None = Query(default=None),
+    is_active: bool | None = Query(default=None),
 ) -> dict:
     items, total = await tax_config_service.list_tax_configs(
         db,
@@ -414,8 +414,8 @@ async def resolve_tax_rate(
     _current: CurrentUser,
     _perm=AuthControl(codes.PAYMENT_VIEW),
     country: str = Query(..., min_length=2, max_length=2, description="ISO 3166-1 alpha-2"),
-    region: Optional[str] = Query(default=None, max_length=100),
-    tax_type: Optional[str] = Query(default=None, max_length=50),
+    region: str | None = Query(default=None, max_length=100),
+    tax_type: str | None = Query(default=None, max_length=50),
 ) -> dict:
     return resp.success(
         await tax_service.resolve_rate(db, country=country, region=region, tax_type=tax_type)
@@ -428,6 +428,6 @@ async def tax_report(
     _current: CurrentUser,
     _perm=AuthControl(codes.REVENUE_VIEW),
     days: int = Query(default=30, ge=1, le=365),
-    currency: Optional[str] = Query(default=None, min_length=3, max_length=3),
+    currency: str | None = Query(default=None, min_length=3, max_length=3),
 ) -> dict:
     return resp.success(await tax_service.report(db, days=days, currency=currency))

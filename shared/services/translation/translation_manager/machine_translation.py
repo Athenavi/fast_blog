@@ -73,8 +73,8 @@ class MachineTranslationService:
         source_lang: str,
         target_lang: str,
         provider: str = "baidu",
-        api_key: Optional[str] = None,
-        secret_key: Optional[str] = None
+        api_key: str | None = None,
+        secret_key: str | None = None
     ) -> dict[str, Any]:
         """翻译文本"""
         if provider not in self.providers:
@@ -112,8 +112,8 @@ class MachineTranslationService:
         source_lang: str,
         target_lang: str,
         provider: str = "baidu",
-        api_key: Optional[str] = None,
-        secret_key: Optional[str] = None,
+        api_key: str | None = None,
+        secret_key: str | None = None,
         delay_between_requests: float = 1.0
     ) -> dict[str, Any]:
         """批量翻译"""
@@ -155,8 +155,8 @@ class MachineTranslationService:
         text: str,
         source_lang: str,
         target_lang: str,
-        app_id: Optional[str] = None,
-        secret_key: Optional[str] = None
+        app_id: str | None = None,
+        secret_key: str | None = None
     ) -> dict[str, Any]:
         """使用百度翻译"""
         app_id = app_id or os.getenv(API_KEYS["baidu"][0], "")
@@ -202,8 +202,8 @@ class MachineTranslationService:
         text: str,
         source_lang: str,
         target_lang: str,
-        app_key: Optional[str] = None,
-        app_secret: Optional[str] = None
+        app_key: str | None = None,
+        app_secret: str | None = None
     ) -> dict[str, Any]:
         """使用有道翻译"""
         app_key = app_key or os.getenv(API_KEYS["youdao"][0], "")
@@ -253,7 +253,7 @@ class MachineTranslationService:
         text: str,
         source_lang: str,
         target_lang: str,
-        auth_key: Optional[str] = None
+        auth_key: str | None = None
     ) -> dict[str, Any]:
         """使用 DeepL 翻译"""
         auth_key = auth_key or os.getenv(API_KEYS["deepl"][0], "")

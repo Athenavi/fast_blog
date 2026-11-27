@@ -38,7 +38,7 @@ async def related_articles(
 @router.get("/popular", response_model=ResponseModel, summary="热门文章（公开）")
 async def popular_articles(
     db: DBSession,
-    days: Optional[int] = Query(default=None, ge=1, le=365, description="留空=累计 views；指定=窗口内真实浏览量"),
+    days: int | None = Query(default=None, ge=1, le=365, description="留空=累计 views；指定=窗口内真实浏览量"),
     limit: int = Query(default=10, ge=1, le=50),
 ) -> dict:
     return resp.success(await recommend_service.popular(db, days=days, limit=limit))

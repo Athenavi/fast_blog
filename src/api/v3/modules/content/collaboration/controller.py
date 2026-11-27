@@ -200,8 +200,8 @@ async def list_tasks(
     db: DBSession,
     current: CurrentUser,
     _perm=_VIEW,
-    status: Optional[str] = Query(default=None),
-    assigned_to: Optional[int] = Query(default=None),
+    status: str | None = Query(default=None),
+    assigned_to: int | None = Query(default=None),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
 ) -> dict:
@@ -287,7 +287,7 @@ async def comment_statistics(
     db: DBSession,
     _current: CurrentUser,
     _perm=_VIEW,
-    content_type: Optional[str] = Query(default=None),
+    content_type: str | None = Query(default=None),
 ) -> dict:
     return resp.success(await comment_service.statistics(db, content_type))
 
@@ -340,8 +340,8 @@ async def list_invites(
     db: DBSession,
     _current: CurrentUser,
     _perm=_VIEW,
-    target_type: Optional[str] = Query(default=None),
-    target_id: Optional[int] = Query(default=None),
+    target_type: str | None = Query(default=None),
+    target_id: int | None = Query(default=None),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
 ) -> dict:
@@ -408,7 +408,7 @@ async def save_document(
     db: DBSession,
     current: CurrentUser,
     _perm=_EDIT,
-    invite: Optional[str] = Query(default=None, description="文章协作邀请码（非作者时需要）"),
+    invite: str | None = Query(default=None, description="文章协作邀请码（非作者时需要）"),
 ) -> dict:
     """把前端上报的 HTML 快照落库 + 记一条修订
 

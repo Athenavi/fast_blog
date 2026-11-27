@@ -11,7 +11,7 @@ from sqlalchemy import select
 from strawberry.dataloader import DataLoader
 
 
-async def _load_categories(db: Any, keys: list[int]) -> list[Optional[dict]]:
+async def _load_categories(db: Any, keys: list[int]) -> list[dict | None]:
     """一次 IN 查询加载全部分类，再按请求顺序对齐（DataLoader 约定）。"""
     from shared.models import Category as CategoryModel
 
@@ -20,7 +20,7 @@ async def _load_categories(db: Any, keys: list[int]) -> list[Optional[dict]]:
     ).scalars().all()
     by_id = {int(getattr(row, "id", 0)): row for row in rows}
 
-    out: list[Optional[dict]] = []
+    out: list[dict | None] = []
     for key in keys:
         row = by_id.get(int(key))
         if row is None:
@@ -44,7 +44,7 @@ class CategoryLoader(DataLoader):
         super().__init__(load_fn=lambda keys: _load_categories(db, list(keys)))
 
 
-async def load_category(context: Any, category_id: int) -> Optional[dict]:
+async def load_category(context: Any, category_id: int) -> dict | None:
     """从上下文取 loader 并加载；上下文未挂载 loader 时返回 None（不抛）。"""
     loader = getattr(context, "category_loader", None)
     if loader is None:

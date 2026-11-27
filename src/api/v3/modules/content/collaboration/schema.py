@@ -31,26 +31,26 @@ TASK_PRIORITIES: tuple[str, ...] = ("low", "medium", "high", "urgent")
 # ---------------------------------------------------------------- 工作区
 class WorkspaceCreate(SchemaBase):
     name: str = Field(min_length=1, max_length=255)
-    slug: Optional[str] = Field(default=None, max_length=255, description="留空则按 name 生成")
-    description: Optional[str] = None
+    slug: str | None = Field(default=None, max_length=255, description="留空则按 name 生成")
+    description: str | None = None
 
 
 class WorkspaceUpdate(SchemaBase):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    description: Optional[str] = None
-    is_active: Optional[bool] = None
+    name: str | None = Field(default=None, min_length=1, max_length=255)
+    description: str | None = None
+    is_active: bool | None = None
 
 
 class WorkspaceOut(SchemaBase):
     id: int
-    name: Optional[str] = None
-    slug: Optional[str] = None
-    description: Optional[str] = None
-    owner_id: Optional[int] = None
+    name: str | None = None
+    slug: str | None = None
+    description: str | None = None
+    owner_id: int | None = None
     is_active: bool = True
     member_count: int = 0
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 # ---------------------------------------------------------------- 成员
@@ -65,46 +65,46 @@ class MemberRoleUpdate(SchemaBase):
 
 class MemberOut(SchemaBase):
     id: int
-    workspace_id: Optional[int] = None
-    user_id: Optional[int] = None
-    role: Optional[str] = None
-    joined_at: Optional[datetime] = None
+    workspace_id: int | None = None
+    user_id: int | None = None
+    role: str | None = None
+    joined_at: datetime | None = None
     is_active: bool = True
-    username: Optional[str] = None
-    email: Optional[str] = None
+    username: str | None = None
+    email: str | None = None
 
 
 # ---------------------------------------------------------------- 任务
 class TaskCreate(SchemaBase):
     title: str = Field(min_length=1, max_length=255)
-    description: Optional[str] = None
-    assigned_to: Optional[int] = None
+    description: str | None = None
+    assigned_to: int | None = None
     priority: str = Field(default="medium", max_length=20)
-    due_date: Optional[datetime] = None
+    due_date: datetime | None = None
 
 
 class TaskUpdate(SchemaBase):
-    title: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    description: Optional[str] = None
-    status: Optional[str] = Field(default=None, max_length=20)
-    priority: Optional[str] = Field(default=None, max_length=20)
-    assigned_to: Optional[int] = None
-    due_date: Optional[datetime] = None
+    title: str | None = Field(default=None, min_length=1, max_length=255)
+    description: str | None = None
+    status: str | None = Field(default=None, max_length=20)
+    priority: str | None = Field(default=None, max_length=20)
+    assigned_to: int | None = None
+    due_date: datetime | None = None
 
 
 class TaskOut(SchemaBase):
     id: int
-    workspace_id: Optional[int] = None
-    title: Optional[str] = None
-    description: Optional[str] = None
-    status: Optional[str] = None
-    priority: Optional[str] = None
-    assigned_to: Optional[int] = None
-    created_by: Optional[int] = None
-    due_date: Optional[datetime] = None
-    completed_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    workspace_id: int | None = None
+    title: str | None = None
+    description: str | None = None
+    status: str | None = None
+    priority: str | None = None
+    assigned_to: int | None = None
+    created_by: int | None = None
+    due_date: datetime | None = None
+    completed_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 # ---------------------------------------------------------------- 团队评论
@@ -112,8 +112,8 @@ class CommentCreate(SchemaBase):
     content_type: str = Field(min_length=1, max_length=50, description="如 article / page")
     content_id: int
     text: str = Field(min_length=1, description="评论正文（入库前 HTML 转义）")
-    parent_id: Optional[int] = Field(default=None, description="父评论 ID（支持嵌套回复）")
-    mentions: Optional[list[int]] = Field(default=None, description="@ 到的用户 ID 列表")
+    parent_id: int | None = Field(default=None, description="父评论 ID（支持嵌套回复）")
+    mentions: list[int] | None = Field(default=None, description="@ 到的用户 ID 列表")
 
 
 class CommentUpdate(SchemaBase):
@@ -122,18 +122,18 @@ class CommentUpdate(SchemaBase):
 
 class CommentOut(SchemaBase):
     id: int
-    content_type: Optional[str] = None
-    content_id: Optional[int] = None
-    author_id: Optional[int] = None
-    author_name: Optional[str] = None
-    parent_id: Optional[int] = None
-    text: Optional[str] = None
-    mentions: Optional[list[int]] = None
+    content_type: str | None = None
+    content_id: int | None = None
+    author_id: int | None = None
+    author_name: str | None = None
+    parent_id: int | None = None
+    text: str | None = None
+    mentions: list[int] | None = None
     is_resolved: bool = False
-    resolved_by: Optional[int] = None
-    resolved_at: Optional[datetime] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    resolved_by: int | None = None
+    resolved_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 # ---------------------------------------------------------------- 邀请
@@ -147,17 +147,17 @@ class InviteCreate(SchemaBase):
 
 class InviteOut(SchemaBase):
     id: int
-    invite_code: Optional[str] = None
-    target_type: Optional[str] = None
-    target_id: Optional[int] = None
-    permission: Optional[str] = None
-    creator_id: Optional[int] = None
-    expires_at: Optional[datetime] = None
+    invite_code: str | None = None
+    target_type: str | None = None
+    target_id: int | None = None
+    permission: str | None = None
+    creator_id: int | None = None
+    expires_at: datetime | None = None
     max_uses: int = 0
     use_count: int = 0
     is_active: bool = True
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
 
 
 class InviteAcceptRequest(SchemaBase):
@@ -169,4 +169,4 @@ class DocumentSaveRequest(SchemaBase):
     """把前端上报的 HTML 快照落库（CRDT 二进制状态走 Redis，见 yjs_service）"""
 
     html: str = Field(min_length=1, description="富文本正文的 HTML 快照")
-    change_summary: Optional[str] = Field(default=None, max_length=255)
+    change_summary: str | None = Field(default=None, max_length=255)

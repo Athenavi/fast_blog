@@ -49,7 +49,7 @@ class SchemaOrgService:
         self._generator = SchemaGenerator()
 
     # ------------------------------------------------------------------ 站点信息
-    async def site_context(self, db: AsyncSession, *, base_url: Optional[str] = None) -> dict[str, Any]:
+    async def site_context(self, db: AsyncSession, *, base_url: str | None = None) -> dict[str, Any]:
         """站点名 / 站点 URL / logo：``sites``（当前站点优先）→ ``system_settings`` → 默认值"""
         from shared.models.multisite.site import Site
         from shared.models.system.system_settings import SystemSettings
@@ -117,7 +117,7 @@ class SchemaOrgService:
             raise BadRequestError(f"{schema_type} 生成参数不正确：{exc}") from None
 
     async def for_article(
-        self, db: AsyncSession, article_id: int, *, base_url: Optional[str] = None
+        self, db: AsyncSession, article_id: int, *, base_url: str | None = None
     ) -> dict[str, Any]:
         """为文章生成结构化数据：Article（或 ``schema_org_type``）+ BreadcrumbList"""
         article = await db.get(Article, article_id)

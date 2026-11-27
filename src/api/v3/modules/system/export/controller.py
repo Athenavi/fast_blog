@@ -88,9 +88,9 @@ async def export_csv(
     current: CurrentUser,
     _perm=AuthControl(codes.REPORT_VIEW),
     limit: int = Query(default=MAX_EXPORT_ROWS, ge=1, le=MAX_EXPORT_ROWS),
-    keyword: Optional[str] = Query(default=None),
-    start: Optional[datetime] = Query(default=None),
-    end: Optional[datetime] = Query(default=None),
+    keyword: str | None = Query(default=None),
+    start: datetime | None = Query(default=None),
+    end: datetime | None = Query(default=None),
 ) -> Response:
     await _authorize_resource(db, current, resource)
     payload, count = await export_service.export_csv(

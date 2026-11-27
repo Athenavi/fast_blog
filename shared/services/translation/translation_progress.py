@@ -30,8 +30,8 @@ class TranslationProgressTracker:
             language_code: str,
             translation_key: str,
             is_translated: bool,
-            translator_id: Optional[int] = None,
-            translator_name: Optional[str] = None,
+            translator_id: int | None = None,
+            translator_name: str | None = None,
     ):
         """
         注册翻译项

@@ -29,8 +29,8 @@ class EmailServiceIntegration:
     def __init__(self):
         pass
 
-    async def get_config(self, db: AsyncSession, provider: Optional[str] = None, site_id: Optional[int] = None) -> \
-    Optional[EmailServiceConfig]:
+    async def get_config(self, db: AsyncSession, provider: str | None = None, site_id: int | None = None) -> \
+    EmailServiceConfig | None:
         """
         获取邮件服务配置
 
@@ -64,16 +64,16 @@ class EmailServiceIntegration:
             db: AsyncSession,
             provider: str,
             from_email: str,
-            api_key: Optional[str] = None,
-            smtp_host: Optional[str] = None,
-            smtp_port: Optional[int] = None,
-            smtp_username: Optional[str] = None,
-            smtp_password: Optional[str] = None,
-            from_name: Optional[str] = None,
-            site_id: Optional[int] = None,
+            api_key: str | None = None,
+            smtp_host: str | None = None,
+            smtp_port: int | None = None,
+            smtp_username: str | None = None,
+            smtp_password: str | None = None,
+            from_name: str | None = None,
+            site_id: int | None = None,
             enable_batch_sending: bool = False,
             batch_size: int = 50,
-            daily_limit: Optional[int] = None,
+            daily_limit: int | None = None,
     ) -> EmailServiceConfig:
         """
         创建邮件服务配置
@@ -178,8 +178,8 @@ class EmailServiceIntegration:
             to_email: str,
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None,
-            from_name: Optional[str] = None,
+            text_content: str | None = None,
+            from_name: str | None = None,
     ) -> bool:
         """
         发送邮件
@@ -215,8 +215,8 @@ class EmailServiceIntegration:
             to_email: str,
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None,
-            from_name: Optional[str] = None,
+            text_content: str | None = None,
+            from_name: str | None = None,
     ) -> bool:
         """通过 SendGrid 发送邮件"""
         url = "https://api.sendgrid.com/v3/mail/send"
@@ -267,8 +267,8 @@ class EmailServiceIntegration:
             to_email: str,
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None,
-            from_name: Optional[str] = None,
+            text_content: str | None = None,
+            from_name: str | None = None,
     ) -> bool:
         """通过 Mailgun 发送邮件"""
         # Mailgun API URL 需要根据区域配置
@@ -303,8 +303,8 @@ class EmailServiceIntegration:
             to_email: str,
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None,
-            from_name: Optional[str] = None,
+            text_content: str | None = None,
+            from_name: str | None = None,
     ) -> bool:
         """通过 SMTP 发送邮件（smtplib 是阻塞 IO，放线程池执行，避免卡住事件循环）"""
 
@@ -346,7 +346,7 @@ class EmailServiceIntegration:
             recipients: list[dict[str, str]],
             subject: str,
             html_content: str,
-            text_content: Optional[str] = None,
+            text_content: str | None = None,
     ) -> dict[str, int]:
         """
         批量发送邮件
