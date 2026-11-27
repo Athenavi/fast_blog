@@ -341,24 +341,9 @@ class TestGetArticleWithContent:
 # ============================================================================
 # Comment service tests
 # ============================================================================
+# `TestCommentService` 已随 `shared/services/comments/comment_manager/` 一并移除：
+# 那两个用例 patch 了 `comment_like_service` 再对它自己的 mock 断言返回值
+# （`mock.toggle_like(...) == 5`），验证的是 `AsyncMock(return_value=...)` 而不是任何
+# 真实代码路径 —— 删掉真实模块后它们仍然"通过"。评论的点赞能力由 v3
+# `content/comment` 模块承担，覆盖见 `tests/test_v3_content.py`。
 
-class TestCommentService:
-    """Basic comment service operations (via comment_manager)."""
-
-    @patch("shared.services.comments.comment_manager.comment_like.comment_like_service")
-    async def test_comment_like_toggle(self, mock_like_service):
-        """Tests the comment like/unlike logic through service."""
-        mock_like_service.toggle_like = AsyncMock(return_value={
-            "success": True, "action": "liked", "likes": 5
-        })
-        result = await mock_like_service.toggle_like(user_id=1, comment_id=10)
-        assert result["success"] is True
-        assert result["action"] == "liked"
-        assert result["likes"] == 5
-
-    @patch("shared.services.comments.comment_manager.comment_like.comment_like_service")
-    async def test_comment_like_count(self, mock_like_service):
-        """Verifies like count increments correctly."""
-        mock_like_service.get_likes_count = AsyncMock(return_value=42)
-        count = await mock_like_service.get_likes_count(comment_id=10)
-        assert count == 42
