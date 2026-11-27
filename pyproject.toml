@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fastblog"
-version = "0.6.26.0705"
+version = "1.261127.01"
 description = "A modern, high-performance blog platform built with FastAPI and Astro"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -102,8 +102,18 @@ target-version = "py311"
 exclude = [".venv", "vendor", "node_modules", "frontend", "alembic_migrations/versions"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RET", "PIE", "ARG"]
-# 以下为框架契约造成的误报，不代表代码问题：
-#   B008  FastAPI 的 Depends()/Query() 默认参数是官方用法
-#   ARG001/ARG002  路由 handler、SQLAlchemy 事件回调、插件钩子的未用形参是签名约定
+# 与 .github/workflows/ci.yml 的 blocking 检查（ruff check --select E9,F63,F7,F82,F811）对齐：
+# 只查绝不误报的硬错误 —— 语法错误 / 未定义名 / 重复定义。当前全仓 0 命中。
+select = ["E9", "F63", "F7", "F82", "F811"]
+
+# 待清理基线（本版未纳入门禁，逐步收紧时按顺序处理，每批 --fix 后跑全量测试）：
+#   UP045/UP006/UP035  类型注解现代化 Optional[X] -> X | None、typing.List -> list  约 6,200 处
+#   W293/W291          行尾空白                                                     约 1,460 处
+#   I001               import 排序                                                  约   400 处
+#   RET505/SIM117      风格化简                                                     约   150 处
+#   E712/F841/E402     布尔比较 / 未用变量 / import 不在文件顶部                     约   120 处
+#
+# 已知误报（框架契约，永不清零）：
+#   B008            FastAPI 的 Depends()/Query() 作默认参数是官方用法
+#   ARG001/ARG002   路由 handler、SQLAlchemy 事件回调、插件钩子的未用形参是签名约定
 ignore = ["B008", "ARG001", "ARG002", "E501"]

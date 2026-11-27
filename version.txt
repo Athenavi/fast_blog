@@ -1,6 +1,6 @@
 [RELEASE]
-version = 0.9.26.1109
-build_time = 2026-11-09T10:21:31Z
+version = 1.261127.01
+build_time = 2026-11-27T14:24:21Z
 
 [DATABASE]
 migration = c4e9a1b7d2f3
