@@ -5,7 +5,7 @@
   "routes": [
     {
       "path": "/admin/plugin-pages/compliance-audit",
-      "component": "./admin/Page.tsx",
+      "component": "./admin/Page.vue",
       "title": "合规审计"
     }
   ],

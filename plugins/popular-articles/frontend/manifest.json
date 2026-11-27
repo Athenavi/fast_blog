@@ -5,7 +5,7 @@
   "routes": [
     {
       "path": "/admin/plugin-pages/popular-articles",
-      "component": "./admin/Page.tsx",
+      "component": "./admin/Page.vue",
       "title": "Popular Articles"
     }
   ],

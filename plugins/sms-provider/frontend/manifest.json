@@ -5,7 +5,7 @@
   "routes": [
     {
       "path": "/admin/plugin-pages/sms-provider",
-      "component": "./admin/Page.tsx",
+      "component": "./admin/Page.vue",
       "title": "短信服务"
     }
   ],

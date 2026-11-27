@@ -5,7 +5,7 @@
   "routes": [
     {
       "path": "/admin/plugin-pages/migration",
-      "component": "./admin/Page.tsx",
+      "component": "./admin/Page.vue",
       "title": "迁移管理"
     }
   ],

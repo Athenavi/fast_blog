@@ -5,7 +5,7 @@
   "routes": [
     {
       "path": "/admin/plugin-pages/payment-gateway",
-      "component": "./admin/Page.tsx",
+      "component": "./admin/Page.vue",
       "title": "支付网关"
     }
   ],

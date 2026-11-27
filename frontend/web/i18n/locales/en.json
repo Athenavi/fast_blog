@@ -351,60 +351,6 @@
     "submit": "Register and sign in",
     "goLogin": "Go to login"
   },
-  "validation": {
-    "required": "This field is required",
-    "invalidEmail": "Please enter a valid email address",
-    "minLength": "At least {min} characters required",
-    "maxLength": "Maximum {max} characters allowed",
-    "passwordMismatch": "Passwords do not match",
-    "usernameRequired": "Username is required",
-    "passwordRequired": "Password is required",
-    "emailRequired": "Email is required",
-    "codeRequired": "Verification code is required"
-  },
-  "settings": {
-    "title": "Settings",
-    "basicSettings": "Basic Settings",
-    "basicSettingsDesc": "Site basic information",
-    "homeConfig": "Home Config",
-    "homeConfigDesc": "Homepage display and layout",
-    "systemOptions": "System Options",
-    "systemOptionsDesc": "System feature toggles",
-    "menuManagement": "Menu Management",
-    "menuManagementDesc": "Navigation menu configuration",
-    "pageManagement": "Page Management",
-    "pageManagementDesc": "Standalone page management",
-    "siteTitle": "Site Title",
-    "siteDescription": "Site Description",
-    "siteKeywords": "Site Keywords",
-    "language": "Language",
-    "timezone": "Timezone",
-    "saveSettings": "Save Settings",
-    "settingsSaved": "Settings saved",
-    "resetToDefault": "Reset to Default",
-    "importSettings": "Import Settings",
-    "exportSettings": "Export Settings",
-    "general": "General",
-    "seo": "SEO",
-    "social": "Social",
-    "email": "Email",
-    "security": "Security",
-    "performance": "Performance",
-    "appearance": "Appearance",
-    "languageSwitcher": {
-      "title": "Interface Language",
-      "subtitle": "Choose the display language for the admin interface",
-      "current": "Current Language",
-      "changeLanguage": "Change Language",
-      "languageChanged": "Language changed",
-      "languages": {
-        "zh-CN": "简体中文",
-        "en": "English",
-        "ar": "العربية",
-        "he": "עברית"
-      }
-    }
-  },
   "dashboard": {
     "title": "Dashboard",
     "welcome": "Welcome Back",
@@ -707,23 +653,6 @@
     "searchPlaceholder": "Search articles…",
     "browseArticles": "Browse articles",
     "browseCategories": "Browse by category"
-  },
-  "toast": {
-    "operationSuccess": "Operation successful",
-    "operationFailed": "Operation failed",
-    "saveSuccess": "Saved successfully",
-    "saveFailed": "Failed to save",
-    "deleteSuccess": "Deleted successfully",
-    "deleteFailed": "Failed to delete",
-    "createSuccess": "Created successfully",
-    "createFailed": "Failed to create",
-    "updateSuccess": "Updated successfully",
-    "updateFailed": "Failed to update",
-    "uploadSuccess": "Uploaded successfully",
-    "uploadFailed": "Upload failed",
-    "networkError": "Network connection failed, please check your network",
-    "unauthorized": "Session expired, please sign in again",
-    "forbidden": "You don't have permission to perform this action"
   },
   "admin": {
     "superuser": "Superuser",
@@ -5714,11 +5643,6 @@
   "page": {
     "notFoundOrUnpublished": "Page not found or not published",
     "titleFallback": "Page"
-  },
-  "theme": {
-    "defaultDescription": "Clean, modern, responsive design",
-    "magazineDescription": "Magazine-style theme with grid layout, featured images and multi-column support",
-    "modernMinimalDescription": "Modern minimal style with code highlighting and dark mode"
   },
   "contentFeed": {
     "seoTitle": "Discover - {name}",

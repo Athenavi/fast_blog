@@ -5,7 +5,7 @@
   "routes": [
     {
       "path": "/admin/plugin-pages/newsletter",
-      "component": "./admin/Page.tsx",
+      "component": "./admin/Page.vue",
       "title": "Newsletter"
     }
   ],

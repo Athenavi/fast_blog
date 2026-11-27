@@ -351,60 +351,6 @@
     "submit": "注册并登录",
     "goLogin": "去登录"
   },
-  "validation": {
-    "required": "此字段为必填项",
-    "invalidEmail": "请输入有效的邮箱地址",
-    "minLength": "至少需要 {min} 个字符",
-    "maxLength": "最多 {max} 个字符",
-    "passwordMismatch": "两次输入的密码不一致",
-    "usernameRequired": "请输入用户名",
-    "passwordRequired": "请输入密码",
-    "emailRequired": "请输入邮箱",
-    "codeRequired": "请输入验证码"
-  },
-  "settings": {
-    "title": "系统设置",
-    "basicSettings": "基本设置",
-    "basicSettingsDesc": "站点基本信息配置",
-    "homeConfig": "首页配置",
-    "homeConfigDesc": "首页展示与布局",
-    "systemOptions": "系统选项",
-    "systemOptionsDesc": "系统功能开关",
-    "menuManagement": "菜单管理",
-    "menuManagementDesc": "导航菜单配置",
-    "pageManagement": "页面管理",
-    "pageManagementDesc": "独立页面管理",
-    "siteTitle": "站点标题",
-    "siteDescription": "站点描述",
-    "siteKeywords": "站点关键词",
-    "language": "语言",
-    "timezone": "时区",
-    "saveSettings": "保存设置",
-    "settingsSaved": "设置已保存",
-    "resetToDefault": "恢复默认",
-    "importSettings": "导入设置",
-    "exportSettings": "导出设置",
-    "general": "通用",
-    "seo": "SEO",
-    "social": "社交",
-    "email": "邮件",
-    "security": "安全",
-    "performance": "性能",
-    "appearance": "外观",
-    "languageSwitcher": {
-      "title": "界面语言",
-      "subtitle": "选择后台管理界面的显示语言",
-      "current": "当前语言",
-      "changeLanguage": "切换语言",
-      "languageChanged": "语言已切换",
-      "languages": {
-        "zh-CN": "简体中文",
-        "en": "English",
-        "ar": "العربية",
-        "he": "עברית"
-      }
-    }
-  },
   "dashboard": {
     "title": "仪表盘",
     "welcome": "欢迎回来",
@@ -707,23 +653,6 @@
     "searchPlaceholder": "搜索文章…",
     "browseArticles": "浏览文章",
     "browseCategories": "按分类浏览"
-  },
-  "toast": {
-    "operationSuccess": "操作成功",
-    "operationFailed": "操作失败",
-    "saveSuccess": "保存成功",
-    "saveFailed": "保存失败",
-    "deleteSuccess": "删除成功",
-    "deleteFailed": "删除失败",
-    "createSuccess": "创建成功",
-    "createFailed": "创建失败",
-    "updateSuccess": "更新成功",
-    "updateFailed": "更新失败",
-    "uploadSuccess": "上传成功",
-    "uploadFailed": "上传失败",
-    "networkError": "网络连接失败，请检查网络",
-    "unauthorized": "登录已过期，请重新登录",
-    "forbidden": "没有权限执行此操作"
   },
   "admin": {
     "superuser": "超管",
@@ -5714,11 +5643,6 @@
   "page": {
     "notFoundOrUnpublished": "页面不存在或未发布",
     "titleFallback": "页面"
-  },
-  "theme": {
-    "defaultDescription": "简洁、现代、响应式设计",
-    "magazineDescription": "杂志风格主题 - 网格布局、特色图片展示、多栏目支持",
-    "modernMinimalDescription": "现代简约风格 - 支持代码高亮和深色模式"
   },
   "contentFeed": {
     "seoTitle": "发现动态 - {name}",
