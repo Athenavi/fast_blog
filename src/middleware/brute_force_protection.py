@@ -129,7 +129,8 @@ class BruteForceProtectionMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         path = request.url.path
 
-        # 标准化路径：去尾斜杠，仅处理 /api/v2/auth/login 和 /api/v2/auth/register
+        # 标准化路径：去尾斜杠后按 ``/auth/login``、``/auth/register`` 后缀识别
+        # （v3 实际路径为 /api/v3/system/auth/{login,register}）
         normalized = path.rstrip('/')
         if not (normalized.endswith("/auth/login") or normalized.endswith("/auth/register") or "/auth/login" in path or "/auth/register" in path):
             return await call_next(request)

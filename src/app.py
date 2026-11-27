@@ -767,7 +767,7 @@ def create_app(config=None):
         docs_url="/api/v3/docs" if _expose_docs else None,
         redoc_url="/api/v3/redoc" if _expose_docs else None,
         openapi_url="/api/v3/openapi.json" if _expose_docs else None,
-        swagger_ui_oauth2_redirect_url="/api/v2/docs/oauth2-redirect" if _expose_docs else None,
+        swagger_ui_oauth2_redirect_url="/api/v3/docs/oauth2-redirect" if _expose_docs else None,
     )
 
     # 注册中间件

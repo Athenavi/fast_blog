@@ -494,7 +494,6 @@ class ThemeBuilderSkill(BaseSkill):
             success=True,
             data={
                 "css": css_code,
-                "preview_url": "/api/v2/assets/themes/preview/custom",
             },
             message="Theme styles generated"
         )

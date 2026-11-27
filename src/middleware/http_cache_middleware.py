@@ -55,12 +55,12 @@ class HttpCacheMiddleware(BaseHTTPMiddleware):
         self.default_cache_ttl = default_cache_ttl
         self.skip_paths = skip_paths or [
             '/admin',
-            '/api/v1/auth',
-            '/api/v2/auth',
-            '/api/v1/user',
+            '/api/v3/system/auth',
+            '/api/v3/system/user',
+            '/api/v3/system/install',
+            '/api/v3/system/oauth',
             '/login',
             '/register',
-            '/api/v1/installation',
         ]
         self.skip_methods = skip_methods or ['POST', 'PUT', 'DELETE', 'PATCH']
         self.cache_public_only = cache_public_only

@@ -23,7 +23,6 @@ nginx 用 ``$proxy_add_x_forwarded_for`` 写这个头，语义是**追加**而�
 ## 使用
 
 新代码统一 ``from shared.utils.client_ip import get_client_ip``。
-旧路径 ``src.utils.security.ip_utils`` 保留为兼容层。
 """
 
 from __future__ import annotations

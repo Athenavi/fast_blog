@@ -200,8 +200,8 @@ class DraftPreviewService:
             完整的预览URL
         """
         if not base_url:
-            return f"/api/v2/articles/preview/{token}"
-        return f"{base_url}/api/v2/articles/preview/{token}"
+            return f"/api/v3/content/article/public/preview/{token}"
+        return f"{base_url}/api/v3/content/article/public/preview/{token}"
 
     def revoke_token(self, token: str) -> bool:
         """

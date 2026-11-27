@@ -44,7 +44,7 @@ class RateLimiter:
             'user': {'requests': 500, 'window': 3600},  # 用户：500次/小时
             'endpoint': {  # 端点特定限制
                 '/api/v3/system/auth/login': {'requests': 60, 'window': 60},  # 登录：5次/分钟
-                '/api/v2/articles': {'requests': 200, 'window': 3600},  # 文章：200次/小时
+                '/api/v3/content/article': {'requests': 200, 'window': 3600},  # 文章：200次/小时
             }
         }
 

@@ -10,6 +10,7 @@
 """
 
 import socket
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -157,6 +158,10 @@ def test_run_action_without_command_is_not_faked():
     assert "未登记 restart_command" in result["detail"]
 
 
+@pytest.mark.skipif(
+    sys.platform == "win32",
+    reason="start_command 用 shell 内建 echo，Windows 下无 echo.exe（该用例为 POSIX 语义）",
+)
 def test_run_action_executes_real_command():
     result = runtime.run_action({"name": "demo", "start_command": "echo hello-supervisor"}, "start")
 

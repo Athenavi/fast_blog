@@ -651,7 +651,7 @@ class ApiScaffold(ScaffoldGenerator):
         print(f"\n✅ API endpoint '{endpoint_name}' scaffold generated successfully!")
         print("\n📝 Next steps:")
         print(f"   1. Implement your API logic in {api_dir}/{module_name}.py")
-        print("   2. Register the router in src/api/v1/__init__.py")
+        print("   2. Register the module in src/api/v3/__init__.py DOMAIN_MODULES")
         print("   3. Test your endpoints at /docs")
 
     def _generate_api_module(self, api_dir: Path, name: str, module_name: str, description: str):
