@@ -102,6 +102,25 @@ def format_version_list(versions: List[str]) -> str:
     return "\n".join(versions) if versions else "- 暂无版本信息"
 
 
+#: 打包时排除的本地产物。
+#: `shutil.copytree` 会原样带上 `__pycache__`，把本机编译的 .pyc（含 Python 版本标签）一并
+#: 发进发布包 —— 既增大体积（实测 4,456 个条目里有数百个），也可能让他机加载到不适配的字节码。
+#: 注意写成模块级函数而非类属性：函数对象作为类属性会被绑定成方法，copytree 调用时多传一个 self。
+def _release_ignore():
+    return shutil.ignore_patterns(
+        "__pycache__",
+        "*.py[co]",
+        "*.pyo",
+        ".pytest_cache",
+        ".ruff_cache",
+        ".mypy_cache",
+        ".DS_Store",
+        "Thumbs.db",
+        ".git",
+        "*.log",
+    )
+
+
 # ---------- 发布构建器 ----------
 class ReleaseBuilder:
     def __init__(self, version: str, output_dir: str = "release"):
@@ -122,8 +141,8 @@ class ReleaseBuilder:
         return sha.hexdigest()
 
     def _copy_tree_collecting(self, src: Path, dst: Path) -> List[Path]:
-        """复制目录并返回所有目标文件路径列表"""
-        shutil.copytree(src, dst, dirs_exist_ok=True)
+        """复制目录并返回所有目标文件路径列表（跳过缓存与本地产物）"""
+        shutil.copytree(src, dst, ignore=_release_ignore(), dirs_exist_ok=True)
         return [p for p in dst.rglob("*") if p.is_file()]
 
     def _copy_file_collecting(self, src: Path, dst: Path) -> List[Path]:
