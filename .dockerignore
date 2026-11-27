@@ -88,14 +88,6 @@ mobile-app
 # Tools (not imported by backend)
 # tools/ excluded（ffmpeg 现由镜像内的 apt 安装，不再是构建上下文的一部分）
 scripts
-tools
-
-# Advanced adapter (not imported anywhere in src/)
-advanced
-
-# Generated apps (not imported, legacy Django code)
-apps/generated
-
 
 # Runtime generated data (not needed in image)
 static_generated
@@ -108,8 +100,7 @@ release
 storage
 
 # CI/CD
-pre-commit-config.yaml
-.qoderignore
+.pre-commit-config.yaml
 
 # Lock files (not needed for Python backend)
 package-lock.json

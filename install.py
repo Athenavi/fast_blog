@@ -60,17 +60,6 @@ BUILTIN_ROLES = (
     ("user", "普通用户（前台默认角色）"),
 )
 
-#: 历史批次菜单脚本（batch3–5 没有 __main__ 入口，需显式调用 main()）
-BATCH_MENU_COMMANDS: list[tuple[str, list[str]]] = [
-    ("seed_batch3_menus", ["-c", "import asyncio, scripts.seed_batch3_menus as m; asyncio.run(m.main())"]),
-    ("seed_batch4_menus", ["-c", "import asyncio, scripts.seed_batch4_menus as m; asyncio.run(m.main())"]),
-    ("seed_batch5_menus", ["-c", "import asyncio, scripts.seed_batch5_menus as m; asyncio.run(m.main())"]),
-    ("seed_batch6_menus", ["-m", "scripts.seed_batch6_menus", "--apply"]),
-    ("seed_batch7_menus", ["-m", "scripts.seed_batch7_menus", "--apply"]),
-    ("seed_batch8_menus", ["-m", "scripts.seed_batch8_menus", "--apply"]),
-    ("seed_batch9_menus", ["-m", "scripts.seed_batch9_menus", "--apply"]),
-    ("seed_batch10_menus", ["-m", "scripts.seed_batch10_menus", "--apply"]),
-]
 
 #: 可选的种子数据（key, 说明, 命令, 是否默认选中）
 SEED_OPTIONS: list[tuple[str, str, list[str], bool]] = [
@@ -91,12 +80,6 @@ SEED_OPTIONS: list[tuple[str, str, list[str], bool]] = [
         "成长体系：积分规则 + 勋章定义",
         ["-m", "scripts.seed_gamification", "--apply"],
         True,
-    ),
-    (
-        "batch-menus",
-        "历史批次菜单（seed_batch3–10，早期遗留的补插脚本，菜单内容通常已被 menus 覆盖）",
-        [],
-        False,
     ),
 ]
 
@@ -433,11 +416,6 @@ def run_seeds(labels: dict[str, str], selected: list[str]) -> bool:
 
     failed: list[str] = []
     for key in selected:
-        if key == "batch-menus":
-            for name, args in BATCH_MENU_COMMANDS:
-                if not run_python_step(name, args):
-                    failed.append(name)
-            continue
         command = next(cmd for k, _, cmd, _ in SEED_OPTIONS if k == key)
         if not run_python_step(labels[key], command):
             failed.append(labels[key])
@@ -523,7 +501,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--seeds",
         default=None,
-        help="逗号分隔的种子项：rbac,menus,gamification,batch-menus（none 表示跳过；默认前三项）",
+        help="逗号分隔的种子项：rbac,menus,gamification（none 表示跳过；默认全部）",
     )
     parser.add_argument("--skip-migrations", action="store_true", help="跳过数据库迁移")
     parser.add_argument("--skip-seeds", action="store_true", help="跳过种子数据导入")
