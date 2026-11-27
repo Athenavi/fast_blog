@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Athenavi/fast_blog/actions/workflows/ci.yml/badge.svg)](https://github.com/Athenavi/fast_blog/actions/workflows/ci.yml)
 [![Release](https://github.com/Athenavi/fast_blog/actions/workflows/release.yml/badge.svg)](https://github.com/Athenavi/fast_blog/actions/workflows/release.yml)
-[![Version](https://img.shields.io/badge/version-0.8.26.0921-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.261127.01-blue.svg)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.14-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.136.3-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Nuxt](https://img.shields.io/badge/Nuxt-4.5-00DC82.svg?logo=nuxt&logoColor=white)](https://nuxt.com/)
@@ -25,7 +25,7 @@
 
 FastBlog is a self-hostable blog / CMS:
 
-- **Backend**: FastAPI + SQLAlchemy 2 (async) + PostgreSQL + Redis — **11 domains / 73 modules / 657 API routes**, all
+- **Backend**: FastAPI + SQLAlchemy 2 (async) + PostgreSQL + Redis — **11 domains / 97 modules / 924 API routes**, all
   under `/api/v3`.
 - **Frontend**: a single **Nuxt 4.5** project serving both the public blog (SSR, SEO-oriented) and the admin console (
   CSR, Element Plus).
@@ -42,7 +42,7 @@ FastBlog is a self-hostable blog / CMS:
 
 ## Features
 
-**Content**: articles / pages / categories / tags, rich-text editor (TipTap), media library (content-addressed storage
+**Content**: articles / pages / categories / tags, Markdown editor (CodeMirror 6), media library (content-addressed storage
 with
 private-media authorization), comments, custom post types, shortcodes, page builder, content approval, collaborative
 editing (Yjs).
@@ -108,16 +108,15 @@ the [development guide](docs/DEVELOPMENT.md#3-本地开发) (Chinese).
 |------------|-------------------------------------------------------------------------------------------------------------------------|
 | Backend    | Python 3.14 · FastAPI 0.136 · SQLAlchemy 2 (async) · asyncpg · Alembic · Redis                                          |
 | Database   | PostgreSQL 16                                                                                                           |
-| Frontend   | Nuxt 4.5 (Vue 3 · TypeScript) · Tailwind 4 with shadcn-style components · Element Plus · Pinia · TipTap · ECharts       |
+| Frontend   | Nuxt 4.5 (Vue 3 · TypeScript) · Tailwind 4 with shadcn-style components · Element Plus · Pinia · CodeMirror 6 · ECharts       |
 | Deployment | Docker Compose · nginx (TLS / rate limiting / security headers) · multi-stage images (python:3.14-slim, node:22-alpine) |
 | Quality    | pytest · ruff · mypy · vue-tsc · Playwright · GitHub Actions                                                            |
 
 ## Project status
 
-- Current version **0.8.26.0921** (see [`version.txt`](version.txt)); Alembic head is `8b7ecb6d053c`.
-- Known issues (details in [docs/DEPLOYMENT.md §13](docs/DEPLOYMENT.md#13-已知偏差代码或脚本与当前架构不一致尚未修复),
-  Chinese):
-    - `docs/FastBlog_API.postman_collection.json` still uses the removed `/api/v1` base URL.
+- Current version **1.261127.01** (`MAJOR.YYMMDD.NN`, see [`version.txt`](version.txt)); Alembic head is `c4e9a1b7d2f3`.
+- Scale: 11 domains / 97 modules / 924 API routes / 101 test files (1808 cases).
+- Package managers: backend `pip` + `requirements.txt`; frontend **npm** (`frontend/web/package-lock.json`).
 - Interactive API docs are available outside production: `http://localhost:9421/api/v3/docs` (disabled by design when
   `ENVIRONMENT=production`).
 
@@ -147,7 +146,7 @@ frontend/web/        Nuxt 4.5 frontend (SSR public site + CSR admin)
 plugins/             Plugins and themes
 cli/                 Command-line tooling (python -m cli)
 scripts/             Generators and seed scripts
-tests/               Backend tests (58 test files)
+tests/               Backend tests (101 test files / 1808 cases)
 docs/                Documentation
 nginx/               nginx configuration (single public entry point)
 alembic_migrations/  Database migrations
