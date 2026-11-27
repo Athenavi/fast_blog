@@ -12,7 +12,6 @@
 
 import pytest
 from fastapi import FastAPI
-from fastapi.testclient import TestClient
 
 from shared.services.performance.slow_query_logger import slow_query_logger
 from src.api.v3 import register_v3_routes

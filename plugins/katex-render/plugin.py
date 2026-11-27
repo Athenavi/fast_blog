@@ -7,7 +7,6 @@ import re
 from typing import Dict, Any
 
 from shared.services.plugins.plugin_manager.core import BasePlugin
-from shared.services.plugins.event_bus import event_bus
 from shared.logging import default_logger as logger
 
 

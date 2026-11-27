@@ -19,7 +19,7 @@ from pathlib import Path
 from src.api.v3 import register_v3_routes
 from src.api.v3.core import secret_box, user_secret_box
 from src.api.v3.core.exceptions import BadRequestError
-from src.api.v3.core.exceptions import BadRequestError, NotFoundError
+from src.api.v3.core.exceptions import NotFoundError
 from src.api.v3.modules.ai import llm
 from src.api.v3.modules.ai.skill import SKILL_CATEGORIES, registry
 from src.api.v3.modules.ai.skill.builtin import CONTENT_ACTIONS, extract_keywords

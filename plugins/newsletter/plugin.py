@@ -10,14 +10,14 @@ Newsletter 订阅插件
 import smtplib
 from datetime import datetime, timezone
 from email.mime.text import MIMEText
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any
 
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, Text, create_engine
+from sqlalchemy import Column, Integer, String, DateTime, Boolean
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 from shared.services.plugins.plugin_manager.core import BasePlugin
 from shared.services.plugins.plugin_manager import requires_capability
-from shared.services.plugins.event_bus import event_bus, ArticlePublishedPayload
+from shared.services.plugins.event_bus import ArticlePublishedPayload
 from shared.logging import default_logger as logger
 
 # ── 插件本地 ORM ──

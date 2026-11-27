@@ -16,7 +16,7 @@ import datetime
 
 import pytest
 from sqlalchemy import create_engine, select
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import sessionmaker
 
 from shared.models.article import Article, ArticleContent
 from shared.models.user import User

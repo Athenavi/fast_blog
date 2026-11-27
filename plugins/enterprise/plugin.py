@@ -2,11 +2,9 @@
 Enterprise Plugin
 独立 SQLite 持久化，许可证/工单/脚本/日志/告警管理
 """
-import json
 from datetime import datetime
-from typing import Optional
 
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, Text, Float
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, Text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 from shared.services.plugins.plugin_manager import BasePlugin, requires_capability

@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from src.api.v3 import register_v3_routes
 from src.api.v3.modules.commerce.payment.schema import TaxCalculateRequest
-from src.api.v3.modules.commerce.payment.tax_service import _money, validate_vat_number
+from src.api.v3.modules.commerce.payment.tax_service import validate_vat_number
 from src.api.v3.modules.commerce.shop.service import (
     CANCELLABLE,
     ORDER_STATUSES,

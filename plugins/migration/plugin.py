@@ -4,9 +4,8 @@ Migration Plugin
 """
 import json
 from datetime import datetime
-from typing import Optional
 
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, Text, Float
+from sqlalchemy import Column, Integer, String, DateTime, Text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 from shared.services.plugins.plugin_manager import BasePlugin, requires_capability

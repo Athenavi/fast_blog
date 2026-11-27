@@ -22,7 +22,6 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from shared.models.article import Article, ArticleContent
-from shared.models.comment import Comment
 from shared.services.articles.article_manager.service import (
     get_article_by_id,
     get_articles_by_user_id,

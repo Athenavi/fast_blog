@@ -427,7 +427,7 @@ def user_create(args):
 
     try:
         from shared.models.user import User
-        from shared.utils.database.main import get_async_session, get_async_session_context
+        from shared.utils.database.main import get_async_session_context
         import asyncio
         from datetime import datetime
 
@@ -479,7 +479,7 @@ def user_list(args):
     """列出用户"""
     try:
         from shared.models.user import User
-        from shared.utils.database.main import get_async_session, get_async_session_context
+        from shared.utils.database.main import get_async_session_context
         from sqlalchemy import select
         import asyncio
 
@@ -517,7 +517,7 @@ def user_delete(args):
 
     try:
         from shared.models.user import User
-        from shared.utils.database.main import get_async_session, get_async_session_context
+        from shared.utils.database.main import get_async_session_context
         from sqlalchemy import select
         import asyncio
 

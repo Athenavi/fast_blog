@@ -15,14 +15,9 @@ from src.api.v3.core.permission.constants import (
     DATA_SCOPE_GROUP_AND_CHILD,
     DATA_SCOPE_SELF,
 )
-from src.api.v3.core.permission.constants import DATA_SCOPE_SELF
 from src.api.v3.core.permission.scope import (
     _normalize_scopes,
     apply_data_scope,
-    owner_field_of,
-    register_data_scoped_models,
-)
-from src.api.v3.core.permission.scope import (
     ensure_write_in_scope,
     owner_field_of,
     register_data_scoped_models,
