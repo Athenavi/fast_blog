@@ -47,7 +47,7 @@ pywebpush==2.5.0
 
 # Caching
 redis==8.0.0
-cachetools==7.1.4
+cachetools==8.0.2
 
 # Realtime collaboration（CRDT：服务端真实合并 y-protocols 更新）
 pycrdt==0.14.5
