@@ -30,6 +30,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.testclient import TestClient
 
 from src.api.v3 import DOMAIN_MODULES, register_v3_routes
+import src.api.v3 as v3_module
 from src.api.v3.core.discover import (
     RouteRegistrationError,
     assert_no_route_conflicts,
@@ -58,6 +59,36 @@ def _app(**kwargs) -> FastAPI:
     return app
 
 
+# ------------------------------------------------------------------ 会话级共享 fixture
+# 97 个 controller 的导入 + 注册约 6 秒。原先每个用例各自 ``_app()``，本文件有多处调用，
+# 单跑一次要 110 秒以上。改为会话级只构建一次：本文件的断言都只读 app / summary，互不影响。
+@pytest.fixture(scope="session")
+def v3_registration():
+    """(app, summary)：summary 必须和 app 出自同一次注册，否则又得多导入一遍。"""
+    app = FastAPI()
+    summary = register_v3_routes(app)
+    return app, summary
+
+
+@pytest.fixture(scope="session")
+def v3_app(v3_registration) -> FastAPI:
+    """全量注册后的 app（整轮会话复用）。"""
+    return v3_registration[0]
+
+
+@pytest.fixture(scope="session")
+def v3_summary(v3_registration) -> dict:
+    """同一次注册的 summary（domains / routes / unregistered）。"""
+    return v3_registration[1]
+
+
+@pytest.fixture(scope="session")
+def v3_client(v3_app):
+    """``raise_server_exceptions=False``：本机无 DB 时部分端点会 5xx，
+    本文件的断言只关心「是否要求登录」，不看业务是否成功。"""
+    return TestClient(v3_app, raise_server_exceptions=False)
+
+
 def _routes(app: FastAPI) -> set[str]:
     """归一化成 ``METHOD /path`` 集合（忽略 HEAD/OPTIONS 自动方法）。"""
     out: set[str] = set()
@@ -73,18 +104,15 @@ def _routes(app: FastAPI) -> set[str]:
 
 
 # ---------------------------------------------------------------- 派生式：登记完整性
-def test_registry_validates_and_has_no_unregistered_module():
+def test_registry_validates_and_has_no_unregistered_module(v3_summary):
     """所有模块都能导入、都已登记、无路由冲突与遮蔽（启动期 fail-fast 的真实断言）"""
-    summary = register_v3_routes(FastAPI())
-
-    assert summary["unregistered"] == [], f"磁盘上存在但未登记的模块：{summary['unregistered']}"
-    assert summary["domains"].keys() == DOMAIN_MODULES.keys()
+    assert v3_summary["unregistered"] == [], f"磁盘上存在但未登记的模块：{v3_summary['unregistered']}"
+    assert v3_summary["domains"].keys() == DOMAIN_MODULES.keys()
 
 
-def test_every_registered_module_exposes_routes():
+def test_every_registered_module_exposes_routes(v3_registration):
     """每个登记的模块至少要注册出一条路由（防止「目录建了、router 忘了写」）"""
-    app = FastAPI()
-    summary = register_v3_routes(app)
+    app, summary = v3_registration
     paths = {getattr(route, "path", "") for route in app.routes}
 
     empty: list[str] = []
@@ -97,16 +125,15 @@ def test_every_registered_module_exposes_routes():
     assert empty == [], f"这些模块没有注册出任何路由：{empty}"
 
 
-def test_no_route_conflicts_or_shadowing():
-    app = _app()
-    assert find_route_conflicts(app.routes) == []
-    assert find_shadowed_routes(app.routes) == []
+def test_no_route_conflicts_or_shadowing(v3_app):
+    assert find_route_conflicts(v3_app.routes) == []
+    assert find_shadowed_routes(v3_app.routes) == []
 
 
 # ---------------------------------------------------------------- 快照式：全量端点
-def test_route_snapshot_is_up_to_date():
+def test_route_snapshot_is_up_to_date(v3_app):
     """与 ``tests/v3_route_snapshot.txt`` 完全一致；端点增删改名都必须同步快照"""
-    current = _routes(_app())
+    current = _routes(v3_app)
     if UPDATE_SNAPSHOT:
         SNAPSHOT_PATH.write_text("\n".join(sorted(current)) + "\n", encoding="utf-8", newline="\n")
         pytest.skip(f"快照已更新（{len(current)} 条）")
@@ -124,9 +151,9 @@ def test_route_snapshot_is_up_to_date():
 
 
 # ---------------------------------------------------------------- 统一响应与 fail-fast
-def test_unified_response_shape():
+def test_unified_response_shape(v3_client):
     """统一响应必须是 code / msg / data / pagination 四个字段"""
-    resp = TestClient(_app()).get("/api/v3/system/health/live")
+    resp = v3_client.get("/api/v3/system/health/live")
 
     assert resp.status_code == 200
     body = resp.json()
@@ -136,8 +163,11 @@ def test_unified_response_shape():
 
 
 def test_fail_fast_on_missing_module(monkeypatch):
-    """登记的模块不存在时必须抛错中止启动，而不是静默跳过"""
-    monkeypatch.setitem(DOMAIN_MODULES, "/system", ("not_existed_module",))
+    """登记的模块不存在时必须抛错中止启动，而不是静默跳过。
+
+    只给一个「必然是假模块」的域，避免为了验证 fail-fast 把 97 个 controller 全导一遍。
+    """
+    monkeypatch.setattr(v3_module, "DOMAIN_MODULES", {"/system": ("not_existed_module",)})
 
     with pytest.raises(RouteRegistrationError) as exc_info:
         register_v3_routes(FastAPI())
@@ -146,7 +176,7 @@ def test_fail_fast_on_missing_module(monkeypatch):
 
 
 def test_fail_fast_can_be_disabled(monkeypatch):
-    monkeypatch.setitem(DOMAIN_MODULES, "/system", ("not_existed_module",))
+    monkeypatch.setattr(v3_module, "DOMAIN_MODULES", {"/system": ("not_existed_module",)})
 
     summary = register_v3_routes(FastAPI(), fail_fast=False)
 
@@ -154,7 +184,11 @@ def test_fail_fast_can_be_disabled(monkeypatch):
 
 
 def test_unregistered_module_is_reported(monkeypatch):
-    monkeypatch.setitem(DOMAIN_MODULES, "/system", ())
+    """登记的模块列表为空时，磁盘上真实存在的模块要被报成 unregistered。
+
+    扫描只读目录、不导入模块，因此这里把域限制成 ``/system`` 一个即可。
+    """
+    monkeypatch.setattr(v3_module, "DOMAIN_MODULES", {"/system": ()})
 
     assert "/system/health" in register_v3_routes(FastAPI())["unregistered"]
 
@@ -198,8 +232,8 @@ def test_route_conflict_detects_param_name_difference():
     assert find_route_conflicts(router.routes)
 
 
-def test_distinct_paths_do_not_conflict():
-    assert find_route_conflicts(_app().routes) == []
+def test_distinct_paths_do_not_conflict(v3_app):
+    assert find_route_conflicts(v3_app.routes) == []
 
 
 # ---------------------------------------------------------------- 鉴权分流（与 DB 无关）
@@ -224,17 +258,17 @@ PROTECTED_PATHS = (
 )
 
 
-def test_public_endpoints_do_not_require_auth():
+def test_public_endpoints_do_not_require_auth(v3_client):
     """断言「不需要登录」：即便因无 DB 而 5xx 也算通过，401/403 才算违规"""
-    client = TestClient(_app(), raise_server_exceptions=False)
+    client = v3_client
 
     for path in PUBLIC_PATHS:
         resp = client.get(path)
         assert resp.status_code not in (401, 403), f"{path} 不应要求登录，实际 {resp.status_code}"
 
 
-def test_admin_endpoints_require_auth_with_v3_error_shape():
-    client = TestClient(_app(), raise_server_exceptions=False)
+def test_admin_endpoints_require_auth_with_v3_error_shape(v3_client):
+    client = v3_client
 
     for path in PROTECTED_PATHS:
         resp = client.get(path)
@@ -250,18 +284,18 @@ ANONYMOUS_POST_PATHS = (
 )
 
 
-def test_anonymous_post_endpoints_are_not_blocked_by_auth():
+def test_anonymous_post_endpoints_are_not_blocked_by_auth(v3_client):
     """断言「不要求登录」：无 token 时不应是 401/403（业务 400/422 属正常）"""
-    client = TestClient(_app(), raise_server_exceptions=False)
+    client = v3_client
 
     for path in ANONYMOUS_POST_PATHS:
         resp = client.post(path, json={})
         assert resp.status_code not in (401, 403), f"{path} 应允许匿名访问，实际 {resp.status_code}"
 
 
-def test_post_only_routes_reject_get():
+def test_post_only_routes_reject_get(v3_client):
     """POST-only 路由用 GET 访问不应被当成合法入口"""
-    client = TestClient(_app(), raise_server_exceptions=False)
+    client = v3_client
 
     for path in (
             "/api/v3/ops/upgrade/check",

@@ -20,6 +20,13 @@ os.environ.setdefault("SECRET_KEY", "test-secret-key-for-testing-only")
 os.environ.setdefault("JWT_SECRET_KEY", "test-jwt-secret-key")
 os.environ.setdefault("DB_NAME", "fast_blog_test")
 
+# 连不上服务时用 127.0.0.1 而不是 localhost：
+# Windows 下 localhost 会先解析 ::1 再回 IPv4，一次 `asyncpg.connect` 从 ~2s 变成 ~4s；
+# 无 Docker 的本机跑测试时，凡是走到 DB/Redis 的用例都会因此白等（实测单个测试 17s）。
+os.environ.setdefault("DB_HOST", "127.0.0.1")
+os.environ.setdefault("DB_PORT", "5432")
+os.environ.setdefault("REDIS_HOST", "127.0.0.1")
+
 
 @pytest.fixture(scope="session")
 def event_loop() -> Generator:
@@ -35,9 +42,9 @@ def test_config() -> dict:
     return {
         "database_url": os.getenv(
             "DATABASE_URL",
-            "postgresql+asyncpg://postgres:postgres@localhost:5432/fast_blog_test"
+            "postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/fast_blog_test"
         ),
-        "redis_url": os.getenv("REDIS_URL", "redis://localhost:6379/1"),
+        "redis_url": os.getenv("REDIS_URL", "redis://127.0.0.1:6379/1"),
         "secret_key": "test-secret-key-for-testing-only",
     }
 
