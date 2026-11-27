@@ -9,9 +9,9 @@
 //   .plugin-pages/_loader.ts  Vue 组件加载表（import.meta.glob）
 //   .plugin-registry.ts       导航项 + 页面路由登记
 //
-// 迁移状态：manifest.routes[].component 目前多为 React（.tsx）。
-// 加载表只收录同名 .vue 组件；尚未重写为 Vue 的插件，宿主页显示「待迁移」占位，
-// 原 React 实现保留在 plugins/<slug>/frontend/ 下（不随 frontend-astro 移除而丢失）。
+// 迁移状态：manifest.routes[].component 已全部重写为 Vue（./admin/Page.vue）。
+// 加载表只收录同名 .vue 组件；历史 React 实现（.tsx）已在 V1.261127.01 清理中移除，
+// 若将来新增插件仍登记 .tsx，isMigrated() 会因找不到同名 .vue 而把宿主页显示为「待迁移」。
 
 import fs from 'node:fs';
 import path from 'node:path';

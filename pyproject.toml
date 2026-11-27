@@ -87,4 +87,23 @@ markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "integration: marks tests as integration tests",
     "unit: marks tests as unit tests",
+    "asyncio: async test via pytest-asyncio plugin",
 ]
+# 测试期日志：默认关闭，避免全量运行时输出上万行 INFO。需要时用
+# `pytest -o log_cli=true -o log_cli_level=INFO` 临时开启。
+log_cli = false
+log_cli_level = "INFO"
+log_cli_format = "%(asctime)s [%(levelname)8s] %(message)s (%(filename)s:%(lineno)s)"
+log_cli_date_format = "%Y-%m-%d %H:%M:%S"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [".venv", "vendor", "node_modules", "frontend", "alembic_migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RET", "PIE", "ARG"]
+# 以下为框架契约造成的误报，不代表代码问题：
+#   B008  FastAPI 的 Depends()/Query() 默认参数是官方用法
+#   ARG001/ARG002  路由 handler、SQLAlchemy 事件回调、插件钩子的未用形参是签名约定
+ignore = ["B008", "ARG001", "ARG002", "E501"]

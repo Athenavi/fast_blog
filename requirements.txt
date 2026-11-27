@@ -2,21 +2,29 @@
 # FastBlog Python Dependencies
 # ============================================================================
 # Pin exact versions with == for supply chain security and reproducibility
+#
+# 维护约定：本文件是**运行时**依赖的唯一清单。仅被 scripts/ 或本地调试使用、且
+# 代码里 `import` 可缺省的包放进 [project.optional-dependencies]（见 pyproject.toml），
+# 不要把"曾经用过"的包留在运行时清单里。
 
 # Web Framework
 fastapi==0.136.3
+starlette==1.0.0            # FastAPI 的 ASGI 基座，代码直接 import starlette.*
 uvicorn[standard]==0.48.0
-python-multipart==0.0.30
+python-multipart==0.0.30    # FastAPI 表单/文件上传运行时必需（无显式 import）
+
+# CLI（pyproject.toml [project.scripts] fastblog = "cli:main" 依赖 typer）
+typer==0.29.3
 
 # Template Engine
 jinja2==3.1.6
 
 # Markdown & Content
+markdown-it-py==3.0.0       # src/utils/markdown.py 直接 import markdown_it
 mdit-py-plugins==0.6.1
 mdit-py-toc==1.0.0
 mdit-py-emoji==0.1.1
 pygments==2.20.0
-markitdown==0.1.6
 
 # Database
 sqlalchemy==2.0.50
@@ -26,11 +34,16 @@ psycopg2-binary==2.9.12
 
 # Authentication & Security
 pyjwt==2.13.0
-httpx-oauth==0.17.0
 fastapi-users[sqlalchemy]==15.0.5
 argon2-cffi==25.1.0
 pyotp==2.9.0
 qrcode[pil]==8.1.0
+
+# Web Push（chat/web_push 服务端推送）
+#   Windows 下没有 pywebpush 的预编译 wheel，其依赖 http-ece 需要本地编译；
+#   本地开发若无 C 工具链，可跳过本包（推送功能不可用，其余功能不受影响），
+#   容器镜像（python:3.14-slim 已装 build-essential）内可正常安装。
+pywebpush==2.5.0
 
 # Caching
 redis==8.0.0
@@ -42,30 +55,23 @@ pycrdt==0.14.5
 # HTTP Client
 httpx==0.28.1
 
-# Rate Limiting
-slowapi==0.1.9
-
-# JavaScript Minification (for static assets)
-slimit==0.7.4
-
 # Environment & Configuration
 python-dotenv==1.2.2
+PyYAML==6.0.3               # config/{models,tenancy}.yaml 与脚本
 
 # Scheduling
 apscheduler==3.11.2
 
-# Forms
-wtforms==3.2.2
-
 # Validation
 pydantic==2.13.4
 
-# API Documentation
-openapi-spec-validator==0.9.0
-fastapi-versioning==0.10.0
+# Package metadata（插件依赖解析：shared/services/plugins/dependency_manager 已移除，
+# 但插件市场与 CLI 版本比较仍用 packaging.version）
+packaging==26.2
 
 # Media Processing
 mutagen==1.47.0
+Pillow==12.2.0              # 图片处理（此前仅由 qrcode[pil] 间接带入，现显式声明）
 
 # System Monitoring
 psutil==7.2.2
@@ -78,7 +84,6 @@ meilisearch-python-sdk==7.2.1
 
 # File Handling
 python-magic==0.4.27
-humanize==4.15.0
 
 # Async File I/O
 aiofiles==25.1.0
