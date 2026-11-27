@@ -33,7 +33,7 @@ class RouteGenerator:
         self.config_path = Path(config_path) if config_path else self.project_root / "config" / "routes.yaml"
         self.config = {}
         if self.config_path.exists():
-            with open(self.config_path, 'r', encoding='utf-8') as f:
+            with open(self.config_path, encoding='utf-8') as f:
                 self.config = yaml.safe_load(f) or {}
             print(f"已加载路由配置：{self.config_path}")
         else:
@@ -43,7 +43,7 @@ class RouteGenerator:
         self.models_config_path = self.project_root / "config" / "models.yaml"
         self.extra_models = {}
         if self.models_config_path.exists():
-            with open(self.models_config_path, 'r', encoding='utf-8') as f:
+            with open(self.models_config_path, encoding='utf-8') as f:
                 extra_config = yaml.safe_load(f)
                 self.extra_models = extra_config.get('models', {})
                 print(f"已加载模型配置：{len(self.extra_models)} 个模型")
@@ -122,13 +122,13 @@ class RouteGenerator:
         """生成 FastAPI 路由文件"""
         print("\n[3/4] 生成 FastAPI 路由...")
         # TODO:生成 FastAPI 路由文件
-        print(f"  [OK] FastAPI Router")
+        print("  [OK] FastAPI Router")
 
     def _generate_typescript(self):
         """生成 TypeScript 类型定义和 API 客户端"""
         print("\n[4/5] 生成 TypeScript 类型...")
         # TODO:生成 TypeScript 类型定义文件
-        print(f"  [OK] TypeScript Client")
+        print("  [OK] TypeScript Client")
 
     def _generate_shared_models(self):
         """生成 Shared SQLAlchemy 模型文件（从 models[*].orm 读取配置）"""
@@ -823,7 +823,7 @@ class RouteGenerator:
 
             # 读取文件内容，查找 Table 对象定义
             try:
-                with open(py_file, 'r', encoding='utf-8') as f:
+                with open(py_file, encoding='utf-8') as f:
                     content = f.read()
 
                 # 使用正则表达式查找 Table 对象定义
@@ -1052,7 +1052,7 @@ __all__ = [
 
         # 读取现有文件，保留非自动生成的部分
         if init_path.exists():
-            with open(init_path, 'r', encoding='utf-8') as f:
+            with open(init_path, encoding='utf-8') as f:
                 content = f.read()
 
             # 保留 Base 定义和手动维护的导入（删除所有自动生成部分）

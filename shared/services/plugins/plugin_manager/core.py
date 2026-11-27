@@ -148,7 +148,7 @@ class BasePlugin:
         metadata_file = self.plugin_dir / "metadata.json"
         if metadata_file.exists():
             try:
-                with open(metadata_file, 'r', encoding='utf-8') as f:
+                with open(metadata_file, encoding='utf-8') as f:
                     self.metadata = json.load(f)
 
                 # 加载 manifest 和权限声明
@@ -239,7 +239,7 @@ class BasePlugin:
         settings_file = self.plugin_dir / "settings.json"
         if settings_file.exists():
             try:
-                with open(settings_file, 'r', encoding='utf-8') as f:
+                with open(settings_file, encoding='utf-8') as f:
                     self.settings = json.load(f)
             except Exception as e:
                 logger.error(f"[Plugin] Failed to load settings: {str(e)}")
@@ -572,7 +572,7 @@ class PluginManager:
             return False
 
         try:
-            with open(self.state_file, 'r', encoding='utf-8') as f:
+            with open(self.state_file, encoding='utf-8') as f:
                 state = json.load(f)
 
             restored = False
@@ -673,7 +673,7 @@ class PluginManager:
                 logger.info(f"[HotReload] Plugin {plugin_slug} hot reloaded successfully")
                 return True
             else:
-                logger.warning(f"[HotReload] Module has no plugin or plugin_instance attribute")
+                logger.warning("[HotReload] Module has no plugin or plugin_instance attribute")
                 return False
 
         except Exception as e:
@@ -715,7 +715,7 @@ class PluginManager:
                 new_plugin = module.plugin
 
             if not new_plugin:
-                logger.warning(f"[HotLoad] Module has no plugin or plugin_instance attribute")
+                logger.warning("[HotLoad] Module has no plugin or plugin_instance attribute")
                 return False
 
             # 3. 安装并激活

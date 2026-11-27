@@ -211,7 +211,7 @@ class AuditLogger:
 
         for log_file in log_files[:7]:  # 最近7天
             try:
-                with open(log_file, 'r', encoding='utf-8') as f:
+                with open(log_file, encoding='utf-8') as f:
                     for line in f:
                         if not line.strip():
                             continue

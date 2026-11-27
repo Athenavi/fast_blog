@@ -80,7 +80,7 @@ class SVGService:
     def get_svg_preview(cls, svg_path: str, max_size: int = DEFAULT_PREVIEW_SIZE) -> str:
         """获取 SVG 预览（返回内联 SVG）"""
         try:
-            with open(svg_path, 'r', encoding='utf-8') as f:
+            with open(svg_path, encoding='utf-8') as f:
                 svg_content = f.read()
             
             if 'width=' not in svg_content and 'height=' not in svg_content:

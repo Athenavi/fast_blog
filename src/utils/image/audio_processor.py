@@ -78,7 +78,7 @@ def extract_audio_cover(audio_path: str) -> Optional[bytes]:
         elif hasattr(audio_file, 'tags') and audio_file.tags:
             # OGG 通常使用 METADATA_BLOCK_PICTURE
             # 这里简化处理，实际可能需要更复杂的解析
-            logger.debug(f"OGG 格式暂不支持封面提取")
+            logger.debug("OGG 格式暂不支持封面提取")
 
         if cover_data:
             logger.info(f"成功从音频文件提取封面: {audio_path}")

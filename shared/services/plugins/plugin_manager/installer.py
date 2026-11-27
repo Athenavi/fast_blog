@@ -76,7 +76,7 @@ class PluginInstaller:
                 if not metadata_file.exists():
                     return False, "缺少metadata.json文件", None
 
-                with open(metadata_file, 'r', encoding='utf-8') as f:
+                with open(metadata_file, encoding='utf-8') as f:
                     metadata = json.load(f)
 
                 # 验证必需字段
@@ -189,7 +189,7 @@ class PluginInstaller:
             version_file = Path(__file__).parent.parent.parent / 'version.txt'
             platform_version = '0.0.1'
             if version_file.exists():
-                with open(version_file, 'r') as f:
+                with open(version_file) as f:
                     platform_version = f.read().strip()
 
             plugin_slug = metadata.get('slug', '')
@@ -338,7 +338,7 @@ class PluginInstaller:
                 continue
 
             try:
-                with open(metadata_file, 'r', encoding='utf-8') as f:
+                with open(metadata_file, encoding='utf-8') as f:
                     metadata = json.load(f)
 
                     metadata['path'] = str(plugin_dir)
@@ -379,7 +379,7 @@ class PluginInstaller:
 
         # 验证metadata.json格式
         try:
-            with open(plugin_dir / 'metadata.json', 'r', encoding='utf-8') as f:
+            with open(plugin_dir / 'metadata.json', encoding='utf-8') as f:
                 metadata = json.load(f)
 
             required_fields = ['name', 'slug', 'version']

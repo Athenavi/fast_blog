@@ -70,7 +70,7 @@ class PluginMarketService:
                 continue
 
             try:
-                with open(metadata_file, 'r', encoding='utf-8') as f:
+                with open(metadata_file, encoding='utf-8') as f:
                     metadata = json.load(f)
 
                     # 添加额外信息
@@ -204,7 +204,7 @@ class PluginMarketService:
             return None
 
         try:
-            with open(metadata_file, 'r', encoding='utf-8') as f:
+            with open(metadata_file, encoding='utf-8') as f:
                 metadata = json.load(f)
 
             # 添加额外信息
@@ -218,7 +218,7 @@ class PluginMarketService:
             # 读取README
             readme_file = plugin_dir / "README.md"
             if readme_file.exists():
-                with open(readme_file, 'r', encoding='utf-8') as f:
+                with open(readme_file, encoding='utf-8') as f:
                     metadata['readme'] = f.read()
 
             # 检查截图
@@ -232,7 +232,7 @@ class PluginMarketService:
             # 检查版本历史
             changelog_file = plugin_dir / "CHANGELOG.md"
             if changelog_file.exists():
-                with open(changelog_file, 'r', encoding='utf-8') as f:
+                with open(changelog_file, encoding='utf-8') as f:
                     metadata['changelog_full'] = f.read()
 
             return metadata

@@ -59,7 +59,7 @@ class TranslationService:
             translation_file = os.path.join(self.translations_dir, f'{lang_code}.json')
             if os.path.exists(translation_file):
                 try:
-                    with open(translation_file, 'r', encoding='utf-8') as f:
+                    with open(translation_file, encoding='utf-8') as f:
                         self.translation_cache[lang_code] = json.load(f)
                     logger.info(f"Loaded translations for {lang_code}")
                 except Exception as e:

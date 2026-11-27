@@ -87,11 +87,11 @@ fastblog generate plugin my-plugin
 """)
 
     print(f"✅ Project '{project_name}' created successfully!")
-    print(f"\n📝 Next steps:")
+    print("\n📝 Next steps:")
     print(f"   cd {project_name}")
-    print(f"   cp .env.example .env")
-    print(f"   # Edit .env with your configuration")
-    print(f"   fastblog dev")
+    print("   cp .env.example .env")
+    print("   # Edit .env with your configuration")
+    print("   fastblog dev")
 
 
 def cmd_generate(args):
@@ -120,7 +120,7 @@ def generate_model(args):
     print(f"   App: {app_name}")
 
     # 这里可以添加实际的模型生成逻辑
-    print(f"⚠️  Model generation not fully implemented yet")
+    print("⚠️  Model generation not fully implemented yet")
     print(f"   Please manually create the model in apps/{app_name}/models.py")
 
 
@@ -380,7 +380,7 @@ def theme_activate(args):
 
 def theme_deactivate(args):
     """停用当前主题（切换到 default 主题）"""
-    print(f"⭕ Switching to default theme")
+    print("⭕ Switching to default theme")
 
     try:
         from shared.services.plugins.plugin_manager.core import plugin_manager
@@ -391,9 +391,9 @@ def theme_deactivate(args):
         success = plugin_manager.activate_plugin('fastblog-default')
 
         if success:
-            print(f"✅ Switched to default theme")
+            print("✅ Switched to default theme")
         else:
-            print(f"❌ Failed to switch theme")
+            print("❌ Failed to switch theme")
             sys.exit(1)
 
     except Exception as e:
@@ -463,7 +463,7 @@ def user_create(args):
 
                 print(f"✅ User '{username}' created successfully")
                 if is_admin:
-                    print(f"   User has administrator privileges")
+                    print("   User has administrator privileges")
                 return True
 
         asyncio.run(create_user())
@@ -605,7 +605,7 @@ def db_backup(args):
 
         if result.returncode == 0:
             file_size = backup_file.stat().st_size
-            print(f"✅ 数据库备份成功!")
+            print("✅ 数据库备份成功!")
             print(f"   文件大小: {file_size / 1024 / 1024:.2f} MB")
         else:
             print(f"❌ 备份失败: {result.stderr}")
@@ -630,7 +630,7 @@ def db_restore(args):
         print(f"❌ 错误: 备份文件不存在: {backup_file}")
         sys.exit(1)
 
-    print(f"🔄 开始恢复数据库...")
+    print("🔄 开始恢复数据库...")
     print(f"   备份文件: {backup_file}")
 
     try:
@@ -713,7 +713,7 @@ def db_migrate(args):
             if result.stdout:
                 print(result.stdout)
         else:
-            print(f"❌ 迁移失败:")
+            print("❌ 迁移失败:")
             print(result.stderr)
             sys.exit(1)
 

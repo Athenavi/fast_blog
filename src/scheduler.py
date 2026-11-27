@@ -196,7 +196,7 @@ class SessionScheduler:
                 db_result = await backup_service.backup_database(backup_type='full')
                 files_result = await backup_service.backup_files()
                 if db_result.get('success') and files_result.get('success'):
-                    logger.info(f"Weekly backup completed")
+                    logger.info("Weekly backup completed")
                 else:
                     logger.error(f"Weekly backup had issues: db={db_result.get('success')}, files={files_result.get('success')}")
                 # 成功的那部分也要上云（失败的部分自然没有路径）

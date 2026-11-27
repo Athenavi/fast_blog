@@ -29,7 +29,7 @@ class TranslationMemoryService:
         """加载翻译记忆库"""
         if self.memory_file.exists():
             try:
-                with open(self.memory_file, 'r', encoding='utf-8') as f:
+                with open(self.memory_file, encoding='utf-8') as f:
                     self.memory = json.load(f)
             except Exception:
                 self.memory = {}

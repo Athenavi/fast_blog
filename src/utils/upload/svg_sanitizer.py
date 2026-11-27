@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """SVG 白名单清洗器（独立模块，**不依赖 python-magic** 等原生库，便于单测）。
 
 背景：``content/media`` 对 ``image/svg+xml`` 以 ``Content-Disposition: inline`` 同源下发，

@@ -146,7 +146,7 @@ class PluginUpdateManager:
             # 读取元数据获取版本
             metadata_file = plugin_path / 'metadata.json'
             if metadata_file.exists():
-                with open(metadata_file, 'r', encoding='utf-8') as f:
+                with open(metadata_file, encoding='utf-8') as f:
                     metadata = json.load(f)
                 version = metadata.get('version', 'unknown')
             else:
@@ -211,7 +211,7 @@ class PluginUpdateManager:
             info_file = backup_dir / 'backup_info.json'
             if info_file.exists():
                 try:
-                    with open(info_file, 'r', encoding='utf-8') as f:
+                    with open(info_file, encoding='utf-8') as f:
                         info = json.load(f)
                     history.append(info)
                 except (json.JSONDecodeError, IOError):
@@ -271,7 +271,7 @@ class PluginUpdateManager:
             metadata_file = plugin_path / 'metadata.json'
             restored_version = 'unknown'
             if metadata_file.exists():
-                with open(metadata_file, 'r', encoding='utf-8') as f:
+                with open(metadata_file, encoding='utf-8') as f:
                     metadata = json.load(f)
                 restored_version = metadata.get('version', 'unknown')
             

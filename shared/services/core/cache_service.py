@@ -341,7 +341,7 @@ class AssetMinifier:
         combined = []
         for path in file_paths:
             try:
-                with open(path, 'r', encoding='utf-8') as f:
+                with open(path, encoding='utf-8') as f:
                     combined.append(f.read())
             except Exception as e:
                 logger.warning(f"读取文件失败 {path}: {e}")

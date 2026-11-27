@@ -318,7 +318,7 @@ def main() -> int:
     for table, rel in table_to_file.items():
         path = PROJECT_ROOT / rel
         text = path.read_text(encoding="utf-8")
-        if re.search(rf"^\s+site_id = Column", text, flags=re.MULTILINE):
+        if re.search(r"^\s+site_id = Column", text, flags=re.MULTILINE):
             continue
         updated, changed = patch_model_file(text, table)
         if changed:

@@ -373,7 +373,7 @@ class SensitiveWordService:
                     word = word_data.get('word', '').strip()
                     if not word:
                         failed_count += 1
-                        errors.append(f"Empty word")
+                        errors.append("Empty word")
                         continue
 
                     # 检查是否已存在

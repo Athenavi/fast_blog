@@ -54,7 +54,7 @@ class TranslationManager:
         
         if translation_file.exists():
             try:
-                with open(translation_file, 'r', encoding='utf-8') as f:
+                with open(translation_file, encoding='utf-8') as f:
                     return json.load(f)
             except Exception as e:
                 logger.error("加载翻译文件失败: %s", e)
@@ -205,7 +205,7 @@ class TranslationManager:
         elif format == "po":
             po_file = translation_file.with_suffix('.po')
             try:
-                with open(translation_file, 'r', encoding='utf-8') as f:
+                with open(translation_file, encoding='utf-8') as f:
                     translations = json.load(f)
                 
                 with open(po_file, 'w', encoding='utf-8') as f:
@@ -226,7 +226,7 @@ class TranslationManager:
     ) -> Dict[str, Any]:
         """导入翻译文件"""
         try:
-            with open(file_path, 'r', encoding='utf-8') as f:
+            with open(file_path, encoding='utf-8') as f:
                 imported_data = json.load(f)
             
             if merge:

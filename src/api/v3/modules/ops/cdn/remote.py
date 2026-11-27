@@ -418,7 +418,7 @@ def aliyun_signature(params: dict[str, Any], access_key_secret: str) -> str:
     都只有加 ``&`` 才算得出来。少了它请求会被判定为签名不匹配。
     """
     digest = hmac.new(
-        f"{access_key_secret}&".encode("utf-8"),
+        f"{access_key_secret}&".encode(),
         aliyun_string_to_sign(params).encode("utf-8"),
         hashlib.sha1,
     ).digest()
@@ -579,7 +579,7 @@ def tencent_tc3_signature(*, secret_key: str, timestamp: int, service: str, cano
     """腾讯云 TC3 签名（纯函数；四层 HMAC-SHA256：TC3+key → date → service → tc3_request）"""
     date = datetime.fromtimestamp(timestamp, tz=timezone.utc).strftime("%Y-%m-%d")
     secret_date = hmac.new(
-        f"TC3{secret_key}".encode("utf-8"), date.encode("utf-8"), hashlib.sha256
+        f"TC3{secret_key}".encode(), date.encode("utf-8"), hashlib.sha256
     ).digest()
     secret_service = hmac.new(secret_date, service.encode("utf-8"), hashlib.sha256).digest()
     secret_signing = hmac.new(secret_service, b"tc3_request", hashlib.sha256).digest()

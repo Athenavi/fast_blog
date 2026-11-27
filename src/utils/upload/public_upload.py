@@ -93,7 +93,7 @@ class FileProcessor:
                 logger.debug(f"[DEBUG] Magic 检测到 MIME 类型: {mime_type} (文件: {filename})")
                 return mime_type
             else:
-                logger.warning(f"[WARN] Magic 库不可用，使用扩展名推断")
+                logger.warning("[WARN] Magic 库不可用，使用扩展名推断")
                 raise Exception("Magic library not available")
         except Exception as e:
             logger.warning(f"[WARN] Magic 库失败，使用扩展名推断: {e}")
@@ -171,7 +171,7 @@ class FileProcessor:
                 if mime_type == 'image/svg+xml':
                     content = file_data.decode('utf-8', errors='replace').lower()
                     if '<script' in content or 'onload' in content or 'onclick' in content or 'onerror' in content or 'onmouse' in content or 'onfocus' in content or 'onblur' in content:
-                        logger.warning(f"[WARN] SVG 包含不安全的元素/事件处理程序，拒绝")
+                        logger.warning("[WARN] SVG 包含不安全的元素/事件处理程序，拒绝")
                         return 'application/octet-stream'
                 return mime_type
 

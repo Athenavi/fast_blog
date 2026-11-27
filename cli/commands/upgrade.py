@@ -190,9 +190,9 @@ def step_data_migrate() -> bool:
                 try:
                     result = await fn(db)
                     if result is None:
-                        typer.echo(f" ✅ 完成")
+                        typer.echo(" ✅ 完成")
                     elif result == 0:
-                        typer.echo(f" ⏭️  无需处理")
+                        typer.echo(" ⏭️  无需处理")
                     else:
                         typer.echo(f" ✅ 处理 {result} 条")
                 except Exception as e:
@@ -273,7 +273,7 @@ def step_postcheck() -> bool:
 def step_save_snapshot(old_ver: str, new_ver: str, old_migration: str, backup_file: str, env_backup: str):
     """保存升级快照"""
     snap = _save_snapshot(old_ver, new_ver, old_migration, backup_file, env_backup)
-    typer.echo(f"📸 ⑧ 升级快照已保存")
+    typer.echo("📸 ⑧ 升级快照已保存")
     return snap
 
 
@@ -347,7 +347,7 @@ def upgrade(
     new_ver = to or _auto_next_version(old_ver)
 
     typer.echo(f"\n{'═' * 50}")
-    typer.echo(f"  FastBlog 升级工具")
+    typer.echo("  FastBlog 升级工具")
     typer.echo(f"  {old_ver}  →  {new_ver}")
     typer.echo(f"{'═' * 50}\n")
 
@@ -365,7 +365,7 @@ def upgrade(
         ]
         for step_id, desc in steps:
             typer.echo(f"  {step_id}: {desc}")
-        typer.echo(f"\n✅ DRY RUN 完成，未执行任何操作")
+        typer.echo("\n✅ DRY RUN 完成，未执行任何操作")
         return
 
     # ── 执行流水线 ──
@@ -445,7 +445,7 @@ def _auto_rollback(old_ver: str, old_migration: str):
         if not _run_alembic_cmd("downgrade", old_migration or "base"):
             typer.echo("  ⚠️  Alembic 回退失败，请手动处理")
         version_manager.bump_version(old_ver)
-        typer.echo(f"  ✅ version.txt 已恢复")
+        typer.echo("  ✅ version.txt 已恢复")
     except Exception as e:
         typer.echo(f"  ❌ 回退异常: {e}", err=True)
     typer.echo("请检查系统状态后重试")

@@ -516,7 +516,7 @@ class BackupService:
                 if os.path.isdir(dirpath):
                     metadata_path = os.path.join(dirpath, 'metadata.json')
                     if os.path.exists(metadata_path):
-                        with open(metadata_path, 'r', encoding='utf-8') as f:
+                        with open(metadata_path, encoding='utf-8') as f:
                             metadata = json.load(f)
                             backups.append(metadata)
 
@@ -746,7 +746,7 @@ class BackupService:
         """加载备份元数据"""
         metadata_path = backup_path + '.meta.json'
         if os.path.exists(metadata_path):
-            with open(metadata_path, 'r', encoding='utf-8') as f:
+            with open(metadata_path, encoding='utf-8') as f:
                 return json.load(f)
         return None
 
@@ -1188,7 +1188,7 @@ class BackupService:
         metadata_path = os.path.join(directory, 'metadata.json')
         if not os.path.exists(metadata_path):
             return None
-        with open(metadata_path, 'r', encoding='utf-8') as f:
+        with open(metadata_path, encoding='utf-8') as f:
             return json.load(f)
 
     async def _run_tar_list(self, path: str) -> tuple:
@@ -1235,7 +1235,7 @@ class BackupService:
             metadata_path = os.path.join(resolved, 'metadata.json')
             if not os.path.exists(metadata_path):
                 return False
-            with open(metadata_path, 'r', encoding='utf-8') as handle:
+            with open(metadata_path, encoding='utf-8') as handle:
                 metadata = json.load(handle)
             metadata['cloud'] = payload
             with open(metadata_path, 'w', encoding='utf-8') as handle:

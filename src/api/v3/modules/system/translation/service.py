@@ -267,7 +267,7 @@ async def _mt_baidu(text: str, source_lang: str, target_lang: str) -> Tuple[Opti
     app_id = os.getenv("BAIDU_TRANSLATE_APP_ID", "")
     secret = os.getenv("BAIDU_TRANSLATE_SECRET_KEY", "")
     salt = str(random.randint(32768, 65536))
-    sign = hashlib.md5(f"{app_id}{text}{salt}{secret}".encode("utf-8")).hexdigest()
+    sign = hashlib.md5(f"{app_id}{text}{salt}{secret}".encode()).hexdigest()
     params = {
         "q": text,
         "from": _baidu_lang(source_lang),
@@ -292,7 +292,7 @@ async def _mt_youdao(text: str, source_lang: str, target_lang: str) -> Tuple[Opt
     curtime = str(int(time.time()))
     salt = str(uuid.uuid1())
     sign = hashlib.sha256(
-        f"{app_key}{_truncate_text(text)}{salt}{curtime}{app_secret}".encode("utf-8")
+        f"{app_key}{_truncate_text(text)}{salt}{curtime}{app_secret}".encode()
     ).hexdigest()
     params = {
         "q": text, "from": source_lang, "to": target_lang, "appKey": app_key,

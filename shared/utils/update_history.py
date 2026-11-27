@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 更新历史记录模块 - 简化版
 记录每次更新的详细信息
@@ -26,7 +25,7 @@ class UpdateHistoryManager:
         """加载历史记录"""
         if self.history_file.exists():
             try:
-                with open(self.history_file, 'r', encoding='utf-8') as f:
+                with open(self.history_file, encoding='utf-8') as f:
                     self.history_data = json.load(f)
             except Exception as e:
                 logger.error(f"加载历史记录失败：{e}")

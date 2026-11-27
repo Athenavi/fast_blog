@@ -55,5 +55,5 @@ def configure_site_settings(project_root: Path, settings: Dict[str, str]) -> Dic
         asyncio.get_event_loop().run_until_complete(_save())
         return {"success": True, "message": "站点设置已保存"}
     except Exception as e:
-        logger.exception(f"保存站点设置失败")
+        logger.exception("保存站点设置失败")
         return {"success": False, "message": f"保存失败: {str(e)}"}

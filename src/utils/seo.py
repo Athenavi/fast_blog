@@ -34,7 +34,7 @@ def generate_seo_friendly_url(title, model_type='article', id_value=None):
     """
     slug = slugify(title)
     if model_type == 'article':
-        return f"/p/{slug}" if slug else f"/{id_value}.html" if id_value else f"/article.html"
+        return f"/p/{slug}" if slug else f"/{id_value}.html" if id_value else "/article.html"
     elif model_type == 'category':
         return f"/category/{slug}" if slug else f"/category/{id_value}" if id_value else "/category"
     elif model_type == 'tag':

@@ -375,7 +375,7 @@ class MultiLevelCache:
             # 读取元数据
             meta_path = file_path.with_suffix('.meta')
             if meta_path.exists():
-                with open(meta_path, 'r', encoding='utf-8') as f:
+                with open(meta_path, encoding='utf-8') as f:
                     meta = json.load(f)
 
                 # 检查是否过期
@@ -386,7 +386,7 @@ class MultiLevelCache:
                     return None
 
             # 读取缓存内容
-            with open(file_path, 'r', encoding='utf-8') as f:
+            with open(file_path, encoding='utf-8') as f:
                 content = f.read()
 
             try:

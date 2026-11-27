@@ -131,7 +131,7 @@ class QueryMonitorService:
                         'time_span': round(time_span, 3),
                         'total_time': round(sum(q['duration'] for q in queries), 4),
                         'avg_time': round(sum(q['duration'] for q in queries) / len(queries), 4),
-                        'suggestion': f'考虑使用 select_related 或 prefetch_related 优化',
+                        'suggestion': '考虑使用 select_related 或 prefetch_related 优化',
                     })
         
         return sorted(n_plus_one, key=lambda x: x['count'], reverse=True)

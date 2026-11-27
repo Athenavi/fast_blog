@@ -222,7 +222,7 @@ class ManifestValidator:
             return False, f"Manifest file not found: {manifest_path}", None
 
         try:
-            with open(manifest_path, 'r', encoding='utf-8') as f:
+            with open(manifest_path, encoding='utf-8') as f:
                 data = json.load(f)
         except json.JSONDecodeError as e:
             return False, f"Invalid JSON format: {str(e)}", None
@@ -489,7 +489,7 @@ class DependencyResolver:
                     from pathlib import Path
                     version_file = Path(__file__).parent.parent.parent / 'version.txt'
                     if version_file.exists():
-                        with open(version_file, 'r') as f:
+                        with open(version_file) as f:
                             current_version = f.read().strip()
                     else:
                         current_version = '0.0.1'

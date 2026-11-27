@@ -38,7 +38,7 @@ class PluginDependencyManager:
             return None
 
         try:
-            with open(metadata_file, 'r', encoding='utf-8') as f:
+            with open(metadata_file, encoding='utf-8') as f:
                 metadata = json.load(f)
 
             if self._cache_enabled:

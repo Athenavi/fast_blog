@@ -21,7 +21,7 @@ from typing import Any
 
 def signing_key(secret_access_key: str, date_stamp: str, region: str, service: str) -> bytes:
     """派生签名密钥：``AWS4{secret}`` → date → region → service → ``aws4_request``"""
-    key = f"AWS4{secret_access_key}".encode("utf-8")
+    key = f"AWS4{secret_access_key}".encode()
     k_date = hmac.new(key, date_stamp.encode("utf-8"), hashlib.sha256).digest()
     k_region = hmac.new(k_date, region.encode("utf-8"), hashlib.sha256).digest()
     k_service = hmac.new(k_region, service.encode("utf-8"), hashlib.sha256).digest()

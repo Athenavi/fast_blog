@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 自动更新检查工具
 检查 GitHub Releases 和本地更新包

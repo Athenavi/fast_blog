@@ -166,7 +166,7 @@ class MachineTranslationService:
             return {"success": False, "error": "未配置百度翻译 API 密钥"}
         
         salt = str(random.randint(32768, 65536))
-        sign = hashlib.md5(f"{app_id}{text}{salt}{secret_key}".encode('utf-8')).hexdigest()
+        sign = hashlib.md5(f"{app_id}{text}{salt}{secret_key}".encode()).hexdigest()
         
         params = {
             "q": text,
@@ -215,7 +215,7 @@ class MachineTranslationService:
         curtime = str(int(time.time()))
         salt = str(uuid.uuid1())
         sign = hashlib.sha256(
-            f"{app_key}{self._truncate_text(text)}{salt}{curtime}{app_secret}".encode('utf-8')).hexdigest()
+            f"{app_key}{self._truncate_text(text)}{salt}{curtime}{app_secret}".encode()).hexdigest()
         
         params = {
             "q": text,

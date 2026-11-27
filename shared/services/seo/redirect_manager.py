@@ -37,7 +37,7 @@ class RedirectManager:
         """加载重定向规则"""
         if self.redirects_file.exists():
             try:
-                with open(self.redirects_file, 'r', encoding='utf-8') as f:
+                with open(self.redirects_file, encoding='utf-8') as f:
                     return json.load(f)
             except Exception as e:
                 logger.error("加载重定向规则失败: %s", e)

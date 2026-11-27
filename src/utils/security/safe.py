@@ -44,7 +44,7 @@ def validate_input(input_string, allowed_pattern=None):
 
 def load_sensitive_words(file_path):
     try:
-        with open(file_path, 'r', encoding='utf-8') as file:
+        with open(file_path, encoding='utf-8') as file:
             sensitive_words = set(word.strip().lower() for word in file)
         return sensitive_words
     except FileNotFoundError:

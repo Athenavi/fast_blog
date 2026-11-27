@@ -42,7 +42,7 @@ async def create_admin_user(project_root: Path, username: str, email: str, passw
             await db.commit()
             return {"success": True, "message": f"管理员 {username} 创建成功", "user_id": admin.id}
     except Exception as e:
-        logger.exception(f"创建管理员失败")
+        logger.exception("创建管理员失败")
         return {"success": False, "message": f"创建失败: {str(e)}"}
 
 

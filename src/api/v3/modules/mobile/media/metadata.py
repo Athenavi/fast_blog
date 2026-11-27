@@ -118,7 +118,7 @@ def extract_lyrics_from_audio(media) -> list:
             if os.path.exists(file_path_actual):
                 lrc_path = os.path.splitext(file_path_actual)[0] + ".lrc"
                 if os.path.exists(lrc_path):
-                    with open(lrc_path, "r", encoding="utf-8") as f:
+                    with open(lrc_path, encoding="utf-8") as f:
                         lrc_content = f.read()
                     all_lyrics.extend(parse_lrc_text(lrc_content))
     except Exception as e:

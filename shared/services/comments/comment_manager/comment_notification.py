@@ -183,7 +183,7 @@ class CommentNotificationService:
         if not self._check_rate_limit(recipient_email, recipient_user_id, notification_data):
             return False
 
-        subject = f"【FastBlog】您的评论收到了回复"
+        subject = "【FastBlog】您的评论收到了回复"
 
         content_html = f"""
             <p>您好，<strong>{recipient_name}</strong>！</p>

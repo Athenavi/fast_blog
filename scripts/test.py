@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """FastBlog 交互式测试运行器。
 
 用法::

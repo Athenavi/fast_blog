@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 FastBlog 配置修复工具
 用于备份、还原、修复和生成 routes.yaml 和 models.yaml 配置文件
@@ -57,7 +56,7 @@ class ConfigRepairTool:
         # 加载 models.yaml（如果存在）
         if models_file.exists():
             try:
-                with open(models_file, 'r', encoding='utf-8') as f:
+                with open(models_file, encoding='utf-8') as f:
                     self.extra_models_data = yaml.safe_load(f) or {}
                 # 合并 extra_models 到 self.models
                 extra_models = self.extra_models_data.get('models', {})
@@ -122,7 +121,7 @@ class ConfigRepairTool:
                 json.dump(metadata, f, indent=2, ensure_ascii=False)
 
             print(f"\n✓ 备份完成：{backup_subdir}")
-            print(f"✓ 元数据已保存")
+            print("✓ 元数据已保存")
             return True
 
         except Exception as e:
@@ -147,7 +146,7 @@ class ConfigRepairTool:
             info = {'name': name, 'time': '未知', 'files': []}
 
             if meta_file.exists():
-                with open(meta_file, 'r', encoding='utf-8') as f:
+                with open(meta_file, encoding='utf-8') as f:
                     meta = json.load(f)
                     info['time'] = meta.get('backup_time', '未知')
                     info['files'] = list(meta.get('files', {}).keys())
@@ -195,15 +194,15 @@ class ConfigRepairTool:
                 models_backup = backup_subdir / 'models.yaml'
                 if models_backup.exists():
                     shutil.copy2(models_backup, models_file)
-                    print(f"✓ 已还原 models.yaml")
+                    print("✓ 已还原 models.yaml")
                     restored_count += 1
                 else:
-                    print(f"⚠ 备份中没有 models.yaml")
+                    print("⚠ 备份中没有 models.yaml")
 
             if restored_count > 0:
                 print(f"\n✓ 成功还原 {restored_count} 个配置文件")
             else:
-                print(f"\n⚠ 没有还原任何文件")
+                print("\n⚠ 没有还原任何文件")
 
             return restored_count > 0
 
@@ -232,7 +231,7 @@ class ConfigRepairTool:
             files_to_check.append(('models.yaml', models_file))
 
         if not files_to_check:
-            print(f"❌ 没有找到需要检查的文件")
+            print("❌ 没有找到需要检查的文件")
             return False
 
         all_success = True
@@ -242,7 +241,7 @@ class ConfigRepairTool:
 
             try:
                 # 读取原始内容
-                with open(file_path, 'r', encoding='utf-8') as f:
+                with open(file_path, encoding='utf-8') as f:
                     content = f.read()
 
                 # 尝试解析 YAML
@@ -258,27 +257,27 @@ class ConfigRepairTool:
                         if missing_keys:
                             print(f"⚠ 缺少必需的顶级配置项：{missing_keys}")
                         else:
-                            print(f"✓ 必需的配置项完整")
+                            print("✓ 必需的配置项完整")
 
                         # 统计信息
-                        print(f"\n📊 配置统计:")
+                        print("\n📊 配置统计:")
                         print(f"   - 端点数量：{len(data.get('endpoints', []))}")
                         print(f"   - 模型数量：{len(data.get('models', {}))}")
 
                         if 'generation' in data:
-                            print(f"   - 生成配置：已配置")
+                            print("   - 生成配置：已配置")
 
                     elif file_name == 'models.yaml':
                         if 'models' in data:
-                            print(f"✓ 模型配置完整")
-                            print(f"\n📊 模型统计:")
+                            print("✓ 模型配置完整")
+                            print("\n📊 模型统计:")
                             print(f"   - 模型数量：{len(data.get('models', {}))}")
 
                             orm_models = [k for k, v in data['models'].items() if v.get('orm') is True]
                             if orm_models:
                                 print(f"   - ORM 模型：{len(orm_models)}")
                         else:
-                            print(f"⚠ 缺少 models 配置项")
+                            print("⚠ 缺少 models 配置项")
 
                     all_success = all_success and True
 
@@ -317,14 +316,14 @@ class ConfigRepairTool:
         # 再次尝试解析
         try:
             yaml.safe_load(repaired_content)
-            print(f"✓ 自动修复成功")
+            print("✓ 自动修复成功")
 
             # 保存修复后的文件
             with open(repaired_file, 'w', encoding='utf-8') as f:
                 f.write(repaired_content)
 
             print(f"✓ 修复后的文件已保存：{repaired_file}")
-            print(f"\n请检查修复后的文件，确认无误后可以手动替换原文件")
+            print("\n请检查修复后的文件，确认无误后可以手动替换原文件")
             return True
 
         except yaml.YAMLError as e2:
@@ -391,9 +390,9 @@ class ConfigRepairTool:
                 # 检查 models.yaml
                 if models_file.exists():
                     try:
-                        with open(models_file, 'r', encoding='utf-8') as f:
+                        with open(models_file, encoding='utf-8') as f:
                             data = yaml.safe_load(f)
-                        print(f"\n✅ models.yaml")
+                        print("\n✅ models.yaml")
                         print(f"   - 模型数量：{len(data.get('models', {}))}")
                         orm_models = [k for k, v in data['models'].items() if v.get('orm') is True]
                         if orm_models:
@@ -401,7 +400,7 @@ class ConfigRepairTool:
                     except Exception as e:
                         print(f"\n❌ models.yaml 读取失败：{e}")
                 else:
-                    print(f"\n❌ models.yaml 不存在")
+                    print("\n❌ models.yaml 不存在")
 
             elif choice == '5':
                 self.list_backups()
@@ -484,10 +483,10 @@ class ConfigRepairTool:
             f.write('\n'.join(output_lines))
 
         print(f"✓ 已生成最小配置文件：{minimal_file}")
-        print(f"\n下一步:")
-        print(f"  1. 检查生成的配置文件")
-        print(f"  2. 根据需要添加更多端点和模型")
-        print(f"  3. 将文件重命名为 routes.yaml 或复制内容到 routes.yaml")
+        print("\n下一步:")
+        print("  1. 检查生成的配置文件")
+        print("  2. 根据需要添加更多端点和模型")
+        print("  3. 将文件重命名为 routes.yaml 或复制内容到 routes.yaml")
 
         return True
 
@@ -534,7 +533,7 @@ class ConfigRepairTool:
 
             try:
                 # 读取模型文件内容
-                with open(model_file, 'r', encoding='utf-8') as f:
+                with open(model_file, encoding='utf-8') as f:
                     content = f.read()
 
                 # 简单的 AST 解析
@@ -591,11 +590,11 @@ class ConfigRepairTool:
             )
 
         print(f"\n✓ 已生成逆向配置文件：{reversed_file}")
-        print(f"\n下一步:")
-        print(f"  1. 检查生成的配置文件")
-        print(f"  2. 手动添加 endpoints 配置（路由端点）")
-        print(f"  3. 完善模型的 description 和 properties")
-        print(f"  4. 确认无误后重命名为 routes.yaml")
+        print("\n下一步:")
+        print("  1. 检查生成的配置文件")
+        print("  2. 手动添加 endpoints 配置（路由端点）")
+        print("  3. 完善模型的 description 和 properties")
+        print("  4. 确认无误后重命名为 routes.yaml")
 
         return True
 
@@ -690,7 +689,7 @@ class ConfigRepairTool:
         shared_models_dir = project_root / 'shared' / 'models'
 
         if not shared_models_dir.exists():
-            print(f"❌ shared/models 目录不存在")
+            print("❌ shared/models 目录不存在")
             return
 
         # 获取 shared/models 目录下的所有模型文件
@@ -845,21 +844,21 @@ def main():
             print("\n📊 当前配置信息:")
             if routes_file.exists():
                 try:
-                    with open(routes_file, 'r', encoding='utf-8') as f:
+                    with open(routes_file, encoding='utf-8') as f:
                         data = yaml.safe_load(f)
-                    print(f"\n✅ routes.yaml")
+                    print("\n✅ routes.yaml")
                     print(f"   - 端点数量：{len(data.get('endpoints', []))}")
                     print(f"   - 模型数量：{len(data.get('models', {}))}")
                 except Exception as e:
                     print(f"\n❌ routes.yaml 读取失败：{e}")
             else:
-                print(f"\n❌ routes.yaml 不存在")
+                print("\n❌ routes.yaml 不存在")
 
             if models_file.exists():
                 try:
-                    with open(models_file, 'r', encoding='utf-8') as f:
+                    with open(models_file, encoding='utf-8') as f:
                         data = yaml.safe_load(f)
-                    print(f"\n✅ models.yaml")
+                    print("\n✅ models.yaml")
                     print(f"   - 模型数量：{len(data.get('models', {}))}")
                     orm_models = [k for k, v in data['models'].items() if v.get('orm') is True]
                     if orm_models:
@@ -867,7 +866,7 @@ def main():
                 except Exception as e:
                     print(f"\n❌ models.yaml 读取失败：{e}")
             else:
-                print(f"\n❌ models.yaml 不存在")
+                print("\n❌ models.yaml 不存在")
         else:
             tool.interactive()
     elif args.command == 'add-orm':

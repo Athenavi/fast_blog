@@ -687,7 +687,7 @@ Sitemap: {site_url}/sitemap.xml
             try:
                 frontend_index = os.path.join(os.path.dirname(__file__), "..", "frontend", "index.html")
                 if os.path.exists(frontend_index):
-                    with open(frontend_index, "r", encoding="utf-8") as f:
+                    with open(frontend_index, encoding="utf-8") as f:
                         return HTMLResponse(content=f.read())
             except Exception:
                 pass

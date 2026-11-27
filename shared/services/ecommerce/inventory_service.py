@@ -106,7 +106,7 @@ class InventoryService:
             quantity_after=new_stock,
             reference_type='order',
             reference_id=order_id,
-            notes=f'订单扣减库存',
+            notes='订单扣减库存',
             performed_by=user_id
         )
 
@@ -166,7 +166,7 @@ class InventoryService:
             quantity_after=new_stock,
             reference_type='order',
             reference_id=order_id,
-            notes=f'订单取消/退款，恢复库存',
+            notes='订单取消/退款，恢复库存',
             performed_by=user_id
         )
 
@@ -227,7 +227,7 @@ class InventoryService:
             quantity_after=new_quantity,
             reference_type='admin',
             reference_id=None,
-            notes=reason or f'管理员手动调整库存',
+            notes=reason or '管理员手动调整库存',
             performed_by=user_id
         )
 

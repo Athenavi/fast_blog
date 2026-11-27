@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 FastBlog 发布构建脚本
 支持 Nuxt 前端，自动从 Git 提交生成发布说明（含多行 body）
@@ -201,12 +200,12 @@ class ReleaseBuilder:
         print("创建启动脚本...")
         win_script = self.release_dir / "start.bat"
         win_script.write_text(
-            f"@echo off\ncd /d \"%~dp0\"\npython main.py\npause\n",
+            "@echo off\ncd /d \"%~dp0\"\npython main.py\npause\n",
             encoding="utf-8"
         )
         unix_script = self.release_dir / "start.sh"
         unix_script.write_text(
-            f"#!/bin/bash\ncd \"$(dirname \"$0\")\"\npython3 main.py\n",
+            "#!/bin/bash\ncd \"$(dirname \"$0\")\"\npython3 main.py\n",
             encoding="utf-8"
         )
         unix_script.chmod(0o755)

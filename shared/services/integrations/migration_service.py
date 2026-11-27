@@ -170,7 +170,7 @@ class MigrationService:
                     category = Category(
                         name=cat_name,
                         slug=self._generate_slug(cat_name),
-                        description=f'Imported from WordPress'
+                        description='Imported from WordPress'
                     )
                     db_session.add(category)
                     await db_session.flush()
@@ -452,7 +452,7 @@ class MigrationService:
         """
         logger.info(f"[Migration] Starting Ghost migration from: {json_file}")
 
-        with open(json_file, 'r', encoding='utf-8') as f:
+        with open(json_file, encoding='utf-8') as f:
             data = json.load(f)
 
         # Ghost 导出格式: {"db": [{"meta": {...}, "data": {...}}]}
@@ -568,7 +568,7 @@ class MigrationService:
         """
         logger.info(f"[Migration] Starting JSON migration from: {json_file}")
 
-        with open(json_file, 'r', encoding='utf-8') as f:
+        with open(json_file, encoding='utf-8') as f:
             data = json.load(f)
 
         # 确保是列表格式
@@ -660,7 +660,7 @@ class MigrationService:
         imported_count = 0
         errors = []
 
-        with open(csv_file, 'r', encoding=encoding) as f:
+        with open(csv_file, encoding=encoding) as f:
             reader = csv.DictReader(f, delimiter=delimiter)
 
             for row_num, row in enumerate(reader, start=2):  # 从第2行开始（跳过标题）

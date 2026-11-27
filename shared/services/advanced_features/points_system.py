@@ -217,10 +217,10 @@ class PointsSystem:
 
         if streak_days >= 30:
             total_points += self._rules.get('continuous_posting_30d', 0)
-            reason = f"Article published + 30-day streak bonus"
+            reason = "Article published + 30-day streak bonus"
         elif streak_days >= 7:
             total_points += self._rules.get('continuous_posting_7d', 0)
-            reason = f"Article published + 7-day streak bonus"
+            reason = "Article published + 7-day streak bonus"
         else:
             reason = "Article published"
 
