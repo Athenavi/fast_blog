@@ -28,7 +28,7 @@ from src.api.v3.core.logger import get_logger
 logger = get_logger("analytics.seo.schema_org")
 
 #: v2 生成器支持的类型 → 中文说明（前端下拉用）
-SCHEMA_TYPES: Dict[str, str] = {
+SCHEMA_TYPES: dict[str, str] = {
     "Article": "文章",
     "BreadcrumbList": "面包屑导航",
     "Organization": "组织 / 站点主体",
@@ -49,7 +49,7 @@ class SchemaOrgService:
         self._generator = SchemaGenerator()
 
     # ------------------------------------------------------------------ 站点信息
-    async def site_context(self, db: AsyncSession, *, base_url: Optional[str] = None) -> Dict[str, Any]:
+    async def site_context(self, db: AsyncSession, *, base_url: Optional[str] = None) -> dict[str, Any]:
         """站点名 / 站点 URL / logo：``sites``（当前站点优先）→ ``system_settings`` → 默认值"""
         from shared.models.multisite.site import Site
         from shared.models.system.system_settings import SystemSettings
@@ -95,10 +95,10 @@ class SchemaOrgService:
 
     # ------------------------------------------------------------------ 生成
     @staticmethod
-    def types() -> List[Dict[str, str]]:
+    def types() -> list[dict[str, str]]:
         return [{"type": key, "label": label} for key, label in SCHEMA_TYPES.items()]
 
-    def build(self, schema_type: str, **kwargs: Any) -> Dict[str, Any]:
+    def build(self, schema_type: str, **kwargs: Any) -> dict[str, Any]:
         """按类型调用 v2 生成器（``schema_type`` 不在支持列表时 400）"""
         if schema_type not in SCHEMA_TYPES:
             raise BadRequestError(
@@ -118,7 +118,7 @@ class SchemaOrgService:
 
     async def for_article(
         self, db: AsyncSession, article_id: int, *, base_url: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """为文章生成结构化数据：Article（或 ``schema_org_type``）+ BreadcrumbList"""
         article = await db.get(Article, article_id)
         if article is None:
@@ -215,11 +215,11 @@ class SchemaOrgService:
 
     # ------------------------------------------------------------------ 输出
     @staticmethod
-    def to_json_ld(schema: Dict[str, Any]) -> str:
+    def to_json_ld(schema: dict[str, Any]) -> str:
         return SchemaGenerator().to_json_ld(schema)
 
     @staticmethod
-    def to_script_tag(schema: Dict[str, Any]) -> str:
+    def to_script_tag(schema: dict[str, Any]) -> str:
         return SchemaGenerator().to_script_tag(schema)
 
     # ------------------------------------------------------------------ 内部
@@ -238,7 +238,7 @@ class SchemaOrgService:
         return mapping[schema_type]
 
     @staticmethod
-    def _apply_site(blocks: List[Dict[str, Any]], context: Dict[str, Any]) -> None:
+    def _apply_site(blocks: list[dict[str, Any]], context: dict[str, Any]) -> None:
         """把真表读到的站点信息覆盖进 schema（v2 生成器用的是它自己的默认值）"""
         for block in blocks:
             block["@context"] = "https://schema.org"
@@ -275,7 +275,7 @@ class SchemaOrgService:
         category_slug: str,
         article_title: str,
         article_slug: str,
-    ) -> List[Dict[str, str]]:
+    ) -> list[dict[str, str]]:
         items = [{"name": "首页", "url": f"{base}/" if base else "/"}]
         if category_name:
             items.append(

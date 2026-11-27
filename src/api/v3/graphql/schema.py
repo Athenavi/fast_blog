@@ -56,7 +56,7 @@ class ArticleInput:
     slug: Optional[str] = None
     excerpt: Optional[str] = None
     category_id: Optional[int] = None
-    tags: Optional[List[str]] = None
+    tags: Optional[list[str]] = None
     status: Optional[int] = None
     language_code: Optional[str] = None
 
@@ -163,7 +163,7 @@ class Query:
         self,
         info: strawberry.Info[GraphQLContext],
         keyword: Optional[str] = None,
-    ) -> List[Category]:
+    ) -> list[Category]:
         items = await category_service.list_categories(
             info.context.db, is_visible=True, keyword=keyword
         )
@@ -175,7 +175,7 @@ class Query:
         info: strawberry.Info[GraphQLContext],
         limit: int = 200,
         keyword: Optional[str] = None,
-    ) -> List[Tag]:
+    ) -> list[Tag]:
         items, _total = await tag_service.list_tags(
             info.context.db, limit=limit, keyword=keyword
         )

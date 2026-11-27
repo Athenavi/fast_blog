@@ -55,7 +55,7 @@ class ArticleLikesPlugin(BasePlugin):
         return []
 
     @requires_capability("write:article-likes")
-    def like(self, article_id: int, user_id: int) -> Dict[str, Any]:
+    def like(self, article_id: int, user_id: int) -> dict[str, Any]:
         session = self._get_session()
         try:
             existing = session.query(LikeModel).filter_by(user_id=user_id, article_id=article_id).first()
@@ -71,7 +71,7 @@ class ArticleLikesPlugin(BasePlugin):
             session.close()
 
     @requires_capability("write:article-likes")
-    def unlike(self, article_id: int, user_id: int) -> Dict[str, Any]:
+    def unlike(self, article_id: int, user_id: int) -> dict[str, Any]:
         session = self._get_session()
         try:
             existing = session.query(LikeModel).filter_by(user_id=user_id, article_id=article_id).first()
@@ -87,7 +87,7 @@ class ArticleLikesPlugin(BasePlugin):
             session.close()
 
     @requires_capability("read:article-likes")
-    def status(self, article_id: int, user_id: Optional[int] = 0) -> Dict[str, Any]:
+    def status(self, article_id: int, user_id: Optional[int] = 0) -> dict[str, Any]:
         session = self._get_session()
         try:
             liked = bool(user_id and session.query(LikeModel).filter_by(user_id=user_id, article_id=article_id).first())
@@ -96,7 +96,7 @@ class ArticleLikesPlugin(BasePlugin):
             session.close()
 
     @requires_capability("read:article-likes")
-    def popular(self, limit: int = 10) -> Dict[str, Any]:
+    def popular(self, limit: int = 10) -> dict[str, Any]:
         session = self._get_session()
         try:
             rows = session.query(LikeModel.article_id, func.count(LikeModel.id).label('cnt')) \

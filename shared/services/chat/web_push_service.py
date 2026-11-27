@@ -34,7 +34,7 @@ class WebPushService:
         # 推送消息队列
         self._message_queue = []
 
-    def subscribe_user(self, user_id: int, subscription_data: Dict) -> bool:
+    def subscribe_user(self, user_id: int, subscription_data: dict) -> bool:
         """
         用户订阅推送通知
 
@@ -96,8 +96,8 @@ class WebPushService:
         return True
 
     def send_push_notification(self, user_id: int, title: str,
-                               body: str, data: Dict = None,
-                               icon: str = None, badge: str = None) -> Dict:
+                               body: str, data: dict = None,
+                               icon: str = None, badge: str = None) -> dict:
         """
         发送推送通知
 
@@ -178,7 +178,7 @@ class WebPushService:
             'total_subscriptions': len(subscriptions),
         }
 
-    def _send_to_endpoint(self, subscription: Dict, payload: Dict) -> bool:
+    def _send_to_endpoint(self, subscription: dict, payload: dict) -> bool:
         """
         发送推送到指定endpoint
 
@@ -234,9 +234,9 @@ class WebPushService:
             logger.error(f"Push send failed: {str(e)}")
             return False
 
-    def send_to_multiple_users(self, user_ids: List[int],
+    def send_to_multiple_users(self, user_ids: list[int],
                                title: str, body: str,
-                               data: Dict = None) -> Dict:
+                               data: dict = None) -> dict:
         """
         批量发送推送通知
 
@@ -272,7 +272,7 @@ class WebPushService:
 
         return results
 
-    def get_user_subscriptions(self, user_id: int) -> List[Dict]:
+    def get_user_subscriptions(self, user_id: int) -> list[dict]:
         """
         获取用户的订阅列表
 
@@ -284,7 +284,7 @@ class WebPushService:
         """
         return self._subscriptions.get(user_id, [])
 
-    def get_subscription_stats(self) -> Dict:
+    def get_subscription_stats(self) -> dict:
         """
         获取订阅统计信息
 

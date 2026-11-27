@@ -53,12 +53,12 @@ GLOBAL_TABLES = frozenset(
 
 def set_current_site(
     site_id: Optional[int], *, bypass: bool = False
-) -> Tuple[Token, Token]:
+) -> tuple[Token, Token]:
     """写入站点上下文；返回两个 token，调用方必须在 ``finally`` 里 :func:`reset_current_site`"""
     return (_current_site_id.set(site_id), _bypass_site_scope.set(bypass))
 
 
-def reset_current_site(tokens: Tuple[Token, Token]) -> None:
+def reset_current_site(tokens: tuple[Token, Token]) -> None:
     """还原站点上下文（务必放在 ``finally`` 中，避免污染复用同一 context 的后续任务）"""
     site_token, bypass_token = tokens
     _current_site_id.reset(site_token)

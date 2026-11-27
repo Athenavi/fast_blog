@@ -35,7 +35,7 @@ from src.api.v3.core.logger import get_logger
 logger = get_logger("content.recommend")
 
 #: 行为权重（点赞比阅读更能表达偏好）
-ACTION_WEIGHTS: Dict[str, float] = {"like": 3.0, "view": 1.0}
+ACTION_WEIGHTS: dict[str, float] = {"like": 3.0, "view": 1.0}
 
 #: 兴趣时间衰减天数（超过后衰减到 0.1）
 DECAY_DAYS = 30
@@ -52,7 +52,7 @@ WEIGHTS = {"tag": 0.4, "category": 0.2, "recency": 0.2, "popularity": 0.2}
 _SLUG_IN_URL = re.compile(r"/([A-Za-z0-9\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff_-]*)/?$")
 
 
-def split_tags(raw: Any) -> List[str]:
+def split_tags(raw: Any) -> list[str]:
     """``tags_list`` 可能是 JSON 数组字符串、逗号分隔文本或已是列表"""
     if raw in (None, "", [], {}):
         return []
@@ -68,7 +68,7 @@ def split_tags(raw: Any) -> List[str]:
             items = parsed if isinstance(parsed, list) else [text]
         else:
             items = re.split(r"[,;，；]+", text)
-    result: List[str] = []
+    result: list[str] = []
     for item in items:
         text = str(item).strip()
         if text and text not in result:
@@ -103,8 +103,8 @@ def popularity_score(views: Any, likes: Any) -> float:
 
 
 def interest_weights(
-    actions: Sequence[Dict[str, Any]], *, now: Optional[datetime] = None
-) -> Dict[str, float]:
+    actions: Sequence[dict[str, Any]], *, now: Optional[datetime] = None
+) -> dict[str, float]:
     """用户兴趣画像：``{标签: 归一化权重}``
 
     ``actions`` 每项形如 ``{"tags": [...], "action": "like"|"view", "at": datetime|None}``。
@@ -126,8 +126,8 @@ def interest_weights(
 
 
 def category_affinity(
-    actions: Sequence[Dict[str, Any]], *, now: Optional[datetime] = None
-) -> Dict[int, float]:
+    actions: Sequence[dict[str, Any]], *, now: Optional[datetime] = None
+) -> dict[int, float]:
     """用户对分类的偏好（与标签画像同样的衰减与权重）"""
     now = now or datetime.now()
     raw: Counter = Counter()
@@ -149,14 +149,14 @@ def category_affinity(
 
 def score_candidate(
     *,
-    interests: Dict[str, float],
+    interests: dict[str, float],
     candidate_tags: Sequence[str],
     category_score: float,
     published_at: Optional[datetime],
     views: Any,
     likes: Any,
     now: Optional[datetime] = None,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """候选打分（返回分项，便于前端解释「为什么推荐」）"""
     tag_score = sum(interests.get(tag, 0.0) for tag in candidate_tags)
     tag_score = min(1.0, tag_score)
@@ -191,7 +191,7 @@ class RecommendService:
     """推荐：相关文章 / 热门 / 个性化 / 标签建议"""
 
     # ------------------------------------------------------------------ 相关文章
-    async def related(self, db: AsyncSession, article_id: int, *, limit: int = 8) -> Dict[str, Any]:
+    async def related(self, db: AsyncSession, article_id: int, *, limit: int = 8) -> dict[str, Any]:
         """相关文章：同分类优先 + 标签 Jaccard 相似度 + 热度微调（真表计算）"""
         article = await db.get(Article, article_id)
         if article is None:
@@ -199,7 +199,7 @@ class RecommendService:
 
         base_tags = split_tags(article.tags_list)
         rows = await self._candidates(db, exclude_ids=[article_id])
-        scored: List[Tuple[float, Article, float]] = []
+        scored: list[tuple[float, Article, float]] = []
         for candidate in rows:
             tag_similarity = jaccard(base_tags, split_tags(candidate.tags_list))
             same_category = (
@@ -233,7 +233,7 @@ class RecommendService:
     # ------------------------------------------------------------------ 热门
     async def popular(
         self, db: AsyncSession, *, days: Optional[int] = None, limit: int = 10
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """热门文章
 
         - ``days`` 为空：按 ``articles.views`` 累计排序（快照）
@@ -289,7 +289,7 @@ class RecommendService:
         }
 
     # ------------------------------------------------------------------ 个性化
-    async def for_user(self, db: AsyncSession, user_id: int, *, limit: int = 10) -> Dict[str, Any]:
+    async def for_user(self, db: AsyncSession, user_id: int, *, limit: int = 10) -> dict[str, Any]:
         """个性化推荐：兴趣画像（点赞 ×3 + 阅读 ×1，30 天衰减）→ 候选打分"""
         now = datetime.now()
         actions, read_ids = await self._user_behavior(db, user_id, now=now)
@@ -297,7 +297,7 @@ class RecommendService:
         affinity = category_affinity(actions, now=now)
 
         rows = await self._candidates(db, exclude_ids=list(read_ids))
-        scored: List[Tuple[float, Article, Dict[str, Any]]] = []
+        scored: list[tuple[float, Article, dict[str, Any]]] = []
         for candidate in rows:
             if candidate.user is not None and int(candidate.user) == int(user_id):
                 continue  # 不推荐自己写的
@@ -329,7 +329,7 @@ class RecommendService:
     # ------------------------------------------------------------------ 标签
     async def tag_suggestions(
         self, db: AsyncSession, article_id: int, *, limit: int = 10
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """标签建议：正文关键词（复用技能框架的算法）+ 与现有标签库的匹配情况"""
         from src.api.v3.modules.ai.skill.builtin import extract_keywords
 
@@ -369,7 +369,7 @@ class RecommendService:
             ],
         }
 
-    async def trending_tags(self, db: AsyncSession, *, days: int = 30, limit: int = 20) -> Dict[str, Any]:
+    async def trending_tags(self, db: AsyncSession, *, days: int = 30, limit: int = 20) -> dict[str, Any]:
         """热门标签：窗口内已发布文章的 ``tags_list`` 计数（真表）"""
         window = max(1, min(int(days), 365))
         since = datetime.now() - timedelta(days=window)
@@ -397,7 +397,7 @@ class RecommendService:
     # ------------------------------------------------------------------ 内部
     async def _candidates(
         self, db: AsyncSession, *, exclude_ids: Sequence[int] = ()
-    ) -> List[Article]:
+    ) -> list[Article]:
         stmt = select(Article).where(Article.status == 1)
         if exclude_ids:
             stmt = stmt.where(Article.id.notin_([int(item) for item in exclude_ids]))
@@ -406,7 +406,7 @@ class RecommendService:
         )
         return list((await db.execute(stmt)).scalars().all())
 
-    async def _view_counts(self, db: AsyncSession, since: datetime) -> Dict[str, int]:
+    async def _view_counts(self, db: AsyncSession, since: datetime) -> dict[str, int]:
         """窗口内每篇文章的浏览量：把 ``page_views.page_url`` 归一成 slug 后计数"""
         from shared.models.analytics.page_view import PageView
 
@@ -424,7 +424,7 @@ class RecommendService:
 
     async def _user_behavior(
         self, db: AsyncSession, user_id: int, *, now: datetime
-    ) -> Tuple[List[Dict[str, Any]], List[int]]:
+    ) -> tuple[list[dict[str, Any]], list[int]]:
         """用户行为：点赞（权重高）+ 最近阅读；返回 ``(行为列表, 已读文章 id)``"""
         from shared.models.analytics.page_view import PageView
 
@@ -468,7 +468,7 @@ class RecommendService:
         by_id = {int(row.id): row for row in rows}
         by_slug = {row.slug: row for row in rows}
 
-        actions: List[Dict[str, Any]] = []
+        actions: list[dict[str, Any]] = []
         for article_id, at in likes:
             row = by_id.get(int(article_id))
             if row is not None:
@@ -499,7 +499,7 @@ class RecommendService:
         return known
 
     @staticmethod
-    def _article_out(row: Article) -> Dict[str, Any]:
+    def _article_out(row: Article) -> dict[str, Any]:
         return {
             "id": int(row.id),
             "title": row.title,

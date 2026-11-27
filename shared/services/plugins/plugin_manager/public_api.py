@@ -31,7 +31,7 @@ class PluginPublicAPI:
             offset: int = 0,
             category_id: Optional[int] = None,
             include_hidden: bool = False
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         获取已发布文章列表（异步版本）
 
@@ -104,7 +104,7 @@ class PluginPublicAPI:
             return []
 
     @staticmethod
-    async def get_article_by_slug(slug: str) -> Optional[Dict[str, Any]]:
+    async def get_article_by_slug(slug: str) -> Optional[dict[str, Any]]:
         """
         根据slug获取文章详情（异步版本）
 
@@ -148,7 +148,7 @@ class PluginPublicAPI:
             return None
 
     @staticmethod
-    async def get_all_pages(include_draft: bool = False) -> List[Dict[str, Any]]:
+    async def get_all_pages(include_draft: bool = False) -> list[dict[str, Any]]:
         """
         获取所有页面列表（异步版本）
 
@@ -181,7 +181,7 @@ class PluginPublicAPI:
         return []
 
     @staticmethod
-    async def get_site_settings() -> Dict[str, Any]:
+    async def get_site_settings() -> dict[str, Any]:
         """
         获取网站设置（异步版本）
 

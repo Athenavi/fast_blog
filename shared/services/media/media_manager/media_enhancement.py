@@ -42,7 +42,7 @@ class MediaEnhancementService:
     6. 缩略图生成
     """
 
-    def __init__(self, image_config: Dict = None, webp_config: Dict = None):
+    def __init__(self, image_config: dict = None, webp_config: dict = None):
         self.image_config = image_config or DEFAULT_IMAGE_CONFIG.copy()
         self.webp_config = webp_config or DEFAULT_WEBP_CONFIG.copy()
 
@@ -50,8 +50,8 @@ class MediaEnhancementService:
             self,
             input_path: str,
             output_path: Optional[str] = None,
-            config: Optional[Dict] = None
-    ) -> Dict[str, Any]:
+            config: Optional[dict] = None
+    ) -> dict[str, Any]:
         """优化图片(压缩、调整大小)"""
         try:
             cfg = {**self.image_config, **(config or {})}
@@ -94,8 +94,8 @@ class MediaEnhancementService:
             self,
             input_path: str,
             output_path: Optional[str] = None,
-            config: Optional[Dict] = None
-    ) -> Dict[str, Any]:
+            config: Optional[dict] = None
+    ) -> dict[str, Any]:
         """将图片转换为WebP格式"""
         try:
             cfg = {**self.webp_config, **(config or {})}
@@ -135,7 +135,7 @@ class MediaEnhancementService:
             self,
             input_path: str,
             keep_original: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """处理图片:优化 + 生成WebP版本"""
         result = {'success': False, 'original': None, 'webp': None}
         try:
@@ -160,11 +160,11 @@ class MediaEnhancementService:
 
     async def batch_process_images(
             self,
-            image_paths: List[str],
+            image_paths: list[str],
             generate_webp: bool = True,
             keep_original: bool = True,
             progress_callback=None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """批量处理图片"""
         results = {'total': len(image_paths), 'success': 0, 'failed': 0, 'details': []}
         for i, image_path in enumerate(image_paths):
@@ -184,7 +184,7 @@ class MediaEnhancementService:
                 results['details'].append({'path': image_path, 'error': str(e)})
         return results
 
-    async def detect_duplicate(self, file_hash: str, db_session) -> Optional[Dict[str, Any]]:
+    async def detect_duplicate(self, file_hash: str, db_session) -> Optional[dict[str, Any]]:
         """检测重复文件(基于哈希)"""
         try:
             from sqlalchemy import select
@@ -203,7 +203,7 @@ class MediaEnhancementService:
             logger.error(f"Duplicate detection error: {e}")
             return None
 
-    async def extract_exif_data(self, image_path: str) -> Dict[str, Any]:
+    async def extract_exif_data(self, image_path: str) -> dict[str, Any]:
         """提取EXIF数据"""
         try:
             from PIL.ExifTags import TAGS
@@ -218,7 +218,7 @@ class MediaEnhancementService:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    def remove_exif_data(self, input_path: str, output_path: Optional[str] = None) -> Dict[str, Any]:
+    def remove_exif_data(self, input_path: str, output_path: Optional[str] = None) -> dict[str, Any]:
         """移除EXIF数据(保护隐私) — 仅清除 EXIF 不重编码像素"""
         try:
             output_path = output_path or input_path
@@ -228,7 +228,7 @@ class MediaEnhancementService:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    def get_image_stats(self, image_path: str) -> Dict[str, Any]:
+    def get_image_stats(self, image_path: str) -> dict[str, Any]:
         """获取图片统计信息"""
         try:
             with Image.open(image_path) as img:

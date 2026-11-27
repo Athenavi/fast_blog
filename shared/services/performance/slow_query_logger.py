@@ -42,7 +42,7 @@ class SlowQueryLogger:
             self,
             sql: str,
             duration: float,
-            params: Optional[Dict[str, Any]] = None,
+            params: Optional[dict[str, Any]] = None,
             table: Optional[str] = None,
             query_type: Optional[str] = None,
     ):
@@ -83,7 +83,7 @@ class SlowQueryLogger:
             hours: int = 24,
             table: Optional[str] = None,
             query_type: Optional[str] = None,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         获取慢查询列表
 
@@ -119,7 +119,7 @@ class SlowQueryLogger:
 
         return sorted_queries[:limit]
 
-    def get_statistics(self, hours: int = 24) -> Dict[str, Any]:
+    def get_statistics(self, hours: int = 24) -> dict[str, Any]:
         """
         获取统计信息
 
@@ -191,7 +191,7 @@ class SlowQueryLogger:
         *,
         hours: int = 24,
         limit: int | None = 20,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """按**归一化 SQL 指纹**聚合慢查询（执行次数 / 累计耗时 / 平均 / 最大）
 
         为什么单独按指纹聚合：单条"不慢"但高频执行的查询在按耗时排序的列表里根本看不见，
@@ -199,7 +199,7 @@ class SlowQueryLogger:
         ``limit=None`` 表示返回全部指纹。
         """
         cutoff_time = datetime.now() - timedelta(hours=hours)
-        buckets: Dict[str, Dict[str, Any]] = {}
+        buckets: dict[str, dict[str, Any]] = {}
 
         for query in self.queries:
             if datetime.fromisoformat(query['timestamp']) < cutoff_time:
@@ -233,14 +233,14 @@ class SlowQueryLogger:
         hours: int = 24,
         min_executions: int = 10,
         max_avg_duration: float = 0.5,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """疑似 N+1 的查询指纹
 
         判据（与"慢 SQL"刻意区分）：**同一指纹反复出现**（``executions >= min_executions``）
         且**单次并不慢**（``avg_duration <= max_avg_duration``）。单次就超阈值的属于慢 SQL，
         由 ``get_slow_queries`` 负责，不该混进来。
         """
-        suspects: List[Dict[str, Any]] = []
+        suspects: list[dict[str, Any]] = []
         for row in self.get_fingerprint_stats(hours=hours, limit=None):
             if row['query_type'] != 'SELECT':
                 continue
@@ -255,7 +255,7 @@ class SlowQueryLogger:
         suspects.sort(key=lambda item: item['total_duration'], reverse=True)
         return suspects
 
-    def get_optimization_suggestions(self) -> List[Dict[str, str]]:
+    def get_optimization_suggestions(self) -> list[dict[str, str]]:
         """
         生成优化建议
 
@@ -290,7 +290,7 @@ class SlowQueryLogger:
 
         return suggestions
 
-    def _analyze_query(self, query: Dict[str, Any]) -> Optional[Dict[str, str]]:
+    def _analyze_query(self, query: dict[str, Any]) -> Optional[dict[str, str]]:
         """
         分析单个查询并生成建议
 

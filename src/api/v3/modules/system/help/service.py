@@ -39,7 +39,7 @@ TOPIC_FIELDS = ("page_key", "title", "content", "tags", "language", "related_lin
 SUPPORTED_LANGUAGES = ("zh_CN", "en_US")
 
 #: 默认帮助主题（内容照搬 v2 ``DEFAULT_HELP_CONTENT``，转成结构化条目）
-DEFAULT_TOPICS: List[Dict[str, Any]] = [
+DEFAULT_TOPICS: list[dict[str, Any]] = [
     {
         "page_key": "admin_dashboard",
         "title": "管理仪表板",
@@ -193,7 +193,7 @@ DEFAULT_TOPICS: List[Dict[str, Any]] = [
 ]
 
 #: 字段提示（v2 的扁平表 + v3 的上下文变体；``general`` 为兜底上下文）
-DEFAULT_TOOLTIPS: Dict[str, Dict[str, str]] = {
+DEFAULT_TOOLTIPS: dict[str, dict[str, str]] = {
     "slug": {
         "general": "URL 友好的标识符，只允许小写字母、数字和连字符",
         "article_editor": "文章别名（slug），留空则根据标题自动生成；发布后可保持稳定",
@@ -228,7 +228,7 @@ DEFAULT_TOOLTIPS: Dict[str, Dict[str, str]] = {
 }
 
 #: 视频教程（照搬 v2，并补 ``topic`` 供过滤）
-DEFAULT_VIDEOS: List[Dict[str, str]] = [
+DEFAULT_VIDEOS: list[dict[str, str]] = [
     {
         "id": "getting-started",
         "title": "快速入门指南",
@@ -259,7 +259,7 @@ DEFAULT_VIDEOS: List[Dict[str, str]] = [
 ]
 
 #: 打分的字段权重（标题命中权重高于正文）
-_FIELD_WEIGHTS: Dict[str, float] = {"title": 0.55, "tags": 0.35, "content": 0.30}
+_FIELD_WEIGHTS: dict[str, float] = {"title": 0.55, "tags": 0.35, "content": 0.30}
 
 #: 标题 / 标签中"完整短语"命中的额外加成
 _PHRASE_BONUS = 0.10
@@ -305,7 +305,7 @@ def _extract_excerpt(content: str, query: str, max_length: int = 160, window: in
     return excerpt
 
 
-def _score_topic(topic: Dict[str, Any], query: str) -> Dict[str, Any]:
+def _score_topic(topic: dict[str, Any], query: str) -> dict[str, Any]:
     """对单个主题按查询打分，返回 ``{"score", "matched_fields"}``
 
     打分规则（真实相关度，而非 v2 的固定三档）：
@@ -327,7 +327,7 @@ def _score_topic(topic: Dict[str, Any], query: str) -> Dict[str, Any]:
 
     terms = [term for term in re.split(r"\s+", q) if term]
     score = 0.0
-    matched: List[str] = []
+    matched: list[str] = []
 
     for name, text in fields.items():
         low = text.lower()
@@ -352,10 +352,10 @@ def _score_topic(topic: Dict[str, Any], query: str) -> Dict[str, Any]:
 
 
 def _search_topics(
-    topics: List[Dict[str, Any]], query: str, *, limit: int = 20
-) -> List[Dict[str, Any]]:
+    topics: list[dict[str, Any]], query: str, *, limit: int = 20
+) -> list[dict[str, Any]]:
     """对一组主题执行相关性搜索，按分值降序返回（纯函数，便于测试）"""
-    results: List[Dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
     for topic in topics:
         scored = _score_topic(topic, query)
         if scored["score"] <= 0:
@@ -373,7 +373,7 @@ def _search_topics(
     return results[:limit] if limit and limit > 0 else results
 
 
-def _normalize_topic(raw: Dict[str, Any]) -> Dict[str, Any]:
+def _normalize_topic(raw: dict[str, Any]) -> dict[str, Any]:
     """把任意来源的条目规范成统一结构（缺省字段补空）"""
     return {
         "page_key": str(raw.get("page_key") or "").strip(),
@@ -386,11 +386,11 @@ def _normalize_topic(raw: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _merge_topics(
-    defaults: List[Dict[str, Any]], custom: List[Dict[str, Any]]
-) -> List[Dict[str, Any]]:
+    defaults: list[dict[str, Any]], custom: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
     """合并默认与自定义主题：同 ``page_key`` 时自定义覆盖默认（纯函数）"""
-    merged: Dict[str, Dict[str, Any]] = {}
-    order: List[str] = []
+    merged: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
     for topic in defaults:
         item = _normalize_topic(topic)
         key = item["page_key"]
@@ -423,7 +423,7 @@ class HelpService:
     """帮助内容：默认主题 + 自定义持久化 + 搜索 + 字段提示 + 视频"""
 
     # ------------------------------------------------------------------ 存储
-    async def _load_custom(self, db: AsyncSession) -> List[Dict[str, Any]]:
+    async def _load_custom(self, db: AsyncSession) -> list[dict[str, Any]]:
         from shared.models.system.system_settings import SystemSettings
 
         row = (
@@ -444,7 +444,7 @@ class HelpService:
         return [_normalize_topic(item) for item in parsed if isinstance(item, dict)]
 
     async def _save_custom(
-        self, db: AsyncSession, items: List[Dict[str, Any]], *, user_id: Optional[int] = None
+        self, db: AsyncSession, items: list[dict[str, Any]], *, user_id: Optional[int] = None
     ) -> None:
         from shared.models.system.system_settings import SystemSettings
 
@@ -476,12 +476,12 @@ class HelpService:
         logger.info("自定义帮助内容已更新（用户 %s，条目数 %d）", user_id, len(items))
 
     # ------------------------------------------------------------------ 查询
-    async def get_all_topics(self, db: AsyncSession) -> List[Dict[str, Any]]:
+    async def get_all_topics(self, db: AsyncSession) -> list[dict[str, Any]]:
         """默认 + 自定义合并后的全部主题"""
         custom = await self._load_custom(db)
         return _merge_topics(DEFAULT_TOPICS, custom)
 
-    async def get_topic(self, db: AsyncSession, page_key: str) -> Dict[str, Any]:
+    async def get_topic(self, db: AsyncSession, page_key: str) -> dict[str, Any]:
         """按 ``page_key`` 取单条主题（不存在抛 404）"""
         for topic in await self.get_all_topics(db):
             if topic["page_key"] == page_key:
@@ -490,7 +490,7 @@ class HelpService:
 
     async def search(
         self, db: AsyncSession, query: str, *, limit: int = 20
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """在全部主题上做相关性搜索（标题命中优先，含 excerpt 与命中字段）"""
         if not (query or "").strip():
             raise BadRequestError("搜索关键词不能为空")
@@ -498,8 +498,8 @@ class HelpService:
 
     # ------------------------------------------------------------------ 写入
     async def upsert_topic(
-        self, db: AsyncSession, payload: Dict[str, Any], *, user_id: Optional[int] = None
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, payload: dict[str, Any], *, user_id: Optional[int] = None
+    ) -> dict[str, Any]:
         """新增 / 覆盖一条自定义帮助（未知字段直接 400，不是静默丢弃）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -565,7 +565,7 @@ class HelpService:
 
     async def delete_topic(
         self, db: AsyncSession, page_key: str, *, user_id: Optional[int] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """删除一条自定义帮助（不存在抛 404；默认主题无法删除，只能被覆盖）"""
         custom = await self._load_custom(db)
         remaining = [item for item in custom if item["page_key"] != page_key]
@@ -583,7 +583,7 @@ class HelpService:
         return _lookup_tooltip(field_name, context)
 
     @staticmethod
-    def videos(topic: Optional[str] = None) -> List[Dict[str, str]]:
+    def videos(topic: Optional[str] = None) -> list[dict[str, str]]:
         """视频教程列表（``topic`` 命中标题或 topic 时过滤）"""
         if not topic:
             return list(DEFAULT_VIDEOS)

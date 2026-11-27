@@ -34,6 +34,6 @@ class TagDeleteResult(SchemaBase):
 
 
 class TagListResult(SchemaBase):
-    items: List[TagOut] = Field(default_factory=list)
+    items: list[TagOut] = Field(default_factory=list)
     total: int = 0
     limit: Optional[int] = None

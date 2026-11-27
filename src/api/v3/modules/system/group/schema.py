@@ -21,7 +21,7 @@ class PermissionGroupOut(SchemaBase):
     updated_at: Optional[datetime] = None
     #: 统计字段（列表/详情时填充）
     member_count: int = 0
-    children: List["PermissionGroupOut"] = Field(default_factory=list)
+    children: list["PermissionGroupOut"] = Field(default_factory=list)
 
 
 PermissionGroupOut.model_rebuild()
@@ -55,7 +55,7 @@ class GroupMemberOut(SchemaBase):
 
 
 class GroupMemberAssign(SchemaBase):
-    user_ids: List[int] = Field(default_factory=list, description="全量覆盖该组成员")
+    user_ids: list[int] = Field(default_factory=list, description="全量覆盖该组成员")
 
 
 class GroupRoleOut(SchemaBase):
@@ -66,6 +66,6 @@ class GroupRoleOut(SchemaBase):
 
 
 class GroupRoleAssign(SchemaBase):
-    role_ids: List[int] = Field(
+    role_ids: list[int] = Field(
         default_factory=list, description="绑定到该组的角色（配合 roles.data_scope=5 使用）"
     )

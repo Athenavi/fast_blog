@@ -117,9 +117,9 @@ class MigrationService:
             self,
             wxr_file: str,
             db_session: AsyncSession,
-            options: Dict[str, Any] = None,
+            options: dict[str, Any] = None,
             user_id: int = 1
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         从 WordPress WXR 文件迁移
         
@@ -266,8 +266,8 @@ class MigrationService:
             self,
             source_dir: str,
             platform: str = 'jekyll',
-            options: Dict[str, Any] = None
-    ) -> Dict[str, Any]:
+            options: dict[str, Any] = None
+    ) -> dict[str, Any]:
         """
         从 Markdown 文件迁移 (Jekyll/Hexo)
         
@@ -326,7 +326,7 @@ class MigrationService:
             platform: str,
             db_session: AsyncSession,
             user_id: int = 1
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         导入单个 Markdown 文件
         
@@ -435,9 +435,9 @@ class MigrationService:
             self,
             json_file: str,
             db_session: AsyncSession,
-            options: Dict[str, Any] = None,
+            options: dict[str, Any] = None,
             user_id: int = 1
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         从 Ghost JSON 导出文件迁移
         
@@ -551,9 +551,9 @@ class MigrationService:
             self,
             json_file: str,
             db_session: AsyncSession,
-            mapping: Dict[str, str] = None,
+            mapping: dict[str, str] = None,
             user_id: int = 1
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         从通用 JSON 文件迁移
         
@@ -641,7 +641,7 @@ class MigrationService:
             delimiter: str = ',',
             encoding: str = 'utf-8',
             user_id: int = 1
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         从 CSV 文件迁移
         
@@ -703,7 +703,7 @@ class MigrationService:
 
     def generate_redirect_map(
             self,
-            old_urls: List[Dict[str, str]],
+            old_urls: list[dict[str, str]],
             output_format: str = 'nginx'
     ) -> str:
         """
@@ -761,9 +761,9 @@ class MigrationService:
     def generate_migration_report(
             self,
             platform: str,
-            stats: Dict[str, Any],
+            stats: dict[str, Any],
             duration_seconds: float
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成迁移报告
         

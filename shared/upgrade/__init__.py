@@ -8,7 +8,7 @@ import importlib
 import pkgutil
 from typing import Callable, List, Tuple
 
-_registry: List[Tuple[int, str, Callable]] = []
+_registry: list[tuple[int, str, Callable]] = []
 
 
 def data_migration(name: str = None, priority: int = 500):

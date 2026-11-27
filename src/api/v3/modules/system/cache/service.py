@@ -20,13 +20,13 @@ logger = get_logger("cache-admin")
 class CacheAdminService:
     """系统级缓存管理服务"""
 
-    def stats(self) -> Dict[str, Any]:
+    def stats(self) -> dict[str, Any]:
         """汇总多级缓存与权限缓存的统计。
 
         两部分各自 try/except：任一失败只在该分组里标 error，
         不让整个「缓存管理」页因为一个子系统异常而 500。
         """
-        payload: Dict[str, Any] = {"multi_level": {}, "permission": {}}
+        payload: dict[str, Any] = {"multi_level": {}, "permission": {}}
 
         try:
             payload["multi_level"] = multi_level_cache.get_stats()
@@ -46,7 +46,7 @@ class CacheAdminService:
         """清空全部缓存层"""
         await multi_level_cache.clear()
 
-    async def warmup(self, items: List[Any]) -> int:
+    async def warmup(self, items: list[Any]) -> int:
         """批量预热；``items`` 为 ``CacheWarmupItem`` 列表，返回写入条数"""
         keys_data = [{"key": item.key, "value": item.value, "ttl": item.ttl} for item in items]
         if not keys_data:

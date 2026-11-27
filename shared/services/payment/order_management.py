@@ -56,7 +56,7 @@ class OrderItem:
             product_name: str,
             quantity: int,
             unit_price: float,
-            metadata: Dict[str, Any] = None
+            metadata: dict[str, Any] = None
     ):
         self.product_id = product_id
         self.product_name = product_name
@@ -65,7 +65,7 @@ class OrderItem:
         self.total_price = quantity * unit_price
         self.metadata = metadata or {}
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "product_id": self.product_id,
             "product_name": self.product_name,
@@ -82,10 +82,10 @@ class Order:
     def __init__(
             self,
             user_id: int,
-            items: List[OrderItem],
+            items: list[OrderItem],
             currency: str = "USD",
-            shipping_address: Dict[str, Any] = None,
-            billing_address: Dict[str, Any] = None,
+            shipping_address: dict[str, Any] = None,
+            billing_address: dict[str, Any] = None,
             notes: str = ""
     ):
         self.order_id = f"ORD-{uuid.uuid4().hex[:12].upper()}"
@@ -204,7 +204,7 @@ class Order:
             "order_status": self.status.value,
         }
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """转换为字典"""
         return {
             "order_id": self.order_id,
@@ -238,7 +238,7 @@ class ShoppingCart:
 
     def __init__(self, user_id: int):
         self.user_id = user_id
-        self.items: Dict[int, Dict[str, Any]] = {}
+        self.items: dict[int, dict[str, Any]] = {}
         self.created_at = datetime.now()
         self.updated_at = self.created_at
 
@@ -248,7 +248,7 @@ class ShoppingCart:
             product_name: str,
             unit_price: float,
             quantity: int = 1,
-            metadata: Dict[str, Any] = None
+            metadata: dict[str, Any] = None
     ):
         """添加商品到购物车"""
         if product_id in self.items:
@@ -299,7 +299,7 @@ class ShoppingCart:
         """检查购物车是否为空"""
         return len(self.items) == 0
 
-    def to_order_items(self) -> List[OrderItem]:
+    def to_order_items(self) -> list[OrderItem]:
         """转换为订单项列表"""
         return [
             OrderItem(
@@ -312,7 +312,7 @@ class ShoppingCart:
             for item in self.items.values()
         ]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """转换为字典"""
         return {
             "user_id": self.user_id,
@@ -332,8 +332,8 @@ class OrderManager:
     """
 
     def __init__(self):
-        self.orders: Dict[str, Order] = {}
-        self.carts: Dict[int, ShoppingCart] = {}
+        self.orders: dict[str, Order] = {}
+        self.carts: dict[int, ShoppingCart] = {}
 
     def get_cart(self, user_id: int) -> ShoppingCart:
         """获取用户购物车"""
@@ -345,8 +345,8 @@ class OrderManager:
             self,
             user_id: int,
             currency: str = "USD",
-            shipping_address: Dict[str, Any] = None,
-            billing_address: Dict[str, Any] = None,
+            shipping_address: dict[str, Any] = None,
+            billing_address: dict[str, Any] = None,
             notes: str = ""
     ) -> Optional[Order]:
         """
@@ -391,10 +391,10 @@ class OrderManager:
     def create_order(
             self,
             user_id: int,
-            items: List[OrderItem],
+            items: list[OrderItem],
             currency: str = "USD",
-            shipping_address: Dict[str, Any] = None,
-            billing_address: Dict[str, Any] = None,
+            shipping_address: dict[str, Any] = None,
+            billing_address: dict[str, Any] = None,
             notes: str = ""
     ) -> Order:
         """
@@ -428,7 +428,7 @@ class OrderManager:
         """获取订单"""
         return self.orders.get(order_id)
 
-    def get_user_orders(self, user_id: int, status: OrderStatus = None) -> List[Order]:
+    def get_user_orders(self, user_id: int, status: OrderStatus = None) -> list[Order]:
         """
         获取用户订单列表
 
@@ -559,7 +559,7 @@ class OrderManager:
             self,
             order_id: str,
             amount: float = None
-    ) -> Optional[Dict[str, Any]]:
+    ) -> Optional[dict[str, Any]]:
         """
         退款
 
@@ -579,7 +579,7 @@ class OrderManager:
         except ValueError:
             return None
 
-    def get_order_statistics(self, user_id: int = None) -> Dict[str, Any]:
+    def get_order_statistics(self, user_id: int = None) -> dict[str, Any]:
         """
         获取订单统计信息
 
@@ -614,7 +614,7 @@ class OrderManager:
             date_to: datetime = None,
             min_amount: float = None,
             max_amount: float = None
-    ) -> List[Order]:
+    ) -> list[Order]:
         """
         搜索订单
 

@@ -81,16 +81,16 @@ class VersionManager:
     def get_version(self) -> str:
         return self._data.get('release', {}).get('version', '0.0.0')
 
-    def get_release_info(self) -> Dict[str, str]:
+    def get_release_info(self) -> dict[str, str]:
         return self._data.get('release', {})
 
-    def get_database_info(self) -> Dict[str, str]:
+    def get_database_info(self) -> dict[str, str]:
         return self._data.get('database', {})
 
-    def get_author_info(self) -> Dict[str, str]:
+    def get_author_info(self) -> dict[str, str]:
         return self._data.get('author', {})
 
-    def get_all(self) -> Dict[str, Dict[str, str]]:
+    def get_all(self) -> dict[str, dict[str, str]]:
         return {
             'release': self.get_release_info(),
             'database': self.get_database_info(),

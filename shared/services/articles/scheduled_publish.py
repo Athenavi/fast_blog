@@ -37,7 +37,7 @@ class ScheduledPublishService:
             self,
             article_id: int,
             publish_at: datetime
-    ) -> Dict:
+    ) -> dict:
         """
         设置文章定时发布
         
@@ -82,7 +82,7 @@ class ScheduledPublishService:
             'publish_at': publish_at.isoformat(),
         }
 
-    async def cancel_scheduled_publish(self, article_id: int) -> Dict:
+    async def cancel_scheduled_publish(self, article_id: int) -> dict:
         """
         取消定时发布
         
@@ -120,7 +120,7 @@ class ScheduledPublishService:
             'article_id': article_id,
         }
 
-    async def publish_due_articles(self) -> Dict:
+    async def publish_due_articles(self) -> dict:
         """
         发布所有到期的定时文章
         
@@ -182,7 +182,7 @@ class ScheduledPublishService:
             limit: int = 50,
             offset: int = 0,
             user_id: Optional[int] = None
-    ) -> List[Dict]:
+    ) -> list[dict]:
         """
         获取待发布的文章列表
         
@@ -232,7 +232,7 @@ class ScheduledPublishService:
             for article, username in rows
         ]
 
-    async def get_upcoming_publishes(self, hours: int = 24, user_id: Optional[int] = None) -> List[Dict]:
+    async def get_upcoming_publishes(self, hours: int = 24, user_id: Optional[int] = None) -> list[dict]:
         """
         获取即将发布的文章（未来N小时内）
         

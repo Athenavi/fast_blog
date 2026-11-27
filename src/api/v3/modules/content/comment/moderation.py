@@ -38,7 +38,7 @@ AUTO_REJECT_BELOW = 40
 _LEVEL_PENALTY = {1: 10, 2: 25, 3: 50}
 
 #: 广告/联系方式特征：(正则, 扣分, 说明)
-_AD_PATTERNS: Tuple[Tuple[str, int, str], ...] = (
+_AD_PATTERNS: tuple[tuple[str, int, str], ...] = (
     (r"(加|扫)\s*(微信|weixin|wechat|qq|vx|v信)", 30, "广告：引导添加联系方式"),
     (r"(微信号|联系电话|手机号|支付宝账号)", 20, "广告：联系方式关键词"),
     (r"(免费|秒杀|优惠券|返利|刷单|代购|包过|私聊)", 15, "广告：营销词"),
@@ -58,15 +58,15 @@ def _repetition_ratio(text: str, chunk: int = 4) -> float:
 
 
 def moderate_text(
-    text: str, *, words: Optional[List[Dict[str, Any]]] = None
-) -> Dict[str, Any]:
+    text: str, *, words: Optional[list[dict[str, Any]]] = None
+) -> dict[str, Any]:
     """纯函数：给文本打分并给出可解释原因（不触碰 DB，便于测试与复用）
 
     返回 ``{"score": 0~100, "is_safe": bool, "blocked": bool, "issues": [...],
     "suggested_approved": bool}``。
     """
     content = (text or "").strip()
-    issues: List[Dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
     score = 100
     blocked = False
 
@@ -148,9 +148,9 @@ class ContentModerationService:
     """内容审核：词库读取（带缓存）+ 打分 + 评论字段组装"""
 
     def __init__(self) -> None:
-        self._cache: Optional[Tuple[datetime, List[Dict[str, Any]]]] = None
+        self._cache: Optional[tuple[datetime, list[dict[str, Any]]]] = None
 
-    async def load_words(self, db: AsyncSession, *, force: bool = False) -> List[Dict[str, Any]]:
+    async def load_words(self, db: AsyncSession, *, force: bool = False) -> list[dict[str, Any]]:
         """读取启用中的敏感词（进程内短 TTL 缓存；``force=True`` 强制刷新）"""
         now = datetime.now()
         if not force and self._cache is not None and self._cache[0] > now:
@@ -176,7 +176,7 @@ class ContentModerationService:
         """词库变更（后台增删改/批量导入）后调用，让下次审核读到新词"""
         self._cache = None
 
-    async def moderate(self, db: AsyncSession, text: str) -> Dict[str, Any]:
+    async def moderate(self, db: AsyncSession, text: str) -> dict[str, Any]:
         """对文本做一次完整审核（词库来自 DB）"""
         words = await self.load_words(db)
         result = moderate_text(text, words=words)
@@ -185,7 +185,7 @@ class ContentModerationService:
 
     async def moderate_comment(
         self, db: AsyncSession, content: str, *, auto_approve: bool = False
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """评论提交前的审核：返回应写入评论表的字段（``spam_score`` / ``spam_reasons`` / ``is_approved``）"""
         result = await self.moderate(db, content)
         reasons = [str(issue.get("message")) for issue in result["issues"]][:5]

@@ -34,10 +34,10 @@ class PluginAuditLogger:
         self.log_dir.mkdir(parents=True, exist_ok=True)
 
         # 内存中的审计日志（最近的操作）
-        self.audit_logs: List[Dict[str, Any]] = []
+        self.audit_logs: list[dict[str, Any]] = []
 
         # 权限使用统计
-        self.permission_stats: Dict[str, Dict[str, int]] = defaultdict(
+        self.permission_stats: dict[str, dict[str, int]] = defaultdict(
             lambda: {"granted": 0, "denied": 0}
         )
 
@@ -53,7 +53,7 @@ class PluginAuditLogger:
             plugin_slug: str,
             capability: str,
             granted: bool,
-            context: Optional[Dict[str, Any]] = None
+            context: Optional[dict[str, Any]] = None
     ):
         """
         记录权限检查
@@ -100,7 +100,7 @@ class PluginAuditLogger:
             method: str = "GET",
             success: bool = True,
             duration_ms: float = 0,
-            context: Optional[Dict[str, Any]] = None
+            context: Optional[dict[str, Any]] = None
     ):
         """
         记录API调用
@@ -144,7 +144,7 @@ class PluginAuditLogger:
             resource_id: str,
             action: str,
             success: bool = True,
-            context: Optional[Dict[str, Any]] = None
+            context: Optional[dict[str, Any]] = None
     ):
         """
         记录资源访问
@@ -185,7 +185,7 @@ class PluginAuditLogger:
             start_time: Optional[datetime] = None,
             end_time: Optional[datetime] = None,
             limit: int = 100
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         获取审计日志
         
@@ -240,7 +240,7 @@ class PluginAuditLogger:
     def get_permission_statistics(
             self,
             plugin_slug: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         获取权限使用统计
         
@@ -285,7 +285,7 @@ class PluginAuditLogger:
 
         return stats
 
-    def detect_anomalies(self, plugin_slug: str) -> List[Dict[str, Any]]:
+    def detect_anomalies(self, plugin_slug: str) -> list[dict[str, Any]]:
         """
         检测插件的异常行为
         
@@ -371,7 +371,7 @@ class PluginAuditLogger:
             # 打印告警
             logger.warning("[PLUGIN AUDIT ALERT] %s", anomaly['message'])
 
-    def _write_log_to_file(self, plugin_slug: str, log_entry: Dict[str, Any]):
+    def _write_log_to_file(self, plugin_slug: str, log_entry: dict[str, Any]):
         """
         将日志写入文件
         

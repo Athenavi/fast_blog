@@ -27,11 +27,11 @@ REQUEST_CACHE_ATTR = "_perm_cache"
 
 
 # ---------------------------------------------------------------- 请求级
-def get_request_codes(request: Any) -> Optional[FrozenSet[str]]:
+def get_request_codes(request: Any) -> Optional[frozenset[str]]:
     return getattr(getattr(request, "state", None), REQUEST_CACHE_ATTR, None)
 
 
-def set_request_codes(request: Any, codes: FrozenSet[str]) -> None:
+def set_request_codes(request: Any, codes: frozenset[str]) -> None:
     try:
         setattr(request.state, REQUEST_CACHE_ATTR, codes)
     except Exception:  # noqa: BLE001 - 某些上下文（如 WebSocket）可能没有 state
@@ -51,13 +51,13 @@ class MemoryCodeCache:
     def __init__(self, ttl: int = REDIS_TTL, maxsize: int = 20000) -> None:
         self._ttl = ttl
         self._maxsize = maxsize
-        self._store: "OrderedDict[int, tuple[float, FrozenSet[str]]]" = OrderedDict()
+        self._store: "OrderedDict[int, tuple[float, frozenset[str]]]" = OrderedDict()
         self._lock = asyncio.Lock()
         self._hits = 0
         self._misses = 0
         self._invalidations = 0
 
-    async def get(self, user_id: int) -> Optional[FrozenSet[str]]:
+    async def get(self, user_id: int) -> Optional[frozenset[str]]:
         async with self._lock:
             entry = self._store.get(user_id)
             if entry is None:
@@ -72,7 +72,7 @@ class MemoryCodeCache:
             self._hits += 1
             return codes
 
-    async def set(self, user_id: int, codes: FrozenSet[str], ttl: Optional[int] = None) -> None:
+    async def set(self, user_id: int, codes: frozenset[str], ttl: Optional[int] = None) -> None:
         async with self._lock:
             if len(self._store) >= self._maxsize:
                 self._store.popitem(last=False)
@@ -89,7 +89,7 @@ class MemoryCodeCache:
             self._invalidations += count
             return count
 
-    def stats(self) -> Dict[str, Any]:
+    def stats(self) -> dict[str, Any]:
         total = self._hits + self._misses
         return {
             "size": len(self._store),
@@ -151,7 +151,7 @@ def reset_redis_singleton() -> None:
     _redis_resolved = False
 
 
-def _decode(raw: Any) -> FrozenSet[str]:
+def _decode(raw: Any) -> frozenset[str]:
     if raw is None:
         return frozenset()
     if isinstance(raw, str):
@@ -161,7 +161,7 @@ def _decode(raw: Any) -> FrozenSet[str]:
     return frozenset({str(raw)})
 
 
-async def redis_get_codes(user_id: int) -> Optional[FrozenSet[str]]:
+async def redis_get_codes(user_id: int) -> Optional[frozenset[str]]:
     redis = get_redis()
     if redis is None:
         return None
@@ -173,7 +173,7 @@ async def redis_get_codes(user_id: int) -> Optional[FrozenSet[str]]:
         return None
 
 
-async def redis_set_codes(user_id: int, codes: FrozenSet[str]) -> None:
+async def redis_set_codes(user_id: int, codes: frozenset[str]) -> None:
     redis = get_redis()
     if redis is None:
         return

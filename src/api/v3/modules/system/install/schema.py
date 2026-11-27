@@ -56,7 +56,7 @@ class WizardStatusPayload(SchemaBase):
     installed: bool = False
     #: 现在能否使用向导（= wizard_enabled 且未安装）
     available: bool = False
-    steps: List[WizardStep] = Field(default_factory=list)
+    steps: list[WizardStep] = Field(default_factory=list)
 
 
 class WizardDatabaseRequest(SchemaBase):
@@ -95,4 +95,4 @@ class WizardStepResult(SchemaBase):
     success: bool = False
     message: str = ""
     #: 该步产生的可选细节（如环境检测的逐项结果），键值均为非敏感项
-    detail: Optional[Dict[str, Any]] = None
+    detail: Optional[dict[str, Any]] = None

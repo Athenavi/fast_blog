@@ -39,7 +39,7 @@ class AIWritingAssistantService:
             self._llm = llm_client
         return self._llm
 
-    async def _call_llm(self, system_prompt: str, user_text: str) -> Optional[Dict]:
+    async def _call_llm(self, system_prompt: str, user_text: str) -> Optional[dict]:
         client = self.llm
         if not client or not client.is_available:
             return None
@@ -75,7 +75,7 @@ class AIWritingAssistantService:
             logger.warning(f"[AIWritingAssistant] LLM call failed: {e}")
             return None
 
-    async def polish_text(self, text: str) -> Dict:
+    async def polish_text(self, text: str) -> dict:
         if not text.strip():
             return {'polished_text': '', 'suggestions': [], 'improvement_score': 0.0}
         result = await self._call_llm(POLISH_SYS, text)
@@ -83,7 +83,7 @@ class AIWritingAssistantService:
             return result
         return {'polished_text': text.strip(), 'suggestions': [], 'improvement_score': 0.0}
 
-    async def check_grammar(self, text: str) -> List[Dict]:
+    async def check_grammar(self, text: str) -> list[dict]:
         if not text.strip():
             return []
         result = await self._call_llm(GRAMMAR_SYS, text)
@@ -106,7 +106,7 @@ class AIWritingAssistantService:
             return result['result']
         return text
 
-    async def generate_titles(self, content: str, count: int = 5, style: str = 'normal') -> List[str]:
+    async def generate_titles(self, content: str, count: int = 5, style: str = 'normal') -> list[str]:
         if not content.strip():
             return []
         prompt = f"标题风格：{style}，生成 {count} 个。\n\n{content}"

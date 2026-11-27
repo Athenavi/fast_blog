@@ -33,7 +33,7 @@ logger = get_logger("monitor.performance_report")
 class PerformanceReportService:
     """性能综合报告（聚合真实数据源）"""
 
-    async def report(self, db: AsyncSession, *, hours: int = 24, top: int = 5) -> Dict[str, Any]:
+    async def report(self, db: AsyncSession, *, hours: int = 24, top: int = 5) -> dict[str, Any]:
         since = datetime.now() - timedelta(hours=hours)
 
         metric_total = await db.scalar(
@@ -53,7 +53,7 @@ class PerformanceReportService:
             )
         ).all()
 
-        by_type: List[Dict[str, Any]] = [
+        by_type: list[dict[str, Any]] = [
             {
                 "metric_type": row[0] or "unknown",
                 "count": int(row[1] or 0),

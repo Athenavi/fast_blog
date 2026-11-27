@@ -25,7 +25,7 @@ from src.api.v3.core.logger import get_logger
 logger = get_logger("ops.audit.export")
 
 #: 导出列（顺序即 CSV 列序）
-COLUMNS: Tuple[str, ...] = (
+COLUMNS: tuple[str, ...] = (
     "id",
     "created_at",
     "user_id",
@@ -50,7 +50,7 @@ class AuditExportService:
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
         limit: int = 5000,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """按时间区间取审计记录（升序，便于人工比对）"""
         stmt = select(PermissionAuditLog)
         if date_from is not None:
@@ -63,7 +63,7 @@ class AuditExportService:
         return [self._row_to_dict(row) for row in rows]
 
     @staticmethod
-    def _row_to_dict(row: Any) -> Dict[str, Any]:
+    def _row_to_dict(row: Any) -> dict[str, Any]:
         data = {}
         for column in COLUMNS:
             value = getattr(row, column, None)
@@ -72,7 +72,7 @@ class AuditExportService:
             data[column] = value
         return data
 
-    def to_csv(self, rows: Sequence[Dict[str, Any]]) -> bytes:
+    def to_csv(self, rows: Sequence[dict[str, Any]]) -> bytes:
         """CSV（UTF-8 **带 BOM**，Excel 打开中文不乱码）"""
         buffer = io.StringIO()
         writer = csv.DictWriter(buffer, fieldnames=list(COLUMNS), extrasaction="ignore")
@@ -81,7 +81,7 @@ class AuditExportService:
             writer.writerow({key: ("" if row.get(key) is None else row.get(key)) for key in COLUMNS})
         return b"\xef\xbb\xbf" + buffer.getvalue().encode("utf-8")
 
-    def to_json(self, rows: Sequence[Dict[str, Any]]) -> bytes:
+    def to_json(self, rows: Sequence[dict[str, Any]]) -> bytes:
         return json.dumps(rows, ensure_ascii=False, indent=2).encode("utf-8")
 
     async def export(
@@ -92,7 +92,7 @@ class AuditExportService:
         date_to: Optional[datetime] = None,
         fmt: str = "csv",
         limit: int = 5000,
-    ) -> Tuple[bytes, str, str]:
+    ) -> tuple[bytes, str, str]:
         """返回 ``(内容, media_type, filename)``，供 controller 直接作为附件返回。"""
         rows = await self.fetch(db, date_from=date_from, date_to=date_to, limit=limit)
         stamp = datetime.now().strftime("%Y%m%d%H%M%S")

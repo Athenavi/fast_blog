@@ -13,7 +13,7 @@ class QueryMonitorService:
     """查询监控服务"""
     
     def __init__(self, max_queries: int = 10000):
-        self.queries: List[Dict[str, Any]] = []
+        self.queries: list[dict[str, Any]] = []
         self._max_queries = max_queries
         self.start_time: Optional[float] = None
         self.enabled = False
@@ -24,7 +24,7 @@ class QueryMonitorService:
         self.start_time = time.time()
         self.queries = []
     
-    def stop_recording(self) -> Dict[str, Any]:
+    def stop_recording(self) -> dict[str, Any]:
         """停止记录并返回分析报告"""
         self.enabled = False
         elapsed = time.time() - self.start_time if self.start_time else 0
@@ -57,7 +57,7 @@ class QueryMonitorService:
         if len(self.queries) > self._max_queries:
             self.queries = self.queries[-self._max_queries:]
     
-    def _analyze_queries(self) -> Dict[str, Any]:
+    def _analyze_queries(self) -> dict[str, Any]:
         """分析查询模式"""
         if not self.queries:
             return {
@@ -109,7 +109,7 @@ class QueryMonitorService:
             'type_distribution': dict(type_dist),
         }
     
-    def _detect_n_plus_one(self) -> List[Dict[str, Any]]:
+    def _detect_n_plus_one(self) -> list[dict[str, Any]]:
         """检测N+1查询模式"""
         patterns = defaultdict(list)
         
@@ -185,7 +185,7 @@ class QueryMonitorService:
         
         return None
     
-    def get_summary(self) -> Dict[str, Any]:
+    def get_summary(self) -> dict[str, Any]:
         """获取查询摘要"""
         if not self.queries:
             return {

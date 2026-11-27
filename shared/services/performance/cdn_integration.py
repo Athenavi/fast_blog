@@ -19,7 +19,7 @@ class CDNService:
     def __init__(self):
         """初始化CDN服务"""
         # CDN配置
-        self.cdn_configs: Dict[str, Dict[str, Any]] = {}
+        self.cdn_configs: dict[str, dict[str, Any]] = {}
 
         # 支持的CDN提供商
         self.supported_providers = [
@@ -39,7 +39,7 @@ class CDNService:
             enable_minification: bool = True,
             enable_brotli: bool = True,
             cache_ttl: int = 86400
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         配置Cloudflare CDN
 
@@ -93,7 +93,7 @@ class CDNService:
             origin_domain: str,
             enable_compression: bool = True,
             cache_ttl: int = 86400
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         配置AWS CloudFront CDN
 
@@ -143,7 +143,7 @@ class CDNService:
             source_domain: str,
             enable_https: bool = True,
             cache_ttl: int = 86400
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         配置阿里云CDN
 
@@ -189,8 +189,8 @@ class CDNService:
             cdn_url: str,
             api_endpoint: Optional[str] = None,
             api_key: Optional[str] = None,
-            settings: Optional[Dict[str, Any]] = None
-    ) -> Dict[str, Any]:
+            settings: Optional[dict[str, Any]] = None
+    ) -> dict[str, Any]:
         """
         配置自定义CDN
 
@@ -223,7 +223,7 @@ class CDNService:
             'config': self._sanitize_config(config),
         }
 
-    def get_cdn_config(self, provider: Optional[str] = None) -> Dict[str, Any]:
+    def get_cdn_config(self, provider: Optional[str] = None) -> dict[str, Any]:
         """
         获取CDN配置
 
@@ -257,9 +257,9 @@ class CDNService:
     def purge_cache(
             self,
             provider: str,
-            urls: Optional[List[str]] = None,
+            urls: Optional[list[str]] = None,
             purge_all: bool = False
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         清除CDN缓存
 
@@ -308,7 +308,7 @@ class CDNService:
 
         return result
 
-    def get_cdn_stats(self, provider: str, hours: int = 24) -> Dict[str, Any]:
+    def get_cdn_stats(self, provider: str, hours: int = 24) -> dict[str, Any]:
         """
         获取CDN统计信息
 
@@ -435,7 +435,7 @@ AWS_S3_CUSTOM_DOMAIN = '{config.get("domain", "")}'
         else:
             return f'# Integration code for {framework} not available'
 
-    def _sanitize_config(self, config: Dict[str, Any]) -> Dict[str, Any]:
+    def _sanitize_config(self, config: dict[str, Any]) -> dict[str, Any]:
         """
         清理配置（隐藏敏感信息）
 

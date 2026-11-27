@@ -116,7 +116,7 @@ async def delete_users_compat(
     db: DBSession,
     current: CurrentUser,
     _perm=AuthControl(codes.USER_DELETE),
-    ids: List[int] = Query(default=[], description="待删除的用户 id 列表"),
+    ids: list[int] = Query(default=[], description="待删除的用户 id 列表"),
     force: bool = Query(default=False, description="true=物理删除"),
 ) -> dict:
     if not ids:

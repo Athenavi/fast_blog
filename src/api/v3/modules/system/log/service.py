@@ -48,7 +48,7 @@ class LogService:
         keyword: Optional[str] = None,
         start_date: Optional[datetime] = None,
         end_date: Optional[datetime] = None,
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         result = await audit_log_service.get_logs(
             db,
             user_id=user_id,
@@ -85,7 +85,7 @@ class LogService:
         *,
         output_format: str = "json",
         **filters: Any,
-    ) -> Tuple[str, str]:
+    ) -> tuple[str, str]:
         content = await audit_log_service.export_logs(db, output_format=output_format, **filters)
         return output_format, content or ""
 
@@ -93,19 +93,19 @@ class LogService:
         deleted = await audit_log_service.cleanup_old_logs(db, days=days)
         return int(deleted or 0)
 
-    async def locked_users(self, db: AsyncSession) -> List[dict]:
+    async def locked_users(self, db: AsyncSession) -> list[dict]:
         users = await login_security_service.get_locked_users_async(db)
         return [_as_dict(user) for user in (users or [])]
 
     async def user_login_history(
         self, username: str, *, limit: int = 50, db: Optional[AsyncSession] = None
-    ) -> List[dict]:
+    ) -> list[dict]:
         history = await login_security_service.get_login_history_async(username, limit=limit, db=db)
         return [_as_dict(item) for item in (history or [])]
 
     async def user_security_stats(
         self, username: str, *, db: Optional[AsyncSession] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         stats = await login_security_service.get_security_stats_async(username, db=db)
         return stats if isinstance(stats, dict) else {}
 

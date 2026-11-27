@@ -36,7 +36,7 @@ class PDFService:
         return True, "验证通过"
     
     @classmethod
-    def extract_metadata(cls, pdf_path: str) -> Dict[str, Any]:
+    def extract_metadata(cls, pdf_path: str) -> dict[str, Any]:
         """提取 PDF 元数据"""
         metadata = {
             'page_count': 0, 'title': None, 'author': None, 'subject': None,

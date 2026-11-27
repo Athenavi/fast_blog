@@ -37,10 +37,10 @@ class HreflangGenerator:
     def generate_hreflang_tags(
         self,
         current_url: str,
-        translations: Dict[str, str],
+        translations: dict[str, str],
         default_language: str = "en",
         include_x_default: bool = True
-    ) -> List[Dict[str, str]]:
+    ) -> list[dict[str, str]]:
         """
         生成 hreflang 标签
         
@@ -89,7 +89,7 @@ class HreflangGenerator:
         
         return tags
     
-    def render_html_tags(self, tags: List[Dict[str, str]]) -> str:
+    def render_html_tags(self, tags: list[dict[str, str]]) -> str:
         """
         将 hreflang 标签渲染为 HTML
         
@@ -114,11 +114,11 @@ class HreflangGenerator:
     def generate_sitemap_entry(
         self,
         url: str,
-        translations: Dict[str, str],
+        translations: dict[str, str],
         lastmod: Optional[str] = None,
         changefreq: str = "weekly",
         priority: float = 0.8
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成 sitemap 条目（包含多语言信息）
         
@@ -157,7 +157,7 @@ class HreflangGenerator:
         lang1: str,
         url2: str,
         lang2: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         验证 hreflang 双向链接是否正确
         
@@ -204,7 +204,7 @@ class HreflangGenerator:
             "warnings": warnings
         }
     
-    def get_recommended_languages(self) -> List[Dict[str, str]]:
+    def get_recommended_languages(self) -> list[dict[str, str]]:
         """获取推荐的语言列表"""
         return [
             {"code": code, "name": name, "hreflang": self.language_codes.get(code, code)}

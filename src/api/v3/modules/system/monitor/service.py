@@ -41,18 +41,18 @@ class MonitorService:
     """系统监控服务"""
 
     # ── 服务器信息 ────────────────────────────────────────────────
-    async def server_info(self) -> Dict[str, Any]:
+    async def server_info(self) -> dict[str, Any]:
         """采集服务器信息（同步采样放到线程里跑）"""
         return await asyncio.to_thread(self._collect_server_info)
 
     @staticmethod
-    def _collect_server_info() -> Dict[str, Any]:
+    def _collect_server_info() -> dict[str, Any]:
         cpu_count = psutil.cpu_count(logical=True) or 1
         cpu_percent = psutil.cpu_percent(interval=0.1)
 
         memory = psutil.virtual_memory()
 
-        disks: List[Dict[str, Any]] = []
+        disks: list[dict[str, Any]] = []
         for part in psutil.disk_partitions(all=False):
             try:
                 usage = psutil.disk_usage(part.mountpoint)
@@ -102,7 +102,7 @@ class MonitorService:
         }
 
     @staticmethod
-    def _load_avg() -> List[float]:
+    def _load_avg() -> list[float]:
         """1/5/15 分钟负载；Windows 没有该指标，返回空列表"""
         if hasattr(psutil, "getloadavg"):
             try:
@@ -121,7 +121,7 @@ class MonitorService:
         )
 
     @staticmethod
-    def _to_item(row: UserSession) -> Dict[str, Any]:
+    def _to_item(row: UserSession) -> dict[str, Any]:
         """转成对外结构 —— **刻意不含 access_token / refresh_token**"""
         return {
             "id": row.id,
@@ -139,11 +139,11 @@ class MonitorService:
         *,
         page: int = 1,
         page_size: int = 20,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         """在线会话分页列表"""
         return await self._online_query(db, page=page, page_size=page_size)
 
-    async def online_list_all(self, db: AsyncSession, *, limit: int = 20) -> Tuple[List[Dict[str, Any]], int]:
+    async def online_list_all(self, db: AsyncSession, *, limit: int = 20) -> tuple[list[dict[str, Any]], int]:
         """在线会话（供总览页取前 N 条）"""
         return await self._online_query(db, page=1, page_size=limit)
 
@@ -153,7 +153,7 @@ class MonitorService:
         *,
         page: int,
         page_size: int,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         condition = self._online_condition()
 
         total = await db.scalar(select(func.count()).select_from(UserSession).where(condition))
@@ -169,7 +169,7 @@ class MonitorService:
 
         return [self._to_item(row) for row in rows], int(total or 0)
 
-    async def online_stats(self, db: AsyncSession) -> Dict[str, Any]:
+    async def online_stats(self, db: AsyncSession) -> dict[str, Any]:
         """在线统计"""
         since = datetime.now() - timedelta(seconds=ONLINE_WINDOW_SECONDS)
 

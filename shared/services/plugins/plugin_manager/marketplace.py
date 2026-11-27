@@ -46,7 +46,7 @@ class PluginMarketService:
         """是否配置了远程市场地址（未配置时不得假装能浏览远程插件）"""
         return bool(self.marketplace_url)
 
-    def discover_plugins(self) -> List[Dict[str, Any]]:
+    def discover_plugins(self) -> list[dict[str, Any]]:
         """扫描插件目录，发现所有可用插件（带缓存）"""
         # 检查缓存是否有效
         if self._cached_plugins is not None and self._cache_timestamp is not None:
@@ -110,7 +110,7 @@ class PluginMarketService:
             category: str = "",
             sort_by: str = "name",
             order: str = "asc"
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         搜索插件
         
@@ -157,7 +157,7 @@ class PluginMarketService:
 
         return plugins
 
-    def get_categories(self) -> List[Dict[str, Any]]:
+    def get_categories(self) -> list[dict[str, Any]]:
         """
         获取所有插件分类
         
@@ -184,7 +184,7 @@ class PluginMarketService:
 
         return categories
 
-    def get_plugin_detail(self, plugin_slug: str) -> Optional[Dict[str, Any]]:
+    def get_plugin_detail(self, plugin_slug: str) -> Optional[dict[str, Any]]:
         """
         获取插件详细信息
         
@@ -269,7 +269,7 @@ class PluginMarketService:
 
         return category_names.get(category_slug, category_slug)
 
-    def get_featured_plugins(self, limit: int = 6) -> List[Dict[str, Any]]:
+    def get_featured_plugins(self, limit: int = 6) -> list[dict[str, Any]]:
         """
         获取推荐插件（按评分和安装量排序）
         
@@ -290,7 +290,7 @@ class PluginMarketService:
 
         return plugins[:limit]
 
-    def get_recent_plugins(self, limit: int = 6) -> List[Dict[str, Any]]:
+    def get_recent_plugins(self, limit: int = 6) -> list[dict[str, Any]]:
         """
         获取最新插件
         

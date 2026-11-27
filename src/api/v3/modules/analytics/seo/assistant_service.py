@@ -103,7 +103,7 @@ class SEOAssistantService:
     """SEO 生成 / 保存"""
 
     # ------------------------------------------------------------------ 读
-    async def get_seo(self, db: AsyncSession, article_id: int) -> Dict[str, Any]:
+    async def get_seo(self, db: AsyncSession, article_id: int) -> dict[str, Any]:
         article = await self._article_or_404(db, article_id)
         row = await self._seo_row(db, article_id)
         data = {field: (getattr(row, field) if row is not None else None) for field in SEO_FIELDS}
@@ -120,10 +120,10 @@ class SEOAssistantService:
         self,
         db: AsyncSession,
         article_id: int,
-        payload: Dict[str, Any],
+        payload: dict[str, Any],
         *,
-        only_fields: Optional[Tuple[str, ...]] = None,
-    ) -> Dict[str, Any]:
+        only_fields: Optional[tuple[str, ...]] = None,
+    ) -> dict[str, Any]:
         """保存 SEO 字段（``article_seo`` 表 upsert）"""
         await self._article_or_404(db, article_id)
         allowed = only_fields or SEO_FIELDS
@@ -164,7 +164,7 @@ class SEOAssistantService:
         config_id: Optional[int] = None,
         apply: bool = False,
         max_tokens: Optional[int] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """用真实 LLM 生成 SEO 元信息；``apply=True`` 时写入 ``article_seo``"""
         article = await self._article_or_404(db, article_id)
         content = await self._content_of(db, article_id)
@@ -194,7 +194,7 @@ class SEOAssistantService:
                 f"模型返回的 JSON 不含可用字段（期望：{', '.join(SEO_FIELDS[:5])}…）"
             )
 
-        applied: List[str] = []
+        applied: list[str] = []
         if apply:
             saved = await self.save_seo(db, article_id, generated)
             applied = saved["saved_fields"]

@@ -32,7 +32,7 @@ class MachineTranslateRequest(SchemaBase):
 class MachineBatchTranslateRequest(SchemaBase):
     """批量机器翻译请求"""
 
-    texts: List[str] = Field(min_length=1, max_length=200, description="待翻译文本列表")
+    texts: list[str] = Field(min_length=1, max_length=200, description="待翻译文本列表")
     source_lang: str = Field(default="auto", max_length=20)
     target_lang: str = Field(min_length=1, max_length=20)
     provider: str = Field(default="baidu")
@@ -63,7 +63,7 @@ class TranslationEntryUpsert(SchemaBase):
 class BundleReplace(SchemaBase):
     """整体覆盖 / 合并一个语言包"""
 
-    data: Dict[str, str] = Field(description="{词条键: 译文}")
+    data: dict[str, str] = Field(description="{词条键: 译文}")
     merge: bool = Field(default=True, description="True 合并，False 覆盖")
     status: Optional[str] = Field(default=None, description="写入词条的状态")
 
@@ -119,8 +119,8 @@ class LocaleOut(SchemaBase):
     locale: str
     timezone: str
     first_day_of_week: int = 1
-    currency: Dict[str, Any] = Field(default_factory=dict)
-    formats: Dict[str, Any] = Field(default_factory=dict)
+    currency: dict[str, Any] = Field(default_factory=dict)
+    formats: dict[str, Any] = Field(default_factory=dict)
 
 
 class MemoryMatchOut(SchemaBase):

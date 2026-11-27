@@ -33,7 +33,7 @@ class RedirectManager:
         self.redirects_file = Path(redirects_file)
         self.redirects = self._load_redirects()
     
-    def _load_redirects(self) -> List[Dict[str, Any]]:
+    def _load_redirects(self) -> list[dict[str, Any]]:
         """加载重定向规则"""
         if self.redirects_file.exists():
             try:
@@ -60,7 +60,7 @@ class RedirectManager:
             match_type: str = 'exact',
         enabled: bool = True,
         note: str = ""
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         添加重定向规则
         
@@ -124,7 +124,7 @@ class RedirectManager:
         redirect_type: Optional[int] = None,
         enabled: Optional[bool] = None,
         note: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         更新重定向规则
         
@@ -164,7 +164,7 @@ class RedirectManager:
             "redirect": redirect
         }
     
-    def delete_redirect(self, redirect_id: int) -> Dict[str, Any]:
+    def delete_redirect(self, redirect_id: int) -> dict[str, Any]:
         """
         删除重定向规则
         
@@ -195,7 +195,7 @@ class RedirectManager:
         enabled_only: bool = False,
         page: int = 1,
         per_page: int = 50
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         获取所有重定向规则
         
@@ -226,7 +226,7 @@ class RedirectManager:
             "total_pages": (total + per_page - 1) // per_page
         }
     
-    def test_redirect(self, url: str) -> Optional[Dict[str, Any]]:
+    def test_redirect(self, url: str) -> Optional[dict[str, Any]]:
         """
         测试URL是否需要重定向
         
@@ -279,7 +279,7 @@ class RedirectManager:
         
         return None
     
-    def bulk_import(self, redirects_data: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def bulk_import(self, redirects_data: list[dict[str, Any]]) -> dict[str, Any]:
         """
         批量导入重定向规则
         
@@ -316,11 +316,11 @@ class RedirectManager:
             "errors": errors
         }
     
-    def export_redirects(self) -> List[Dict[str, Any]]:
+    def export_redirects(self) -> list[dict[str, Any]]:
         """导出所有重定向规则"""
         return self.redirects.copy()
 
-    def get_statistics(self) -> Dict[str, Any]:
+    def get_statistics(self) -> dict[str, Any]:
         """
         获取重定向统计信息
         
@@ -376,7 +376,7 @@ class RedirectManager:
             "top_10_recent": top_10_recent
         }
     
-    def detect_404_candidates(self, recent_404s: List[str]) -> List[Dict[str, Any]]:
+    def detect_404_candidates(self, recent_404s: list[str]) -> list[dict[str, Any]]:
         """
         从最近的404错误中检测可能的重定向候选
         
@@ -401,14 +401,14 @@ class RedirectManager:
         
         return suggestions
     
-    def _find_redirect_by_id(self, redirect_id: int) -> Optional[Dict[str, Any]]:
+    def _find_redirect_by_id(self, redirect_id: int) -> Optional[dict[str, Any]]:
         """根据ID查找重定向规则"""
         for redirect in self.redirects:
             if redirect['id'] == redirect_id:
                 return redirect
         return None
     
-    def _find_similar_urls(self, url: str) -> List[str]:
+    def _find_similar_urls(self, url: str) -> list[str]:
         """查找相似的URL（简化版）"""
         # 这里应该实现更复杂的相似度算法
         # 暂时返回空列表

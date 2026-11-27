@@ -54,7 +54,7 @@ class SearchAnalyticsService:
 
     async def popular(
         self, db: AsyncSession, *, limit: int = 20, days: Optional[int] = None
-    ) -> List[dict]:
+    ) -> list[dict]:
         since = self._since(days)
         stmt = select(
             SearchHistory.keyword.label("keyword"),
@@ -79,7 +79,7 @@ class SearchAnalyticsService:
 
     async def zero_result(
         self, db: AsyncSession, *, limit: int = 20, days: Optional[int] = None
-    ) -> List[dict]:
+    ) -> list[dict]:
         since = self._since(days)
         stmt = select(SearchHistory.keyword.label("keyword"), func.count().label("count")).where(
             SearchHistory.results_count == 0

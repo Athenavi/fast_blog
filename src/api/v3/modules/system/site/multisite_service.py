@@ -32,7 +32,7 @@ logger = get_logger("system.multisite")
 _DOMAIN_SPLIT = re.compile(r"[\s,;]+")
 
 
-def split_domains(raw: Optional[str]) -> List[str]:
+def split_domains(raw: Optional[str]) -> list[str]:
     """解析 ``additional_domains`` 为规范化域名列表
 
     存储格式与 v3 既有约定一致（**JSON 数组**，见 ``SiteOut`` 的 JSON 解析器），
@@ -41,7 +41,7 @@ def split_domains(raw: Optional[str]) -> List[str]:
     if not raw:
         return []
     text = raw.strip()
-    items: List[str] = []
+    items: list[str] = []
     if text.startswith("["):
         try:
             parsed = json.loads(text)
@@ -52,7 +52,7 @@ def split_domains(raw: Optional[str]) -> List[str]:
     if not items:
         items = _DOMAIN_SPLIT.split(text)
 
-    result: List[str] = []
+    result: list[str] = []
     for item in items:
         domain = normalize_domain(item)
         if domain and domain not in result:
@@ -72,7 +72,7 @@ def normalize_domain(value: Optional[str]) -> str:
     return text.strip("*. []")
 
 
-def join_domains(domains: List[str]) -> str:
+def join_domains(domains: list[str]) -> str:
     """序列化为 JSON 数组（与 v3 既有 ``additional_domains`` 约定一致）"""
     return json.dumps(domains, ensure_ascii=False)
 
@@ -81,7 +81,7 @@ class MultiSiteService:
     """域名解析与站点成员管理"""
 
     # ------------------------------------------------------------------ 域名
-    async def resolve_by_domain(self, db: AsyncSession, domain: str) -> Dict[str, Any]:
+    async def resolve_by_domain(self, db: AsyncSession, domain: str) -> dict[str, Any]:
         """按域名找站点：主域名精确优先，其次附加域名包含
 
         找不到时回退到默认站点（``is_default``）—— 前台首次部署/本地调试常见
@@ -114,8 +114,8 @@ class MultiSiteService:
         site_id: int,
         *,
         domain: Optional[str] = None,
-        additional_domains: Optional[List[str]] = None,
-    ) -> Dict[str, Any]:
+        additional_domains: Optional[list[str]] = None,
+    ) -> dict[str, Any]:
         """设置主域名与附加域名（域名全局唯一，冲突直接拒绝）"""
         site = await db.get(Site, site_id)
         if site is None:
@@ -151,7 +151,7 @@ class MultiSiteService:
         logger.info("站点 %s 域名更新：primary=%s additional=%s", site_id, site.domain, site.additional_domains)
         return self._site_out(site, with_domains=True)
 
-    async def set_default(self, db: AsyncSession, site_id: int) -> Dict[str, Any]:
+    async def set_default(self, db: AsyncSession, site_id: int) -> dict[str, Any]:
         """设为默认站点（``is_default`` 全站唯一）"""
         site = await db.get(Site, site_id)
         if site is None:
@@ -173,7 +173,7 @@ class MultiSiteService:
         *,
         page: int = 1,
         page_size: int = 20,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         site = await db.get(Site, site_id)
         if site is None:
             raise NotFoundError("站点不存在")
@@ -202,7 +202,7 @@ class MultiSiteService:
         user_id: int,
         role: str = "member",
         is_active: bool = True,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """把用户加入站点（重复加入直接拒绝，避免脏数据）"""
         site = await db.get(Site, site_id)
         if site is None:
@@ -247,7 +247,7 @@ class MultiSiteService:
         await db.delete(row)
         await db.commit()
 
-    async def user_sites(self, db: AsyncSession, user_id: int) -> Dict[str, Any]:
+    async def user_sites(self, db: AsyncSession, user_id: int) -> dict[str, Any]:
         """某用户所属的站点（含角色与启用状态）"""
         rows = (
             await db.execute(
@@ -271,7 +271,7 @@ class MultiSiteService:
 
     # ------------------------------------------------------------------ 输出
     @staticmethod
-    def _member_out(row: SiteUser) -> Dict[str, Any]:
+    def _member_out(row: SiteUser) -> dict[str, Any]:
         return {
             "id": row.id,
             "site_id": row.site_id,
@@ -282,7 +282,7 @@ class MultiSiteService:
         }
 
     @staticmethod
-    def _site_out(site: Site, *, with_domains: bool = False) -> Dict[str, Any]:
+    def _site_out(site: Site, *, with_domains: bool = False) -> dict[str, Any]:
         data = {
             "id": site.id,
             "name": site.name,

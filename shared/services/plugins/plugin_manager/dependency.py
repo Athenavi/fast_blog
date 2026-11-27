@@ -25,10 +25,10 @@ class PluginDependencyManager:
     def __init__(self, plugins_dir: str = "plugins"):
         self.plugins_dir = Path(plugins_dir)
         # 元数据缓存 {slug: metadata}
-        self._metadata_cache: Dict[str, Dict] = {}
+        self._metadata_cache: dict[str, dict] = {}
         self._cache_enabled = True
 
-    def _get_metadata(self, plugin_slug: str) -> Optional[Dict]:
+    def _get_metadata(self, plugin_slug: str) -> Optional[dict]:
         """获取插件元数据（带缓存）"""
         if self._cache_enabled and plugin_slug in self._metadata_cache:
             return self._metadata_cache[plugin_slug]
@@ -52,7 +52,7 @@ class PluginDependencyManager:
         """清除元数据缓存"""
         self._metadata_cache.clear()
     
-    def parse_dependencies(self, plugin_slug: str) -> Dict[str, Any]:
+    def parse_dependencies(self, plugin_slug: str) -> dict[str, Any]:
         """
         解析插件的依赖声明
         
@@ -89,8 +89,8 @@ class PluginDependencyManager:
     def check_dependencies(
         self,
         plugin_slug: str,
-        installed_plugins: List[str]
-    ) -> Dict[str, Any]:
+        installed_plugins: list[str]
+    ) -> dict[str, Any]:
         """
         检查插件依赖是否满足
         
@@ -153,8 +153,8 @@ class PluginDependencyManager:
     def detect_conflicts(
         self,
         plugin_slug: str,
-        installed_plugins: List[str]
-    ) -> Dict[str, Any]:
+        installed_plugins: list[str]
+    ) -> dict[str, Any]:
         """
         检测插件冲突
         
@@ -199,8 +199,8 @@ class PluginDependencyManager:
     def get_install_order(
         self,
         plugin_slug: str,
-        installed_plugins: List[str]
-    ) -> Dict[str, Any]:
+        installed_plugins: list[str]
+    ) -> dict[str, Any]:
         """
         获取插件安装顺序（包括依赖）
         
@@ -249,7 +249,7 @@ class PluginDependencyManager:
     def lock_dependency_versions(
         self,
         plugin_slug: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         锁定插件依赖版本
         
@@ -298,7 +298,7 @@ class PluginDependencyManager:
         self,
         plugin_slug: str,
         platform_version: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         验证插件与平台的兼容性
         

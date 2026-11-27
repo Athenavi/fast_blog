@@ -120,7 +120,7 @@ class RevenueSharingService:
     def list_user_revenues(self, user_id: int,
                            revenue_type: str = None,
                            status: str = None,
-                           skip: int = 0, limit: int = 100) -> List[RevenueRecord]:
+                           skip: int = 0, limit: int = 100) -> list[RevenueRecord]:
         """获取用户收益列表"""
         query = self.db.query(RevenueRecord).filter(RevenueRecord.user_id == user_id)
 
@@ -171,7 +171,7 @@ class RevenueSharingService:
 
     def get_user_revenue_summary(self, user_id: int,
                                  start_date: datetime = None,
-                                 end_date: datetime = None) -> Dict[str, Any]:
+                                 end_date: datetime = None) -> dict[str, Any]:
         """获取用户收益汇总"""
         query = self.db.query(RevenueRecord).filter(RevenueRecord.user_id == user_id)
 
@@ -312,7 +312,7 @@ class RevenueSharingService:
 
     def list_payout_requests(self, user_id: int = None,
                              status: str = None,
-                             skip: int = 0, limit: int = 100) -> List[PayoutRequest]:
+                             skip: int = 0, limit: int = 100) -> list[PayoutRequest]:
         """获取提现申请列表"""
         query = self.db.query(PayoutRequest)
 
@@ -327,7 +327,7 @@ class RevenueSharingService:
     # ==================== 平台统计 ====================
 
     def get_platform_stats(self, start_date: datetime = None,
-                           end_date: datetime = None) -> Dict[str, Any]:
+                           end_date: datetime = None) -> dict[str, Any]:
         """获取平台统计"""
         query = self.db.query(RevenueRecord)
 

@@ -38,11 +38,11 @@ class MCPServer:
     def __init__(self, name: str = "fastblog-mcp", version: str = "1.0.0"):
         self.name = name
         self.version = version
-        self.resources: Dict[str, Callable] = {}
-        self.tools: Dict[str, Any] = {}  # {name: {description, parameters, handler_fn}}
-        self.prompts: Dict[str, str] = {}
+        self.resources: dict[str, Callable] = {}
+        self.tools: dict[str, Any] = {}  # {name: {description, parameters, handler_fn}}
+        self.prompts: dict[str, str] = {}
         self.is_running = False
-        self.connected_clients: List[str] = []
+        self.connected_clients: list[str] = []
 
         self._register_builtin_resources()
         register_all_tools(self)
@@ -50,7 +50,7 @@ class MCPServer:
 
     # ─── 注册 API ───
 
-    def register_tool(self, name: str, description: str, parameters: Dict, handler: Callable):
+    def register_tool(self, name: str, description: str, parameters: dict, handler: Callable):
         self.tools[name] = {"description": description, "parameters": parameters, "handler": handler}
 
     # ─── 资源处理器 ───
@@ -63,7 +63,7 @@ class MCPServer:
         self.resources["blog://settings"] = self._get_settings_resource
 
     @require_superuser
-    async def _get_articles_resource(self, params: Dict) -> List[Dict]:
+    async def _get_articles_resource(self, params: dict) -> list[dict]:
         limit = params.get("limit", 20)
         async with db_manager.get_session() as db:
             articles = (await db.execute(
@@ -72,7 +72,7 @@ class MCPServer:
             return [a.to_dict() for a in articles]
 
     @require_superuser
-    async def _get_categories_resource(self, params: Dict) -> List[Dict]:
+    async def _get_categories_resource(self, params: dict) -> list[dict]:
         async with db_manager.get_session() as db:
             cats = (await db.execute(
                 select(Category).order_by(Category.sort_order.asc(), Category.id.asc())
@@ -80,7 +80,7 @@ class MCPServer:
             return [{"id": c.id, "name": c.name, "slug": c.slug, "description": c.description} for c in cats]
 
     @require_superuser
-    async def _get_users_resource(self, params: Dict) -> List[Dict]:
+    async def _get_users_resource(self, params: dict) -> list[dict]:
         async with db_manager.get_session() as db:
             users = (await db.execute(select(User).limit(50))).scalars().all()
             return [{"id": u.id, "username": u.username, "email": u.email,
@@ -88,7 +88,7 @@ class MCPServer:
                      "is_active": getattr(u, 'is_active', True)} for u in users]
 
     @require_superuser
-    async def _get_media_resource(self, params: Dict) -> List[Dict]:
+    async def _get_media_resource(self, params: dict) -> list[dict]:
         async with db_manager.get_session() as db:
             try:
                 media_list = (await db.execute(
@@ -108,7 +108,7 @@ class MCPServer:
         return []
 
     @require_superuser
-    async def _get_settings_resource(self, params: Dict) -> Dict:
+    async def _get_settings_resource(self, params: dict) -> dict:
         async with db_manager.get_session() as db:
             try:
                 settings = (await db.execute(select(SystemSettings).limit(50))).scalars().all()
@@ -152,7 +152,7 @@ class MCPServer:
 
     # ─── MCP 请求路由 ───
 
-    async def handle_request(self, request: Dict[str, Any]) -> Dict[str, Any]:
+    async def handle_request(self, request: dict[str, Any]) -> dict[str, Any]:
         """处理 MCP JSON-RPC 请求。
 
         返回 ``None`` 表示这是一条 **notification**（没有 ``id``），传输层不应回写任何内容。
@@ -191,7 +191,7 @@ class MCPServer:
             return requested
         return SUPPORTED_PROTOCOL_VERSIONS[0]
 
-    def _handle_initialize(self, params: Dict, request_id: Any) -> Dict:
+    def _handle_initialize(self, params: dict, request_id: Any) -> dict:
         """MCP 握手（必须是客户端的第一个请求）。
 
         修复前**没有这个方法** —— 标准 MCP 客户端在 `initialize` 收到 "Unknown method" 后
@@ -223,7 +223,7 @@ class MCPServer:
             },
         }
 
-    async def _handle_resource_read(self, params: Dict, request_id: Any) -> Dict:
+    async def _handle_resource_read(self, params: dict, request_id: Any) -> dict:
         uri = params.get("uri", "")
         handler = self.resources.get(uri)
         if not handler:
@@ -235,7 +235,7 @@ class MCPServer:
             logger.exception(f"Resource read error: {uri}")
             return self._error_response(request_id, "资源读取失败")
 
-    async def _handle_tool_call(self, params: Dict, request_id: Any) -> Dict:
+    async def _handle_tool_call(self, params: dict, request_id: Any) -> dict:
         name = params.get("name", "")
         args = params.get("arguments", {})
         tool = self.tools.get(name)
@@ -258,7 +258,7 @@ class MCPServer:
             logger.exception(f"Tool call error: {name}")
             return self._error_response(request_id, "工具调用失败")
 
-    async def _handle_prompt_get(self, params: Dict, request_id: Any) -> Dict:
+    async def _handle_prompt_get(self, params: dict, request_id: Any) -> dict:
         name = params.get("name", "")
         template = self.prompts.get(name)
         if not template:
@@ -277,11 +277,11 @@ class MCPServer:
         except KeyError as e:
             return self._error_response(request_id, f"Missing prompt argument: {e}")
 
-    async def _handle_resources_list(self, request_id: Any) -> Dict:
+    async def _handle_resources_list(self, request_id: Any) -> dict:
         resources = [{"uri": uri, "name": uri.split("://")[-1], "description": ""} for uri in self.resources]
         return {"jsonrpc": "2.0", "id": request_id, "result": {"resources": resources}}
 
-    async def _handle_tools_list(self, request_id: Any) -> Dict:
+    async def _handle_tools_list(self, request_id: Any) -> dict:
         # 把「所需权限码」随工具一起暴露（放在 `_meta` 里）：客户端可以预先判断，
         # 而不是每次撞 403 才发现自己没有权限。
         required = describe_tool_permissions(self.tools.keys())
@@ -291,20 +291,20 @@ class MCPServer:
                       for name, info in self.tools.items()]
         return {"jsonrpc": "2.0", "id": request_id, "result": {"tools": tools_list}}
 
-    async def _handle_prompts_list(self, request_id: Any) -> Dict:
+    async def _handle_prompts_list(self, request_id: Any) -> dict:
         prompts_list = [{"name": name, "description": ""} for name in self.prompts]
         return {"jsonrpc": "2.0", "id": request_id, "result": {"prompts": prompts_list}}
 
-    def _error_response(self, request_id: Any, message: str) -> Dict:
+    def _error_response(self, request_id: Any, message: str) -> dict:
         return {"jsonrpc": "2.0", "id": request_id, "error": {"code": -32000, "message": message}}
 
     # ─── 工具格式转换 ───
 
-    def get_server_info(self) -> Dict:
+    def get_server_info(self) -> dict:
         return {"name": self.name, "version": self.version,
                 "resources_count": len(self.resources), "tools_count": len(self.tools), "prompts_count": len(self.prompts)}
 
-    def get_openai_tools(self) -> List[Dict]:
+    def get_openai_tools(self) -> list[dict]:
         """获取 OpenAI function-calling 格式的工具列表"""
         tools = []
         for name, info in self.tools.items():
@@ -323,7 +323,7 @@ class MCPServer:
                            "parameters": {"type": "object", "properties": props} | ({"required": required} if required else {})}})
         return tools
 
-    def _to_json_schema(self, params: Dict) -> Dict:
+    def _to_json_schema(self, params: dict) -> dict:
         """将内部参数定义转为 JSON Schema"""
         props = {}
         required = []

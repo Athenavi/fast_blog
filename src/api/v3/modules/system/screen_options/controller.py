@@ -47,7 +47,7 @@ async def set_page_options(
     page: str,
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="整页偏好；未知 page 会自动新建。收原始 dict，避免 pydantic 静默丢弃未知键",
         examples=[

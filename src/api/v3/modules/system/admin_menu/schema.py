@@ -24,7 +24,7 @@ class AdminMenuOut(SchemaBase):
     is_active: bool = True
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
-    children: List["AdminMenuOut"] = Field(default_factory=list)
+    children: list["AdminMenuOut"] = Field(default_factory=list)
 
 
 AdminMenuOut.model_rebuild()
@@ -55,9 +55,9 @@ class AdminMenuUpdate(SchemaBase):
 
 
 class RoleMenuAssign(SchemaBase):
-    menu_ids: List[int] = Field(default_factory=list, description="全量覆盖该角色已授权的菜单")
+    menu_ids: list[int] = Field(default_factory=list, description="全量覆盖该角色已授权的菜单")
 
 
 class MyMenusOut(SchemaBase):
-    menu_codes: List[str] = Field(default_factory=list)
+    menu_codes: list[str] = Field(default_factory=list)
     is_superuser: bool = False

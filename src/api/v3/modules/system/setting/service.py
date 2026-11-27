@@ -77,7 +77,7 @@ class SettingService:
         *,
         is_public: Optional[bool] = None,
         keyword: Optional[str] = None,
-    ) -> List[dict]:
+    ) -> list[dict]:
         settings, _total = await setting_crud.list(
             db, page=1, page_size=0, keyword=keyword, filters={"is_public": is_public},
             order_by="id", order="asc",
@@ -142,7 +142,7 @@ class SettingService:
         apply_runtime_settings([(key, value)])
         return _out(setting)
 
-    async def batch_upsert(self, db: AsyncSession, items: Sequence[SettingUpsert]) -> List[dict]:
+    async def batch_upsert(self, db: AsyncSession, items: Sequence[SettingUpsert]) -> list[dict]:
         result = []
         for item in items:
             result.append(

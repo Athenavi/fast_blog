@@ -48,7 +48,7 @@ class ContentModerationService:
             content: str,
             title: Optional[str] = None,
             check_type: str = 'all'
-    ) -> Dict:
+    ) -> dict:
         """
         综合内容审核
         
@@ -91,7 +91,7 @@ class ContentModerationService:
 
         return result
 
-    def check_sensitive_words(self, text: str) -> Dict:
+    def check_sensitive_words(self, text: str) -> dict:
         """
         检测敏感词
         
@@ -125,7 +125,7 @@ class ContentModerationService:
             'penalty': min(penalty, 50),  # 最多扣50分
         }
 
-    def detect_spam(self, text: str) -> Dict:
+    def detect_spam(self, text: str) -> dict:
         """
         检测垃圾内容
         
@@ -194,7 +194,7 @@ class ContentModerationService:
             'penalty': min(spam_score, 50),
         }
 
-    def detect_ads(self, text: str) -> Dict:
+    def detect_ads(self, text: str) -> dict:
         """
         检测广告内容
         
@@ -297,8 +297,8 @@ class ContentModerationService:
 
     def batch_moderate(
             self,
-            items: List[Dict[str, str]]
-    ) -> List[Dict]:
+            items: list[dict[str, str]]
+    ) -> list[dict]:
         """
         批量审核内容
         

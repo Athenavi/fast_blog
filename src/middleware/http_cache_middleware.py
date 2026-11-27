@@ -33,8 +33,8 @@ class HttpCacheMiddleware(BaseHTTPMiddleware):
             enable_etag: bool = True,
             enable_last_modified: bool = True,
             default_cache_ttl: int = 300,
-            skip_paths: Optional[List[str]] = None,
-            skip_methods: Optional[List[str]] = None,
+            skip_paths: Optional[list[str]] = None,
+            skip_methods: Optional[list[str]] = None,
             cache_public_only: bool = True,
     ):
         """

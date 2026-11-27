@@ -44,7 +44,7 @@ async def get_config(db: DBSession) -> dict:
 async def save_config(
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受已知配置项；未知键会被明确拒绝（不是静默忽略）",
         examples=[{"high_contrast_mode": True, "font_size": "large"}],

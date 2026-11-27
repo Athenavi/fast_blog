@@ -65,11 +65,11 @@ class UpdateHistoryManager:
         
         logger.info(f"已记录更新：{from_version} -> {to_version} ({status})")
     
-    def get_recent(self, limit: int = 10) -> List[Dict]:
+    def get_recent(self, limit: int = 10) -> list[dict]:
         """获取最近的更新记录"""
         return self.history_data.get('updates', [])[:limit]
     
-    def get_last(self) -> Optional[Dict]:
+    def get_last(self) -> Optional[dict]:
         """获取最后一次更新记录"""
         updates = self.history_data.get('updates', [])
         return updates[0] if updates else None

@@ -8,7 +8,7 @@ API 响应字段过滤工具
 from typing import Dict, List, Optional, Union
 
 
-def filter_fields(data: Union[Dict, List], fields_param: Optional[str] = None) -> Union[Dict, List]:
+def filter_fields(data: Union[dict, list], fields_param: Optional[str] = None) -> Union[dict, list]:
     """
     根据 fields 参数过滤数据
     
@@ -46,7 +46,7 @@ def filter_fields(data: Union[Dict, List], fields_param: Optional[str] = None) -
     return data
 
 
-def _set_nested_field(target: Dict, source: Dict, field_path: str):
+def _set_nested_field(target: dict, source: dict, field_path: str):
     """
     设置嵌套字段到目标字典
     
@@ -75,7 +75,7 @@ def _set_nested_field(target: Dict, source: Dict, field_path: str):
             _set_nested_field(target[top_level], source[top_level], remaining_path)
 
 
-def parse_fields_param(fields_param: str) -> List[str]:
+def parse_fields_param(fields_param: str) -> list[str]:
     """
     解析 fields 参数为字段列表
     
@@ -91,7 +91,7 @@ def parse_fields_param(fields_param: str) -> List[str]:
     return [f.strip() for f in fields_param.split(',') if f.strip()]
 
 
-def validate_fields(data: Dict, allowed_fields: List[str], fields_param: str) -> List[str]:
+def validate_fields(data: dict, allowed_fields: list[str], fields_param: str) -> list[str]:
     """
     验证请求的字段是否在允许的范围内
     

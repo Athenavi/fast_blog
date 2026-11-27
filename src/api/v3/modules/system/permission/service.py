@@ -29,7 +29,7 @@ class PermissionService:
         resource_type: Optional[str] = None,
         keyword: Optional[str] = None,
         is_active: Optional[bool] = None,
-    ) -> tuple[List[Capability], int]:
+    ) -> tuple[list[Capability], int]:
         return await capability_crud.list(
             db,
             page=1,
@@ -40,7 +40,7 @@ class PermissionService:
             order="asc",
         )
 
-    async def grouped(self, db: AsyncSession) -> List[dict]:
+    async def grouped(self, db: AsyncSession) -> list[dict]:
         """按 ``resource_type`` 分组返回，供前端权限树/穿梭框使用"""
         caps, _total = await self.list_capabilities(db, is_active=True)
         groups: dict[str, list[dict]] = defaultdict(list)
@@ -61,7 +61,7 @@ class PermissionService:
             for resource, items in sorted(groups.items())
         ]
 
-    async def user_permissions(self, db: AsyncSession, user_id: int) -> List[str]:
+    async def user_permissions(self, db: AsyncSession, user_id: int) -> list[str]:
         return sorted(await rbac_service.get_permission_codes_set(db, user_id))
 
     async def check(self, db: AsyncSession, user_id: int, codes: Sequence[str]) -> dict:

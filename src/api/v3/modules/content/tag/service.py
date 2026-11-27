@@ -60,7 +60,7 @@ class TagService:
         limit: int = 200,
         keyword: Optional[str] = None,
         min_count: int = 1,
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         counter = await self.aggregate(db)
         items = [
             TagOut(name=name, count=count)
@@ -78,7 +78,7 @@ class TagService:
         page: int = 1,
         page_size: int = 20,
         published_only: bool = True,
-    ) -> Tuple[List[Article], int]:
+    ) -> tuple[list[Article], int]:
         """按标签查文章（JSON 内含匹配；用 ilike 兜底以兼容 JSON/文本存储差异）"""
         needle = f'%"{tag}"%'
         conditions = [cast(Article.tags_list, Text).ilike(needle)]
@@ -117,7 +117,7 @@ class TagService:
             names = _normalize_names(article.tags_list)
             replaced = [new_name if name == old_name else name for name in names]
             # 合并时去重，保持顺序
-            deduped: List[str] = []
+            deduped: list[str] = []
             for name in replaced:
                 if name not in deduped:
                     deduped.append(name)

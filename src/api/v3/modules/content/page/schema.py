@@ -68,4 +68,4 @@ class PagePublishRequest(SchemaBase):
 
 
 class PageBatchDeleteRequest(SchemaBase):
-    ids: List[int] = Field(min_length=1)
+    ids: list[int] = Field(min_length=1)

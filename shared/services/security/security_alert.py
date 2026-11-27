@@ -20,7 +20,7 @@ from src.unified_logger import default_logger as logger
 class AlertChannel:
     """告警渠道基类"""
 
-    async def send_alert(self, alert_data: Dict[str, Any]) -> bool:
+    async def send_alert(self, alert_data: dict[str, Any]) -> bool:
         """发送告警"""
         raise NotImplementedError
 
@@ -35,7 +35,7 @@ class EmailAlertChannel(AlertChannel):
             username: str,
             password: str,
             from_email: str,
-            to_emails: List[str],
+            to_emails: list[str],
             use_tls: bool = True
     ):
         self.smtp_server = smtp_server
@@ -46,7 +46,7 @@ class EmailAlertChannel(AlertChannel):
         self.to_emails = to_emails
         self.use_tls = use_tls
 
-    async def send_alert(self, alert_data: Dict[str, Any]) -> bool:
+    async def send_alert(self, alert_data: dict[str, Any]) -> bool:
         """发送邮件告警"""
         try:
             msg = MIMEMultipart()
@@ -92,11 +92,11 @@ class EmailAlertChannel(AlertChannel):
 class WebhookAlertChannel(AlertChannel):
     """Webhook告警渠道"""
 
-    def __init__(self, webhook_url: str, headers: Optional[Dict[str, str]] = None):
+    def __init__(self, webhook_url: str, headers: Optional[dict[str, str]] = None):
         self.webhook_url = webhook_url
         self.headers = headers or {'Content-Type': 'application/json'}
 
-    async def send_alert(self, alert_data: Dict[str, Any]) -> bool:
+    async def send_alert(self, alert_data: dict[str, Any]) -> bool:
         """发送Webhook告警"""
         try:
             async with aiohttp.ClientSession() as session:
@@ -115,7 +115,7 @@ class WebhookAlertChannel(AlertChannel):
 class SMSAlertChannel(AlertChannel):
     """短信告警渠道（示例实现）"""
 
-    def __init__(self, api_key: str, phone_numbers: List[str], provider: str = 'aliyun', **kwargs):
+    def __init__(self, api_key: str, phone_numbers: list[str], provider: str = 'aliyun', **kwargs):
         """
         初始化短信渠道
         
@@ -130,7 +130,7 @@ class SMSAlertChannel(AlertChannel):
         self.provider = provider
         self.config = kwargs
 
-    async def send_alert(self, alert_data: Dict[str, Any]) -> bool:
+    async def send_alert(self, alert_data: dict[str, Any]) -> bool:
         """发送短信告警"""
         try:
             message = f"[安全告警] {alert_data.get('title')}: {alert_data.get('message')}"
@@ -290,12 +290,12 @@ class SecurityAlertService:
 
     def __init__(self):
         """初始化告警服务"""
-        self.channels: Dict[str, AlertChannel] = {}
-        self.rules: List[Dict[str, Any]] = []
-        self.alert_history: List[Dict[str, Any]] = []
+        self.channels: dict[str, AlertChannel] = {}
+        self.rules: list[dict[str, Any]] = []
+        self.alert_history: list[dict[str, Any]] = []
 
         # 告警频率限制 {alert_type: last_sent_timestamp}
-        self.rate_limits: Dict[str, datetime] = {}
+        self.rate_limits: dict[str, datetime] = {}
         self.rate_limit_minutes = 5  # 同类型告警最小间隔5分钟
 
     def add_channel(self, channel_id: str, channel: AlertChannel):
@@ -318,7 +318,7 @@ class SecurityAlertService:
             rule_id: str,
             alert_type: str,
             severity: str,
-            channels: List[str],
+            channels: list[str],
             enabled: bool = True
     ):
         """
@@ -345,9 +345,9 @@ class SecurityAlertService:
             title: str,
             message: str,
             severity: str = 'medium',
-            details: Optional[Dict[str, Any]] = None,
+            details: Optional[dict[str, Any]] = None,
             force_send: bool = False
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         发送告警
         
@@ -441,7 +441,7 @@ class SecurityAlertService:
             hours: int = 24,
             alert_type: Optional[str] = None,
             severity: Optional[str] = None
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         获取告警历史
         
@@ -475,7 +475,7 @@ class SecurityAlertService:
 
         return filtered
 
-    def get_statistics(self, hours: int = 24) -> Dict[str, Any]:
+    def get_statistics(self, hours: int = 24) -> dict[str, Any]:
         """
         获取告警统计
         

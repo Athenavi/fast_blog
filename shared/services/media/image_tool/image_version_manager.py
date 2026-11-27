@@ -43,10 +43,10 @@ class ImageVersionManager:
     def generate_versions(
             self,
             image_path: str,
-            sizes: Optional[List[str]] = None,
+            sizes: Optional[list[str]] = None,
             quality: int = 85,
             backup_original: bool = True
-    ) -> Dict[str, str]:
+    ) -> dict[str, str]:
         """
         为图片生成多个尺寸版本
 
@@ -143,7 +143,7 @@ class ImageVersionManager:
             file_stem: str,
             file_ext: str,
             size_name: str,
-            preset: Dict,
+            preset: dict,
             quality: int
     ) -> str:
         """
@@ -235,8 +235,8 @@ class ImageVersionManager:
     def cleanup_versions(
             self,
             image_path: str,
-            sizes: Optional[List[str]] = None
-    ) -> List[str]:
+            sizes: Optional[list[str]] = None
+    ) -> list[str]:
         """
         清理指定图片的所有版本
 

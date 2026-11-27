@@ -60,7 +60,7 @@ class ApiTokenService:
         *,
         user: Any,
         name: str,
-        scopes: List[str],
+        scopes: list[str],
         expires_in_days: int,
     ) -> dict:
         """签发令牌，返回**含明文**的输出（仅此一次）。"""

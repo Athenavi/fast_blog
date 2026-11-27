@@ -57,9 +57,9 @@ def _menu_out(menu: AdminMenu) -> dict:
     }
 
 
-def build_tree(menus: Sequence[dict]) -> List[dict]:
+def build_tree(menus: Sequence[dict]) -> list[dict]:
     by_id = {item["id"]: item for item in menus}
-    roots: List[dict] = []
+    roots: list[dict] = []
     for item in by_id.values():
         parent = by_id.get(item["parent_id"]) if item["parent_id"] else None
         if parent is not None and parent["id"] != item["id"]:
@@ -67,7 +67,7 @@ def build_tree(menus: Sequence[dict]) -> List[dict]:
         else:
             roots.append(item)
 
-    def _sort(nodes: List[dict]) -> List[dict]:
+    def _sort(nodes: list[dict]) -> list[dict]:
         nodes.sort(key=lambda node: (node.get("sort_order") or 0, node["id"]))
         for node in nodes:
             _sort(node["children"])
@@ -86,7 +86,7 @@ class AdminMenuService:
         *,
         is_active: Optional[bool] = None,
         keyword: Optional[str] = None,
-    ) -> List[dict]:
+    ) -> list[dict]:
         menus, _total = await admin_menu_crud.list(
             db,
             page=1,
@@ -98,7 +98,7 @@ class AdminMenuService:
         )
         return [_menu_out(menu) for menu in menus]
 
-    async def tree(self, db: AsyncSession, *, is_active: Optional[bool] = None) -> List[dict]:
+    async def tree(self, db: AsyncSession, *, is_active: Optional[bool] = None) -> list[dict]:
         return build_tree(await self.list_menus(db, is_active=is_active))
 
     async def get_menu(self, db: AsyncSession, menu_id: int) -> AdminMenu:
@@ -160,7 +160,7 @@ class AdminMenuService:
         await admin_menu_crud.remove(db, menu)
 
     # ------------------------------------------------------------------ 角色授权
-    async def menu_ids_of_role(self, db: AsyncSession, role_id: int) -> List[int]:
+    async def menu_ids_of_role(self, db: AsyncSession, role_id: int) -> list[int]:
         rows = await db.execute(
             select(RoleAdminMenu.admin_menu_id).where(RoleAdminMenu.role_id == role_id)
         )
@@ -168,7 +168,7 @@ class AdminMenuService:
 
     async def set_role_menus(
         self, db: AsyncSession, role_id: int, menu_ids: Sequence[int]
-    ) -> List[int]:
+    ) -> list[int]:
         """全量覆盖某角色的菜单授权（差量增删）"""
         from shared.models.rbac.role import Role
 
@@ -203,7 +203,7 @@ class AdminMenuService:
     # ------------------------------------------------------------------ 下发
     async def menu_codes_of_user(
         self, db: AsyncSession, user_id: int, *, is_superuser: bool = False
-    ) -> List[str]:
+    ) -> list[str]:
         """用户可见的菜单标识集合（登录时下发给前端）"""
         if is_superuser:
             rows = await db.execute(
@@ -216,7 +216,7 @@ class AdminMenuService:
 
     async def menu_codes_with_ancestors(
         self, db: AsyncSession, user_id: int, *, is_superuser: bool = False
-    ) -> List[str]:
+    ) -> list[str]:
         """在可见菜单基础上**补齐祖先目录**
 
         只授权了子菜单而未授权其父目录时，前端按 code 过滤会把子菜单一起隐藏——
@@ -230,10 +230,10 @@ class AdminMenuService:
             db, page=1, page_size=0, filters={"is_active": True}
         )
         menus = menu_rows[0]
-        by_id: Dict[int, AdminMenu] = {menu.id: menu for menu in menus}
+        by_id: dict[int, AdminMenu] = {menu.id: menu for menu in menus}
         by_code = {menu.code: menu for menu in menus if menu.code}
 
-        code_cache: Dict[int, Optional[str]] = {}
+        code_cache: dict[int, Optional[str]] = {}
 
         def code_of(menu_id: int) -> Optional[str]:
             if menu_id not in code_cache:

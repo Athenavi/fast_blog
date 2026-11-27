@@ -31,7 +31,7 @@ class AIWritingAssistant:
     """
 
     def __init__(self):
-        self.generation_history: List[Dict[str, Any]] = []
+        self.generation_history: list[dict[str, Any]] = []
 
     async def generate_article_outline(
             self,
@@ -39,7 +39,7 @@ class AIWritingAssistant:
             target_audience: str = "general",
             article_length: str = "medium",
             tone: str = "professional"
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成文章大纲
 
@@ -191,7 +191,7 @@ class AIWritingAssistant:
             text: str,
             expansion_ratio: float = 1.5,
             style: str = "detailed"
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         扩写段落
 
@@ -257,7 +257,7 @@ class AIWritingAssistant:
             self,
             title: str,
             optimization_type: str = "all"
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         优化标题
 
@@ -338,7 +338,7 @@ class AIWritingAssistant:
             self,
             content: str,
             max_keywords: int = 10
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         提取关键词
 
@@ -440,14 +440,14 @@ class SEOAutoOptimizer:
     """
 
     def __init__(self):
-        self.optimization_history: List[Dict[str, Any]] = []
+        self.optimization_history: list[dict[str, Any]] = []
 
     async def generate_meta_description(
             self,
             content: str,
             title: str = "",
             max_length: int = 160
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成 Meta 描述
 
@@ -501,8 +501,8 @@ class SEOAutoOptimizer:
     async def analyze_keyword_density(
             self,
             content: str,
-            target_keywords: List[str]
-    ) -> Dict[str, Any]:
+            target_keywords: list[str]
+    ) -> dict[str, Any]:
         """
         分析关键词密度
 
@@ -557,7 +557,7 @@ class SEOAutoOptimizer:
     async def check_readability(
             self,
             content: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         检查可读性
 
@@ -626,8 +626,8 @@ class SEOAutoOptimizer:
     async def suggest_internal_links(
             self,
             content: str,
-            available_articles: List[Dict[str, Any]] = None
-    ) -> Dict[str, Any]:
+            available_articles: list[dict[str, Any]] = None
+    ) -> dict[str, Any]:
         """
         建议内部链接
 
@@ -713,7 +713,7 @@ class SEOAutoOptimizer:
         else:
             return f"密度适中 ({density}%)，符合 SEO 最佳实践"
 
-    def _calculate_seo_score(self, analysis: List[Dict]) -> int:
+    def _calculate_seo_score(self, analysis: list[dict]) -> int:
         """计算整体 SEO 评分"""
         if not analysis:
             return 0
@@ -729,7 +729,7 @@ class SEOAutoOptimizer:
 
         return int(sum(scores) / len(scores))
 
-    def _generate_keyword_suggestions(self, analysis: List[Dict]) -> List[str]:
+    def _generate_keyword_suggestions(self, analysis: list[dict]) -> list[str]:
         """生成关键词优化建议"""
         suggestions = []
 
@@ -748,7 +748,7 @@ class SEOAutoOptimizer:
             self,
             avg_sentence_length: float,
             avg_paragraph_length: float
-    ) -> List[str]:
+    ) -> list[str]:
         """生成可读性建议"""
         recommendations = []
 

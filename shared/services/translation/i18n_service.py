@@ -48,7 +48,7 @@ class TranslationService:
         self.default_language = os.getenv('DEFAULT_LANGUAGE', 'en')
 
         # 翻译缓存
-        self.translation_cache: Dict[str, Dict[str, str]] = {}
+        self.translation_cache: dict[str, dict[str, str]] = {}
 
         # 加载翻译文件
         self._load_translations()
@@ -125,7 +125,7 @@ class TranslationService:
         except Exception as e:
             logger.error(f"Failed to save translations for {language}: {e}")
 
-    def get_supported_languages(self) -> List[Dict[str, Any]]:
+    def get_supported_languages(self) -> list[dict[str, Any]]:
         """
         获取支持的语言列表
         
@@ -222,7 +222,7 @@ class TranslationService:
             logger.error(f"Auto translation failed: {e}")
             return text
 
-    def get_missing_translations(self, language: str) -> List[str]:
+    def get_missing_translations(self, language: str) -> list[str]:
         """
         获取缺失的翻译键
         
@@ -241,7 +241,7 @@ class TranslationService:
         missing_keys = default_keys - lang_keys
         return list(missing_keys)
 
-    def export_translations(self, language: str = None) -> Dict[str, Any]:
+    def export_translations(self, language: str = None) -> dict[str, Any]:
         """
         导出翻译
         
@@ -262,7 +262,7 @@ class TranslationService:
                 'translations': self.translation_cache
             }
 
-    def import_translations(self, language: str, translations: Dict[str, str],
+    def import_translations(self, language: str, translations: dict[str, str],
                             merge: bool = True):
         """
         导入翻译
@@ -283,7 +283,7 @@ class TranslationService:
         # 保存到文件
         self._save_translations(language)
 
-    def get_translation_stats(self) -> Dict[str, Any]:
+    def get_translation_stats(self) -> dict[str, Any]:
         """
         获取翻译统计
         
@@ -314,15 +314,15 @@ class TranslationService:
         """``get_translation`` 的别名（历史上 I18nService 使用这个名字）"""
         return self.get_translation(key, language, default)
 
-    def get_all_translations(self, language: str = None) -> Dict[str, str]:
+    def get_all_translations(self, language: str = None) -> dict[str, str]:
         """取某语言的完整翻译字典（缺省取默认语言）"""
         lang = language or self.default_language
         return dict(self.translation_cache.get(lang, {}))
 
     @staticmethod
-    def _flatten_keys(data: Dict, parent_key: str = '', sep: str = '.') -> List[str]:
+    def _flatten_keys(data: dict, parent_key: str = '', sep: str = '.') -> list[str]:
         """把嵌套字典展平成 ``a.b.c`` 形式的键列表"""
-        keys: List[str] = []
+        keys: list[str] = []
         for key, value in (data or {}).items():
             new_key = f"{parent_key}{sep}{key}" if parent_key else key
             if isinstance(value, dict):
@@ -331,14 +331,14 @@ class TranslationService:
                 keys.append(new_key)
         return keys
 
-    def get_translation_progress(self, source_language: str = None) -> Dict[str, float]:
+    def get_translation_progress(self, source_language: str = None) -> dict[str, float]:
         """各语言相对源语言的完成度（百分比）（来自原 translation.py）"""
         source = source_language or self.default_language
         source_keys = set(self._flatten_keys(self.translation_cache.get(source, {})))
         if not source_keys:
             return {}
 
-        progress: Dict[str, float] = {}
+        progress: dict[str, float] = {}
         for code in self.supported_languages:
             if code == source:
                 progress[code] = 100.0
@@ -348,21 +348,21 @@ class TranslationService:
             progress[code] = round(hit / len(source_keys) * 100, 2)
         return progress
 
-    def batch_add_translations(self, language: str, translations: Dict[str, str]) -> int:
+    def batch_add_translations(self, language: str, translations: dict[str, str]) -> int:
         """批量写入并只落盘一次，返回写入条数（来自原 I18nService）"""
         bucket = self.translation_cache.setdefault(language, {})
         bucket.update(translations)
         self._save_translations(language)
         return len(translations)
 
-    def get_language_stats(self, language: str) -> Dict[str, Any]:
+    def get_language_stats(self, language: str) -> dict[str, Any]:
         """单个语言的统计（键数 / 完成度 / 缺失）"""
         stats = self.get_translation_stats().get(language)
         if stats is None:
             return {'language': language, 'total_keys': 0, 'completion_rate': 0.0, 'missing_keys': 0}
         return {'language': language, **stats}
 
-    def get_rtl_languages(self) -> List[str]:
+    def get_rtl_languages(self) -> list[str]:
         """所有从右向左书写的语言代码"""
         return [
             code for code, info in self.supported_languages.items()
@@ -373,7 +373,7 @@ class TranslationService:
         """该语言是否 RTL（前端据此设置 ``dir="rtl"``）"""
         return language in self.get_rtl_languages()
 
-    def generate_translation_template(self, language: str = None) -> Dict[str, str]:
+    def generate_translation_template(self, language: str = None) -> dict[str, str]:
         """以默认语言的键生成目标语言的空模板，便于交给译者填写"""
         target = language or self.default_language
         source = self.translation_cache.get(self.default_language, {})

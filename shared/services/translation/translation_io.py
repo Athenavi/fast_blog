@@ -26,7 +26,7 @@ class TranslationExportImport:
 
     def export_to_json(
             self,
-            translations: Dict[str, Dict[str, str]],
+            translations: dict[str, dict[str, str]],
             language_code: str,
             pretty: bool = True
     ) -> str:
@@ -55,7 +55,7 @@ class TranslationExportImport:
 
     def export_to_yaml(
             self,
-            translations: Dict[str, Dict[str, str]],
+            translations: dict[str, dict[str, str]],
             language_code: str
     ) -> str:
         """
@@ -79,7 +79,7 @@ class TranslationExportImport:
 
     def export_to_po(
             self,
-            translations: Dict[str, Dict[str, str]],
+            translations: dict[str, dict[str, str]],
             language_code: str,
             project_name: str = "FastBlog",
             version: str = "1.0"
@@ -122,7 +122,7 @@ class TranslationExportImport:
 
         return '\n'.join(lines)
 
-    def import_from_json(self, json_content: str) -> Dict[str, Any]:
+    def import_from_json(self, json_content: str) -> dict[str, Any]:
         """
         从JSON导入
         
@@ -148,7 +148,7 @@ class TranslationExportImport:
                 'error': f"Invalid JSON format: {str(e)}",
             }
 
-    def import_from_yaml(self, yaml_content: str) -> Dict[str, Any]:
+    def import_from_yaml(self, yaml_content: str) -> dict[str, Any]:
         """
         从YAML导入
         
@@ -174,7 +174,7 @@ class TranslationExportImport:
                 'error': f"Invalid YAML format: {str(e)}",
             }
 
-    def import_from_po(self, po_content: str) -> Dict[str, Any]:
+    def import_from_po(self, po_content: str) -> dict[str, Any]:
         """
         从PO格式导入
         
@@ -216,9 +216,9 @@ class TranslationExportImport:
 
     def batch_export(
             self,
-            all_translations: Dict[str, Dict[str, Dict[str, str]]],
+            all_translations: dict[str, dict[str, dict[str, str]]],
             format: str = 'json'
-    ) -> Dict[str, str]:
+    ) -> dict[str, str]:
         """
         批量导出所有语言
         
@@ -247,9 +247,9 @@ class TranslationExportImport:
 
     def batch_import(
             self,
-            files: Dict[str, str],
+            files: dict[str, str],
             format: str = 'json'
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         批量导入多个语言文件
         

@@ -69,7 +69,7 @@ class WebhookOpsService:
 
     async def list_webhooks(
         self, db: AsyncSession, *, is_active: Optional[bool] = None
-    ) -> List[dict]:
+    ) -> list[dict]:
         webhooks, _total = await webhook_crud.list(
             db,
             page=1,
@@ -152,7 +152,7 @@ class WebhookOpsService:
         }
 
     @staticmethod
-    def available_events() -> List[dict]:
+    def available_events() -> list[dict]:
         return [{"event": name} for name in WEBHOOK_EVENTS]
 
 

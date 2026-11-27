@@ -64,7 +64,7 @@ async def upload_media(
     db: DBSession,
     current: CurrentUser,
     _perm=AuthControl(codes.MEDIA_UPLOAD),
-    files: List[UploadFile] = File(..., description="可多选"),
+    files: list[UploadFile] = File(..., description="可多选"),
 ) -> dict:
     if not files:
         raise BadRequestError("未找到上传的文件")

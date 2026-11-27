@@ -51,7 +51,7 @@ class MarketClient:
             )
         return self.base_url
 
-    async def _get(self, path: str, params: Optional[Dict[str, Any]] = None) -> httpx.Response:
+    async def _get(self, path: str, params: Optional[dict[str, Any]] = None) -> httpx.Response:
         base = self._require_configured()
         url = f"{base}{path}"
         try:
@@ -65,7 +65,7 @@ class MarketClient:
             raise BadRequestError(f"插件市场返回 {response.status_code}（{url}）")
         return response
 
-    async def _get_json(self, path: str, params: Optional[Dict[str, Any]] = None) -> Any:
+    async def _get_json(self, path: str, params: Optional[dict[str, Any]] = None) -> Any:
         response = await self._get(path, params)
         try:
             body = response.json()
@@ -88,7 +88,7 @@ class MarketClient:
         category: str = "",
         page: int = 1,
         page_size: int = 20,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         data = await self._get_json(
             "/plugins",
             {
@@ -100,13 +100,13 @@ class MarketClient:
         )
         return data or {"items": [], "total": 0, "page": page, "page_size": page_size}
 
-    async def plugin_detail(self, slug: str) -> Dict[str, Any]:
+    async def plugin_detail(self, slug: str) -> dict[str, Any]:
         data = await self._get_json(f"/plugins/{slug}")
         if not isinstance(data, dict):
             raise BadRequestError(f"插件市场返回了非预期的详情结构（{slug}）")
         return data
 
-    async def updates(self, installed: Dict[str, str]) -> Dict[str, Any]:
+    async def updates(self, installed: dict[str, str]) -> dict[str, Any]:
         """``installed``：``{slug: 当前版本}`` → 只回有更新的条目"""
         if not installed:
             return {"updates": []}
@@ -150,7 +150,7 @@ class MarketClient:
         version: str,
         *,
         expect_sha256: str = "",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """下载 → 验签 → 交给既有 ``PluginInstaller`` 安装（依赖/兼容检查都在那边）。"""
         from shared.services.plugins.plugin_manager.installer import plugin_installer
 

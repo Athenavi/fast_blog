@@ -295,7 +295,7 @@ async def get_async_db():
 
 
 # 模型相关函数
-def get_model_classes() -> List:
+def get_model_classes() -> list:
     """获取所有模型类"""
     _import_models_once()
 
@@ -348,7 +348,7 @@ def get_table_count() -> int:
     return 0
 
 
-def check_consistency() -> Tuple[List[Dict], List[str]]:
+def check_consistency() -> tuple[list[dict], list[str]]:
     """快速一致性检查（已废弃，使用 Alembic 管理迁移）"""
     logger.warning("check_consistency() is deprecated. Please use Alembic for migration management.")
     return [], []

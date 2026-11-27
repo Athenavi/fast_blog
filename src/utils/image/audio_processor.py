@@ -97,7 +97,7 @@ def extract_audio_cover(audio_path: str) -> Optional[bytes]:
         return None
 
 
-def create_audio_thumbnail(audio_path: str, thumbnail_path: str, size: Tuple[int, int] = (200, 200)) -> bool:
+def create_audio_thumbnail(audio_path: str, thumbnail_path: str, size: tuple[int, int] = (200, 200)) -> bool:
     """
     为音频文件创建缩略图（从封面提取）
 
@@ -146,7 +146,7 @@ def create_audio_thumbnail(audio_path: str, thumbnail_path: str, size: Tuple[int
         return False
 
 
-def _create_default_audio_thumbnail(thumbnail_path: str, size: Tuple[int, int] = (200, 200)) -> bool:
+def _create_default_audio_thumbnail(thumbnail_path: str, size: tuple[int, int] = (200, 200)) -> bool:
     """
     创建默认的音频缩略图（音乐图标）
 

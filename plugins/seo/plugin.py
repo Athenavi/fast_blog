@@ -102,7 +102,7 @@ class SeoPlugin(BasePlugin):
 
     # ── Meta 组装器（供路由/前端使用）──
     @staticmethod
-    def build_article_seo(article: Dict[str, Any], site_url: str = "") -> Dict[str, Any]:
+    def build_article_seo(article: dict[str, Any], site_url: str = "") -> dict[str, Any]:
         """
         由文章数据（含 seo_title/seo_description/og_* 等平铺字段）组装完整 SEO 结构。
 

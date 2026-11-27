@@ -27,7 +27,7 @@ from src.api.v3.core.permission.loader import load_codes
 logger = get_logger("ai.skill")
 
 #: 技能分类（对齐 v2 的 SkillCategory，只保留 v3 实际落地的几类）
-SKILL_CATEGORIES: Dict[str, str] = {
+SKILL_CATEGORIES: dict[str, str] = {
     "content_creation": "内容创作",
     "seo_optimization": "SEO 优化",
     "data_analysis": "数据分析",
@@ -41,7 +41,7 @@ class SkillContext:
     """技能执行上下文：数据库会话 + 参数 + 当前用户"""
 
     db: AsyncSession
-    params: Dict[str, Any] = field(default_factory=dict)
+    params: dict[str, Any] = field(default_factory=dict)
     user: Any = None
     request: Any = None
     #: 需要调用 LLM 的技能用它选配置（留空则由技能自行取第一条配置）
@@ -77,15 +77,15 @@ class SkillSpec:
     category: str
     #: 执行该技能所需的 v3 权限码；None 表示登录即可
     required_permission: Optional[str]
-    params: Tuple[Dict[str, Any], ...]
-    handler: Callable[[SkillContext], Awaitable[Dict[str, Any]]]
+    params: tuple[dict[str, Any], ...]
+    handler: Callable[[SkillContext], Awaitable[dict[str, Any]]]
 
 
 class SkillRegistry:
     """技能注册表"""
 
     def __init__(self) -> None:
-        self._skills: Dict[str, SkillSpec] = {}
+        self._skills: dict[str, SkillSpec] = {}
 
     def register(self, spec: SkillSpec) -> SkillSpec:
         if spec.name in self._skills:
@@ -101,16 +101,16 @@ class SkillRegistry:
             raise NotFoundError(f"技能不存在：{name}（可用：{', '.join(sorted(self._skills))}）")
         return spec
 
-    def describe(self, name: str) -> Dict[str, Any]:
+    def describe(self, name: str) -> dict[str, Any]:
         """技能详情（含参数说明，供前端渲染表单）"""
         return self._out(self.get(name))
 
-    def names(self) -> List[str]:
+    def names(self) -> list[str]:
         return sorted(self._skills)
 
     def list_skills(
         self, *, category: Optional[str] = None, keyword: Optional[str] = None
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         items = sorted(self._skills.values(), key=lambda spec: (spec.category, spec.name))
         if category:
             items = [spec for spec in items if spec.category == category]
@@ -125,7 +125,7 @@ class SkillRegistry:
             ]
         return [self._out(spec) for spec in items]
 
-    async def execute(self, ctx: SkillContext, name: str) -> Dict[str, Any]:
+    async def execute(self, ctx: SkillContext, name: str) -> dict[str, Any]:
         """执行技能：先校验权限，再跑处理器，最后带上耗时"""
         spec = self.get(name)
         await self._assert_permission(ctx, spec)
@@ -160,7 +160,7 @@ class SkillRegistry:
             )
 
     @staticmethod
-    def _out(spec: SkillSpec) -> Dict[str, Any]:
+    def _out(spec: SkillSpec) -> dict[str, Any]:
         return {
             "name": spec.name,
             "label": spec.label,
@@ -182,11 +182,11 @@ def skill(
     description: str,
     category: str,
     required_permission: Optional[str] = None,
-    params: Tuple[Dict[str, Any], ...] = (),
+    params: tuple[dict[str, Any], ...] = (),
 ):
     """装饰器：把 ``async def handler(ctx) -> dict`` 注册成技能"""
 
-    def wrapper(func: Callable[[SkillContext], Awaitable[Dict[str, Any]]]):
+    def wrapper(func: Callable[[SkillContext], Awaitable[dict[str, Any]]]):
         registry.register(
             SkillSpec(
                 name=name,

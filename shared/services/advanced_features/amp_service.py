@@ -14,7 +14,7 @@ class AMPService:
     def __init__(self):
         self.amp_css_limit = 50000  # 50KB限制
     
-    def generate_amp_html(self, article_data: Dict[str, Any]) -> str:
+    def generate_amp_html(self, article_data: dict[str, Any]) -> str:
         """
         生成AMP HTML页面
         
@@ -200,7 +200,7 @@ class AMPService:
         }
         """
     
-    def validate_amp(self, amp_html: str) -> Dict[str, Any]:
+    def validate_amp(self, amp_html: str) -> dict[str, Any]:
         """
         验证AMP HTML是否符合规范
         

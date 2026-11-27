@@ -54,7 +54,7 @@ async def assert_can_assign_roles(
     """分配角色时，角色的**有效权限**（含父角色）必须都在发起者权限之内。"""
     if is_superuser(actor):
         return
-    ids: List[int] = [int(role_id) for role_id in role_ids]
+    ids: list[int] = [int(role_id) for role_id in role_ids]
     if not ids:
         return
     from shared.services.security.rbac_service import rbac_service

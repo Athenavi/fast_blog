@@ -56,7 +56,7 @@ class BackupOpsService:
     # ------------------------------------------------------------------ 查询
     async def list_backups(
         self, *, backup_type: Optional[str] = None, limit: Optional[int] = None
-    ) -> List[dict]:
+    ) -> list[dict]:
         items = await asyncio.to_thread(
             self._service.list_backups, backup_type, limit
         )
@@ -92,7 +92,7 @@ class BackupOpsService:
         self,
         *,
         base_path: Optional[str] = None,
-        tables: Optional[List[str]] = None,
+        tables: Optional[list[str]] = None,
         differential: bool = False,
     ) -> dict:
         """创建增量 / 差异备份（相对基准的**变化表数据快照**，不含结构）"""

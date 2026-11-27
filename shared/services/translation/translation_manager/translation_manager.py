@@ -48,7 +48,7 @@ class TranslationManager:
         self.translations_dir.mkdir(parents=True, exist_ok=True)
         self.supported_languages = SUPPORTED_LANGUAGES
 
-    def get_translation_file(self, locale: str, domain: str = DEFAULT_DOMAIN) -> Dict[str, Any]:
+    def get_translation_file(self, locale: str, domain: str = DEFAULT_DOMAIN) -> dict[str, Any]:
         """获取翻译文件"""
         translation_file = self.translations_dir / locale / f"{domain}.json"
         
@@ -94,9 +94,9 @@ class TranslationManager:
         self,
         source_locale: str,
         target_locale: str,
-        translations: Dict[str, str],
+        translations: dict[str, str],
             domain: str = DEFAULT_DOMAIN
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """批量翻译"""
         success_count = 0
         failed_keys = []
@@ -115,7 +115,7 @@ class TranslationManager:
             "failed_keys": failed_keys
         }
 
-    def get_translation_progress(self, locale: str, domain: str = DEFAULT_DOMAIN) -> Dict[str, Any]:
+    def get_translation_progress(self, locale: str, domain: str = DEFAULT_DOMAIN) -> dict[str, Any]:
         """获取翻译进度"""
         source_translations = self.get_translation_file(DEFAULT_SOURCE_LOCALE, domain)
         total_keys = len(source_translations)
@@ -146,7 +146,7 @@ class TranslationManager:
             "last_updated": max(update_times) if update_times else None
         }
 
-    def get_all_locales_progress(self, domain: str = DEFAULT_DOMAIN) -> List[Dict[str, Any]]:
+    def get_all_locales_progress(self, domain: str = DEFAULT_DOMAIN) -> list[dict[str, Any]]:
         """获取所有语言的翻译进度"""
         progress_list = []
         
@@ -164,7 +164,7 @@ class TranslationManager:
         locale: str,
         limit: int = 50,
             domain: str = DEFAULT_DOMAIN
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """获取待翻译的内容"""
         source_translations = self.get_translation_file(DEFAULT_SOURCE_LOCALE, domain)
         target_translations = self.get_translation_file(locale, domain)
@@ -223,7 +223,7 @@ class TranslationManager:
         locale: str,
         file_path: str,
         merge: bool = False
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """导入翻译文件"""
         try:
             with open(file_path, encoding='utf-8') as f:

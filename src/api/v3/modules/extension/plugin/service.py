@@ -42,7 +42,7 @@ class PluginOpsService:
 
         return plugin_manager
 
-    async def list_plugins(self) -> List[dict]:
+    async def list_plugins(self) -> list[dict]:
         manager = self._manager()
         try:
             await _maybe_await(manager.discover_plugins())
@@ -129,7 +129,7 @@ class PluginOpsService:
         if method is None:
             return {"new_plugins": [], "count": 0}
         found = await _maybe_await(method()) or []
-        names: List[str] = [str(item) for item in found]
+        names: list[str] = [str(item) for item in found]
         return {"new_plugins": names, "count": len(names)}
 
     async def execute_action(self, slug: str, action: str, params: dict) -> Any:

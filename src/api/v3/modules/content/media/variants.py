@@ -28,7 +28,7 @@ install_image_limits()
 logger = get_logger("content.media.variants")
 
 #: 变体档位（名称 → 最大宽度）。宽高比保持不变，只缩不放（小图不会被人为放大）。
-SIZES: Tuple[Tuple[str, int], ...] = (
+SIZES: tuple[tuple[str, int], ...] = (
     ("thumb", 200),
     ("small", 480),
     ("medium", 800),
@@ -167,7 +167,7 @@ def encode_bytes(source: Path, max_width: int, fmt: str) -> Optional[bytes]:
         return None
 
 
-def variant_names() -> List[str]:
+def variant_names() -> list[str]:
     return [name for name, _ in SIZES]
 
 

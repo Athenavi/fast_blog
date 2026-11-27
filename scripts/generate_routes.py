@@ -268,7 +268,7 @@ class RouteGenerator:
 
         print(f"  ✅ 共生成 {generated_count} 个模型文件")
 
-    def generate_single_model(self, model_names: List[str]):
+    def generate_single_model(self, model_names: list[str]):
         """
         仅生成指定的单个或多个 ORM 模型文件（不重新生成全部模型）
         Args:
@@ -423,7 +423,7 @@ class RouteGenerator:
 
         return None
 
-    def _filter_endpoints_by_module(self) -> Dict[str, List[Dict]]:
+    def _filter_endpoints_by_module(self) -> dict[str, list[dict]]:
         """按模块分组端点"""
         modules = {}
         for endpoint in self.endpoints:
@@ -433,7 +433,7 @@ class RouteGenerator:
             modules[module_name].append(endpoint)
         return modules
 
-    def _collect_django_imports(self) -> List[str]:
+    def _collect_django_imports(self) -> list[str]:
         """收集 Django Ninja 需要的导入"""
         imports = set()
 
@@ -455,7 +455,7 @@ class RouteGenerator:
 
         return sorted(list(imports))
 
-    def _collect_fastapi_imports(self) -> List[str]:
+    def _collect_fastapi_imports(self) -> list[str]:
         """收集 FastAPI 需要的导入"""
         imports = set()
 
@@ -470,7 +470,7 @@ class RouteGenerator:
 
         return sorted(list(imports))
 
-    def _model_import_path(self, model_name: str, all_models: Dict) -> Optional[str]:
+    def _model_import_path(self, model_name: str, all_models: dict) -> Optional[str]:
         """模型名 → 导入路径（``shared.models.<module>.<file>``）；无法解析返回 None"""
         target = (all_models or {}).get(model_name) or {}
         module = target.get('module')
@@ -480,8 +480,8 @@ class RouteGenerator:
         return f"shared.models.{module}.{filename}"
 
     def _relationship_imports(
-        self, model_name: str, model_def: Dict, all_models: Dict
-    ) -> List[str]:
+        self, model_name: str, model_def: dict, all_models: dict
+    ) -> list[str]:
         """relationship() 的目标模型 / 中间表必须**提前导入**。
 
         只在字符串里引用 ``relationship('Role', secondary='user_role_assignments')`` 是不够的：
@@ -506,7 +506,7 @@ class RouteGenerator:
         return sorted(imports)
 
     @staticmethod
-    def _split_indexes(model_def: Dict) -> tuple:
+    def _split_indexes(model_def: dict) -> tuple:
         """把 yaml 的 indexes 段拆成 ``(普通索引, 唯一约束)``
 
         ⚠️ ``unique: true`` 的项**只生成 UniqueConstraint**：两边都生成会让同一个索引被渲染两遍
@@ -519,7 +519,7 @@ class RouteGenerator:
         plain_indexes = [ix for ix in all_indexes if not ix.get('unique')]
         return plain_indexes, unique_constraints
 
-    def _model_file_stem(self, model_name: str, model_def: Optional[Dict] = None) -> str:
+    def _model_file_stem(self, model_name: str, model_def: Optional[dict] = None) -> str:
         """模型文件的模块名。
 
         派生规则（驼峰转下划线）并非总是成立（例如 ``CollaborationInvite`` 的文件叫
@@ -536,49 +536,49 @@ class RouteGenerator:
         s1 = re.sub('(.)([A-Z][a-z]+)', r'\1_\2', model_name)
         return re.sub('([a-z0-9])([A-Z])', r'\1_\2', s1).lower()
 
-    def _check_list_fields(self, model_def: Dict) -> bool:
+    def _check_list_fields(self, model_def: dict) -> bool:
         """检查是否有列表类型字段"""
         for field_def in model_def.get('fields', {}).values():
             if field_def.get('type') in ('array', 'list'):
                 return True
         return False
 
-    def _check_numeric_fields(self, model_def: Dict) -> bool:
+    def _check_numeric_fields(self, model_def: dict) -> bool:
         """检查是否有数值类型字段"""
         for field_def in model_def.get('fields', {}).values():
             if field_def.get('type') in ('number', 'float', 'decimal'):
                 return True
         return False
 
-    def _check_text_fields(self, model_def: Dict) -> bool:
+    def _check_text_fields(self, model_def: dict) -> bool:
         """检查是否有文本类型字段"""
         for field_def in model_def.get('fields', {}).values():
             if field_def.get('type') == 'text':
                 return True
         return False
 
-    def _check_timestamp_fields(self, model_def: Dict) -> bool:
+    def _check_timestamp_fields(self, model_def: dict) -> bool:
         """检查是否有时间戳字段"""
         for field_def in model_def.get('fields', {}).values():
             if field_def.get('type') in ('datetime', 'timestamp'):
                 return True
         return False
 
-    def _check_foreign_keys(self, model_def: Dict) -> bool:
+    def _check_foreign_keys(self, model_def: dict) -> bool:
         """检查是否有外键"""
         for field_def in model_def.get('fields', {}).values():
             if field_def.get('foreign_key'):
                 return True
         return False
 
-    def _check_foreign_keys_in_fields(self, fields: Dict) -> bool:
+    def _check_foreign_keys_in_fields(self, fields: dict) -> bool:
         """检查 fields 中是否有外键"""
         for field_def in fields.values():
             if field_def.get('foreign_key'):
                 return True
         return False
 
-    def _check_relationships(self, model_def: Dict) -> bool:
+    def _check_relationships(self, model_def: dict) -> bool:
         """检查是否有关系定义"""
         return bool(model_def.get('relationships', {}))
 
@@ -649,8 +649,8 @@ class RouteGenerator:
 
     # ==================== ORM 配置检查方法（从 models[*].orm 读取）====================
 
-    def _convert_properties_to_fields(self, properties: Dict, model_name: str = None,
-                                      all_models: Dict = None, table_prefix: str = '') -> Dict:
+    def _convert_properties_to_fields(self, properties: dict, model_name: str = None,
+                                      all_models: dict = None, table_prefix: str = '') -> dict:
         """从 API properties 转换为 SQLAlchemy fields，支持完整配置"""
         # SQLAlchemy 保留字列表
         RESERVED_NAMES = {
@@ -767,21 +767,21 @@ class RouteGenerator:
         }
         return type_mapping.get(prop_type, 'string')
 
-    def _check_list_fields_from_properties(self, properties: Dict) -> bool:
+    def _check_list_fields_from_properties(self, properties: dict) -> bool:
         """检查是否有列表类型字段（从 properties）"""
         for prop_def in properties.values():
             if prop_def.get('type') == 'array':
                 return True
         return False
 
-    def _check_numeric_fields_from_properties(self, properties: Dict) -> bool:
+    def _check_numeric_fields_from_properties(self, properties: dict) -> bool:
         """检查是否有数值类型字段（从 properties）"""
         for prop_def in properties.values():
             if prop_def.get('type') in ('number', 'integer'):
                 return True
         return False
 
-    def _check_decimal_fields_from_properties(self, properties: Dict) -> bool:
+    def _check_decimal_fields_from_properties(self, properties: dict) -> bool:
         """检查是否有 decimal 类型字段（从 properties）"""
         for prop_def in properties.values():
             # number 和 float 类型都会被映射为 decimal
@@ -789,21 +789,21 @@ class RouteGenerator:
                 return True
         return False
 
-    def _check_text_fields_from_properties(self, properties: Dict) -> bool:
+    def _check_text_fields_from_properties(self, properties: dict) -> bool:
         """检查是否有文本类型字段（从 properties）"""
         for prop_def in properties.values():
             if prop_def.get('type') == 'string' and prop_def.get('maxLength', 0) > 500:
                 return True
         return False
 
-    def _check_timestamp_fields_from_properties(self, properties: Dict) -> bool:
+    def _check_timestamp_fields_from_properties(self, properties: dict) -> bool:
         """检查是否有时间戳字段（从 properties）"""
         for prop_def in properties.values():
             if prop_def.get('format') == 'date-time':
                 return True
         return False
 
-    def _scan_association_tables(self) -> Dict[str, list]:
+    def _scan_association_tables(self) -> dict[str, list]:
         """
         自动扫描 shared/models 目录下的关联表（Table 对象）
         Returns:
@@ -896,7 +896,7 @@ __all__ = [{all_section}]
             self._write_file(init_file, init_content)
             print(f"  [OK] Module __init__.py: {init_file} ({len(exports)} 个模型)")
 
-    def _update_shared_models_init_from_orm(self, orm_models_config: Dict):
+    def _update_shared_models_init_from_orm(self, orm_models_config: dict):
         """更新 shared/models/__init__.py 文件（懒加载版本）
         生成纯懒加载结构：通过 _LAZY_IMPORTS 字典 + __getattr__ 实现按需导入。
         支持模块层级结构：如果模型定义了 module 属性，
@@ -1032,7 +1032,7 @@ __all__ = [
         self._write_file(init_path, new_content)
         print(f"  [OK] 更新 shared/models/__init__.py（懒加载模式，{len(lazy_entries)} 个模型）")
 
-    def _update_shared_models_init(self, shared_models_config: Dict):
+    def _update_shared_models_init(self, shared_models_config: dict):
         """更新 shared/models/__init__.py 文件"""
         init_path = self.project_root / "shared" / "models" / "__init__.py"
 
@@ -1111,7 +1111,7 @@ __all__ = [
 
         self._write_file(init_path, new_content)
 
-    def _render_template(self, template_name: str, context: Dict) -> str:
+    def _render_template(self, template_name: str, context: dict) -> str:
         """渲染 Jinja2 模板"""
         try:
             template = self.jinja_env.get_template(template_name)

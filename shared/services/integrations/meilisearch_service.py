@@ -226,7 +226,7 @@ class MeilisearchService:
         task = await self.index.update_settings(settings)
         logger.info(f"Index settings updated, task uid: {task.task_uid}")
 
-    async def index_article(self, article_data: Dict[str, Any]) -> bool:
+    async def index_article(self, article_data: dict[str, Any]) -> bool:
         """
         索引单篇文章
 
@@ -249,7 +249,7 @@ class MeilisearchService:
             logger.error(f"Failed to index article {article_data.get('id')}: {e}")
             return False
 
-    async def update_article(self, article_data: Dict[str, Any]) -> bool:
+    async def update_article(self, article_data: dict[str, Any]) -> bool:
         """
         更新文章索引
 
@@ -295,7 +295,7 @@ class MeilisearchService:
             logger.error(f"Failed to delete article index {article_id}: {e}")
             return False
 
-    async def bulk_index_articles(self, articles: List[Dict[str, Any]]) -> bool:
+    async def bulk_index_articles(self, articles: list[dict[str, Any]]) -> bool:
         """
         批量索引文章
 
@@ -334,7 +334,7 @@ class MeilisearchService:
         sort_by: str = "relevance",
         site_id: Optional[int] = None,
         vip_level: Optional[int] = None,
-    ) -> Optional[Dict[str, Any]]:
+    ) -> Optional[dict[str, Any]]:
         """
         搜索文章
 
@@ -480,7 +480,7 @@ class MeilisearchService:
             self,
             query: str,
             limit: int = 5
-    ) -> List[str]:
+    ) -> list[str]:
         """
         获取搜索建议（自动完成）
 
@@ -508,7 +508,7 @@ class MeilisearchService:
             logger.error(f"Failed to get search suggestions: {e}")
             return []
 
-    async def rebuild_index(self, articles: List[Dict[str, Any]]) -> bool:
+    async def rebuild_index(self, articles: list[dict[str, Any]]) -> bool:
         """
         重建整个索引
 
@@ -535,7 +535,7 @@ class MeilisearchService:
             logger.error(f"Failed to rebuild index: {e}")
             return False
 
-    async def get_index_stats(self) -> Dict[str, Any]:
+    async def get_index_stats(self) -> dict[str, Any]:
         """
         获取索引统计信息
 
@@ -559,7 +559,7 @@ class MeilisearchService:
             logger.error(f"Failed to get index stats: {e}")
             return {}
 
-    def calculate_content_hash(self, article_data: Dict[str, Any]) -> str:
+    def calculate_content_hash(self, article_data: dict[str, Any]) -> str:
         """
         计算文章内容哈希（用于检测变更）
 

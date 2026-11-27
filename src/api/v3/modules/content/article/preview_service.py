@@ -48,7 +48,7 @@ _PREVIEW_FIELDS = (
 )
 
 
-def _token_out(row: ArticlePreviewToken) -> Dict[str, Any]:
+def _token_out(row: ArticlePreviewToken) -> dict[str, Any]:
     """令牌对外结构（**绝不包含 ``password_hash``**）"""
     return {
         "id": row.id,
@@ -88,7 +88,7 @@ class ArticlePreviewService:
         expires_hours: int = 24,
         password: Optional[str] = None,
         max_views: Optional[int] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """为文章生成一枚预览令牌（返回结构含 token 明文，调用方负责只展示给创建者）"""
         if expires_hours < 1 or expires_hours > MAX_EXPIRES_HOURS:
             raise BadRequestError(f"有效期需在 1~{MAX_EXPIRES_HOURS} 小时之间")
@@ -121,7 +121,7 @@ class ArticlePreviewService:
 
     async def list_tokens(
         self, db: AsyncSession, article_id: int, *, user: Any = None
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """列出某篇文章的预览令牌。
 
         **必须和创建一样过归属校验**：返回值里有 token 明文，能看这个列表就等于
@@ -155,7 +155,7 @@ class ArticlePreviewService:
 
     async def resolve_preview(
         self, db: AsyncSession, token: str, *, password: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """校验令牌（含密码与访问上限）并**原子计数**，返回可预览的文章内容
 
         校验失败一律抛同一句 ``INVALID_MESSAGE``；成功时返回

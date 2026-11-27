@@ -58,8 +58,8 @@ class SkillMetadata:
             description: str,
             author: str,
             category: SkillCategory,
-            permissions: List[SkillPermission],
-            tags: List[str] = None,
+            permissions: list[SkillPermission],
+            tags: list[str] = None,
             icon: str = None,
             homepage: str = None,
             repository: str = None,
@@ -77,7 +77,7 @@ class SkillMetadata:
         self.created_at = datetime.now().isoformat()
         self.updated_at = datetime.now().isoformat()
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """转换为字典"""
         return {
             "name": self.name,
@@ -102,8 +102,8 @@ class SkillContext:
             self,
             user_id: int,
             request_id: str,
-            parameters: Dict[str, Any],
-            metadata: Optional[Dict[str, Any]] = None,
+            parameters: dict[str, Any],
+            metadata: Optional[dict[str, Any]] = None,
     ):
         self.user_id = user_id
         self.request_id = request_id
@@ -118,7 +118,7 @@ class SkillContext:
         """获取执行时间（秒）"""
         return time.time() - self.start_time
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """转换为字典"""
         return {
             "user_id": self.user_id,
@@ -145,7 +145,7 @@ class SkillResult:
         self.error = error
         self.timestamp = datetime.now().isoformat()
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """转换为字典"""
         return {
             "success": self.success,
@@ -202,7 +202,7 @@ class BaseSkill(ABC):
         """Skill 停用时的回调"""
         self.status = SkillStatus.INACTIVE
 
-    def get_info(self) -> Dict[str, Any]:
+    def get_info(self) -> dict[str, Any]:
         """获取 Skill 信息"""
         return {
             "metadata": self.metadata.to_dict(),
@@ -222,7 +222,7 @@ class SkillSandbox:
     def __init__(self, max_execution_time: int = 30, max_memory_mb: int = 256):
         self.max_execution_time = max_execution_time
         self.max_memory_mb = max_memory_mb
-        self.active_skills: Dict[str, SkillContext] = {}
+        self.active_skills: dict[str, SkillContext] = {}
 
     async def execute_with_sandbox(
             self,
@@ -289,8 +289,8 @@ class SkillRegistry:
     """
 
     def __init__(self):
-        self.skills: Dict[str, BaseSkill] = {}
-        self.categories: Dict[SkillCategory, List[str]] = {cat: [] for cat in SkillCategory}
+        self.skills: dict[str, BaseSkill] = {}
+        self.categories: dict[SkillCategory, list[str]] = {cat: [] for cat in SkillCategory}
         self.sandbox = SkillSandbox()
 
     def register_skill(self, skill: BaseSkill):
@@ -345,7 +345,7 @@ class SkillRegistry:
             self,
             category: Optional[SkillCategory] = None,
             tag: Optional[str] = None,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         列出 Skill
         
@@ -405,7 +405,7 @@ class SkillRegistry:
         # 在沙箱中执行
         return await self.sandbox.execute_with_sandbox(skill, context)
 
-    def get_categories(self) -> Dict[str, int]:
+    def get_categories(self) -> dict[str, int]:
         """获取分类统计"""
         return {
             cat.value: len(skills)

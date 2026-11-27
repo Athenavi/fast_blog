@@ -22,7 +22,7 @@ class Article:
     excerpt: Optional[str] = None
     cover_image: Optional[str] = None
     category_id: Optional[int] = None
-    tags: List[str] = strawberry.field(default_factory=list)
+    tags: list[str] = strawberry.field(default_factory=list)
     views: int = 0
     likes: int = 0
     user_id: Optional[int] = None
@@ -53,7 +53,7 @@ class Article:
 
 @strawberry.type
 class ArticleConnection:
-    items: List[Article]
+    items: list[Article]
     total: int
     page: int
     page_size: int

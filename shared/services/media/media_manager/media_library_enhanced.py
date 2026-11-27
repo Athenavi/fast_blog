@@ -38,7 +38,7 @@ class MediaLibraryService:
         max_size: Optional[int] = None,
         sort_by: str = "created_at",
         sort_order: str = "desc"
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """获取媒体列表（带高级过滤和搜索）"""
         from shared.models.media import Media
         
@@ -85,7 +85,7 @@ class MediaLibraryService:
         except Exception as e:
             return {"success": False, "error": f"查询失败: {str(e)}"}
     
-    async def get_media_statistics(self, db: AsyncSession, user_id: int = None) -> Dict[str, Any]:
+    async def get_media_statistics(self, db: AsyncSession, user_id: int = None) -> dict[str, Any]:
         """获取媒体库统计信息"""
         from shared.models.media import Media
         
@@ -128,9 +128,9 @@ class MediaLibraryService:
     async def batch_delete_media(
         self,
         db: AsyncSession,
-        media_ids: List[int],
+        media_ids: list[int],
         user_id: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """批量删除媒体文件"""
         from shared.models.media import Media, DownloadTask
         
@@ -188,9 +188,9 @@ class MediaLibraryService:
     async def batch_update_metadata(
         self,
         db: AsyncSession,
-        updates: List[Dict[str, Any]],
+        updates: list[dict[str, Any]],
         user_id: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """批量更新媒体元数据"""
         from shared.models.media import Media
         
@@ -230,7 +230,7 @@ class MediaLibraryService:
             await db.rollback()
             return {"success": False, "error": f"批量更新失败: {str(e)}"}
     
-    def _media_to_dict(self, media: Any) -> Dict[str, Any]:
+    def _media_to_dict(self, media: Any) -> dict[str, Any]:
         """将媒体对象转换为字典"""
         return {
             "id": media.id, "filename": media.filename, "title": media.title,

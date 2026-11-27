@@ -60,7 +60,7 @@ class MediaFolderService:
         parent_id: Optional[int] = None,
         description: str = "",
         is_public: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """创建文件夹"""
         try:
             is_valid, error_msg = validate_folder_name(name)
@@ -114,7 +114,7 @@ class MediaFolderService:
         db: AsyncSession,
         user_id: int,
         include_media_count: bool = True
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """获取文件夹树形结构"""
         try:
             query = select(MediaFolder).where(MediaFolder.user == user_id).order_by(MediaFolder.sort_order,
@@ -160,7 +160,7 @@ class MediaFolderService:
         db: AsyncSession,
         user_id: int,
         parent_id: Optional[int] = None
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """获取文件夹列表（扁平结构）"""
         try:
             query = select(MediaFolder).where(
@@ -177,7 +177,7 @@ class MediaFolderService:
         db: AsyncSession,
         folder_id: int,
         user_id: int
-    ) -> Optional[Dict[str, Any]]:
+    ) -> Optional[dict[str, Any]]:
         """获取文件夹详情"""
         try:
             query = select(MediaFolder).where(MediaFolder.id == folder_id, MediaFolder.user == user_id)
@@ -201,7 +201,7 @@ class MediaFolderService:
         folder_id: int,
         user_id: int,
         **kwargs
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """更新文件夹"""
         try:
             query = select(MediaFolder).where(MediaFolder.id == folder_id, MediaFolder.user == user_id)
@@ -243,7 +243,7 @@ class MediaFolderService:
         folder_id: int,
         user_id: int,
         delete_media: bool = False
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """删除文件夹"""
         try:
             query = select(MediaFolder).where(MediaFolder.id == folder_id, MediaFolder.user == user_id)
@@ -280,10 +280,10 @@ class MediaFolderService:
     async def move_media_to_folder(
         self,
         db: AsyncSession,
-        media_ids: List[int],
+        media_ids: list[int],
         folder_id: Optional[int],
         user_id: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """移动媒体文件到文件夹"""
         try:
             if folder_id:
@@ -305,10 +305,10 @@ class MediaFolderService:
     async def copy_media_to_folder(
         self,
         db: AsyncSession,
-        media_ids: List[int],
+        media_ids: list[int],
         folder_id: Optional[int],
         user_id: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         复制媒体文件到文件夹
         注意：这里只是逻辑复制（改变folder_id），如需物理复制需要额外实现

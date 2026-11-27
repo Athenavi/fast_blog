@@ -36,7 +36,7 @@ logger = get_logger("system.gdpr.compliance")
 #: 合规配置持久化键（``system_settings``，JSON）
 SETTINGS_KEY = "gdpr.compliance.settings"
 
-DEFAULT_SETTINGS: Dict[str, Any] = {
+DEFAULT_SETTINGS: dict[str, Any] = {
     "retention_days": 365,
     "require_consent": True,
     "allow_data_export": True,
@@ -48,7 +48,7 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
 
 def markdown_to_html(markdown: str) -> str:
     """极简 Markdown→HTML（只处理本项目会产出的语法：# 标题、- 列表、**粗体**、空行分段）"""
-    html_lines: List[str] = []
+    html_lines: list[str] = []
     in_list = False
     for raw in markdown.splitlines():
         line = raw.rstrip()
@@ -93,10 +93,10 @@ class ComplianceService:
     """合规检查与文档生成"""
 
     # ------------------------------------------------------------------ 配置
-    async def load_settings(self, db: AsyncSession) -> Dict[str, Any]:
+    async def load_settings(self, db: AsyncSession) -> dict[str, Any]:
         """读合规配置（``system_settings``；缺失/损坏回退默认）"""
         row = await setting_crud.get_by(db, setting_key=SETTINGS_KEY)
-        stored: Dict[str, Any] = {}
+        stored: dict[str, Any] = {}
         if row is not None and row.setting_value:
             try:
                 parsed = json.loads(row.setting_value)
@@ -106,7 +106,7 @@ class ComplianceService:
                 logger.warning("合规配置不是合法 JSON，已回退默认值")
         return {**DEFAULT_SETTINGS, **stored}
 
-    async def save_settings(self, db: AsyncSession, values: Dict[str, Any]) -> Dict[str, Any]:
+    async def save_settings(self, db: AsyncSession, values: dict[str, Any]) -> dict[str, Any]:
         """增量更新合规配置（未知键拒绝）"""
         unknown = set(values) - set(DEFAULT_SETTINGS)
         if unknown:
@@ -133,7 +133,7 @@ class ComplianceService:
         return merged
 
     # ------------------------------------------------------------------ 检查
-    async def checklist(self, db: AsyncSession) -> Dict[str, Any]:
+    async def checklist(self, db: AsyncSession) -> dict[str, Any]:
         """GDPR / PCI DSS 逐项检查（全部基于真表与真配置）"""
         settings = await self.load_settings(db)
         now = datetime.now()
@@ -165,7 +165,7 @@ class ComplianceService:
             or 0
         )
 
-        gdpr: List[Dict[str, Any]] = [
+        gdpr: list[dict[str, Any]] = [
             {
                 "key": "consent_coverage",
                 "status": "ok" if (coverage >= 0.5 or total_users == 0) else "warn",
@@ -218,7 +218,7 @@ class ComplianceService:
             ).scalar()
             or 0
         )
-        pci: List[Dict[str, Any]] = [
+        pci: list[dict[str, Any]] = [
             {
                 "key": "no_card_storage",
                 "status": "ok" if suspicious == 0 else "fail",
@@ -237,7 +237,7 @@ class ComplianceService:
             },
         ]
 
-        def _summary(items: List[Dict[str, Any]]) -> Dict[str, int]:
+        def _summary(items: list[dict[str, Any]]) -> dict[str, int]:
             result = {"ok": 0, "warn": 0, "fail": 0}
             for item in items:
                 result[item["status"]] = result.get(item["status"], 0) + 1
@@ -251,7 +251,7 @@ class ComplianceService:
         }
 
     # ------------------------------------------------------------------ 文档
-    async def site_info(self, db: AsyncSession) -> Dict[str, str]:
+    async def site_info(self, db: AsyncSession) -> dict[str, str]:
         """站点信息（优先 ``system_settings``，回退 ``shared/config/settings.py``）"""
         settings = await self.load_settings(db)
         return {
@@ -262,7 +262,7 @@ class ComplianceService:
             "retention_days": str(settings.get("retention_days") or 365),
         }
 
-    async def privacy_policy(self, db: AsyncSession, *, as_html: bool = False) -> Dict[str, Any]:
+    async def privacy_policy(self, db: AsyncSession, *, as_html: bool = False) -> dict[str, Any]:
         """生成隐私政策（中文，内容由真实站点配置与合规开关决定）"""
         info = await self.site_info(db)
         settings = await self.load_settings(db)
@@ -317,7 +317,7 @@ class ComplianceService:
             "content": markdown_to_html(markdown) if as_html else markdown,
         }
 
-    async def cookie_consent_html(self, db: AsyncSession) -> Dict[str, Any]:
+    async def cookie_consent_html(self, db: AsyncSession) -> dict[str, Any]:
         """生成 Cookie 同意横幅 HTML（含 v3 的同意上报端点，前端可直接嵌入）"""
         info = await self.site_info(db)
         html = f"""<!-- Cookie 同意横幅（由 {info['name']} 后台生成；嵌入到页面底部即可） -->

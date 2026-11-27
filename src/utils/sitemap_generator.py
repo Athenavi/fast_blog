@@ -17,9 +17,9 @@ class SitemapUrl:
             lastmod: Optional[datetime] = None,
             changefreq: str = 'weekly',
             priority: float = 0.5,
-            alternate_links: Optional[List[Dict[str, str]]] = None,
-            images: Optional[List[Dict[str, str]]] = None,
-            videos: Optional[List[Dict[str, str]]] = None,
+            alternate_links: Optional[list[dict[str, str]]] = None,
+            images: Optional[list[dict[str, str]]] = None,
+            videos: Optional[list[dict[str, str]]] = None,
     ):
         self.loc = loc
         self.lastmod = lastmod
@@ -34,7 +34,7 @@ class SitemapGenerator:
     """XML 站点地图生成器"""
 
     def __init__(self):
-        self.urls: List[SitemapUrl] = []
+        self.urls: list[SitemapUrl] = []
 
     def add_url(self, url: SitemapUrl):
         """添加 URL 条目"""
@@ -160,7 +160,7 @@ class SitemapIndex:
     """站点地图索引（用于多个站点地图文件）"""
 
     def __init__(self):
-        self.sitemaps: List[dict] = []
+        self.sitemaps: list[dict] = []
 
     def add_sitemap(self, loc: str, lastmod: Optional[datetime] = None):
         """添加站点地图引用"""

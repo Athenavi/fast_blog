@@ -28,7 +28,7 @@ from src.api.v3.modules.ai.skill.registry import SkillContext, skill
 from src.api.v3.modules.ai.workflow import tasks
 
 #: 内容创作动作 → 提示词任务类型（任务类型定义在 workflow/tasks.py，与前端同源）
-CONTENT_ACTIONS: Dict[str, str] = {
+CONTENT_ACTIONS: dict[str, str] = {
     "outline": "outline",
     "expand": "smart_continue",
     "title": "generate_titles",
@@ -63,7 +63,7 @@ async def _resolve_settings(ctx: SkillContext):
 
 def extract_keywords(
     text: str, *, limit: int = 15, min_len: int = 2, max_len: int = 6, min_count: int = 2
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """中文关键词提取（无分词库依赖的真实算法）
 
     1. 去 HTML 标签，中文取 2-6 字滑窗 n-gram、英文取单词
@@ -79,7 +79,7 @@ def extract_keywords(
         raise BadRequestError("待提取的文本为空")
 
     counts: Counter = Counter()
-    first_seen: Dict[str, int] = {}
+    first_seen: dict[str, int] = {}
 
     for match in _LATIN.finditer(plain):
         word = match.group(0).lower()
@@ -103,7 +103,7 @@ def extract_keywords(
 
     threshold = max(1, min_count)
     total_len = max(len(plain), 1)
-    scored: List[tuple] = []
+    scored: list[tuple] = []
     for gram, freq in counts.items():
         if freq < threshold:
             continue
@@ -118,7 +118,7 @@ def extract_keywords(
 
     scored.sort(key=lambda item: (-item[2], -len(item[0]), item[0]))
 
-    picked: List[tuple] = []
+    picked: list[tuple] = []
     for gram, freq, score in scored:
         if any(gram != longer and gram in longer for longer, _f, _s in picked):
             continue
@@ -146,7 +146,7 @@ def extract_keywords(
          "description": "最小出现次数（无分词库时低于该次数的 n-gram 多为跨词噪声；要长尾词可设为 1）"},
     ),
 )
-async def keyword_extract(ctx: SkillContext) -> Dict[str, Any]:
+async def keyword_extract(ctx: SkillContext) -> dict[str, Any]:
     text = ctx.param("text")
     article_id = ctx.int_param("article_id")
     if not text and article_id is None:
@@ -195,7 +195,7 @@ async def keyword_extract(ctx: SkillContext) -> Dict[str, Any]:
         {"name": "max_tokens", "type": "int", "required": False, "description": "输出上限"},
     ),
 )
-async def content_creator(ctx: SkillContext) -> Dict[str, Any]:
+async def content_creator(ctx: SkillContext) -> dict[str, Any]:
     action = str(ctx.param("action", "outline")).strip().lower()
     task_type = CONTENT_ACTIONS.get(action)
     if task_type is None:
@@ -233,7 +233,7 @@ async def content_creator(ctx: SkillContext) -> Dict[str, Any]:
          "description": "meta 动作：是否写入 article_seo"},
     ),
 )
-async def seo_optimizer(ctx: SkillContext) -> Dict[str, Any]:
+async def seo_optimizer(ctx: SkillContext) -> dict[str, Any]:
     from src.api.v3.modules.analytics.seo.assistant_service import seo_assistant_service
     from src.api.v3.modules.analytics.seo.service import seo_service
 
@@ -263,7 +263,7 @@ async def seo_optimizer(ctx: SkillContext) -> Dict[str, Any]:
         {"name": "days", "type": "int", "required": False, "default": 7, "description": "统计窗口（天）"},
     ),
 )
-async def content_stats(ctx: SkillContext) -> Dict[str, Any]:
+async def content_stats(ctx: SkillContext) -> dict[str, Any]:
     days = ctx.int_param("days", default=7) or 7
     days = max(1, min(days, 365))
     since = datetime.now() - timedelta(days=days)
@@ -310,7 +310,7 @@ async def content_stats(ctx: SkillContext) -> Dict[str, Any]:
         {"name": "preview_size", "type": "int", "required": False, "default": 5, "description": "预览条数"},
     ),
 )
-async def migration_preview(ctx: SkillContext) -> Dict[str, Any]:
+async def migration_preview(ctx: SkillContext) -> dict[str, Any]:
     from src.api.v3.modules.ops.migration.importers import IMPORTER_KINDS, load_feed
 
     platform = str(ctx.require("platform", label="platform（来源平台）")).strip().lower()
@@ -361,7 +361,7 @@ async def migration_preview(ctx: SkillContext) -> Dict[str, Any]:
     required_permission=codes.MONITOR_VIEW,
     params=(),
 )
-async def ops_health(ctx: SkillContext) -> Dict[str, Any]:
+async def ops_health(ctx: SkillContext) -> dict[str, Any]:
     from src.api.v3.modules.system.monitor.monitoring_service import monitoring_alert_service
     from src.api.v3.modules.system.security.anomaly_service import anomaly_detection_service
 

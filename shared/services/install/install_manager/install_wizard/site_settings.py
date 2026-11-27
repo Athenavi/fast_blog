@@ -7,7 +7,7 @@ from typing import Dict, Any
 from shared.logging import default_logger as logger
 
 
-def configure_site_settings(project_root: Path, settings: Dict[str, str]) -> Dict[str, Any]:
+def configure_site_settings(project_root: Path, settings: dict[str, str]) -> dict[str, Any]:
     """配置站点基本信息"""
     site_name = settings.get("site_name", "FastBlog").strip()
     site_url = settings.get("site_url", "http://localhost:9421").strip()

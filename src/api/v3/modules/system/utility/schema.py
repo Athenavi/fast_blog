@@ -25,12 +25,12 @@ class NlpParseRequest(SchemaBase):
 class NlpIntentCatalogOut(SchemaBase):
     """NLP 解析器支持的能力目录（直接读源解析器的模式表）"""
 
-    intents: List[str] = Field(default_factory=list, description="支持的意图类型")
-    intent_patterns: Dict[str, List[str]] = Field(
+    intents: list[str] = Field(default_factory=list, description="支持的意图类型")
+    intent_patterns: dict[str, list[str]] = Field(
         default_factory=dict, description="意图 → 触发关键词正则"
     )
-    entity_types: List[str] = Field(default_factory=list, description="可识别的实体类型")
-    time_ranges: List[str] = Field(default_factory=list, description="可识别的时间表达式")
+    entity_types: list[str] = Field(default_factory=list, description="可识别的实体类型")
+    time_ranges: list[str] = Field(default_factory=list, description="可识别的时间表达式")
 
 
 class NlpParseResultOut(SchemaBase):
@@ -39,7 +39,7 @@ class NlpParseResultOut(SchemaBase):
     original_command: str = Field(description="原始命令文本")
     intent: Optional[str] = Field(default=None, description="识别出的意图，无法识别时为 None")
     entity_type: Optional[str] = Field(default=None, description="识别出的实体类型")
-    parameters: Dict[str, Any] = Field(default_factory=dict, description="抽取到的参数")
+    parameters: dict[str, Any] = Field(default_factory=dict, description="抽取到的参数")
     confidence: float = Field(default=0.0, description="意图置信度 0.0~1.0")
     timestamp: Optional[str] = Field(default=None, description="解析时间（ISO 8601）")
     error: Optional[str] = Field(default=None, description="无法识别意图时的原因")
@@ -61,8 +61,8 @@ class BlockPatternDefOut(SchemaBase):
     title: Optional[str] = None
     description: Optional[str] = None
     category: Optional[str] = None
-    blocks: List[Any] = Field(default_factory=list, description="解析后的块数据列表")
-    keywords: List[str] = Field(default_factory=list, description="关键词列表")
+    blocks: list[Any] = Field(default_factory=list, description="解析后的块数据列表")
+    keywords: list[str] = Field(default_factory=list, description="关键词列表")
     thumbnail: Optional[str] = None
     viewport_width: Optional[int] = None
     is_public: bool = False

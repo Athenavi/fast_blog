@@ -19,7 +19,7 @@ class CommentLikeService:
             db: AsyncSession,
             user_id: int,
             comment_id: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         切换点赞状态(点赞/取消点赞)
 
@@ -101,7 +101,7 @@ class CommentLikeService:
             self,
             db: AsyncSession,
             comment_id: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         获取评论的点赞数
 

@@ -84,7 +84,7 @@ class AuditLogger:
             action_type: AuditActionType,
             resource: str,
             status: AuditStatus = AuditStatus.SUCCESS,
-            details: Optional[Dict[str, Any]] = None,
+            details: Optional[dict[str, Any]] = None,
             severity: str = "info"
     ):
         """
@@ -190,7 +190,7 @@ class AuditLogger:
             start_time: Optional[str] = None,
             end_time: Optional[str] = None,
             limit: int = 100
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         查询审计日志
         
@@ -240,7 +240,7 @@ class AuditLogger:
 
         return logs
 
-    def generate_report(self, plugin_slug: str, days: int = 7) -> Dict[str, Any]:
+    def generate_report(self, plugin_slug: str, days: int = 7) -> dict[str, Any]:
         """
         生成插件审计报告
         
@@ -304,7 +304,7 @@ audit_logger = AuditLogger()
 def audit_action(
         action_type: AuditActionType,
         resource: str,
-        details: Optional[Dict[str, Any]] = None
+        details: Optional[dict[str, Any]] = None
 ):
     """
     装饰器：自动审计插件操作

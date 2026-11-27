@@ -57,8 +57,8 @@ class ImageProcessor:
     def process_image(
             self,
             image_data: bytes,
-            operations: Dict[str, Any]
-    ) -> Tuple[bytes, str]:
+            operations: dict[str, Any]
+    ) -> tuple[bytes, str]:
         """
         处理图片（支持多个操作）
         
@@ -137,7 +137,7 @@ class ImageProcessor:
             logger.error(f"图片处理失败: {e}")
             raise ValueError(f"图片处理失败: {str(e)}")
 
-    def _crop(self, img: Image.Image, crop_params: Dict[str, int]) -> Image.Image:
+    def _crop(self, img: Image.Image, crop_params: dict[str, int]) -> Image.Image:
         """
         裁剪图片
         
@@ -164,7 +164,7 @@ class ImageProcessor:
 
         return img.crop((x, y, right, bottom))
 
-    def _flip(self, img: Image.Image, flip_params: Dict[str, Any]) -> Image.Image:
+    def _flip(self, img: Image.Image, flip_params: dict[str, Any]) -> Image.Image:
         """
         翻转图片
         
@@ -243,7 +243,7 @@ class ImageProcessor:
         # expand=True 确保图片不被裁剪
         return img.rotate(angle, expand=True, resample=Image.BICUBIC)
 
-    def _resize(self, img: Image.Image, resize_params: Dict[str, int]) -> Image.Image:
+    def _resize(self, img: Image.Image, resize_params: dict[str, int]) -> Image.Image:
         """
         调整图片大小
         
@@ -323,7 +323,7 @@ class ImageProcessor:
 
         return img_copy.crop((left, top, right, bottom))
 
-    def get_image_info(self, image_data: bytes) -> Dict[str, Any]:
+    def get_image_info(self, image_data: bytes) -> dict[str, Any]:
         """
         获取图片信息
         
@@ -364,7 +364,7 @@ class ImageProcessor:
             logger.error(f"获取图片信息失败: {e}")
             raise ValueError(f"无法读取图片信息: {str(e)}")
 
-    def validate_image(self, image_data: bytes, max_size_mb: float = 10) -> Dict[str, Any]:
+    def validate_image(self, image_data: bytes, max_size_mb: float = 10) -> dict[str, Any]:
         """
         验证图片
         

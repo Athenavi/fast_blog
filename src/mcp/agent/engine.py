@@ -38,16 +38,16 @@ class LLMConfig:
 @dataclass
 class AgentState:
     """Mutable agent execution state."""
-    messages: List[Dict[str, Any]] = field(default_factory=list)
+    messages: list[dict[str, Any]] = field(default_factory=list)
     conversation_id: str = ""
-    errors: List[str] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
     step: int = 0
     done: bool = False
 
 
 # ─── Key ────────────────────────────────────────────────────────────
 
-def _msg_key(msg: Dict) -> str:
+def _msg_key(msg: dict) -> str:
     """Unique key for a message (dedup assistant messages with same role+content)."""
     return f"{msg.get('role','')}:{msg.get('content','')[:50]}"
 
@@ -56,11 +56,11 @@ def _msg_key(msg: Dict) -> str:
 
 async def call_llm(
     cfg: LLMConfig,
-    messages: List[Dict[str, Any]],
-    tools: Optional[List[Dict]] = None,
-) -> Dict[str, Any]:
+    messages: list[dict[str, Any]],
+    tools: Optional[list[dict]] = None,
+) -> dict[str, Any]:
     """Call an OpenAI-compatible LLM endpoint. Returns the response JSON."""
-    body: Dict[str, Any] = {
+    body: dict[str, Any] = {
         "model": cfg.model,
         "messages": messages,
         "max_tokens": cfg.max_tokens,
@@ -90,7 +90,7 @@ async def call_llm(
 ALLOWED_TOOLS = set()  # populated lazily by get_tool_defs()
 
 
-async def execute_mcp_tool(tool_name: str, arguments: Dict) -> str:
+async def execute_mcp_tool(tool_name: str, arguments: dict) -> str:
     """Execute an MCP tool and return a **Markdown-formatted** result string.
 
     Security: validates tool_name against the registered tool whitelist.
@@ -124,21 +124,21 @@ async def execute_mcp_tool(tool_name: str, arguments: Dict) -> str:
 
 # ─── Tool definitions (OpenAI function-calling format) ─────────────
 
-def get_tool_defs() -> List[Dict]:
+def get_tool_defs() -> list[dict]:
     """Get MCP tools in OpenAI function-calling format."""
     return mcp_server.get_openai_tools()
 
 
 # ─── Message builder ───────────────────────────────────────────────
 
-def build_messages(state: AgentState, system_prompt: str) -> List[Dict]:
+def build_messages(state: AgentState, system_prompt: str) -> list[dict]:
     """Build OpenAI-format messages from state.
 
     Defensively ensures:
     1. Every ``tool`` message carries a ``tool_call_id``
        (synthetic id when frontend ReAct loop omits it).
     """
-    msgs: List[Dict[str, Any]] = [{"role": "system", "content": system_prompt}]
+    msgs: list[dict[str, Any]] = [{"role": "system", "content": system_prompt}]
     last_had_tool_calls = False
 
     for m in state.messages:
@@ -148,7 +148,7 @@ def build_messages(state: AgentState, system_prompt: str) -> List[Dict]:
         tool_call_id = m.get("tool_call_id")
 
         # ── Normal message ──
-        entry: Dict[str, Any] = {"role": role}
+        entry: dict[str, Any] = {"role": role}
         if role in ("tool", "user"):
             entry["content"] = content or ""
         else:
@@ -177,7 +177,7 @@ def build_messages(state: AgentState, system_prompt: str) -> List[Dict]:
 
 async def run_agent(
     cfg: LLMConfig,
-    messages: List[Dict[str, Any]],
+    messages: list[dict[str, Any]],
     conversation_id: str = "",
 ) -> AgentState:
     """Run the agent to completion. Returns final state."""
@@ -249,9 +249,9 @@ async def run_agent(
 
 async def stream_agent(
     cfg: LLMConfig,
-    messages: List[Dict[str, Any]],
+    messages: list[dict[str, Any]],
     conversation_id: str = "",
-) -> AsyncGenerator[Dict[str, Any], None]:
+) -> AsyncGenerator[dict[str, Any], None]:
     """
     Stream agent execution events.
 

@@ -7,12 +7,12 @@
 from typing import Any, List
 
 
-def normalize_tags(value: Any) -> List[str]:
+def normalize_tags(value: Any) -> list[str]:
     """把任意形态的标签值归一成去重后的字符串列表（保持原顺序）"""
-    names: List[str] = []
+    names: list[str] = []
 
     if value is None:
-        raw: List[Any] = []
+        raw: list[Any] = []
     elif isinstance(value, str):
         raw = [part.strip() for part in value.split(",")]
     elif isinstance(value, (list, tuple, set)):

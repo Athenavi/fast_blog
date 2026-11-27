@@ -15,7 +15,7 @@ class InternalLinkService:
         self.min_keyword_length = 2  # 最小关键词长度
         self.max_suggestions = 10  # 最大建议数
     
-    def extract_keywords(self, content: str, top_n: int = 20) -> List[Dict[str, Any]]:
+    def extract_keywords(self, content: str, top_n: int = 20) -> list[dict[str, Any]]:
         """
         从文章内容提取关键词
         
@@ -51,8 +51,8 @@ class InternalLinkService:
         
         return keywords
     
-    def find_related_articles(self, keywords: List[str], all_articles: List[Dict[str, Any]], 
-                             exclude_id: Optional[int] = None) -> List[Dict[str, Any]]:
+    def find_related_articles(self, keywords: list[str], all_articles: list[dict[str, Any]], 
+                             exclude_id: Optional[int] = None) -> list[dict[str, Any]]:
         """
         根据关键词查找相关文章
         
@@ -103,8 +103,8 @@ class InternalLinkService:
         # 返回前N个
         return scored_articles[:self.max_suggestions]
     
-    def suggest_internal_links(self, current_article: Dict[str, Any], 
-                              all_articles: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def suggest_internal_links(self, current_article: dict[str, Any], 
+                              all_articles: list[dict[str, Any]]) -> dict[str, Any]:
         """
         为当前文章推荐内部链接
         
@@ -157,8 +157,8 @@ class InternalLinkService:
             'total_articles': len(all_articles),
         }
     
-    def detect_orphan_articles(self, all_articles: List[Dict[str, Any]], 
-                              all_links: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def detect_orphan_articles(self, all_articles: list[dict[str, Any]], 
+                              all_links: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """
         检测孤立文章(没有被其他文章链接的文章)
         
@@ -184,8 +184,8 @@ class InternalLinkService:
         
         return orphan_articles
     
-    def analyze_link_distribution(self, all_articles: List[Dict[str, Any]], 
-                                 all_links: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def analyze_link_distribution(self, all_articles: list[dict[str, Any]], 
+                                 all_links: list[dict[str, Any]]) -> dict[str, Any]:
         """
         分析内链分布
         

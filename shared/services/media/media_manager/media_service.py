@@ -49,8 +49,8 @@ class MediaService:
     def generate_thumbnails(
             self,
             image_path: str,
-            sizes: List[Tuple[str, Tuple[int, int]]] = None
-    ) -> Dict[str, str]:
+            sizes: list[tuple[str, tuple[int, int]]] = None
+    ) -> dict[str, str]:
         """生成多尺寸缩略图"""
         sizes = sizes or DEFAULT_THUMBNAIL_SIZES
         thumbnails = {}
@@ -78,13 +78,13 @@ class MediaService:
 
     # ==================== 分类和标签（SQLAlchemy async） ====================
 
-    def _parse_tags(self, tags_str: Optional[str]) -> List[str]:
+    def _parse_tags(self, tags_str: Optional[str]) -> list[str]:
         """解析标签字符串为列表"""
         if not tags_str:
             return []
         return [tag.strip() for tag in tags_str.split(',') if tag.strip()]
 
-    async def add_tags(self, db: AsyncSession, media_id: int, user_id: int, tags: List[str]) -> bool:
+    async def add_tags(self, db: AsyncSession, media_id: int, user_id: int, tags: list[str]) -> bool:
         """为媒体添加标签"""
         try:
             result = await db.execute(
@@ -103,7 +103,7 @@ class MediaService:
             logger.error(f"添加标签失败: {e}")
             return False
 
-    async def remove_tags(self, db: AsyncSession, media_id: int, user_id: int, tags: List[str]) -> bool:
+    async def remove_tags(self, db: AsyncSession, media_id: int, user_id: int, tags: list[str]) -> bool:
         """移除标签"""
         try:
             result = await db.execute(
@@ -123,7 +123,7 @@ class MediaService:
             logger.error(f"移除标签失败: {e}")
             return False
 
-    async def get_media_by_tag(self, db: AsyncSession, tag: str, user_id: Optional[int] = None) -> List[Dict[str, Any]]:
+    async def get_media_by_tag(self, db: AsyncSession, tag: str, user_id: Optional[int] = None) -> list[dict[str, Any]]:
         """根据标签获取媒体"""
         try:
             query = select(Media).where(Media.tags.contains(tag))
@@ -136,7 +136,7 @@ class MediaService:
             logger.error(f"查询标签媒体失败: {e}")
             return []
 
-    async def get_all_tags(self, db: AsyncSession, user_id: Optional[int] = None) -> List[str]:
+    async def get_all_tags(self, db: AsyncSession, user_id: Optional[int] = None) -> list[str]:
         """获取所有标签"""
         try:
             query = select(Media.tags).where(
@@ -175,7 +175,7 @@ class MediaService:
 
     # ==================== 批量操作 ====================
 
-    async def batch_delete(self, db: AsyncSession, media_ids: List[int], user_id: int) -> Dict[str, Any]:
+    async def batch_delete(self, db: AsyncSession, media_ids: list[int], user_id: int) -> dict[str, Any]:
         """批量删除媒体"""
         results = {'success': 0, 'failed': 0, 'errors': []}
         import os
@@ -206,8 +206,8 @@ class MediaService:
         return results
 
     async def batch_update_tags(
-        self, db: AsyncSession, media_ids: List[int], user_id: int, tags: List[str]
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, media_ids: list[int], user_id: int, tags: list[str]
+    ) -> dict[str, Any]:
         """批量更新标签"""
         results = {'success': 0, 'failed': 0}
         for media_id in media_ids:
@@ -218,8 +218,8 @@ class MediaService:
         return results
 
     async def batch_categorize(
-        self, db: AsyncSession, media_ids: List[int], user_id: int, category: str
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, media_ids: list[int], user_id: int, category: str
+    ) -> dict[str, Any]:
         """批量分类"""
         results = {'success': 0, 'failed': 0}
         for media_id in media_ids:
@@ -231,7 +231,7 @@ class MediaService:
 
     # ==================== EXIF数据处理 ====================
 
-    async def extract_exif(self, image_path: str) -> Dict[str, Any]:
+    async def extract_exif(self, image_path: str) -> dict[str, Any]:
         """提取EXIF数据"""
         try:
             img = Image.open(image_path)
@@ -258,7 +258,7 @@ class MediaService:
             logger.error(f"提取EXIF失败: {e}")
             return {}
 
-    def _parse_gps_info(self, gps_info: Dict) -> Optional[Dict[str, float]]:
+    def _parse_gps_info(self, gps_info: dict) -> Optional[dict[str, float]]:
         """解析GPS信息"""
         try:
             return {

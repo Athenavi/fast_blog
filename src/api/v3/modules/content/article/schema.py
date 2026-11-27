@@ -22,7 +22,7 @@ class ArticleOut(SchemaBase):
     excerpt: Optional[str] = None
     cover_image: Optional[str] = None
     category_id: Optional[int] = None
-    tags: List[str] = Field(default_factory=list)
+    tags: list[str] = Field(default_factory=list)
     views: int = 0
     likes: int = 0
     user_id: Optional[int] = None
@@ -45,7 +45,7 @@ class ArticleDetailOut(ArticleOut):
 
     content: Optional[str] = Field(default=None, description="正文（默认语言）")
     language_code: Optional[str] = None
-    seo: Optional[Dict[str, Any]] = None
+    seo: Optional[dict[str, Any]] = None
 
 
 class ArticleCreate(SchemaBase):
@@ -55,7 +55,7 @@ class ArticleCreate(SchemaBase):
     content: Optional[str] = Field(default=None, description="正文；写入 article_content")
     cover_image: Optional[str] = Field(default=None, max_length=255)
     category_id: Optional[int] = None
-    tags: List[str] = Field(default_factory=list)
+    tags: list[str] = Field(default_factory=list)
     status: int = Field(default=STATUS_DRAFT, description="-1 删除 / 0 草稿 / 1 已发布")
     hidden: bool = False
     is_featured: bool = False
@@ -76,7 +76,7 @@ class ArticleUpdate(SchemaBase):
     content: Optional[str] = Field(default=None, description="传入时更新对应语言的正文")
     cover_image: Optional[str] = Field(default=None, max_length=255)
     category_id: Optional[int] = None
-    tags: Optional[List[str]] = None
+    tags: Optional[list[str]] = None
     status: Optional[int] = None
     hidden: Optional[bool] = None
     is_featured: Optional[bool] = None
@@ -95,11 +95,11 @@ class ArticlePublishRequest(SchemaBase):
 
 
 class ArticleBatchDeleteRequest(SchemaBase):
-    ids: List[int] = Field(min_length=1, description="待删除文章 id 列表")
+    ids: list[int] = Field(min_length=1, description="待删除文章 id 列表")
 
 
 class ArticleBatchPublishRequest(SchemaBase):
-    ids: List[int] = Field(min_length=1, description="文章 id 列表")
+    ids: list[int] = Field(min_length=1, description="文章 id 列表")
     publish: bool = Field(default=True, description="True 发布 / False 撤回")
 
 

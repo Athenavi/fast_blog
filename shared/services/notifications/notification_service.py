@@ -51,7 +51,7 @@ class NotificationService:
         self.discord_webhook_url = webhook_url
         logger.info("Discord notification configured")
 
-    def configure_email(self, config: Dict[str, Any]):
+    def configure_email(self, config: dict[str, Any]):
         """
         配置邮件服务
         
@@ -73,7 +73,7 @@ class NotificationService:
             message: str,
             title: Optional[str] = None,
             color: str = "#36a64f",
-            fields: Optional[List[Dict]] = None
+            fields: Optional[list[dict]] = None
     ) -> bool:
         """
         发送 Slack 通知
@@ -135,7 +135,7 @@ class NotificationService:
             message: str,
             title: Optional[str] = None,
             color: int = 0x36a64f,
-            fields: Optional[List[Dict]] = None
+            fields: Optional[list[dict]] = None
     ) -> bool:
         """
         发送 Discord 通知
@@ -196,7 +196,7 @@ class NotificationService:
             self,
             subject: str,
             html_content: str,
-            to_emails: Optional[List[str]] = None
+            to_emails: Optional[list[str]] = None
     ) -> bool:
         """
         发送邮件通知

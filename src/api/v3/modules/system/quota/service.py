@@ -48,7 +48,7 @@ logger = get_logger("system.quota")
 QUOTA_SETTINGS_KEY = "quota"
 
 #: 默认配额上限；``0`` 或 ``null`` 表示**不限**
-DEFAULT_QUOTA: Dict[str, Any] = {
+DEFAULT_QUOTA: dict[str, Any] = {
     "articles": 10000,
     "media": 5000,
     "users": 1000,
@@ -59,7 +59,7 @@ DEFAULT_QUOTA: Dict[str, Any] = {
 RESOURCE_TYPES = tuple(DEFAULT_QUOTA)
 
 #: 各资源用量的统计口径（如实说明关联到什么程度）
-USAGE_SCOPE: Dict[str, str] = {
+USAGE_SCOPE: dict[str, str] = {
     "users": "site_users 精确计数（该表有 site_id 列）",
     "articles": "站点成员（site_users）创建的文章数；articles 表无 site_id 列，按成员归属",
     "media": "站点成员上传的媒体数；media 表无 site_id 列，按成员归属",
@@ -87,14 +87,14 @@ def quota_remaining(usage: Optional[int], limit: Any) -> Optional[int]:
     return max(limit - usage, 0)
 
 
-def summarize(quota: Dict[str, Any], usage: Dict[str, Any]) -> Dict[str, Any]:
+def summarize(quota: dict[str, Any], usage: dict[str, Any]) -> dict[str, Any]:
     """汇总出 ``remaining`` / ``usage_percent`` / ``exceeded``
 
     - ``exceeded``：用量**已达或超过**上限（``>= limit``）的资源，意味着无法再增；
     - 用量为 ``None``（该资源无法统计）不计入 ``exceeded``，对应项也返回 ``None``。
     """
-    remaining: Dict[str, Optional[int]] = {}
-    usage_percent: Dict[str, Optional[float]] = {}
+    remaining: dict[str, Optional[int]] = {}
+    usage_percent: dict[str, Optional[float]] = {}
     exceeded: list[str] = []
     for resource in RESOURCE_TYPES:
         limit = quota.get(resource)
@@ -110,7 +110,7 @@ def summarize(quota: Dict[str, Any], usage: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def parse_settings(raw: Any) -> Dict[str, Any]:
+def parse_settings(raw: Any) -> dict[str, Any]:
     """把 ``sites.settings`` 解析为 dict（兼容 dict / JSON 字符串 / 损坏值）
 
     非对象、空串或解析失败一律返回空 dict——一个坏配置不应该让整站读不到用量。
@@ -136,7 +136,7 @@ def parse_settings(raw: Any) -> Dict[str, Any]:
     return parsed if isinstance(parsed, dict) else {}
 
 
-def resolve_quota(settings: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+def resolve_quota(settings: Optional[dict[str, Any]]) -> dict[str, Any]:
     """由 ``site.settings`` 解析出的 dict 得到完整配额
 
     已知键以存量值为准（``null`` 表示不限），未知键忽略，非法值（负数 / 非整数 / 布尔）
@@ -164,7 +164,7 @@ def ensure_resource_type(resource_type: Any) -> str:
     return str(resource_type)
 
 
-def validate_quota_update(quotas: Any) -> Dict[str, Optional[int]]:
+def validate_quota_update(quotas: Any) -> dict[str, Optional[int]]:
     """校验并归一化一份配额更新（未知键 / 负值 / 非整数一律 ``BadRequestError``）
 
     合法值为**非负整数**（``0`` 表示不限）或 ``null``（不限）。布尔值被明确拒绝
@@ -179,7 +179,7 @@ def validate_quota_update(quotas: Any) -> Dict[str, Optional[int]]:
             f"未知的配额项：{unknown}（可选：{list(RESOURCE_TYPES)}）"
         )
 
-    clean: Dict[str, Optional[int]] = {}
+    clean: dict[str, Optional[int]] = {}
     for key, value in quotas.items():
         if value is None:
             clean[key] = None
@@ -197,9 +197,9 @@ def validate_quota_update(quotas: Any) -> Dict[str, Optional[int]]:
 def check_resource(
     resource_type: str,
     requested_amount: int,
-    quota: Dict[str, Any],
-    usage: Dict[str, Any],
-) -> Dict[str, Any]:
+    quota: dict[str, Any],
+    usage: dict[str, Any],
+) -> dict[str, Any]:
     """纯配额校验：追加 ``requested_amount`` 后是否仍在配额内
 
     返回 ``{allowed, resource_type, reason, current, limit, remaining}``。非法资源类型 /
@@ -256,11 +256,11 @@ class SiteQuotaService:
 
     # ------------------------------------------------------------------ 读
     @staticmethod
-    def _load_quota(site: Site) -> Dict[str, Any]:
+    def _load_quota(site: Site) -> dict[str, Any]:
         """从站点行读出完整配额（缺失 / 损坏时回退默认）"""
         return resolve_quota(parse_settings(site.settings))
 
-    async def _usage(self, db: AsyncSession, site_id: int) -> Dict[str, Any]:
+    async def _usage(self, db: AsyncSession, site_id: int) -> dict[str, Any]:
         """真实统计该站点的资源用量
 
         - ``users``：``site_users`` 精确计数；
@@ -306,7 +306,7 @@ class SiteQuotaService:
             "storage_mb": round(int(media_bytes or 0) / (1024 * 1024), 2),
         }
 
-    async def get(self, db: AsyncSession, site_id: int) -> Dict[str, Any]:
+    async def get(self, db: AsyncSession, site_id: int) -> dict[str, Any]:
         """配额 + 用量 + 剩余 / 占比 / 超限项"""
         site = await db.get(Site, site_id)
         if site is None:
@@ -332,7 +332,7 @@ class SiteQuotaService:
         site_id: int,
         resource_type: str,
         requested_amount: int = 1,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """检查追加 ``requested_amount`` 后是否仍在配额内（资源类型非法 → 400）"""
         site = await db.get(Site, site_id)
         if site is None:
@@ -344,8 +344,8 @@ class SiteQuotaService:
 
     # ------------------------------------------------------------------ 写
     async def update(
-        self, db: AsyncSession, site_id: int, quotas: Dict[str, Any]
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, site_id: int, quotas: dict[str, Any]
+    ) -> dict[str, Any]:
         """更新站点配额并写回 ``sites.settings``（未知键 / 负值 / 非整数 → 400）"""
         site = await db.get(Site, site_id)
         if site is None:

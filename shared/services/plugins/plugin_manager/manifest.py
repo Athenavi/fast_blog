@@ -70,7 +70,7 @@ class PluginSettingsField(BaseModel):
     label: str = Field(..., description="显示标签")
     default: Optional[Any] = Field(None, description="默认值")
     required: bool = Field(False, description="是否必填")
-    options: Optional[List[str]] = Field(None, description="选项列表（用于select类型）")
+    options: Optional[list[str]] = Field(None, description="选项列表（用于select类型）")
     help: Optional[str] = Field(None, description="帮助文本")
     min: Optional[float] = Field(None, description="最小值（用于number类型）")
     max: Optional[float] = Field(None, description="最大值（用于number类型）")
@@ -107,23 +107,23 @@ class PluginManifest(BaseModel):
     installs: Optional[int] = Field(None, ge=0, description="安装次数")
 
     # 兼容性要求
-    requires: Dict[str, str] = Field(
+    requires: dict[str, str] = Field(
         default_factory=lambda: {"fastblog": ">=1.0.0", "python": ">=3.8"},
         description="系统和版本要求"
     )
 
     # 依赖管理
-    dependencies: List[PluginDependency] = Field(
+    dependencies: list[PluginDependency] = Field(
         default_factory=list,
         description="Python包依赖"
     )
-    plugin_dependencies: List[str] = Field(
+    plugin_dependencies: list[str] = Field(
         default_factory=list,
         description="其他插件依赖（slug列表）"
     )
 
     # 权限声明（新增 - 安全特性）
-    capabilities: List[str] = Field(
+    capabilities: list[str] = Field(
         default_factory=list,
         description="""
         插件所需的能力/权限列表
@@ -141,13 +141,13 @@ class PluginManifest(BaseModel):
     )
 
     # 钩子注册
-    hooks: List[str] = Field(
+    hooks: list[str] = Field(
         default_factory=list,
         description="插件注册的钩子列表"
     )
 
     # 设置界面
-    settings_schema: Dict[str, Any] = Field(
+    settings_schema: dict[str, Any] = Field(
         default_factory=dict,
         description="设置界面架构。标准插件使用 Dict[str, PluginSettingsField] 格式；主题插件使用嵌套分组格式"
     )
@@ -156,15 +156,15 @@ class PluginManifest(BaseModel):
     changelog: Optional[str] = Field(None, description="更新日志")
     download_url: Optional[str] = Field(None, description="下载地址")
     screenshot: Optional[str] = Field(None, description="主截图路径（主题专用）")
-    screenshots: List[str] = Field(
+    screenshots: list[str] = Field(
         default_factory=list,
         description="截图URL列表"
     )
-    supports: List[str] = Field(
+    supports: list[str] = Field(
         default_factory=list,
         description="支持的功能列表（主题专用，如 custom-logo, dark-mode, widgets）"
     )
-    tags: List[str] = Field(
+    tags: list[str] = Field(
         default_factory=list,
         description="标签列表，用于搜索"
     )
@@ -236,7 +236,7 @@ class ManifestValidator:
             return False, f"Validation failed: {str(e)}", None
 
     @staticmethod
-    def validate_capabilities(capabilities: List[str]) -> tuple[bool, List[str]]:
+    def validate_capabilities(capabilities: list[str]) -> tuple[bool, list[str]]:
         """
         验证能力声明列表
         
@@ -442,8 +442,8 @@ class DependencyResolver:
     @staticmethod
     def resolve_plugin_dependencies(
             manifest: PluginManifest,
-            available_plugins: Dict[str, Any]
-    ) -> tuple[bool, List[str], List[str]]:
+            available_plugins: dict[str, Any]
+    ) -> tuple[bool, list[str], list[str]]:
         """
         解析插件依赖关系
         
@@ -505,8 +505,8 @@ class DependencyResolver:
 
     @staticmethod
     def get_dependency_tree(
-            manifests: Dict[str, PluginManifest]
-    ) -> Dict[str, List[str]]:
+            manifests: dict[str, PluginManifest]
+    ) -> dict[str, list[str]]:
         """
         生成依赖树
         
@@ -537,8 +537,8 @@ class DependencyResolver:
 
     @staticmethod
     def detect_circular_dependencies(
-            manifests: Dict[str, PluginManifest]
-    ) -> List[List[str]]:
+            manifests: dict[str, PluginManifest]
+    ) -> list[list[str]]:
         """
         检测循环依赖
         
@@ -601,7 +601,7 @@ class DependencyResolver:
         ))
 
     @staticmethod
-    def install_dependencies(manifest: PluginManifest) -> tuple[bool, List[str]]:
+    def install_dependencies(manifest: PluginManifest) -> tuple[bool, list[str]]:
         """
         安装插件依赖
         

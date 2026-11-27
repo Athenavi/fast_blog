@@ -37,10 +37,10 @@ def _out(category: Category) -> dict:
     }
 
 
-def build_tree(categories: List[dict]) -> List[dict]:
+def build_tree(categories: list[dict]) -> list[dict]:
     """按 ``parent_id`` 组装分类树"""
     by_id = {item["id"]: item for item in categories}
-    roots: List[dict] = []
+    roots: list[dict] = []
     for item in by_id.values():
         parent = by_id.get(item["parent_id"]) if item["parent_id"] else None
         if parent is not None and parent["id"] != item["id"]:
@@ -48,7 +48,7 @@ def build_tree(categories: List[dict]) -> List[dict]:
         else:
             roots.append(item)
 
-    def _sort(nodes: List[dict]) -> List[dict]:
+    def _sort(nodes: list[dict]) -> list[dict]:
         nodes.sort(key=lambda node: (node.get("sort_order") or 0, node["id"]))
         for node in nodes:
             _sort(node["children"])
@@ -66,7 +66,7 @@ class CategoryService:
         *,
         is_visible: Optional[bool] = None,
         keyword: Optional[str] = None,
-    ) -> List[dict]:
+    ) -> list[dict]:
         categories, _total = await category_crud.list(
             db,
             page=1,
@@ -78,7 +78,7 @@ class CategoryService:
         )
         return [_out(category) for category in categories]
 
-    async def tree(self, db: AsyncSession, *, is_visible: Optional[bool] = None) -> List[dict]:
+    async def tree(self, db: AsyncSession, *, is_visible: Optional[bool] = None) -> list[dict]:
         return build_tree(await self.list_categories(db, is_visible=is_visible))
 
     async def get_category(self, db: AsyncSession, category_id: int) -> Category:

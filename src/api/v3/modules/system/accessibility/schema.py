@@ -25,7 +25,7 @@ class AriaRequest(SchemaBase):
     """生成某个元素类型的 ARIA 属性建议"""
 
     element_type: str = Field(min_length=1, max_length=50)
-    context: Dict[str, Any] = Field(default_factory=dict, description="可覆盖默认标签，如 {label: '主导航'}")
+    context: dict[str, Any] = Field(default_factory=dict, description="可覆盖默认标签，如 {label: '主导航'}")
 
 
 class AccessibilityValidateRequest(SchemaBase):

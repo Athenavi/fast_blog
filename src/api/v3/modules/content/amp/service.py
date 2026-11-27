@@ -74,7 +74,7 @@ TAG_MAP = {"img": "amp-img", "video": "amp-video", "audio": "amp-audio"}
 SELF_CLOSING_AMP = frozenset({"amp-img"})
 
 #: 组件脚本（按正文里出现的 AMP 元素按需注入）
-COMPONENT_SCRIPTS: Dict[str, str] = {
+COMPONENT_SCRIPTS: dict[str, str] = {
     "amp-img": '<script async custom-element="amp-img" '
                'src="https://cdn.ampproject.org/v0/amp-img-0.1.js"></script>',
     "amp-video": '<script async custom-element="amp-video" '
@@ -114,7 +114,7 @@ AMP_BOILERPLATE = (
 AMP_RUNTIME = '<script async src="https://cdn.ampproject.org/v0.js"></script>'
 
 
-def _start_markup(tag: str, attrs: Dict[str, Any]) -> str:
+def _start_markup(tag: str, attrs: dict[str, Any]) -> str:
     """把标签名 + 属性字典渲染成开标签字符串（属性值转义）"""
     pieces = [tag]
     for name, value in attrs.items():
@@ -125,9 +125,9 @@ def _start_markup(tag: str, attrs: Dict[str, Any]) -> str:
     return "<" + " ".join(pieces) + ">"
 
 
-def _dedupe(items: List[str]) -> List[str]:
+def _dedupe(items: list[str]) -> list[str]:
     """去重但保持首次出现顺序"""
-    seen: List[str] = []
+    seen: list[str] = []
     for item in items:
         if item not in seen:
             seen.append(item)
@@ -143,17 +143,17 @@ class _AmpBodyParser(HTMLParser):
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.parts: List[str] = []
-        self.css_parts: List[str] = []
-        self.removed: List[str] = []
-        self._skip: List[str] = []
+        self.parts: list[str] = []
+        self.css_parts: list[str] = []
+        self.removed: list[str] = []
+        self._skip: list[str] = []
         self._in_style = False
 
     # ------------------------------------------------------------------ 内部
     @staticmethod
-    def _filter_attrs(attrs) -> Dict[str, Any]:
+    def _filter_attrs(attrs) -> dict[str, Any]:
         """丢弃空名属性与内联事件属性（``on*``）"""
-        result: Dict[str, Any] = {}
+        result: dict[str, Any] = {}
         for name, value in attrs:
             if not name:
                 continue
@@ -164,7 +164,7 @@ class _AmpBodyParser(HTMLParser):
         return result
 
     @staticmethod
-    def _amp_attrs(tag: str, attrs: Dict[str, Any]) -> Dict[str, Any]:
+    def _amp_attrs(tag: str, attrs: dict[str, Any]) -> dict[str, Any]:
         """为 AMP 媒体元素补全必需属性（width / height / layout）"""
         if tag == "amp-img":
             attrs.setdefault("width", DEFAULT_IMAGE_WIDTH)
@@ -242,7 +242,7 @@ class _AmpBodyParser(HTMLParser):
         self.parts.append(escape(data, quote=False))
 
 
-def convert_html_fragment(html_content: str) -> Dict[str, Any]:
+def convert_html_fragment(html_content: str) -> dict[str, Any]:
     """把一段 HTML 片段转成 AMP 兼容片段（纯函数，便于单测）
 
     返回 ``{"html", "css", "removed_tags"}``：``html`` 是改写后的正文片段，
@@ -291,16 +291,16 @@ class _AmpValidatorParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.has_html = False
-        self.html_attrs: Dict[str, str] = {}
-        self.tags: List[str] = []
-        self.scripts: List[Dict[str, str]] = []
+        self.html_attrs: dict[str, str] = {}
+        self.tags: list[str] = []
+        self.scripts: list[dict[str, str]] = []
         self.has_canonical = False
         self.has_charset = False
         self.has_viewport = False
         self.has_boilerplate = False
         self.event_attrs = 0
         self._in_custom = False
-        self.amp_custom: List[str] = []
+        self.amp_custom: list[str] = []
 
     def _handle(self, tag: str, attrs) -> None:
         tag = tag.lower()
@@ -358,7 +358,7 @@ class AmpService:
         site_name: str = DEFAULT_SITE_NAME,
         language: str = "zh-CN",
         extra_css: str = "",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """把正文渲染成完整的 AMP 文档，并返回生成过程的事实"""
         fragment = convert_html_fragment(content_html)
         custom_css, truncated = limit_css(
@@ -374,7 +374,7 @@ class AmpService:
         published = to_datetime(published_at)
         modified = to_datetime(modified_at) or published
 
-        structured: Dict[str, Any] = {
+        structured: dict[str, Any] = {
             "@context": "https://schema.org",
             "@type": "NewsArticle",
             "headline": title,
@@ -451,7 +451,7 @@ class AmpService:
         featured_image: str = "",
         published_at: Any = None,
         extra_css: str = "",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """把任意 HTML 转成 AMP 文档，并附带自检结果（``POST /amp/convert``）"""
         if not (html or "").strip():
             raise BadRequestError("待转换的 HTML 为空")
@@ -479,7 +479,7 @@ class AmpService:
         }
 
     # ------------------------------------------------------------------ 校验
-    def validate_amp(self, html_content: str) -> Dict[str, Any]:
+    def validate_amp(self, html_content: str) -> dict[str, Any]:
         """返回 AMP 规范**违规项**（禁用标签 / CSS 超限 / 缺 canonical / 缺 ``<html amp>`` …）"""
         if not (html_content or "").strip():
             raise BadRequestError("待校验的 HTML 为空")
@@ -488,8 +488,8 @@ class AmpService:
         parser.feed(html_content)
         parser.close()
 
-        errors: List[Dict[str, str]] = []
-        warnings: List[Dict[str, str]] = []
+        errors: list[dict[str, str]] = []
+        warnings: list[dict[str, str]] = []
 
         def err(rule: str, message: str) -> None:
             errors.append({"rule": rule, "message": message})
@@ -547,7 +547,7 @@ class AmpService:
         }
 
     # ------------------------------------------------------------------ 文章联动
-    async def generate_for_article(self, db: AsyncSession, article_id: int) -> Dict[str, Any]:
+    async def generate_for_article(self, db: AsyncSession, article_id: int) -> dict[str, Any]:
         """从真表读文章并生成 AMP 文档（``GET /amp/article/{article_id}``）"""
         article = await db.get(Article, article_id)
         if article is None:

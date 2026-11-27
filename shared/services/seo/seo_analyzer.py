@@ -35,11 +35,11 @@ class SEOAnalyzer:
             title: str,
             description: str,
             content: str,
-            keywords: Optional[List[str]] = None,
-            headings: Optional[Dict[str, List[str]]] = None,
-            images: Optional[List[Dict[str, str]]] = None,
+            keywords: Optional[list[str]] = None,
+            headings: Optional[dict[str, list[str]]] = None,
+            images: Optional[list[dict[str, str]]] = None,
             internal_links: int = 0
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         全面分析SEO
         
@@ -105,7 +105,7 @@ class SEOAnalyzer:
             'analyzed_at': datetime.now().isoformat(),
         }
 
-    def _analyze_title(self, title: str) -> Dict[str, Any]:
+    def _analyze_title(self, title: str) -> dict[str, Any]:
         """分析标题"""
         length = len(title)
 
@@ -134,7 +134,7 @@ class SEOAnalyzer:
             'suggestions': suggestions,
         }
 
-    def _analyze_description(self, description: str) -> Dict[str, Any]:
+    def _analyze_description(self, description: str) -> dict[str, Any]:
         """分析描述"""
         length = len(description)
 
@@ -163,7 +163,7 @@ class SEOAnalyzer:
             'suggestions': suggestions,
         }
 
-    def _analyze_keywords(self, content: str, keywords: List[str]) -> Dict[str, Any]:
+    def _analyze_keywords(self, content: str, keywords: list[str]) -> dict[str, Any]:
         """分析关键词密度"""
         if not keywords or not content:
             return {
@@ -222,7 +222,7 @@ class SEOAnalyzer:
             'suggestions': suggestions,
         }
 
-    def _analyze_readability(self, content: str) -> Dict[str, Any]:
+    def _analyze_readability(self, content: str) -> dict[str, Any]:
         """分析可读性"""
         if not content:
             return {
@@ -277,7 +277,7 @@ class SEOAnalyzer:
             'suggestions': suggestions,
         }
 
-    def _analyze_content_length(self, content: str) -> Dict[str, Any]:
+    def _analyze_content_length(self, content: str) -> dict[str, Any]:
         """分析内容长度"""
         word_count = len(content.split())
 
@@ -309,7 +309,7 @@ class SEOAnalyzer:
             'suggestions': suggestions,
         }
 
-    def _analyze_headings(self, headings: Dict[str, List[str]]) -> Dict[str, Any]:
+    def _analyze_headings(self, headings: dict[str, list[str]]) -> dict[str, Any]:
         """分析标题结构"""
         h1_count = len(headings.get('h1', []))
         h2_count = len(headings.get('h2', []))
@@ -349,7 +349,7 @@ class SEOAnalyzer:
             'suggestions': suggestions,
         }
 
-    def _analyze_links(self, internal_links: int) -> Dict[str, Any]:
+    def _analyze_links(self, internal_links: int) -> dict[str, Any]:
         """分析内部链接"""
         # 理想的内部链接数：3-10个
         if 3 <= internal_links <= 10:
@@ -376,7 +376,7 @@ class SEOAnalyzer:
             'suggestions': suggestions,
         }
 
-    def _analyze_images(self, images: List[Dict[str, str]]) -> Dict[str, Any]:
+    def _analyze_images(self, images: list[dict[str, str]]) -> dict[str, Any]:
         """分析图片ALT文本"""
         if not images:
             return {

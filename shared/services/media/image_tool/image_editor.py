@@ -55,7 +55,7 @@ class ImageEditor:
             self,
             image_path: str,
             operations: list
-    ) -> Tuple[bool, str, Optional[bytes]]:
+    ) -> tuple[bool, str, Optional[bytes]]:
         """
         处理图片(应用多个操作)
         
@@ -93,7 +93,7 @@ class ImageEditor:
         except Exception as e:
             return False, f"处理失败: {str(e)}", None
 
-    def _resize(self, img: Image.Image, operation: Dict[str, Any]) -> Image.Image:
+    def _resize(self, img: Image.Image, operation: dict[str, Any]) -> Image.Image:
         """调整大小"""
         width = operation.get('width')
         height = operation.get('height')
@@ -107,7 +107,7 @@ class ImageEditor:
 
         return img
 
-    def _crop(self, img: Image.Image, operation: Dict[str, Any]) -> Image.Image:
+    def _crop(self, img: Image.Image, operation: dict[str, Any]) -> Image.Image:
         """裁剪"""
         left = operation.get('left', 0)
         top = operation.get('top', 0)
@@ -116,14 +116,14 @@ class ImageEditor:
 
         return img.crop((left, top, right, bottom))
 
-    def _rotate(self, img: Image.Image, operation: Dict[str, Any]) -> Image.Image:
+    def _rotate(self, img: Image.Image, operation: dict[str, Any]) -> Image.Image:
         """旋转"""
         angle = operation.get('angle', 0)
         expand = operation.get('expand', True)
 
         return img.rotate(angle, expand=expand, resample=Image.BICUBIC)
 
-    def _flip(self, img: Image.Image, operation: Dict[str, Any]) -> Image.Image:
+    def _flip(self, img: Image.Image, operation: dict[str, Any]) -> Image.Image:
         """翻转"""
         direction = operation.get('direction', 'horizontal')
 
@@ -132,21 +132,21 @@ class ImageEditor:
         else:
             return img.transpose(Image.FLIP_TOP_BOTTOM)
 
-    def _adjust_brightness(self, img: Image.Image, operation: Dict[str, Any]) -> Image.Image:
+    def _adjust_brightness(self, img: Image.Image, operation: dict[str, Any]) -> Image.Image:
         """调整亮度"""
         factor = operation.get('factor', 1.0)  # 0.0-2.0
 
         enhancer = ImageEnhance.Brightness(img)
         return enhancer.enhance(factor)
 
-    def _adjust_contrast(self, img: Image.Image, operation: Dict[str, Any]) -> Image.Image:
+    def _adjust_contrast(self, img: Image.Image, operation: dict[str, Any]) -> Image.Image:
         """调整对比度"""
         factor = operation.get('factor', 1.0)  # 0.0-2.0
 
         enhancer = ImageEnhance.Contrast(img)
         return enhancer.enhance(factor)
 
-    def _apply_filter(self, img: Image.Image, operation: Dict[str, Any]) -> Image.Image:
+    def _apply_filter(self, img: Image.Image, operation: dict[str, Any]) -> Image.Image:
         """应用滤镜"""
         filter_name = operation.get('filter', 'none')
         img_filter = FILTERS.get(filter_name)
@@ -156,7 +156,7 @@ class ImageEditor:
         """转为灰度"""
         return ImageOps.grayscale(img).convert('RGB')
 
-    def get_image_info(self, image_path: str) -> Optional[Dict[str, Any]]:
+    def get_image_info(self, image_path: str) -> Optional[dict[str, Any]]:
         """
         获取图片信息
         

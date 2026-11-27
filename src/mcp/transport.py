@@ -60,7 +60,7 @@ async def build_stdio_ctx() -> Optional[UserCtx]:
 
         principal = principal_from_token(row, user)
         codes = await load_codes(db, user.id)
-        scopes: Optional[FrozenSet[str]] = principal.scopes
+        scopes: Optional[frozenset[str]] = principal.scopes
         _log(
             f"已认证 user={getattr(user, 'username', user.id)} "
             f"权限码={len(codes)} 令牌 scopes={'全部' if scopes is None else len(scopes)}"

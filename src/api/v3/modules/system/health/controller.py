@@ -60,7 +60,7 @@ async def site_report(
 
 # ─────────────────────────── 前端性能（RUM / Web Vitals）───────────────────────────
 @router.post("/web-vitals", response_model=ResponseModel, summary="[公开] 前端 Web Vitals 上报")
-async def ingest_web_vitals(samples: List[WebVitalSample], request: Request) -> dict:
+async def ingest_web_vitals(samples: list[WebVitalSample], request: Request) -> dict:
     """接收前端批量上报的核心指标（sendBeacon 发的是裸数组）
 
     公开端点：访客未登录也会上报。单次最多 50 条，只接受 LCP/INP/CLS/FCP/TTFB 五个指标，

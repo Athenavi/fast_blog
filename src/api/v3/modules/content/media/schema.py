@@ -28,7 +28,7 @@ class MediaOut(SchemaBase):
     is_public: bool = True
     download_count: int = 0
     category: Optional[str] = None
-    tags: List[str] = Field(default_factory=list, description="逗号分隔字段解析后的列表")
+    tags: list[str] = Field(default_factory=list, description="逗号分隔字段解析后的列表")
     folder_id: Optional[int] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
@@ -38,19 +38,19 @@ class MediaUpdate(SchemaBase):
     description: Optional[str] = Field(default=None, max_length=255)
     alt_text: Optional[str] = Field(default=None, max_length=255)
     category: Optional[str] = Field(default=None, max_length=100)
-    tags: Optional[List[str]] = None
+    tags: Optional[list[str]] = None
     folder_id: Optional[int] = None
     is_public: Optional[bool] = None
 
 
 class MediaBatchDeleteRequest(SchemaBase):
-    ids: List[int] = Field(min_length=1)
+    ids: list[int] = Field(min_length=1)
 
 
 class MediaBatchUpdateRequest(SchemaBase):
     """批量更新：只提交需要改的字段；`folder_id` 显式传 null 表示移出文件夹"""
 
-    ids: List[int] = Field(min_length=1, description="媒体 id 列表")
+    ids: list[int] = Field(min_length=1, description="媒体 id 列表")
     is_public: Optional[bool] = None
     folder_id: Optional[int] = None
 
@@ -66,7 +66,7 @@ class MediaFolderOut(SchemaBase):
     media_count: int = 0
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
-    children: List["MediaFolderOut"] = Field(default_factory=list)
+    children: list["MediaFolderOut"] = Field(default_factory=list)
 
 
 MediaFolderOut.model_rebuild()

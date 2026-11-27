@@ -34,7 +34,7 @@ class InstallationWizardService:
     def is_installed(self) -> bool:
         return self.install_flag_file.exists()
 
-    def get_installation_status(self) -> Dict[str, Any]:
+    def get_installation_status(self) -> dict[str, Any]:
         return {
             "installed": self.is_installed(),
             "steps_completed": self._count_completed_steps(),
@@ -70,13 +70,13 @@ class InstallationWizardService:
             pass
         return count
 
-    def check_prerequisites(self) -> Dict[str, Any]:
+    def check_prerequisites(self) -> dict[str, Any]:
         return check_prerequisites(self.project_root)
 
-    def check_database_connection(self, config: Dict[str, str]) -> Dict[str, Any]:
+    def check_database_connection(self, config: dict[str, str]) -> dict[str, Any]:
         return check_database_connection(config)
 
-    def configure_database(self, config: Dict[str, str]) -> Dict[str, Any]:
+    def configure_database(self, config: dict[str, str]) -> dict[str, Any]:
         return configure_database(self.project_root, config)
 
     def create_admin_user(self, username: str, email: str, password: str):
@@ -87,13 +87,13 @@ class InstallationWizardService:
         finally:
             loop.close()
 
-    def configure_site_settings(self, settings: Dict[str, str]) -> Dict[str, Any]:
+    def configure_site_settings(self, settings: dict[str, str]) -> dict[str, Any]:
         return configure_site_settings(self.project_root, settings)
 
-    def confirm_database_and_migrate(self) -> Dict[str, Any]:
+    def confirm_database_and_migrate(self) -> dict[str, Any]:
         return confirm_database_and_migrate(self.project_root)
 
-    def complete_installation(self, install_info: Dict[str, Any]) -> Dict[str, Any]:
+    def complete_installation(self, install_info: dict[str, Any]) -> dict[str, Any]:
         """完成安装：种子 RBAC 角色权限 + 写入锁定文件"""
         try:
             # 种子 RBAC 数据（角色/权限表为空时才写入）
@@ -109,7 +109,7 @@ class InstallationWizardService:
         except Exception as e:
             return {"success": False, "message": f"写入安装标记失败: {str(e)}"}
 
-    def reset_installation(self) -> Dict[str, Any]:
+    def reset_installation(self) -> dict[str, Any]:
         """重置安装状态"""
         try:
             if self.install_flag_file.exists():
@@ -118,7 +118,7 @@ class InstallationWizardService:
         except Exception as e:
             return {"success": False, "message": f"重置失败: {str(e)}"}
 
-    def get_installation_steps(self) -> List[Dict[str, str]]:
+    def get_installation_steps(self) -> list[dict[str, str]]:
         return [
             {"key": "prerequisites", "label": "环境检测", "description": "检查 Python/数据库/目录权限"},
             {"key": "database", "label": "数据库配置", "description": "配置 PostgreSQL 连接"},

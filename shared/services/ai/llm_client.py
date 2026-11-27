@@ -53,12 +53,12 @@ class LLMClient:
 
     async def chat_completion(
         self,
-        messages: List[Dict[str, str]],
+        messages: list[dict[str, str]],
         system_prompt: str = "",
         temperature: float = None,
         max_tokens: int = None,
         response_format: str = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         调用 Chat Completion API
 
@@ -124,7 +124,7 @@ class LLMClient:
         system_prompt: str = "",
         temperature: float = None,
         max_tokens: int = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         简化的文本生成接口
 
@@ -149,7 +149,7 @@ class LLMClient:
         prompt: str,
         system_prompt: str = "",
         temperature: float = 0.3,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成 JSON 格式的响应
 

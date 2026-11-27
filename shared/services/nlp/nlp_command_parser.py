@@ -92,7 +92,7 @@ class NLPCommandParser:
             'this_month': r'本月|这个月|this month',
         }
 
-    def parse_command(self, command: str) -> Dict[str, Any]:
+    def parse_command(self, command: str) -> dict[str, Any]:
         """
         解析自然语言命令
 
@@ -130,7 +130,7 @@ class NLPCommandParser:
 
         return result
 
-    def _detect_intent(self, command: str) -> Tuple[Optional[IntentType], float]:
+    def _detect_intent(self, command: str) -> tuple[Optional[IntentType], float]:
         """检测意图"""
         best_intent = None
         best_confidence = 0.0
@@ -160,7 +160,7 @@ class NLPCommandParser:
             command: str,
             intent: IntentType,
             entity_type: Optional[str]
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """提取参数"""
         params = {}
 
@@ -213,14 +213,14 @@ class BatchOperationManager:
     """
 
     def __init__(self):
-        self.operation_history: List[Dict[str, Any]] = []
+        self.operation_history: list[dict[str, Any]] = []
 
     async def execute_batch_operation(
             self,
             operation_type: str,
-            items: List[Dict[str, Any]],
-            parameters: Dict[str, Any]
-    ) -> Dict[str, Any]:
+            items: list[dict[str, Any]],
+            parameters: dict[str, Any]
+    ) -> dict[str, Any]:
         """
         执行批量操作
 
@@ -278,9 +278,9 @@ class BatchOperationManager:
     async def _execute_single_operation(
             self,
             operation_type: str,
-            item: Dict[str, Any],
-            parameters: Dict[str, Any]
-    ) -> Dict[str, Any]:
+            item: dict[str, Any],
+            parameters: dict[str, Any]
+    ) -> dict[str, Any]:
         """执行单个操作"""
         # 根据操作类型调用相应的服务
         try:
@@ -321,11 +321,11 @@ class BatchOperationManager:
         except Exception as e:
             return {"item_id": item.get("id"), "success": False, "error": str(e)}
 
-    def get_operation_history(self, limit: int = 10) -> List[Dict[str, Any]]:
+    def get_operation_history(self, limit: int = 10) -> list[dict[str, Any]]:
         """获取操作历史"""
         return self.operation_history[-limit:]
 
-    async def rollback_operation(self, operation_id: str) -> Dict[str, Any]:
+    async def rollback_operation(self, operation_id: str) -> dict[str, Any]:
         """
         回滚操作
 

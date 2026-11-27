@@ -107,7 +107,7 @@ class NewsletterPlugin(BasePlugin):
 
     # ── 公开 API 动作 ──
 
-    def subscribe(self, email: str, name: str = "", source: str = "homepage") -> Dict[str, Any]:
+    def subscribe(self, email: str, name: str = "", source: str = "homepage") -> dict[str, Any]:
         """订阅邮件"""
         if not email or '@' not in email:
             return {'success': False, 'error': 'Invalid email'}
@@ -135,7 +135,7 @@ class NewsletterPlugin(BasePlugin):
         finally:
             session.close()
 
-    def unsubscribe(self, email: str) -> Dict[str, Any]:
+    def unsubscribe(self, email: str) -> dict[str, Any]:
         """退订"""
         session = self._get_session()
         try:
@@ -153,7 +153,7 @@ class NewsletterPlugin(BasePlugin):
             session.close()
 
     @requires_capability("read:newsletter")
-    def list_subscribers(self, page: int = 1, per_page: int = 50) -> Dict[str, Any]:
+    def list_subscribers(self, page: int = 1, per_page: int = 50) -> dict[str, Any]:
         """列出订阅者（仅活跃）"""
         session = self._get_session()
         try:
@@ -174,7 +174,7 @@ class NewsletterPlugin(BasePlugin):
         finally:
             session.close()
 
-    def stats(self) -> Dict[str, Any]:
+    def stats(self) -> dict[str, Any]:
         """订阅统计"""
         session = self._get_session()
         try:
@@ -190,7 +190,7 @@ class NewsletterPlugin(BasePlugin):
             session.close()
 
     @requires_capability("write:newsletter")
-    def admin_unsubscribe(self, subscriber_id: int) -> Dict[str, Any]:
+    def admin_unsubscribe(self, subscriber_id: int) -> dict[str, Any]:
         """管理员从后台取消订阅"""
         session = self._get_session()
         try:
@@ -276,7 +276,7 @@ class NewsletterPlugin(BasePlugin):
     # ── 工具方法 ──
 
     @staticmethod
-    def _model_to_dict(m: SubscriberModel) -> Dict[str, Any]:
+    def _model_to_dict(m: SubscriberModel) -> dict[str, Any]:
         return {
             'id': m.id,
             'email': m.email,
@@ -287,7 +287,7 @@ class NewsletterPlugin(BasePlugin):
             'unsubscribed_at': m.unsubscribed_at.isoformat() if m.unsubscribed_at else None,
         }
 
-    def get_settings_ui(self) -> Dict[str, Any]:
+    def get_settings_ui(self) -> dict[str, Any]:
         return {
             'fields': [
                 {'key': 'enabled', 'type': 'boolean', 'label': '启用 Newsletter'},

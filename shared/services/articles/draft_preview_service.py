@@ -21,7 +21,7 @@ _PREVIEW_DATA_DIR = Path(os.environ.get('FASTBLOG_DATA_DIR', 'data'))
 _PREVIEW_DATA_FILE = _PREVIEW_DATA_DIR / 'preview_tokens.json'
 
 
-def _load_tokens() -> Dict[str, Dict[str, Any]]:
+def _load_tokens() -> dict[str, dict[str, Any]]:
     """从磁盘加载预览令牌"""
     try:
         if _PREVIEW_DATA_FILE.exists():
@@ -41,7 +41,7 @@ def _load_tokens() -> Dict[str, Dict[str, Any]]:
     return {}
 
 
-def _save_tokens(tokens: Dict[str, Dict[str, Any]]) -> None:
+def _save_tokens(tokens: dict[str, dict[str, Any]]) -> None:
     """保存预览令牌到磁盘"""
     try:
         _PREVIEW_DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -70,7 +70,7 @@ class DraftPreviewService:
 
     def __init__(self):
         # 从磁盘加载预览令牌（持久化存储，避免重启丢失）
-        self.preview_tokens: Dict[str, Dict[str, Any]] = _load_tokens()
+        self.preview_tokens: dict[str, dict[str, Any]] = _load_tokens()
         logger.info(f"已加载 {len(self.preview_tokens)} 个预览令牌")
 
     def generate_preview_token(
@@ -127,7 +127,7 @@ class DraftPreviewService:
             self,
             token: str,
             password: Optional[str] = None
-    ) -> Optional[Dict[str, Any]]:
+    ) -> Optional[dict[str, Any]]:
         """
         验证预览令牌
         
@@ -242,7 +242,7 @@ class DraftPreviewService:
         logger.info(f"清理了 {len(expired_tokens)} 个过期预览令牌")
         return len(expired_tokens)
 
-    def get_token_stats(self, token: str) -> Optional[Dict[str, Any]]:
+    def get_token_stats(self, token: str) -> Optional[dict[str, Any]]:
         """
         获取令牌的统计信息
         

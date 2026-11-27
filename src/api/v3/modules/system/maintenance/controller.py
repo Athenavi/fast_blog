@@ -64,7 +64,7 @@ async def get_maintenance_config(
 async def save_maintenance_config(
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受已知配置项；未知键会被明确拒绝",
         examples=[{"enabled": True, "message": "升级中，10 分钟后回来"}],

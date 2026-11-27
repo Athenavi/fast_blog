@@ -32,7 +32,7 @@ class CacheService:
     支持Redis作为后端缓存(可选)
     """
 
-    def __init__(self, use_redis: bool = False, redis_config: Dict[str, Any] = None,
+    def __init__(self, use_redis: bool = False, redis_config: dict[str, Any] = None,
                  max_size: int = 1000, default_ttl: int = 3600):
         """
         初始化缓存服务
@@ -51,8 +51,8 @@ class CacheService:
         if CACHE_TOOLS_AVAILABLE:
             self.cache = TTLCache(maxsize=max_size, ttl=default_ttl)
         else:
-            self.cache: Dict[str, Any] = {}
-        self.ttl: Dict[str, float] = {}
+            self.cache: dict[str, Any] = {}
+        self.ttl: dict[str, float] = {}
 
         # 初始化Redis客户端
         if use_redis and REDIS_AVAILABLE:
@@ -329,7 +329,7 @@ class AssetMinifier:
         js = re.sub(r'\s+', ' ', js)
         return js.strip()
 
-    def combine_files(self, file_paths: List[str], output_path: str, file_type: str = 'css'):
+    def combine_files(self, file_paths: list[str], output_path: str, file_type: str = 'css'):
         """
         合并多个文件
 

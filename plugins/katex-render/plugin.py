@@ -101,7 +101,7 @@ class KatexRenderPlugin(BasePlugin):
 
         return text
 
-    def get_settings_ui(self) -> Dict[str, Any]:
+    def get_settings_ui(self) -> dict[str, Any]:
         return {
             'fields': [
                 {

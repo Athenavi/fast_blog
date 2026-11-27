@@ -84,12 +84,12 @@ class AuditLogService:
             resource_type: Optional[str] = None,
             resource_id: Optional[str] = None,
             description: Optional[str] = None,
-            details: Optional[Dict[str, Any]] = None,
+            details: Optional[dict[str, Any]] = None,
             level: AuditLogLevel = AuditLogLevel.INFO,
             ip_address: Optional[str] = None,
         user_agent: Optional[str] = None,
-        before: Optional[Dict[str, Any]] = None,
-        after: Optional[Dict[str, Any]] = None,
+        before: Optional[dict[str, Any]] = None,
+        after: Optional[dict[str, Any]] = None,
     ):
         """
         记录审计日志
@@ -202,7 +202,7 @@ class AuditLogService:
             end_date: Optional[datetime] = None,
             page: int = 1,
             per_page: int = 50
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         查询审计日志
 
@@ -416,7 +416,7 @@ class AuditLogService:
             logger.error(f"Failed to clean up old audit logs: {e}")
             await db.rollback()
 
-    async def verify_chain(self, db: AsyncSession, limit: Optional[int] = None) -> Dict[str, Any]:
+    async def verify_chain(self, db: AsyncSession, limit: Optional[int] = None) -> dict[str, Any]:
         """校验审计日志的哈希链，返回第一个断点
 
         起点是**现存最早**的、``entry_hash`` 非空的记录：更早的记录可能已被保留策略

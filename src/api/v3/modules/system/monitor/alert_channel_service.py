@@ -99,7 +99,7 @@ class AlertChannelService:
         page_size: int = 20,
         platform: Optional[str] = None,
         is_active: Optional[bool] = None,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         conditions: list[Any] = []
         if platform:
             conditions.append(NotificationIntegration.platform == platform.strip().lower())
@@ -126,8 +126,8 @@ class AlertChannelService:
         return [self._channel_out(row) for row in rows], total
 
     async def create_channel(
-        self, db: AsyncSession, payload: Dict[str, Any], *, site_id: Optional[int] = None
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, payload: dict[str, Any], *, site_id: Optional[int] = None
+    ) -> dict[str, Any]:
         platform = str(payload.get("platform") or "").strip().lower()
         if platform not in PLATFORMS:
             raise BadRequestError(f"不支持的平台「{platform}」，可选：{sorted(PLATFORMS)}")
@@ -168,8 +168,8 @@ class AlertChannelService:
         return self._channel_out(row)
 
     async def update_channel(
-        self, db: AsyncSession, channel_id: int, payload: Dict[str, Any]
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, channel_id: int, payload: dict[str, Any]
+    ) -> dict[str, Any]:
         row = await self._row_or_404(db, channel_id)
         if payload.get("platform") is not None:
             platform = str(payload["platform"]).strip().lower()
@@ -207,7 +207,7 @@ class AlertChannelService:
         await db.delete(row)
         await db.commit()
 
-    async def test_channel(self, db: AsyncSession, channel_id: int) -> Dict[str, Any]:
+    async def test_channel(self, db: AsyncSession, channel_id: int) -> dict[str, Any]:
         """真实发一条测试消息（不经过告警，直接用渠道配置）"""
         row = await self._row_or_404(db, channel_id)
         fake = MonitoringAlert(
@@ -230,7 +230,7 @@ class AlertChannelService:
     # ------------------------------------------------------------------ 分发
     async def dispatch_alert(
         self, db: AsyncSession, alert_id: int, *, force: bool = False
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """把告警推送到所有「启用系统告警」的渠道
 
         ``force=True`` 时忽略 ``enable_system_alert``（手工补发用）。
@@ -295,7 +295,7 @@ class AlertChannelService:
             "results": results,
         }
 
-    async def deliveries(self, db: AsyncSession, alert_id: int) -> Dict[str, Any]:
+    async def deliveries(self, db: AsyncSession, alert_id: int) -> dict[str, Any]:
         """读取该告警的推送历史（来自 ``notified_users``）"""
         alert = await db.get(MonitoringAlert, alert_id)
         if alert is None:
@@ -311,7 +311,7 @@ class AlertChannelService:
     # ------------------------------------------------------------------ 发送
     async def _send(
         self, db: AsyncSession, channel: NotificationIntegration, alert: MonitoringAlert
-    ) -> Tuple[bool, Optional[int], str]:
+    ) -> tuple[bool, Optional[int], str]:
         """真实发送；返回 ``(成功, HTTP 状态码, 说明)``"""
         platform = (channel.platform or "").lower()
         text = render_template(channel.notification_template, alert)
@@ -330,7 +330,7 @@ class AlertChannelService:
     @staticmethod
     async def _send_telegram(
         channel: NotificationIntegration, text: str
-    ) -> Tuple[bool, Optional[int], str]:
+    ) -> tuple[bool, Optional[int], str]:
         token = decrypt_secret(channel.bot_token or "")
         if not token:
             return False, None, "bot_token 缺失或无法解密"
@@ -347,11 +347,11 @@ class AlertChannelService:
         platform: str,
         alert: MonitoringAlert,
         text: str,
-    ) -> Tuple[bool, Optional[int], str]:
+    ) -> tuple[bool, Optional[int], str]:
         if not channel.webhook_url:
             return False, None, "webhook_url 缺失"
         if platform == "discord":
-            body: Dict[str, Any] = {"content": text}
+            body: dict[str, Any] = {"content": text}
         elif platform == "slack":
             body = {"text": text}
         else:
@@ -378,7 +378,7 @@ class AlertChannelService:
         channel: NotificationIntegration,
         alert: MonitoringAlert,
         text: str,
-    ) -> Tuple[bool, Optional[int], str]:
+    ) -> tuple[bool, Optional[int], str]:
         """邮件渠道：复用既有的邮件服务集成（SMTP 走线程池）"""
         from shared.services.notifications.email_service_integration import email_service_integration
 
@@ -409,7 +409,7 @@ class AlertChannelService:
             raise BadRequestError(f"{platform} 渠道必须提供 webhook_url")
 
     @staticmethod
-    def _load_history(alert: MonitoringAlert) -> List[Dict[str, Any]]:
+    def _load_history(alert: MonitoringAlert) -> list[dict[str, Any]]:
         raw = alert.notified_users
         if not raw:
             return []
@@ -426,7 +426,7 @@ class AlertChannelService:
         return row
 
     @staticmethod
-    def _channel_out(row: NotificationIntegration) -> Dict[str, Any]:
+    def _channel_out(row: NotificationIntegration) -> dict[str, Any]:
         return {
             "id": row.id,
             "site_id": row.site_id,

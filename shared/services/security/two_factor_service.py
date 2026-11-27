@@ -25,7 +25,7 @@ class TwoFactorService:
     #: 已使用的 TOTP 时间步 (user_id -> {time_step: 记录时刻})，防止重放攻击。
     #: Redis 是**权威**存储；本字典只在 Redis 不可用时兜底 —— 多副本部署下仅用内存
     #: 意味着攻击者可以在副本 A 用掉一个验证码，再拿它去副本 B 用一次。
-    _used_totp_steps: Dict[int, Dict[int, float]] = {}
+    _used_totp_steps: dict[int, dict[int, float]] = {}
     #: Redis 键前缀与 TTL（覆盖 ±1 个时间步 = 90s，留足余量）
     _TOTP_STEP_PREFIX = "fb:totp_used"
     _TOTP_STEP_TTL = 300
@@ -83,7 +83,7 @@ class TwoFactorService:
         self,
         db: AsyncSession,
         user_id: int,
-    ) -> Dict:
+    ) -> dict:
         """
         初始化 TOTP 双因素认证
 
@@ -133,7 +133,7 @@ class TwoFactorService:
         db: AsyncSession,
         user_id: int,
         code: str,
-    ) -> Dict:
+    ) -> dict:
         """
         验证 TOTP 码并启用 2FA
 
@@ -187,7 +187,7 @@ class TwoFactorService:
         db: AsyncSession,
         user_id: int,
         code: str,
-    ) -> Dict:
+    ) -> dict:
         """
         验证 TOTP 验证码（登录时使用）
 
@@ -258,7 +258,7 @@ class TwoFactorService:
         db: AsyncSession,
         user_id: int,
         password_verified: bool = False,
-    ) -> Dict:
+    ) -> dict:
         """
         禁用双因素认证
 
@@ -289,7 +289,7 @@ class TwoFactorService:
         self,
         db: AsyncSession,
         user_id: int,
-    ) -> Dict:
+    ) -> dict:
         """
         重新生成备用码
 
@@ -317,7 +317,7 @@ class TwoFactorService:
             "backup_codes": backup_codes,
         }
 
-    def _generate_backup_codes(self) -> List[str]:
+    def _generate_backup_codes(self) -> list[str]:
         """生成备用码列表"""
         import secrets
         codes = []

@@ -70,7 +70,7 @@ class VideoProcessor:
         except (FileNotFoundError, subprocess.TimeoutExpired):
             return False
 
-    def get_video_info(self, video_path: str) -> Optional[Dict[str, Any]]:
+    def get_video_info(self, video_path: str) -> Optional[dict[str, Any]]:
         """
         获取视频信息
 
@@ -205,7 +205,7 @@ class VideoProcessor:
             audio_bitrate: str = '128k',
             video_codec: str = 'libx264',
             container: str = 'mp4'
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         转码视频
 
@@ -319,8 +319,8 @@ class VideoProcessor:
             self,
             input_path: str,
             output_dir: str,
-            resolutions: Optional[List[Dict[str, int]]] = None
-    ) -> List[Dict[str, Any]]:
+            resolutions: Optional[list[dict[str, int]]] = None
+    ) -> list[dict[str, Any]]:
         """
         生成多种分辨率的视频版本
 

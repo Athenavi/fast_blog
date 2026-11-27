@@ -113,7 +113,7 @@ TOOL_PERMISSIONS: dict[str, tuple[str, ...]] = {
 }
 
 
-def _satisfied(required: str, owned: FrozenSet[str]) -> bool:
+def _satisfied(required: str, owned: frozenset[str]) -> bool:
     """所需权限码是否被满足（与 ``core/permission/control.py`` 同逻辑，含过渡期旧码兼容）"""
     if required in owned:
         return True

@@ -916,7 +916,7 @@ class ChunkedUploadProcessor:
             logger.error(f"完成上传失败: {str(e)}")
             return {'success': False, 'error': str(e)}
 
-    async def _get_chunks(self, upload_id: str, db: AsyncSession) -> List[UploadChunk]:
+    async def _get_chunks(self, upload_id: str, db: AsyncSession) -> list[UploadChunk]:
         """获取所有分块"""
         stmt = select(UploadChunk).where(
             UploadChunk.upload_id == upload_id
@@ -924,7 +924,7 @@ class ChunkedUploadProcessor:
         result = await db.execute(stmt)
         return list(result.scalars().all())
 
-    async def _merge_and_validate_chunks(self, chunks: List[UploadChunk],
+    async def _merge_and_validate_chunks(self, chunks: list[UploadChunk],
                                          expected_hash: str) -> tuple[bytes, str]:
         """合并分块并验证哈希"""
         merged_path = os.path.join(self.temp_dir, f"{chunks[0].upload_id}_merged")
@@ -948,7 +948,7 @@ class ChunkedUploadProcessor:
 
         return file_data, actual_hash
 
-    def _merge_chunks_sync(self, chunks: List[UploadChunk], output_path: str):
+    def _merge_chunks_sync(self, chunks: list[UploadChunk], output_path: str):
         """同步合并分块"""
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
@@ -974,7 +974,7 @@ class ChunkedUploadProcessor:
                 return path
         raise FileNotFoundError(f"分块文件不存在: {chunk.chunk_path}")
 
-    async def _cleanup_chunks(self, chunks: List[UploadChunk], db: AsyncSession):
+    async def _cleanup_chunks(self, chunks: list[UploadChunk], db: AsyncSession):
         """清理分块文件和记录"""
         for chunk in chunks:
             chunk_path = self._resolve_chunk_path(chunk)
@@ -1127,7 +1127,7 @@ async def process_single_file(processor: FileProcessor, file_data: bytes,
         return {'success': False, 'error': str(e)}
 
 
-async def process_multiple_files(files: List[UploadFile], user_id: int,
+async def process_multiple_files(files: list[UploadFile], user_id: int,
                                  allowed_size: int, allowed_mimes: set,
                                  check_existing: bool = True,
                                  db: AsyncSession = Depends(get_async_db)) -> tuple[dict, int]:

@@ -21,7 +21,7 @@ class ComplianceService:
     def __init__(self):
         self.service_name = "ComplianceService"
 
-    def check_gdpr_compliance(self, config: Dict[str, Any] = None) -> Dict[str, Any]:
+    def check_gdpr_compliance(self, config: dict[str, Any] = None) -> dict[str, Any]:
         """
         检查 GDPR 合规性
         
@@ -163,7 +163,7 @@ class ComplianceService:
             }
         }
 
-    def check_ccpa_compliance(self, config: Dict[str, Any] = None) -> Dict[str, Any]:
+    def check_ccpa_compliance(self, config: dict[str, Any] = None) -> dict[str, Any]:
         """
         检查 CCPA 合规性
         
@@ -295,7 +295,7 @@ class ComplianceService:
             }
         }
 
-    def check_china_cybersecurity_compliance(self, config: Dict[str, Any] = None) -> Dict[str, Any]:
+    def check_china_cybersecurity_compliance(self, config: dict[str, Any] = None) -> dict[str, Any]:
         """
         检查中国网络安全法合规性
         
@@ -447,7 +447,7 @@ class ComplianceService:
             }
         }
 
-    def generate_privacy_policy_template(self, company_info: Dict[str, str] = None) -> str:
+    def generate_privacy_policy_template(self, company_info: dict[str, str] = None) -> str:
         """
         生成隐私政策模板
         
@@ -551,7 +551,7 @@ class ComplianceService:
 """
         return template.strip()
 
-    def get_compliance_checklist(self, region: str = 'global') -> Dict[str, Any]:
+    def get_compliance_checklist(self, region: str = 'global') -> dict[str, Any]:
         """
         获取特定地区的合规性检查清单
         
@@ -588,7 +588,7 @@ class ComplianceService:
 
         return checklists.get(region, checklists['global'])
 
-    def get_data_retention_recommendations(self) -> Dict[str, Any]:
+    def get_data_retention_recommendations(self) -> dict[str, Any]:
         """
         获取数据保留建议
         

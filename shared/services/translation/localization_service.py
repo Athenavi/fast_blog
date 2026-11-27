@@ -434,7 +434,7 @@ class LocalizationService:
         num_format = self._number_formats.get(locale, {'thousands': ',', 'decimal': '.'})
         return self._format_number(round(float(number), decimals), num_format, decimals)
 
-    def _format_number(self, number: float, num_format: Dict, decimals: int = 2) -> str:
+    def _format_number(self, number: float, num_format: dict, decimals: int = 2) -> str:
         """
         格式化数字（千位分隔符和小数点）
 
@@ -475,7 +475,7 @@ class LocalizationService:
             logger.error(f"Failed to format time: {str(e)}")
             return local_dt.strftime('%H:%M')
 
-    def get_user_locale_info(self, locale: str = 'en-US') -> Dict:
+    def get_user_locale_info(self, locale: str = 'en-US') -> dict:
         """
         获取用户区域完整信息
 
@@ -510,7 +510,7 @@ class LocalizationService:
             },
         }
 
-    def get_supported_locales(self) -> List[str]:
+    def get_supported_locales(self) -> list[str]:
         """
         获取支持的语言区域列表
 

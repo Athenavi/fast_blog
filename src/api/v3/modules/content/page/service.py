@@ -83,7 +83,7 @@ class PageService:
         order_by: Optional[str] = None,
         order: str = "asc",
         scope_user: Any = None,
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         items, total = await page_crud.list(
             db,
             page=page,
@@ -172,7 +172,7 @@ class PageService:
         await page_crud.remove(db, page)
 
     async def _assert_batch_writable(
-        self, db: AsyncSession, ids: List[int], *, scope_user: Any, others_code: str
+        self, db: AsyncSession, ids: list[int], *, scope_user: Any, others_code: str
     ) -> None:
         """批量写操作的前置校验：逐个核对归属 / 数据范围 / 他人数据权限"""
         if scope_user is None:
@@ -185,7 +185,7 @@ class PageService:
                 )
 
     async def batch_delete(
-        self, db: AsyncSession, ids: List[int], *, scope_user: Any = None
+        self, db: AsyncSession, ids: list[int], *, scope_user: Any = None
     ) -> int:
         await self._assert_batch_writable(
             db, ids, scope_user=scope_user, others_code=C.PAGE_DELETE_OTHERS
@@ -228,7 +228,7 @@ class PageService:
     # ------------------------------------------------------------------ 公开读
     async def public_list(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 50
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         items, total = await page_crud.list(
             db,
             page=page,

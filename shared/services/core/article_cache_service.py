@@ -30,7 +30,7 @@ class ArticleCacheService:
             category_id: Optional[int] = None,
             user_id: Optional[int] = None,
             status: Optional[str] = None,
-    ) -> Optional[Dict[str, Any]]:
+    ) -> Optional[dict[str, Any]]:
         """获取缓存的文章列表"""
         try:
             cache_key = self._build_list_key(page, per_page, search, category_id, user_id, status)
@@ -50,7 +50,7 @@ class ArticleCacheService:
             self,
             page: int,
             per_page: int,
-            data: Dict[str, Any],
+            data: dict[str, Any],
             search: str = "",
             category_id: Optional[int] = None,
             user_id: Optional[int] = None,
@@ -65,7 +65,7 @@ class ArticleCacheService:
         except Exception as e:
             logger.error(f"设置文章列表缓存失败: {e}")
 
-    async def get_article_detail(self, article_id: int) -> Optional[Dict[str, Any]]:
+    async def get_article_detail(self, article_id: int) -> Optional[dict[str, Any]]:
         """获取缓存的文章详情"""
         try:
             cache_key = f"{self.ARTICLE_DETAIL_PREFIX}:{article_id}"
@@ -81,7 +81,7 @@ class ArticleCacheService:
             logger.error(f"获取文章详情缓存失败: {e}")
             return None
 
-    async def set_article_detail(self, article_id: int, data: Dict[str, Any], ttl: Optional[int] = None):
+    async def set_article_detail(self, article_id: int, data: dict[str, Any], ttl: Optional[int] = None):
         """设置文章详情缓存"""
         try:
             cache_key = f"{self.ARTICLE_DETAIL_PREFIX}:{article_id}"
@@ -198,7 +198,7 @@ class ArticleCacheService:
 
         return ":".join(parts)
 
-    async def _find_keys_by_pattern(self, pattern: str) -> List[str]:
+    async def _find_keys_by_pattern(self, pattern: str) -> list[str]:
         """查找匹配模式的键"""
         try:
             keys = []

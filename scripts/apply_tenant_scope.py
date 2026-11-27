@@ -38,7 +38,7 @@ VERSIONS_DIR = PROJECT_ROOT / "alembic_migrations" / "versions"
 COLUMN_DOC = "所属站点 ID（多租户隔离键）"
 
 
-def load_scope() -> Tuple[List[str], List[str]]:
+def load_scope() -> tuple[list[str], list[str]]:
     data = yaml.safe_load(TENANCY_YAML.read_text(encoding="utf-8")) or {}
     tenant = list(data.get("tenant_tables") or [])
     excluded = list(data.get("excluded_tables") or [])
@@ -48,9 +48,9 @@ def load_scope() -> Tuple[List[str], List[str]]:
     return tenant, excluded
 
 
-def all_tables() -> Dict[str, str]:
+def all_tables() -> dict[str, str]:
     """扫描模型文件，返回 ``{表名: 文件路径}``"""
-    found: Dict[str, str] = {}
+    found: dict[str, str] = {}
     pattern = re.compile(r"__tablename__\s*=\s*['\"]([\w]+)['\"]")
     for path in MODELS_DIR.rglob("*.py"):
         if path.name == "__init__.py":
@@ -61,15 +61,15 @@ def all_tables() -> Dict[str, str]:
     return found
 
 
-def report_unclassified(tables: Dict[str, str], tenant: List[str], excluded: List[str]) -> List[str]:
+def report_unclassified(tables: dict[str, str], tenant: list[str], excluded: list[str]) -> list[str]:
     known = set(tenant) | set(excluded)
     return sorted(set(tables) - known)
 
 
 # ---------------------------------------------------------------- models.yaml
-def _model_names_in_yaml(text: str) -> List[str]:
+def _model_names_in_yaml(text: str) -> list[str]:
     """提取 ``models:`` 下二级键（模型名）"""
-    names: List[str] = []
+    names: list[str] = []
     inside = False
     for line in text.splitlines():
         if line.startswith("models:"):
@@ -85,9 +85,9 @@ def _model_names_in_yaml(text: str) -> List[str]:
     return names
 
 
-def _table_to_model(text: str) -> Dict[str, str]:
+def _table_to_model(text: str) -> dict[str, str]:
     """``{表名: 模型名}``（同一个模型块内的 table: 字段）"""
-    mapping: Dict[str, str] = {}
+    mapping: dict[str, str] = {}
     current: str | None = None
     for line in text.splitlines():
         model = re.match(r"^  (\w+):\s*$", line)
@@ -117,7 +117,7 @@ def _models_with_site_id(text: str) -> set:
     return found
 
 
-def patch_models_yaml(text: str, tenant_tables: List[str]) -> Tuple[str, List[str]]:
+def patch_models_yaml(text: str, tenant_tables: list[str]) -> tuple[str, list[str]]:
     """在每个待纳入模型的 ``properties:`` 之后插入 site_id；返回 (新文本, 已改动的模型名)"""
     table_to_model = _table_to_model(text)
     targets = {
@@ -128,9 +128,9 @@ def patch_models_yaml(text: str, tenant_tables: List[str]) -> Tuple[str, List[st
     # 幂等：已经有 site_id 的模型不再处理
     targets -= _models_with_site_id(text)
     lines = text.splitlines(keepends=True)
-    out: List[str] = []
+    out: list[str] = []
     current: str | None = None
-    changed: List[str] = []
+    changed: list[str] = []
     pending_insert = False
 
     for line in lines:
@@ -154,10 +154,10 @@ def patch_models_yaml(text: str, tenant_tables: List[str]) -> Tuple[str, List[st
 
 
 # --------------------------------------------------------------- 模型文件
-def patch_model_file(text: str, table: str) -> Tuple[str, bool]:
+def patch_model_file(text: str, table: str) -> tuple[str, bool]:
     """给 ``__tablename__ = '<table>'`` 所在的类补 site_id 列"""
     lines = text.splitlines(keepends=True)
-    out: List[str] = []
+    out: list[str] = []
     inserted = False
     marker = re.compile(rf"__tablename__\s*=\s*['\"]{re.escape(table)}['\"]")
     for index, line in enumerate(lines):
@@ -178,7 +178,7 @@ def patch_model_file(text: str, table: str) -> Tuple[str, bool]:
     return text, False
 
 
-def ensure_biginteger_import(text: str) -> Tuple[str, bool]:
+def ensure_biginteger_import(text: str) -> tuple[str, bool]:
     """确保 ``from sqlalchemy import …`` 里有 BigInteger
 
     必须兼容**两种写法** —— 仓库里两者都有：
@@ -210,7 +210,7 @@ def ensure_biginteger_import(text: str) -> Tuple[str, bool]:
 
 
 # ------------------------------------------------------------------ 迁移
-def build_migration(tables: List[str], down_revision: str) -> Tuple[str, str]:
+def build_migration(tables: list[str], down_revision: str) -> tuple[str, str]:
     revision = "e5f1b8c93a07"
     filename = f"{revision}_add_site_id_tenant_scope.py"
     upgrades = "\n".join(
@@ -314,7 +314,7 @@ def main() -> int:
     new_yaml, yaml_models = patch_models_yaml(yaml_text, tenant)
 
     table_to_file = {table: tables[table] for table in tenant if table in tables}
-    file_changes: Dict[str, List[str]] = {}
+    file_changes: dict[str, list[str]] = {}
     for table, rel in table_to_file.items():
         path = PROJECT_ROOT / rel
         text = path.read_text(encoding="utf-8")

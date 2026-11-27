@@ -91,7 +91,7 @@ class BackupService:
                 raise Exception(stderr_text)
             raise Exception(stderr_text)
         return type('Result', (), {'returncode': process.returncode, 'stdout': stdout_data, 'stderr': stderr_data})()
-    def get_db_config(self) -> Dict[str, str]:
+    def get_db_config(self) -> dict[str, str]:
         """获取数据库配置"""
         return {
             'host': os.getenv('DB_HOST', 'localhost'),
@@ -101,7 +101,7 @@ class BackupService:
             'database': os.getenv('DB_NAME', 'fast_blog'),
         }
 
-    async def backup_database(self, backup_type: str = 'full') -> Dict[str, Any]:
+    async def backup_database(self, backup_type: str = 'full') -> dict[str, Any]:
         """
         备份数据库
 
@@ -155,7 +155,7 @@ class BackupService:
             # 记录备份元数据（checksum 对**最终文件**计算，加密后依然有效）
             backup_size = os.path.getsize(backup_path)
             # 表指纹：增量 / 差异备份据此判断"哪些表变了"；拿不到时如实记下原因（不影响本次全量）
-            fingerprints: Dict[str, str] = {}
+            fingerprints: dict[str, str] = {}
             fingerprint_error = None
             try:
                 fingerprints = await self.table_fingerprints(db_config)
@@ -196,7 +196,7 @@ class BackupService:
                 'error': str(e)
             }
 
-    async def backup_files(self) -> Dict[str, Any]:
+    async def backup_files(self) -> dict[str, Any]:
         """
         备份文件（媒体文件、上传文件等）
 
@@ -277,7 +277,7 @@ class BackupService:
                 'error': str(e)
             }
 
-    async def full_backup(self) -> Dict[str, Any]:
+    async def full_backup(self) -> dict[str, Any]:
         """
         完整备份（数据库 + 文件）
 
@@ -336,7 +336,7 @@ class BackupService:
                 'error': str(e)
             }
 
-    async def backup_full(self) -> Dict[str, Any]:
+    async def backup_full(self) -> dict[str, Any]:
         """
         完整备份（数据库 + 文件）的别名方法
 
@@ -345,7 +345,7 @@ class BackupService:
         """
         return await self.full_backup()
 
-    async def restore_database(self, backup_path: str) -> Dict[str, Any]:
+    async def restore_database(self, backup_path: str) -> dict[str, Any]:
         """
         恢复数据库
 
@@ -430,7 +430,7 @@ class BackupService:
                 'error': str(e)
             }
 
-    async def restore_files(self, backup_path: str) -> Dict[str, Any]:
+    async def restore_files(self, backup_path: str) -> dict[str, Any]:
         """
         恢复文件
 
@@ -478,7 +478,7 @@ class BackupService:
                 'error': str(e)
             }
 
-    def list_backups(self, backup_type: str = None, limit: int = None) -> List[Dict[str, Any]]:
+    def list_backups(self, backup_type: str = None, limit: int = None) -> list[dict[str, Any]]:
         """
         列出所有备份
 
@@ -562,7 +562,7 @@ class BackupService:
             logger.error(f"Failed to delete backup: {e}")
             return False
 
-    async def cleanup_old_backups(self, days: int = None) -> Dict[str, Any]:
+    async def cleanup_old_backups(self, days: int = None) -> dict[str, Any]:
         """
         清理旧备份
 
@@ -624,7 +624,7 @@ class BackupService:
             'deleted_backups': deleted_backups
         }
 
-    def get_backup_schedule(self) -> Dict[str, Any]:
+    def get_backup_schedule(self) -> dict[str, Any]:
         """获取备份计划配置"""
         return {
             'auto_backup_enabled': self.config['auto_backup_enabled'],
@@ -635,7 +635,7 @@ class BackupService:
             'backup_files': self.config['backup_files'],
         }
 
-    def update_backup_schedule(self, config: Dict[str, Any]):
+    def update_backup_schedule(self, config: dict[str, Any]):
         """更新备份计划配置"""
         if 'auto_backup_enabled' in config:
             self.config['auto_backup_enabled'] = config['auto_backup_enabled']
@@ -652,7 +652,7 @@ class BackupService:
 
         logger.info(f"Backup schedule updated: {self.config}")
 
-    def get_backup_stats(self) -> Dict[str, Any]:
+    def get_backup_stats(self) -> dict[str, Any]:
         """获取备份统计信息"""
         backups = self.list_backups()
 
@@ -736,13 +736,13 @@ class BackupService:
             size_bytes /= 1024.0
         return f"{size_bytes:.2f} PB"
 
-    def _save_metadata(self, backup_path: str, metadata: Dict[str, Any]):
+    def _save_metadata(self, backup_path: str, metadata: dict[str, Any]):
         """保存备份元数据"""
         metadata_path = backup_path + '.meta.json'
         with open(metadata_path, 'w', encoding='utf-8') as f:
             json.dump(metadata, f, ensure_ascii=False, indent=2)
 
-    def _load_metadata(self, backup_path: str) -> Optional[Dict[str, Any]]:
+    def _load_metadata(self, backup_path: str) -> Optional[dict[str, Any]]:
         """加载备份元数据"""
         metadata_path = backup_path + '.meta.json'
         if os.path.exists(metadata_path):
@@ -819,7 +819,7 @@ class BackupService:
         return temp.name, temp.name
 
     # ==================== 表指纹 / 变更检测（增量备份的基础） ====================
-    async def _connect(self, db_config: Dict[str, str]):
+    async def _connect(self, db_config: dict[str, str]):
         """连库（asyncpg 可选依赖；调用方负责 close）"""
         import asyncpg
 
@@ -832,8 +832,8 @@ class BackupService:
         )
 
     async def table_fingerprints(
-        self, db_config: Dict[str, str] = None, tables: List[str] = None
-    ) -> Dict[str, str]:
+        self, db_config: dict[str, str] = None, tables: list[str] = None
+    ) -> dict[str, str]:
         """算出每张表"最近被写过"的事务号上界（``MAX(xmin)``）
 
         增量 / 差异备份靠它判断"哪些表变了"：
@@ -843,7 +843,7 @@ class BackupService:
         - 代价是每表一次顺序扫描（自建站点规模完全可接受；超大表请用显式 ``tables`` 缩小范围）。
         """
         db_config = db_config or self.get_db_config()
-        fingerprints: Dict[str, str] = {}
+        fingerprints: dict[str, str] = {}
         conn = await self._connect(db_config)
         try:
             # 表名无法参数化、只能拼进 SQL，因此**始终**先取 information_schema 的真实表名当白名单：
@@ -877,7 +877,7 @@ class BackupService:
             await conn.close()
         return fingerprints
 
-    def _pick_base_backup(self, base_path: str = None) -> Optional[Dict[str, Any]]:
+    def _pick_base_backup(self, base_path: str = None) -> Optional[dict[str, Any]]:
         """挑基准备份：优先入参，否则取最近一次带表指纹的数据库全量备份"""
         if base_path:
             resolved = self.resolve_backup_path(base_path)
@@ -893,9 +893,9 @@ class BackupService:
     async def create_incremental_backup(
         self,
         base_path: str = None,
-        tables: List[str] = None,
+        tables: list[str] = None,
         differential: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """创建增量 / 差异备份（**自基准以来发生变化的表的完整数据快照**）
 
         - **增量**（``differential=False``）：以给定的（默认最近）基准为准，只导出变化表的数据；
@@ -992,7 +992,7 @@ class BackupService:
             'metadata': metadata,
         }
 
-    def build_restore_chain(self, backup_path: str) -> List[Dict[str, Any]]:
+    def build_restore_chain(self, backup_path: str) -> list[dict[str, Any]]:
         """由某个增量 / 差异备份回溯出完整恢复链（基准 → ... → 目标），按时间升序"""
         resolved = self.resolve_backup_path(backup_path)
         if not resolved:
@@ -1001,7 +1001,7 @@ class BackupService:
         if not target:
             return []
 
-        chain: List[Dict[str, Any]] = []
+        chain: list[dict[str, Any]] = []
         cursor = target
         seen = set()
         while cursor:
@@ -1017,7 +1017,7 @@ class BackupService:
 
     async def restore_backup_chain(
         self, backup_path: str, *, truncate: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """按恢复链还原：基准全量 → 依次覆盖每个增量 / 差异备份里的表
 
         ``truncate=True``（默认）会先清空增量覆盖的表（``TRUNCATE ... CASCADE``）再灌数据 ——
@@ -1027,7 +1027,7 @@ class BackupService:
         if not chain:
             return {'success': False, 'error': f'无法解析恢复链：{backup_path}'}
 
-        applied: List[str] = []
+        applied: list[str] = []
         for index, entry in enumerate(chain):
             if index == 0:
                 result = await self.restore_database(entry.get('path') or entry.get('backup_dir'))
@@ -1047,7 +1047,7 @@ class BackupService:
             'chain': applied,
         }
 
-    async def _apply_incremental(self, entry: Dict[str, Any], *, truncate: bool) -> Dict[str, Any]:
+    async def _apply_incremental(self, entry: dict[str, Any], *, truncate: bool) -> dict[str, Any]:
         """把单个增量 / 差异备份应用到已恢复的基准库上"""
         path = entry.get('path')
         tables = list(entry.get('tables') or [])
@@ -1089,7 +1089,7 @@ class BackupService:
         return {'success': True, 'tables': tables}
 
     # ==================== 备份校验 ====================
-    async def verify_backup(self, backup_path: str) -> Dict[str, Any]:
+    async def verify_backup(self, backup_path: str) -> dict[str, Any]:
         """校验备份的完整性（**真读文件**，不是只看元数据）
 
         检查项随类型不同：
@@ -1099,7 +1099,7 @@ class BackupService:
         - 文件（``*.tar.gz``）：``tar -tzf`` 能列出内容；
         - 全量（目录）：``metadata.json`` 可读 + 目录内文件非空。
         """
-        checks: List[Dict[str, Any]] = []
+        checks: list[dict[str, Any]] = []
 
         def record(name: str, passed: bool, detail: str) -> None:
             checks.append({'name': name, 'passed': bool(passed), 'detail': detail})
@@ -1135,7 +1135,7 @@ class BackupService:
         )
         record('metadata', metadata is not None, '元数据可解析' if metadata else '缺少 / 无法解析元数据')
 
-        result: Dict[str, Any] = {
+        result: dict[str, Any] = {
             'path': resolved,
             'kind': metadata.get('type') if metadata else None,
             'size': None,
@@ -1184,7 +1184,7 @@ class BackupService:
         result['valid'] = all(item['passed'] for item in checks)
         return result
 
-    def _load_full_metadata(self, directory: str) -> Optional[Dict[str, Any]]:
+    def _load_full_metadata(self, directory: str) -> Optional[dict[str, Any]]:
         metadata_path = os.path.join(directory, 'metadata.json')
         if not os.path.exists(metadata_path):
             return None
@@ -1225,7 +1225,7 @@ class BackupService:
         return True, f'数据库备份可读，{len(entries)} 个条目'
 
     # ==================== 云上传留痕 ====================
-    def record_cloud_upload(self, backup_path: str, info: Dict[str, Any]) -> bool:
+    def record_cloud_upload(self, backup_path: str, info: dict[str, Any]) -> bool:
         """把云上传结果写回备份元数据（列表里能看到"上传到哪"）；返回是否写入成功"""
         resolved = self.resolve_backup_path(backup_path)
         if not resolved:

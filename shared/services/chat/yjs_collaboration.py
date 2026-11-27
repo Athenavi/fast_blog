@@ -20,7 +20,7 @@ class YjsDocument:
     def __init__(self, document_id: str, article_id: Optional[int] = None):
         self.document_id = document_id
         self.article_id = article_id
-        self.clients: Dict[str, WebSocket] = {}  # {client_id: websocket}
+        self.clients: dict[str, WebSocket] = {}  # {client_id: websocket}
         self.created_at = datetime.now()
         self.last_modified = datetime.now()
         self.last_saved = datetime.now()
@@ -33,7 +33,7 @@ class YjsDocument:
         self.html_snapshot: str = ''
 
         # 用户感知状态（光标、选区等）
-        self.awareness: Dict[str, dict] = {}
+        self.awareness: dict[str, dict] = {}
 
         # 自动保存配置
         self.auto_save_interval = 30  # 秒
@@ -125,7 +125,7 @@ class YjsCollaborationService:
     """Yjs 协作服务管理器"""
 
     def __init__(self):
-        self.documents: Dict[str, YjsDocument] = {}
+        self.documents: dict[str, YjsDocument] = {}
 
     def get_or_create_document(self, document_id: str, article_id: Optional[int] = None) -> YjsDocument:
         """获取或创建 Yjs 文档"""

@@ -20,7 +20,7 @@
 from typing import Any, Dict, Iterable, Mapping
 
 #: 资源 → 仅本人/超管可见的字段
-SENSITIVE_FIELDS: Dict[str, Iterable[str]] = {
+SENSITIVE_FIELDS: dict[str, Iterable[str]] = {
     "user": ("email", "last_login_at"),
 }
 

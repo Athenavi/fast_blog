@@ -23,7 +23,7 @@ class BackupItem(SchemaBase):
 
 
 class BackupListOut(SchemaBase):
-    items: List[BackupItem] = Field(default_factory=list)
+    items: list[BackupItem] = Field(default_factory=list)
     total: int = 0
 
 
@@ -55,7 +55,7 @@ class StatsOut(SchemaBase):
     total_size: int = 0
     total_size_human: Optional[str] = None
     latest_backup: Optional[Any] = None
-    by_type: Dict[str, Any] = Field(default_factory=dict)
+    by_type: dict[str, Any] = Field(default_factory=dict)
 
 
 class BackupPathRequest(SchemaBase):
@@ -71,7 +71,7 @@ class IncrementalRequest(SchemaBase):
         default=None,
         description="基准备份；缺省取最近一次记录了表指纹的数据库全量备份",
     )
-    tables: Optional[List[str]] = Field(
+    tables: Optional[list[str]] = Field(
         default=None, description="只检查这些表（缺省为 public 下全部基础表）"
     )
     differential: bool = Field(
@@ -95,16 +95,16 @@ class VerifyOut(SchemaBase):
     kind: Optional[str] = None
     size: Optional[int] = None
     size_human: Optional[str] = None
-    checksum: Optional[Dict[str, Any]] = None
-    checks: List[Dict[str, Any]] = Field(default_factory=list)
-    metadata: Optional[Dict[str, Any]] = None
+    checksum: Optional[dict[str, Any]] = None
+    checks: list[dict[str, Any]] = Field(default_factory=list)
+    metadata: Optional[dict[str, Any]] = None
 
 
 class RestoreChainPlanOut(SchemaBase):
     """恢复链预览"""
 
     length: int = 0
-    items: List[Dict[str, Any]] = Field(default_factory=list)
+    items: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class CloudConfigPayload(SchemaBase):

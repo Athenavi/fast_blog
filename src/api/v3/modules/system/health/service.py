@@ -70,7 +70,7 @@ class HealthService:
             "checks": {},
         }
 
-    async def probe_database(self, db: AsyncSession) -> Tuple[bool, str]:
+    async def probe_database(self, db: AsyncSession) -> tuple[bool, str]:
         """探测数据库连通性，返回 ``(是否可用, 描述)``"""
         try:
             await db.execute(text("SELECT 1"))
@@ -88,7 +88,7 @@ class HealthService:
         """
         from shared.services.performance.performance_tracker import performance_tracker
 
-        grouped: Dict[str, Dict[str, float]] = {}
+        grouped: dict[str, dict[str, float]] = {}
         for sample in samples:
             path = (sample.path or "/")[:512]
             grouped.setdefault(path, {})[sample.name.lower()] = float(sample.value)

@@ -11,7 +11,7 @@ from sqlalchemy import select
 from strawberry.dataloader import DataLoader
 
 
-async def _load_categories(db: Any, keys: List[int]) -> List[Optional[dict]]:
+async def _load_categories(db: Any, keys: list[int]) -> list[Optional[dict]]:
     """一次 IN 查询加载全部分类，再按请求顺序对齐（DataLoader 约定）。"""
     from shared.models import Category as CategoryModel
 
@@ -20,7 +20,7 @@ async def _load_categories(db: Any, keys: List[int]) -> List[Optional[dict]]:
     ).scalars().all()
     by_id = {int(getattr(row, "id", 0)): row for row in rows}
 
-    out: List[Optional[dict]] = []
+    out: list[Optional[dict]] = []
     for key in keys:
         row = by_id.get(int(key))
         if row is None:

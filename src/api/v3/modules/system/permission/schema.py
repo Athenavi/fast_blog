@@ -19,20 +19,20 @@ class CapabilityOut(SchemaBase):
 
 class CapabilityGroup(SchemaBase):
     resource_type: str
-    capabilities: List[CapabilityOut] = Field(default_factory=list)
+    capabilities: list[CapabilityOut] = Field(default_factory=list)
 
 
 class PermissionCheckRequest(SchemaBase):
-    codes: List[str] = Field(min_length=1, description="待校验的权限码列表")
+    codes: list[str] = Field(min_length=1, description="待校验的权限码列表")
 
 
 class PermissionCheckResult(SchemaBase):
-    granted: Dict[str, bool] = Field(default_factory=dict)
+    granted: dict[str, bool] = Field(default_factory=dict)
     all_granted: bool = False
-    missing: List[str] = Field(default_factory=list)
+    missing: list[str] = Field(default_factory=list)
 
 
 class CacheStatsOut(SchemaBase):
-    memory: Dict = Field(default_factory=dict)
-    redis: Dict = Field(default_factory=dict)
-    detail: Optional[Dict] = None
+    memory: dict = Field(default_factory=dict)
+    redis: dict = Field(default_factory=dict)
+    detail: Optional[dict] = None

@@ -57,7 +57,7 @@ STATUS_PENDING_APPROVAL = "pending_approval"
 TERMINAL_STATUSES = frozenset({"completed", "failed", "cancelled"})
 
 #: 状态机：合法转移表（``can_transition`` 依据它判定）
-ALLOWED_TRANSITIONS: Dict[str, frozenset] = {
+ALLOWED_TRANSITIONS: dict[str, frozenset] = {
     "pending": frozenset({"running", "cancelled", "failed"}),
     "running": frozenset({"pending_approval", "completed", "failed", "cancelled"}),
     "pending_approval": frozenset({"running", "completed", "failed", "cancelled"}),
@@ -99,7 +99,7 @@ def validate_workflow_id(workflow_id: Any) -> str:
     return workflow_id
 
 
-def _node_targets(node: Dict[str, Any]) -> List[str]:
+def _node_targets(node: dict[str, Any]) -> list[str]:
     """节点的出边目标（``condition`` 看 ``true_next`` / ``false_next``，其余看 ``next``）"""
     if node["type"] == "condition":
         return [target for target in (node.get("true_next"), node.get("false_next")) if target]
@@ -107,10 +107,10 @@ def _node_targets(node: Dict[str, Any]) -> List[str]:
     return [target] if target else []
 
 
-def _find_entry_node(nodes: List[Dict[str, Any]]) -> Optional[str]:
+def _find_entry_node(nodes: list[dict[str, Any]]) -> Optional[str]:
     """入度为 0 的入口节点 id（定义已校验通过时恰有一个）"""
     referenced: set = set()
-    ids: List[str] = []
+    ids: list[str] = []
     for node in nodes:
         ids.append(node["id"])
         referenced.update(_node_targets(node))
@@ -120,7 +120,7 @@ def _find_entry_node(nodes: List[Dict[str, Any]]) -> Optional[str]:
     return None
 
 
-def validate_definition(definition: Any) -> Dict[str, Any]:
+def validate_definition(definition: Any) -> dict[str, Any]:
     """校验工作流定义（纯函数），返回**归一化后的新 dict**
 
     规则（非法一律抛 ``BadRequestError`` 并说明原因）：
@@ -140,8 +140,8 @@ def validate_definition(definition: Any) -> Dict[str, Any]:
     if not isinstance(nodes, list) or not nodes:
         raise BadRequestError("工作流定义必须包含非空的 nodes 列表")
 
-    clean_nodes: List[Dict[str, Any]] = []
-    node_map: Dict[str, Dict[str, Any]] = {}
+    clean_nodes: list[dict[str, Any]] = []
+    node_map: dict[str, dict[str, Any]] = {}
     for index, raw_node in enumerate(nodes):
         if not isinstance(raw_node, dict):
             raise BadRequestError(f"第 {index} 个节点必须是 JSON 对象")
@@ -191,15 +191,15 @@ def validate_definition(definition: Any) -> Dict[str, Any]:
         )
 
     # 环检测（迭代式 DFS 三色法）
-    adjacency: Dict[str, List[str]] = {node["id"]: _node_targets(node) for node in clean_nodes}
+    adjacency: dict[str, list[str]] = {node["id"]: _node_targets(node) for node in clean_nodes}
     white, grey, black = 0, 1, 2
-    color: Dict[str, int] = {node_id: white for node_id in node_map}
+    color: dict[str, int] = {node_id: white for node_id in node_map}
 
     for start in node_map:
         if color[start] != white:
             continue
         color[start] = grey
-        stack: List[Tuple[str, Any]] = [(start, iter(adjacency[start]))]
+        stack: list[tuple[str, Any]] = [(start, iter(adjacency[start]))]
         while stack:
             node_id, children = stack[-1]
             advanced = False
@@ -241,7 +241,7 @@ def _compare(actual: Any, op: str, expected: Any, var: str) -> bool:
     return actual <= expected  # op == "<="
 
 
-def evaluate_condition(expression: Any, context: Dict[str, Any]) -> bool:
+def evaluate_condition(expression: Any, context: dict[str, Any]) -> bool:
     """对受限条件表达式求值（纯函数）
 
     ``expression`` 形如 ``{"var": "count", "op": ">", "value": 10}``。运算符受限
@@ -285,7 +285,7 @@ def _normalize_limit(limit: Any, *, default: int = 50, maximum: int = 500) -> in
 
 
 # ================================================================== 节点执行
-async def _run_action(config: Dict[str, Any], context: Dict[str, Any]) -> Dict[str, Any]:
+async def _run_action(config: dict[str, Any], context: dict[str, Any]) -> dict[str, Any]:
     """执行 ``action`` 节点的内建动作（未知动作 → ``BadRequestError``）"""
     action = config.get("action")
 
@@ -320,7 +320,7 @@ async def _run_action(config: Dict[str, Any], context: Dict[str, Any]) -> Dict[s
     raise BadRequestError(f"未知动作「{action}」（内建动作：{list(BUILTIN_ACTIONS)}）")
 
 
-async def _run_http_request(config: Dict[str, Any]) -> Dict[str, Any]:
+async def _run_http_request(config: dict[str, Any]) -> dict[str, Any]:
     """用 httpx 发一次**真实** HTTP 请求；4xx/5xx 视为动作失败"""
     url = config.get("url")
     if not isinstance(url, str) or not url.startswith(("http://", "https://")):
@@ -356,7 +356,7 @@ async def _run_http_request(config: Dict[str, Any]) -> Dict[str, Any]:
     return {"action": "http_request", "status_code": response.status_code, "body": body}
 
 
-def _node_runtime(node: Dict[str, Any]) -> Dict[str, Any]:
+def _node_runtime(node: dict[str, Any]) -> dict[str, Any]:
     """由定义节点派生一份运行期节点状态"""
     return {
         "node_id": node["id"],
@@ -370,7 +370,7 @@ def _node_runtime(node: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def _record(instance: Dict[str, Any], event: str, data: Dict[str, Any]) -> None:
+def _record(instance: dict[str, Any], event: str, data: dict[str, Any]) -> None:
     """向实例追加一条执行历史事件并刷新 ``updated_at``"""
     instance.setdefault("history", []).append(
         {"timestamp": _now_iso(), "event": event, "data": data}
@@ -378,7 +378,7 @@ def _record(instance: Dict[str, Any], event: str, data: Dict[str, Any]) -> None:
     instance["updated_at"] = _now_iso()
 
 
-def _transition(instance: Dict[str, Any], target: str) -> None:
+def _transition(instance: dict[str, Any], target: str) -> None:
     """按状态机流转实例状态，非法转移抛 ``BadRequestError``"""
     current = instance.get("status")
     if not can_transition(current, target):
@@ -437,7 +437,7 @@ class WorkflowEngineService:
         await db.commit()
 
     # -------------------------------------------------- 定义
-    async def _load_definitions(self, db: AsyncSession) -> Dict[str, Any]:
+    async def _load_definitions(self, db: AsyncSession) -> dict[str, Any]:
         data = await self._load_json(db, DEFINITIONS_KEY, {})
         return data if isinstance(data, dict) else {}
 
@@ -445,10 +445,10 @@ class WorkflowEngineService:
         self,
         db: AsyncSession,
         workflow_id: str,
-        definition: Dict[str, Any],
+        definition: dict[str, Any],
         *,
         user_id: Optional[int] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """注册 / 覆盖一个工作流定义（先 ``validate_definition``，非法直接 400）"""
         workflow_id = validate_workflow_id(workflow_id)
         normalized = validate_definition(definition)
@@ -462,12 +462,12 @@ class WorkflowEngineService:
         logger.info("注册工作流定义（%s，用户 %s，节点 %d）", workflow_id, user_id, len(normalized["nodes"]))
         return normalized
 
-    async def list_definitions(self, db: AsyncSession) -> List[Dict[str, Any]]:
+    async def list_definitions(self, db: AsyncSession) -> list[dict[str, Any]]:
         """列出全部工作流定义（按 workflow_id 升序）"""
         definitions = await self._load_definitions(db)
         return [definitions[key] for key in sorted(definitions)]
 
-    async def get_definition(self, db: AsyncSession, workflow_id: str) -> Dict[str, Any]:
+    async def get_definition(self, db: AsyncSession, workflow_id: str) -> dict[str, Any]:
         """取单个工作流定义，不存在抛 ``NotFoundError``"""
         workflow_id = validate_workflow_id(workflow_id)
         definition = (await self._load_definitions(db)).get(workflow_id)
@@ -486,24 +486,24 @@ class WorkflowEngineService:
         logger.info("删除工作流定义：%s", workflow_id)
 
     # -------------------------------------------------- 实例存储
-    async def _load_instances(self, db: AsyncSession) -> List[Dict[str, Any]]:
+    async def _load_instances(self, db: AsyncSession) -> list[dict[str, Any]]:
         data = await self._load_json(db, INSTANCES_KEY, [])
         if not isinstance(data, list):
             return []
         return [item for item in data if isinstance(item, dict)]
 
-    async def _save_instances(self, db: AsyncSession, instances: List[Dict[str, Any]]) -> None:
+    async def _save_instances(self, db: AsyncSession, instances: list[dict[str, Any]]) -> None:
         """落库实例数组，**最多保留最近 ``MAX_INSTANCES`` 条**（超出按 created_at 淘汰旧记录）"""
         ordered = sorted(instances, key=lambda item: str(item.get("created_at") or ""), reverse=True)
         trimmed = ordered[:MAX_INSTANCES]
         await self._save_json(db, INSTANCES_KEY, trimmed, description="工作流实例与执行记录")
 
-    async def _persist(self, db: AsyncSession, instances: List[Dict[str, Any]], index: int,
-                       instance: Dict[str, Any]) -> None:
+    async def _persist(self, db: AsyncSession, instances: list[dict[str, Any]], index: int,
+                       instance: dict[str, Any]) -> None:
         instances[index] = instance
         await self._save_instances(db, instances)
 
-    async def _find_instance(self, db: AsyncSession, instance_id: str) -> Tuple[List[Dict[str, Any]], int]:
+    async def _find_instance(self, db: AsyncSession, instance_id: str) -> tuple[list[dict[str, Any]], int]:
         instances = await self._load_instances(db)
         for index, item in enumerate(instances):
             if item.get("instance_id") == instance_id:
@@ -511,8 +511,8 @@ class WorkflowEngineService:
         return instances, -1
 
     # -------------------------------------------------- 实例
-    async def create_instance(self, db: AsyncSession, workflow_id: str, context: Optional[Dict[str, Any]] = None) -> \
-    Dict[str, Any]:
+    async def create_instance(self, db: AsyncSession, workflow_id: str, context: Optional[dict[str, Any]] = None) -> \
+    dict[str, Any]:
         """基于已注册的定义创建一个实例（状态 ``pending``）"""
         workflow_id = validate_workflow_id(workflow_id)
         definition = await self.get_definition(db, workflow_id)
@@ -525,7 +525,7 @@ class WorkflowEngineService:
         entry = _find_entry_node(definition["nodes"])
         instance_id = uuid.uuid4().hex
         now = _now_iso()
-        instance: Dict[str, Any] = {
+        instance: dict[str, Any] = {
             "instance_id": instance_id,
             "workflow_id": workflow_id,
             "status": "pending",
@@ -547,7 +547,7 @@ class WorkflowEngineService:
         logger.info("创建工作流实例 %s（定义 %s）", instance_id, workflow_id)
         return instance
 
-    async def execute(self, db: AsyncSession, instance_id: str) -> Dict[str, Any]:
+    async def execute(self, db: AsyncSession, instance_id: str) -> dict[str, Any]:
         """驱动工作流实例逐节点执行（每步落库），返回执行后的实例"""
         instances, index = await self._find_instance(db, instance_id)
         if index < 0:
@@ -570,8 +570,8 @@ class WorkflowEngineService:
         return await self._run_loop(db, instances, index, node_defs)
 
     async def _execute_node(
-        self, node_def: Dict[str, Any], runtime: Dict[str, Any], instance: Dict[str, Any]
-    ) -> Dict[str, Any]:
+        self, node_def: dict[str, Any], runtime: dict[str, Any], instance: dict[str, Any]
+    ) -> dict[str, Any]:
         """执行单个节点，返回 ``{result, next, awaiting}``（失败抛 ``BadRequestError``）"""
         node_type = node_def["type"]
         config = node_def.get("config") or {}
@@ -598,10 +598,10 @@ class WorkflowEngineService:
     async def _run_loop(
         self,
         db: AsyncSession,
-        instances: List[Dict[str, Any]],
+        instances: list[dict[str, Any]],
         index: int,
-        node_defs: Dict[str, Dict[str, Any]],
-    ) -> Dict[str, Any]:
+        node_defs: dict[str, dict[str, Any]],
+    ) -> dict[str, Any]:
         """从 ``current_node_id`` 起逐节点推进，直到结束 / 失败 / 停在审批"""
         instance = instances[index]
         while True:
@@ -673,13 +673,13 @@ class WorkflowEngineService:
     # -------------------------------------------------- 审批
     async def approve(
         self, db: AsyncSession, instance_id: str, *, comment: Optional[str] = None, user_id: Optional[int] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """通过当前审批节点并从其 ``next`` 继续执行"""
         return await self._resume_approval(db, instance_id, approved=True, comment=comment, user_id=user_id)
 
     async def reject(
         self, db: AsyncSession, instance_id: str, *, comment: Optional[str] = None, user_id: Optional[int] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """拒绝审批：实例置为 ``failed``（审批不通过是真实的失败，不是静默通过）"""
         return await self._resume_approval(db, instance_id, approved=False, comment=comment, user_id=user_id)
 
@@ -691,7 +691,7 @@ class WorkflowEngineService:
         approved: bool,
         comment: Optional[str],
         user_id: Optional[int],
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         instances, index = await self._find_instance(db, instance_id)
         if index < 0:
             raise NotFoundError(f"工作流实例不存在：{instance_id}")
@@ -736,7 +736,7 @@ class WorkflowEngineService:
         return await self._run_loop(db, instances, index, node_defs)
 
     # -------------------------------------------------- 取消 / 查询
-    async def cancel(self, db: AsyncSession, instance_id: str) -> Dict[str, Any]:
+    async def cancel(self, db: AsyncSession, instance_id: str) -> dict[str, Any]:
         """取消实例（终态实例不可取消）"""
         instances, index = await self._find_instance(db, instance_id)
         if index < 0:
@@ -752,7 +752,7 @@ class WorkflowEngineService:
         logger.info("取消工作流实例：%s", instance_id)
         return instance
 
-    async def get_instance(self, db: AsyncSession, instance_id: str) -> Dict[str, Any]:
+    async def get_instance(self, db: AsyncSession, instance_id: str) -> dict[str, Any]:
         """取单个实例，不存在抛 ``NotFoundError``"""
         instances, index = await self._find_instance(db, instance_id)
         if index < 0:
@@ -761,7 +761,7 @@ class WorkflowEngineService:
 
     async def list_instances(
         self, db: AsyncSession, *, status: Optional[str] = None, limit: int = 50
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """列出实例（可按状态过滤），按创建时间倒序、截断到 ``limit``"""
         if status is not None and status not in (*INSTANCE_STATUS, STATUS_PENDING_APPROVAL):
             raise BadRequestError(f"未知实例状态「{status}」（可选：{[*INSTANCE_STATUS, STATUS_PENDING_APPROVAL]}）")
@@ -774,13 +774,13 @@ class WorkflowEngineService:
 
     async def history(
         self, db: AsyncSession, *, instance_id: Optional[str] = None, limit: int = 100
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """汇总执行历史事件（可按实例过滤），按时间倒序、截断到 ``limit``"""
         size = _normalize_limit(limit)
         instances = await self._load_instances(db)
         if instance_id is not None:
             instances = [item for item in instances if item.get("instance_id") == instance_id]
-        events: List[Dict[str, Any]] = []
+        events: list[dict[str, Any]] = []
         for instance in instances:
             for event in instance.get("history") or []:
                 if not isinstance(event, dict):

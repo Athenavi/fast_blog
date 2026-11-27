@@ -19,7 +19,7 @@ class SensitiveWordService:
     """敏感词过滤服务"""
 
     def __init__(self):
-        self._cache: Dict[str, SensitiveWord] = {}
+        self._cache: dict[str, SensitiveWord] = {}
         self._cache_loaded = False
 
     async def _load_cache(self):
@@ -48,7 +48,7 @@ class SensitiveWordService:
         self._cache_loaded = False
         await self._load_cache()
 
-    async def check_content(self, content: str) -> Dict:
+    async def check_content(self, content: str) -> dict:
         """
         检查内容是否包含敏感词
         
@@ -99,7 +99,7 @@ class SensitiveWordService:
             'actions': list(actions)
         }
 
-    async def filter_content(self, content: str) -> Tuple[str, List[Dict]]:
+    async def filter_content(self, content: str) -> tuple[str, list[dict]]:
         """
         过滤内容中的敏感词
         
@@ -293,7 +293,7 @@ class SensitiveWordService:
             is_active: Optional[bool] = None,
             page: int = 1,
             per_page: int = 50
-    ) -> Dict:
+    ) -> dict:
         """
         获取敏感词列表
         
@@ -348,7 +348,7 @@ class SensitiveWordService:
                 'pages': pages
             }
 
-    async def batch_import_words(self, words: List[Dict], created_by: Optional[int] = None) -> Dict:
+    async def batch_import_words(self, words: list[dict], created_by: Optional[int] = None) -> dict:
         """
         批量导入敏感词
         

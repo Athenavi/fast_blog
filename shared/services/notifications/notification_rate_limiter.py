@@ -34,9 +34,9 @@ class NotificationRateLimiter:
         )
 
         # 内存存储（生产环境应使用Redis）
-        self.user_email_times: Dict[str, list] = {}  # 用户邮件发送时间
-        self.user_inbox_counts: Dict[int, int] = {}  # 用户站内信数量 {user_id: count}
-        self.pending_notifications: Dict[str, list] = {}  # 待聚合通知 {user_email: [notifications]}
+        self.user_email_times: dict[str, list] = {}  # 用户邮件发送时间
+        self.user_inbox_counts: dict[int, int] = {}  # 用户站内信数量 {user_id: count}
+        self.pending_notifications: dict[str, list] = {}  # 待聚合通知 {user_email: [notifications]}
 
     def can_send_email(self, user_email: str) -> tuple:
         """

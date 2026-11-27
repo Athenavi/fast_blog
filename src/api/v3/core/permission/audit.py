@@ -24,7 +24,7 @@ logger = get_logger("permission.audit")
 #:
 #: 审计会校验本清单：出现"写操作无码且未豁免"会告警（strict 下拒绝启动），
 #: 清单里存在但路由已不存在的条目也会告警（防止清单腐化）。
-EXEMPT_WRITE_ENDPOINTS: Dict[Tuple[str, str], str] = {
+EXEMPT_WRITE_ENDPOINTS: dict[tuple[str, str], str] = {
     # ---- 认证流程（认证前 / 仅需认证）----
     ("POST", "/api/v3/system/auth/login"): "登录（认证前）",
     ("POST", "/api/v3/system/auth/refresh"): "刷新令牌（认证前）",
@@ -129,9 +129,9 @@ def _iter_auth_permissions(route: Any) -> Iterable[Any]:
         stack.extend(getattr(dep, "dependencies", []) or [])
 
 
-def collect_route_permissions(app: Any) -> List[dict]:
+def collect_route_permissions(app: Any) -> list[dict]:
     """收集所有路由的权限声明"""
-    rows: List[dict] = []
+    rows: list[dict] = []
     for route in getattr(app, "routes", []):
         path = str(getattr(route, "path", ""))
         methods = {m.upper() for m in (getattr(route, "methods", None) or set())}
@@ -146,10 +146,10 @@ def audit_permissions(app: Any, *, strict: bool = False) -> dict:
     """审计已注册路由的权限声明，返回报告（``strict`` 时对问题抛异常）"""
     rows = collect_route_permissions(app)
 
-    missing: List[Tuple[str, str]] = []
-    unknown: List[Tuple[str, str]] = []
-    wildcards: List[Tuple[str, str]] = []
-    exempt_used: List[Tuple[str, str]] = []
+    missing: list[tuple[str, str]] = []
+    unknown: list[tuple[str, str]] = []
+    wildcards: list[tuple[str, str]] = []
+    exempt_used: list[tuple[str, str]] = []
     with_codes = 0
 
     for row in rows:

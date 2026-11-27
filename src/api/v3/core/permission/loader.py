@@ -48,7 +48,7 @@ _LOAD_CODES_SQL = text(
 )
 
 
-async def load_codes_from_db(db: AsyncSession, user_id: int) -> FrozenSet[str]:
+async def load_codes_from_db(db: AsyncSession, user_id: int) -> frozenset[str]:
     """直接从数据库加载用户权限码（含角色继承）"""
     try:
         rows = (await db.execute(_LOAD_CODES_SQL, {"user_id": user_id})).scalars().all()
@@ -77,7 +77,7 @@ async def load_codes(
     user_id: int,
     *,
     request: Optional[Any] = None,
-) -> FrozenSet[str]:
+) -> frozenset[str]:
     """按 request.state → 内存 → Redis → DB 的顺序读取权限码，并回填各级缓存"""
     if request is not None:
         cached = get_request_codes(request)

@@ -42,7 +42,7 @@ class NotificationService:
         page_size: int = 20,
         unread_only: bool = False,
         order: str = "desc",
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         filters = {"recipient": user_id}
         if unread_only:
             filters["is_read"] = False

@@ -27,7 +27,7 @@ from src.api.v3.core.logger import get_logger
 logger = get_logger("operation_log")
 
 #: 防止任务被 GC（asyncio 只持弱引用）
-_BACKGROUND_TASKS: Set[asyncio.Task] = set()
+_BACKGROUND_TASKS: set[asyncio.Task] = set()
 
 #: 审计快照的最大体积（超出则不记请求体，避免把大 body 写进审计表）
 _MAX_AUDIT_BODY_BYTES = 8 * 1024

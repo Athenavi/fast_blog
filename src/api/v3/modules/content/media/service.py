@@ -148,9 +148,9 @@ def _folder_out(folder: MediaFolder) -> dict:
     }
 
 
-def build_folder_tree(folders: Sequence[dict]) -> List[dict]:
+def build_folder_tree(folders: Sequence[dict]) -> list[dict]:
     by_id = {item["id"]: item for item in folders}
-    roots: List[dict] = []
+    roots: list[dict] = []
     for item in by_id.values():
         parent = by_id.get(item["parent_id"]) if item["parent_id"] else None
         if parent is not None and parent["id"] != item["id"]:
@@ -158,7 +158,7 @@ def build_folder_tree(folders: Sequence[dict]) -> List[dict]:
         else:
             roots.append(item)
 
-    def _sort(nodes: List[dict]) -> List[dict]:
+    def _sort(nodes: list[dict]) -> list[dict]:
         nodes.sort(key=lambda node: (node.get("sort_order") or 0, node["id"]))
         for node in nodes:
             _sort(node["children"])
@@ -186,7 +186,7 @@ class MediaService:
         order_by: Optional[str] = None,
         order: str = "desc",
         scope_user: Any = None,
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         items, total = await media_crud.list(
             db,
             page=page,
@@ -221,8 +221,8 @@ class MediaService:
         db: AsyncSession,
         *,
         user_id: int,
-        files: Sequence[Tuple[str, bytes]],
-    ) -> List[dict]:
+        files: Sequence[tuple[str, bytes]],
+    ) -> list[dict]:
         """批量上传（复用现有处理器做校验与落盘）"""
         from src.api.v3.modules.content.media.allowed_mimes import ALLOWED_MIMES_LIST
         from src.utils.upload.public_upload import FileProcessor, process_single_file
@@ -230,7 +230,7 @@ class MediaService:
         allowed_size = getattr(app_config, "UPLOAD_LIMIT", DEFAULT_UPLOAD_LIMIT)
         allowed_mimes = set(str(m) for m in getattr(app_config, "ALLOWED_MIMES", ALLOWED_MIMES_LIST))
 
-        results: List[dict] = []
+        results: list[dict] = []
         for filename, file_data in files:
             processor = FileProcessor(
                 user_id, allowed_mimes=allowed_mimes, allowed_size=allowed_size
@@ -386,7 +386,7 @@ class MediaService:
     # ------------------------------------------------------------------ 文件夹
     async def list_folders(
         self, db: AsyncSession, *, user_id: Optional[int] = None, is_public: Optional[bool] = None
-    ) -> List[dict]:
+    ) -> list[dict]:
         folders, _total = await media_folder_crud.list(
             db,
             page=1,
@@ -399,7 +399,7 @@ class MediaService:
 
     async def folder_tree(
         self, db: AsyncSession, *, user_id: Optional[int] = None, is_public: Optional[bool] = None
-    ) -> List[dict]:
+    ) -> list[dict]:
         return build_folder_tree(await self.list_folders(db, user_id=user_id, is_public=is_public))
 
     async def create_folder(

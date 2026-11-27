@@ -68,7 +68,7 @@ class TaxService:
         region: Optional[str] = None,
         tax_type: Optional[str] = None,
         at: Optional[datetime] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """按国家/地区/税种匹配当前生效税率
 
         优先级：精确地区匹配 > 国家级（``region`` 为空）匹配；同级取 ``effective_from`` 最新。
@@ -130,7 +130,7 @@ class TaxService:
         tax_type: Optional[str] = None,
         inclusive: bool = False,
         vat_number: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """计算一笔金额的税额
 
         - ``inclusive=False``（默认）：``amount`` 是**净额**，税额另加
@@ -177,16 +177,16 @@ class TaxService:
         self,
         db: AsyncSession,
         *,
-        items: List[Dict[str, Any]],
+        items: list[dict[str, Any]],
         country: str,
         region: Optional[str] = None,
         inclusive: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """多行项目税务摘要（按实际命中税率分组，便于对账）"""
         if not items:
             raise BadRequestError("items 不能为空")
 
-        groups: Dict[str, Dict[str, Any]] = {}
+        groups: dict[str, dict[str, Any]] = {}
         net_total = Decimal("0")
         tax_total = Decimal("0")
         for item in items:
@@ -223,7 +223,7 @@ class TaxService:
     # ------------------------------------------------------------------ 报表
     async def report(
         self, db: AsyncSession, *, days: int = 30, currency: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """周期税务报表：税率配置清单 + 已结算交易总额（按币种）"""
         since = datetime.now() - timedelta(days=days)
 

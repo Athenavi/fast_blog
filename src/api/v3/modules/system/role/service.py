@@ -189,7 +189,7 @@ class RoleService:
         await role_crud.remove(db, role)
         await invalidate_all()
 
-    async def get_permissions(self, db: AsyncSession, role_id: int) -> List[str]:
+    async def get_permissions(self, db: AsyncSession, role_id: int) -> list[str]:
         await self.get_role(db, role_id)
         stmt = (
             select(Capability.code)
@@ -198,7 +198,7 @@ class RoleService:
         )
         return sorted((await db.execute(stmt)).scalars().all())
 
-    async def get_permission_objects(self, db: AsyncSession, role_id: int) -> List[Capability]:
+    async def get_permission_objects(self, db: AsyncSession, role_id: int) -> list[Capability]:
         stmt = (
             select(Capability)
             .join(RoleCapability, RoleCapability.capability_id == Capability.id)
@@ -213,7 +213,7 @@ class RoleService:
         codes: Sequence[str],
         *,
         scope_user: Any = None,
-    ) -> List[str]:
+    ) -> list[str]:
         """全量覆盖角色权限（未知权限码直接报错，避免静默丢权限）"""
         role = await self.get_role(db, role_id)
         if scope_user is not None:

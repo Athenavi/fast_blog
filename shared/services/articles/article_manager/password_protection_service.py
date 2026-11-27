@@ -47,7 +47,7 @@ class PasswordProtectionService:
         db: AsyncSession,
         article_id: int,
         password: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         设置文章密码
 
@@ -89,7 +89,7 @@ class PasswordProtectionService:
         db: AsyncSession,
         article_id: int,
         password: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         验证文章密码
 
@@ -129,7 +129,7 @@ class PasswordProtectionService:
         db: AsyncSession,
         article_id: int,
         session_token: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         检查文章访问权限
 

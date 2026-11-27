@@ -25,17 +25,17 @@ class CacheWarmupItem(SchemaBase):
 class CacheWarmupPayload(SchemaBase):
     """批量预热请求体"""
 
-    items: List[CacheWarmupItem] = Field(default_factory=list, description="预热条目列表")
+    items: list[CacheWarmupItem] = Field(default_factory=list, description="预热条目列表")
 
 
 class CacheStatsPayload(SchemaBase):
     """缓存统计（多级缓存 + 权限缓存）"""
 
-    multi_level: Dict[str, Any] = Field(
+    multi_level: dict[str, Any] = Field(
         default_factory=dict,
         description="多级缓存统计：total_requests / total_hits / hit_rate / levels.{L1_memory,L2_redis,L3_file}",
     )
-    permission: Dict[str, Any] = Field(default_factory=dict, description="权限缓存统计")
+    permission: dict[str, Any] = Field(default_factory=dict, description="权限缓存统计")
 
 
 class CacheItemPayload(SchemaBase):

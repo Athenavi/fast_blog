@@ -113,7 +113,7 @@ class DashboardService:
             )
         return {"days": days, "points": points}
 
-    async def recent_articles(self, db: AsyncSession, *, limit: int = 5) -> List[dict]:
+    async def recent_articles(self, db: AsyncSession, *, limit: int = 5) -> list[dict]:
         conditions = [Article.status != STATUS_DELETED]
         scope = site_condition(Article)
         if scope is not None:
@@ -137,7 +137,7 @@ class DashboardService:
             for article in (await db.execute(stmt)).scalars().all()
         ]
 
-    async def recent_comments(self, db: AsyncSession, *, limit: int = 5) -> List[dict]:
+    async def recent_comments(self, db: AsyncSession, *, limit: int = 5) -> list[dict]:
         comment_scope = site_condition(Comment)
         stmt = select(Comment)
         if comment_scope is not None:
@@ -159,7 +159,7 @@ class DashboardService:
 
     async def top_articles(
         self, db: AsyncSession, *, limit: int = 10, days: Optional[int] = None
-    ) -> List[dict]:
+    ) -> list[dict]:
         """按浏览量排行（可按最近 N 天过滤创建时间）"""
         conditions = [Article.status == STATUS_PUBLISHED]
         scope = site_condition(Article)

@@ -14,7 +14,7 @@ class CpuInfo(SchemaBase):
 
     count: int = Field(description="逻辑核数")
     percent: float = Field(description="总体使用率（%）")
-    load_avg: List[float] = Field(default_factory=list, description="1/5/15 分钟负载；Windows 无此指标时为空")
+    load_avg: list[float] = Field(default_factory=list, description="1/5/15 分钟负载；Windows 无此指标时为空")
 
 
 class MemoryInfo(SchemaBase):
@@ -54,7 +54,7 @@ class ServerInfoPayload(SchemaBase):
     uptime_seconds: int = Field(description="已运行秒数")
     cpu: CpuInfo
     memory: MemoryInfo
-    disks: List[DiskInfo] = Field(default_factory=list, description="磁盘列表")
+    disks: list[DiskInfo] = Field(default_factory=list, description="磁盘列表")
     process: ProcessInfo
 
 
@@ -82,8 +82,8 @@ class OnlineStatsPayload(SchemaBase):
 class MonitorOverviewPayload(SchemaBase):
     """系统总览聚合（首屏一次拿全）"""
 
-    server: Dict[str, Any] = Field(default_factory=dict, description="服务器信息")
-    online: Dict[str, Any] = Field(default_factory=dict, description="在线统计")
+    server: dict[str, Any] = Field(default_factory=dict, description="服务器信息")
+    online: dict[str, Any] = Field(default_factory=dict, description="在线统计")
 
 
 # ================================================================ 告警 / 指标 / SLA（批次 10）
@@ -129,7 +129,7 @@ class AlertCreate(SchemaBase):
     metric_name: str | None = Field(default=None, max_length=100)
     metric_value: float | None = None
     threshold: float | None = None
-    notified_users: List[int] | None = None
+    notified_users: list[int] | None = None
 
 
 class AlertUpdate(SchemaBase):
@@ -142,7 +142,7 @@ class AlertUpdate(SchemaBase):
     metric_value: float | None = None
     threshold: float | None = None
     is_resolved: bool | None = None
-    notified_users: List[int] | None = None
+    notified_users: list[int] | None = None
 
 
 class AlertOut(SchemaBase):
@@ -157,7 +157,7 @@ class AlertOut(SchemaBase):
     threshold: float | None = None
     is_resolved: bool = False
     resolved_at: datetime | None = None
-    notified_users: List[int] | None = None
+    notified_users: list[int] | None = None
     created_at: datetime | None = None
     updated_at: datetime | None = None
 
@@ -214,7 +214,7 @@ class MetricCreate(SchemaBase):
     metric_name: str = Field(min_length=1, max_length=100)
     metric_value: float
     metric_type: str | None = Field(default=None, max_length=50, description="cpu / memory / disk / request …")
-    labels: Dict[str, Any] | None = None
+    labels: dict[str, Any] | None = None
     timestamp: datetime | None = Field(default=None, description="缺省为当前时间")
     site_id: int | None = None
 
@@ -224,7 +224,7 @@ class MetricOut(SchemaBase):
     metric_name: str | None = None
     metric_value: float | None = None
     metric_type: str | None = None
-    labels: Dict[str, Any] | None = None
+    labels: dict[str, Any] | None = None
     timestamp: datetime | None = None
     site_id: int | None = None
 

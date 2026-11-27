@@ -76,8 +76,8 @@ class TranslationMemoryService:
         return True
     
     def find_similar_translations(self, source_text: str, source_lang: str,
-                                  target_lang: str, threshold: float = DEFAULT_SIMILARITY_THRESHOLD) -> List[
-        Dict[str, Any]]:
+                                  target_lang: str, threshold: float = DEFAULT_SIMILARITY_THRESHOLD) -> list[
+        dict[str, Any]]:
         """查找相似的翻译"""
         key = f"{source_lang}_{target_lang}"
         
@@ -135,7 +135,7 @@ class TranslationMemoryService:
         
         return previous_row[-1]
     
-    def get_translation_stats(self) -> Dict[str, Any]:
+    def get_translation_stats(self) -> dict[str, Any]:
         """获取翻译记忆统计"""
         total_entries = sum(len(entries) for entries in self.memory.values())
 

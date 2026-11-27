@@ -14,7 +14,7 @@ class HealthPayload(SchemaBase):
     service: str = Field(description="服务标识")
     version: str = Field(description="版本号")
     environment: str = Field(description="运行环境")
-    checks: Dict[str, str] = Field(default_factory=dict, description="各依赖检查结果")
+    checks: dict[str, str] = Field(default_factory=dict, description="各依赖检查结果")
 
 
 class WebVitalSample(SchemaBase):

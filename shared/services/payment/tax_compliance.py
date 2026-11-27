@@ -43,7 +43,7 @@ class TaxRegion:
         self.default_rate = default_rate
         self.description = description
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "country_code": self.country_code,
             "region_code": self.region_code,
@@ -64,7 +64,7 @@ class TaxCalculator:
         # 主要国家和地区的税率配置
         self.tax_rates = self._initialize_tax_rates()
 
-    def _initialize_tax_rates(self) -> Dict[str, Dict[str, Any]]:
+    def _initialize_tax_rates(self) -> dict[str, dict[str, Any]]:
         """初始化税率配置"""
         return {
             # 欧盟国家 VAT 税率
@@ -131,7 +131,7 @@ class TaxCalculator:
             country_code: str,
             region_code: str = None,
             product_type: str = "standard"
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         计算税额
         
@@ -164,7 +164,7 @@ class TaxCalculator:
             country_code: str,
             has_vat_number: bool = False,
             vat_number: str = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         计算税额（考虑免税情况）
         
@@ -229,10 +229,10 @@ class TaxCalculator:
 
     def get_tax_summary(
             self,
-            transactions: List[Dict[str, Any]],
+            transactions: list[dict[str, Any]],
             period_start: date,
             period_end: date
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成税务摘要
         
@@ -309,7 +309,7 @@ class ComplianceManager:
             "access_control_enabled": True,
         }
 
-    def check_gdpr_compliance(self, user_data: Dict[str, Any]) -> Dict[str, Any]:
+    def check_gdpr_compliance(self, user_data: dict[str, Any]) -> dict[str, Any]:
         """
         检查GDPR合规性
         
@@ -359,7 +359,7 @@ class ComplianceManager:
             "checked_at": datetime.now().isoformat(),
         }
 
-    def generate_privacy_policy(self, company_info: Dict[str, Any]) -> str:
+    def generate_privacy_policy(self, company_info: dict[str, Any]) -> str:
         """
         生成隐私政策模板
         
@@ -582,7 +582,7 @@ If you have questions about this Privacy Policy, please contact us at:
 """
         return html
 
-    def check_pci_dss_compliance(self) -> Dict[str, Any]:
+    def check_pci_dss_compliance(self) -> dict[str, Any]:
         """
         检查PCI DSS合规性
         
@@ -696,8 +696,8 @@ class TaxComplianceService:
     def process_transaction_with_tax(
             self,
             amount: float,
-            customer_info: Dict[str, Any]
-    ) -> Dict[str, Any]:
+            customer_info: dict[str, Any]
+    ) -> dict[str, Any]:
         """
         处理带税务的交易
         
@@ -743,10 +743,10 @@ class TaxComplianceService:
 
     def generate_tax_report(
             self,
-            transactions: List[Dict[str, Any]],
+            transactions: list[dict[str, Any]],
             period_start: date,
             period_end: date
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成税务报告
         

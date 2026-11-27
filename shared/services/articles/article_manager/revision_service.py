@@ -148,7 +148,7 @@ async def get_article_revisions(
         article_id: int,
         page: int = 1,
         per_page: int = 20
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     获取文章的修订历史列表
 
@@ -214,7 +214,7 @@ async def get_article_revisions(
 async def get_revision_detail(
         db: AsyncSession,
         revision_id: int
-) -> Optional[Dict[str, Any]]:
+) -> Optional[dict[str, Any]]:
     """
     获取特定修订版本的详细信息
 
@@ -358,7 +358,7 @@ async def compare_revisions(
         db: AsyncSession,
         revision1_id: int,
         revision2_id: int
-) -> Optional[Dict[str, Any]]:
+) -> Optional[dict[str, Any]]:
     """
     比较两个修订版本的差异
 

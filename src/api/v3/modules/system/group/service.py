@@ -49,9 +49,9 @@ def _group_out(group: PermissionGroup, *, member_count: int = 0) -> dict:
     }
 
 
-def build_tree(groups: Sequence[dict]) -> List[dict]:
+def build_tree(groups: Sequence[dict]) -> list[dict]:
     by_id = {item["id"]: item for item in groups}
-    roots: List[dict] = []
+    roots: list[dict] = []
     for item in by_id.values():
         parent = by_id.get(item["parent_id"]) if item["parent_id"] else None
         if parent is not None and parent["id"] != item["id"]:
@@ -59,7 +59,7 @@ def build_tree(groups: Sequence[dict]) -> List[dict]:
         else:
             roots.append(item)
 
-    def _sort(nodes: List[dict]) -> List[dict]:
+    def _sort(nodes: list[dict]) -> list[dict]:
         nodes.sort(key=lambda node: (node.get("sort_order") or 0, node["id"]))
         for node in nodes:
             _sort(node["children"])
@@ -73,7 +73,7 @@ class GroupService:
 
     # ------------------------------------------------------------------ 内部
     @staticmethod
-    async def _member_counts(db: AsyncSession, group_ids: Sequence[int]) -> Dict[int, int]:
+    async def _member_counts(db: AsyncSession, group_ids: Sequence[int]) -> dict[int, int]:
         if not group_ids:
             return {}
         stmt = (
@@ -89,7 +89,7 @@ class GroupService:
         *,
         is_active: Optional[bool] = None,
         keyword: Optional[str] = None,
-    ) -> List[dict]:
+    ) -> list[dict]:
         groups, _total = await permission_group_crud.list(
             db,
             page=1,
@@ -102,7 +102,7 @@ class GroupService:
         counts = await self._member_counts(db, [group.id for group in groups])
         return [_group_out(group, member_count=counts.get(group.id, 0)) for group in groups]
 
-    async def tree(self, db: AsyncSession, *, is_active: Optional[bool] = None) -> List[dict]:
+    async def tree(self, db: AsyncSession, *, is_active: Optional[bool] = None) -> list[dict]:
         return build_tree(await self.list_groups(db, is_active=is_active))
 
     async def get_group(self, db: AsyncSession, group_id: int) -> PermissionGroup:
@@ -177,7 +177,7 @@ class GroupService:
         await invalidate_scope_cache()
 
     # ------------------------------------------------------------------ 成员
-    async def list_members(self, db: AsyncSession, group_id: int) -> List[dict]:
+    async def list_members(self, db: AsyncSession, group_id: int) -> list[dict]:
         await self.get_group(db, group_id)
         stmt = (
             select(User)
@@ -197,7 +197,7 @@ class GroupService:
 
     async def set_members(
         self, db: AsyncSession, group_id: int, user_ids: Sequence[int]
-    ) -> List[dict]:
+    ) -> list[dict]:
         """全量覆盖组成员（差量增删，避免整表重写）"""
         await self.get_group(db, group_id)
         target = {int(uid) for uid in user_ids}
@@ -235,7 +235,7 @@ class GroupService:
         await invalidate_scope_cache()
 
     # ------------------------------------------------------------------ 角色绑定
-    async def list_roles(self, db: AsyncSession, group_id: int) -> List[dict]:
+    async def list_roles(self, db: AsyncSession, group_id: int) -> list[dict]:
         from shared.models.rbac.role import Role
 
         await self.get_group(db, group_id)
@@ -257,7 +257,7 @@ class GroupService:
 
     async def set_roles(
         self, db: AsyncSession, group_id: int, role_ids: Sequence[int]
-    ) -> List[dict]:
+    ) -> list[dict]:
         """全量覆盖"绑定到该组的角色"（配合 ``roles.data_scope=5`` 使用）"""
         await self.get_group(db, group_id)
         target = {int(rid) for rid in role_ids}

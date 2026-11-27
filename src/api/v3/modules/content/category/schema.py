@@ -21,7 +21,7 @@ class CategoryOut(SchemaBase):
     articles_count: int = 0
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
-    children: List["CategoryOut"] = Field(default_factory=list)
+    children: list["CategoryOut"] = Field(default_factory=list)
 
 
 CategoryOut.model_rebuild()

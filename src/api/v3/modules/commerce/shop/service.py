@@ -65,7 +65,7 @@ class ShopService:
         page_size: int = 20,
         keyword: Optional[str] = None,
         is_active: Optional[bool] = None,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         conditions = []
         if keyword:
             like = f"%{keyword}%"
@@ -88,13 +88,13 @@ class ShopService:
         ).scalars().all()
         return [self._product_out(row) for row in rows], total
 
-    async def get_product(self, db: AsyncSession, product_id: int) -> Dict[str, Any]:
+    async def get_product(self, db: AsyncSession, product_id: int) -> dict[str, Any]:
         row = await db.get(Product, product_id)
         if row is None:
             raise NotFoundError("商品不存在")
         return self._product_out(row)
 
-    async def create_product(self, db: AsyncSession, data: Dict[str, Any]) -> Dict[str, Any]:
+    async def create_product(self, db: AsyncSession, data: dict[str, Any]) -> dict[str, Any]:
         now = datetime.now()
         row = Product(
             name=data["name"],
@@ -118,8 +118,8 @@ class ShopService:
         return self._product_out(row)
 
     async def update_product(
-        self, db: AsyncSession, product_id: int, data: Dict[str, Any]
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, product_id: int, data: dict[str, Any]
+    ) -> dict[str, Any]:
         row = await db.get(Product, product_id)
         if row is None:
             raise NotFoundError("商品不存在")
@@ -158,7 +158,7 @@ class ShopService:
 
     # ------------------------------------------------------------------ 库存
     @staticmethod
-    async def _products_of_items(db: AsyncSession, items: Sequence[Any]) -> Dict[int, "Product"]:
+    async def _products_of_items(db: AsyncSession, items: Sequence[Any]) -> dict[int, "Product"]:
         """按订单项批量取回商品（单次 IN 查询，避免逐项 db.get 的 N+1）"""
         ids = [int(i.product_id) for i in items if getattr(i, "product_id", None)]
         if not ids:
@@ -168,9 +168,9 @@ class ShopService:
         ).scalars().all()
         return {p.id: p for p in rows}
 
-    async def stock_check(self, db: AsyncSession, items: Sequence[Tuple[int, int]]) -> List[Dict[str, Any]]:
+    async def stock_check(self, db: AsyncSession, items: Sequence[tuple[int, int]]) -> list[dict[str, Any]]:
         """逐项校验库存（返回每项的可用性与缺口，不写库）"""
-        result: List[Dict[str, Any]] = []
+        result: list[dict[str, Any]] = []
         # 一次性取回全部商品：此前是循环内逐项 db.get(Product)，购物车/结算含数十项时
         # 就是几十次往返（N+1）。
         ids = [int(pid) for pid, _ in items]
@@ -201,7 +201,7 @@ class ShopService:
             })
         return result
 
-    async def adjust_stock(self, db: AsyncSession, product_id: int, delta: int) -> Dict[str, Any]:
+    async def adjust_stock(self, db: AsyncSession, product_id: int, delta: int) -> dict[str, Any]:
         """库存增减（``delta`` 可正可负；扣到负数会拒绝）"""
         product = await db.get(Product, product_id)
         if product is None:
@@ -215,7 +215,7 @@ class ShopService:
         await db.refresh(product)
         return {"product_id": product.id, "name": product.name, "stock": int(product.stock)}
 
-    async def low_stock(self, db: AsyncSession, *, threshold: int = 5, limit: int = 50) -> Dict[str, Any]:
+    async def low_stock(self, db: AsyncSession, *, threshold: int = 5, limit: int = 50) -> dict[str, Any]:
         """低库存商品（含售罄），供补货看板"""
         rows = (
             await db.execute(
@@ -251,7 +251,7 @@ class ShopService:
 
     async def view_cart(
         self, db: AsyncSession, *, user_id: Optional[int] = None, session_id: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """购物车内容（含每项小计与合计）"""
         cart = await self._get_or_create_cart(db, user_id=user_id, session_id=session_id)
         return await self._cart_out(db, cart)
@@ -264,7 +264,7 @@ class ShopService:
         quantity: int = 1,
         user_id: Optional[int] = None,
         session_id: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """加入购物车（同商品累加；库存不足直接拒绝）"""
         if quantity < 1:
             raise BadRequestError("数量必须大于 0")
@@ -313,7 +313,7 @@ class ShopService:
         quantity: int,
         user_id: Optional[int] = None,
         session_id: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         item = await db.get(CartItem, item_id)
         if item is None:
             raise NotFoundError("购物车项不存在")
@@ -337,7 +337,7 @@ class ShopService:
         *,
         user_id: Optional[int] = None,
         session_id: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         item = await db.get(CartItem, item_id)
         if item is None:
             raise NotFoundError("购物车项不存在")
@@ -348,13 +348,13 @@ class ShopService:
 
     async def clear_cart(
         self, db: AsyncSession, *, user_id: Optional[int] = None, session_id: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         cart = await self._get_or_create_cart(db, user_id=user_id, session_id=session_id)
         await db.execute(CartItem.__table__.delete().where(CartItem.cart_id == cart.id))
         await db.commit()
         return await self._cart_out(db, cart)
 
-    async def _cart_out(self, db: AsyncSession, cart: Cart) -> Dict[str, Any]:
+    async def _cart_out(self, db: AsyncSession, cart: Cart) -> dict[str, Any]:
         rows = (
             await db.execute(
                 select(CartItem).where(CartItem.cart_id == cart.id).order_by(CartItem.id.asc())
@@ -369,7 +369,7 @@ class ShopService:
             ).scalars().all()
         } if rows else {}
 
-        items: List[Dict[str, Any]] = []
+        items: list[dict[str, Any]] = []
         total = Decimal("0")
         for item in rows:
             product = products.get(int(item.product_id))
@@ -402,9 +402,9 @@ class ShopService:
         db: AsyncSession,
         *,
         user_id: int,
-        payload: Dict[str, Any],
+        payload: dict[str, Any],
         session_id: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """下单：校验并扣减库存 → 写订单与明细 → 清空对应购物车项
 
         两种来源：``payload["items"]``（直接下单，元素为 ``{product_id, quantity}``）
@@ -430,7 +430,7 @@ class ShopService:
         # 同一商品可能在明细里出现多次：先按商品合并数量。
         # 否则 `stock_check` 逐条比较（各条都"够"），扣减却按行叠加 —— 库存 5 时
         # 两条各 5 件会同时通过校验，最终扣成 -5。
-        merged: Dict[int, int] = {}
+        merged: dict[int, int] = {}
         for product_id, quantity in requested:
             merged[product_id] = merged.get(product_id, 0) + int(quantity)
         requested = list(merged.items())
@@ -512,7 +512,7 @@ class ShopService:
         status: Optional[str] = None,
         user_id: Optional[int] = None,
         scope_user: Any = None,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         conditions = []
         if status:
             conditions.append(Order.status == status)
@@ -539,7 +539,7 @@ class ShopService:
 
     async def get_order(
         self, db: AsyncSession, order_id: int, *, scope_user: Any = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         order = await db.get(Order, order_id)
         if order is None:
             raise NotFoundError("订单不存在")
@@ -573,8 +573,8 @@ class ShopService:
         allowed: Sequence[str],
         target: str,
         scope_user: Any = None,
-        extra: Optional[Dict[str, Any]] = None,
-    ) -> Dict[str, Any]:
+        extra: Optional[dict[str, Any]] = None,
+    ) -> dict[str, Any]:
         order = await db.get(Order, order_id)
         if order is None:
             raise NotFoundError("订单不存在")
@@ -596,7 +596,7 @@ class ShopService:
 
     async def mark_paid(
         self, db: AsyncSession, order_id: int, *, transaction_id: Optional[str] = None, scope_user: Any = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """标记已支付（记录支付流水号与时间）"""
         return await self._transition(
             db,
@@ -653,21 +653,21 @@ class ShopService:
         )
         return True
 
-    async def mark_shipped(self, db: AsyncSession, order_id: int, *, scope_user: Any = None) -> Dict[str, Any]:
+    async def mark_shipped(self, db: AsyncSession, order_id: int, *, scope_user: Any = None) -> dict[str, Any]:
         """标记已发货"""
         return await self._transition(
             db, order_id, allowed=("paid",), target="shipped", scope_user=scope_user,
             extra={"shipped_at": datetime.now()},
         )
 
-    async def mark_delivered(self, db: AsyncSession, order_id: int, *, scope_user: Any = None) -> Dict[str, Any]:
+    async def mark_delivered(self, db: AsyncSession, order_id: int, *, scope_user: Any = None) -> dict[str, Any]:
         """标记已收货"""
         return await self._transition(
             db, order_id, allowed=("shipped",), target="delivered", scope_user=scope_user,
             extra={"delivered_at": datetime.now()},
         )
 
-    async def cancel_order(self, db: AsyncSession, order_id: int, *, scope_user: Any = None) -> Dict[str, Any]:
+    async def cancel_order(self, db: AsyncSession, order_id: int, *, scope_user: Any = None) -> dict[str, Any]:
         """取消订单并**回滚库存**（仅未发货订单可取消）"""
         order = await db.get(Order, order_id)
         if order is None:
@@ -700,7 +700,7 @@ class ShopService:
         restore_stock: bool = False,
         reason: Optional[str] = None,
         scope_user: Any = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """标记退款（可选同时回滚库存，用于退货退款）"""
         order = await db.get(Order, order_id)
         if order is None:
@@ -727,7 +727,7 @@ class ShopService:
             extra={"payment_status": "refunded", "updated_at": datetime.now()},
         )
 
-    async def order_stats(self, db: AsyncSession, *, days: int = 30) -> Dict[str, Any]:
+    async def order_stats(self, db: AsyncSession, *, days: int = 30) -> dict[str, Any]:
         """订单统计：按状态计数 + 已结算金额（按币种无字段，故只给金额合计）"""
         since = datetime.now() - timedelta(days=days)
         by_status = (
@@ -756,7 +756,7 @@ class ShopService:
 
     # ------------------------------------------------------------------ 输出
     @staticmethod
-    def _product_out(row: Product) -> Dict[str, Any]:
+    def _product_out(row: Product) -> dict[str, Any]:
         return {
             "id": row.id,
             "name": row.name,
@@ -774,7 +774,7 @@ class ShopService:
         }
 
     @staticmethod
-    def _order_out(row: Order) -> Dict[str, Any]:
+    def _order_out(row: Order) -> dict[str, Any]:
         return {
             "id": row.id,
             "order_number": row.order_number,

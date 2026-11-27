@@ -80,7 +80,7 @@ def _as_plan_object(plan: Any) -> Any:
     return plan
 
 
-def _iter_plan_nodes(plan: Any) -> List[Dict[str, Any]]:
+def _iter_plan_nodes(plan: Any) -> list[dict[str, Any]]:
     """递归展开计划树（``Plan`` / ``Plans``），返回全部节点"""
     root = plan
     if isinstance(root, list) and root:
@@ -88,8 +88,8 @@ def _iter_plan_nodes(plan: Any) -> List[Dict[str, Any]]:
     if isinstance(root, dict) and "Plan" in root:
         root = root["Plan"]
 
-    nodes: List[Dict[str, Any]] = []
-    stack: List[Any] = [root] if isinstance(root, dict) else []
+    nodes: list[dict[str, Any]] = []
+    stack: list[Any] = [root] if isinstance(root, dict) else []
     while stack:
         node = stack.pop()
         if not isinstance(node, dict):
@@ -99,7 +99,7 @@ def _iter_plan_nodes(plan: Any) -> List[Dict[str, Any]]:
     return nodes
 
 
-def analyze_explain_plan(plan: Any) -> Dict[str, Any]:
+def analyze_explain_plan(plan: Any) -> dict[str, Any]:
     """解析 ``EXPLAIN (FORMAT JSON)`` 计划为结构化发现 + 建议"""
     nodes = _iter_plan_nodes(plan)
     if not nodes:
@@ -112,8 +112,8 @@ def analyze_explain_plan(plan: Any) -> Dict[str, Any]:
             "recommendations": ["未能解析查询计划：返回值不是 PostgreSQL 的 JSON 计划"],
         }
 
-    node_types: Dict[str, int] = {}
-    seq_scan_tables: List[str] = []
+    node_types: dict[str, int] = {}
+    seq_scan_tables: list[str] = []
     for node in nodes:
         node_type = str(node.get("Node Type") or "Unknown")
         node_types[node_type] = node_types.get(node_type, 0) + 1
@@ -138,7 +138,7 @@ def analyze_explain_plan(plan: Any) -> Dict[str, Any]:
         reverse=True,
     )[:3]
 
-    recommendations: List[str] = []
+    recommendations: list[str] = []
     if seq_scan_tables:
         recommendations.append(
             "存在全表扫描（Seq Scan）：" + "、".join(seq_scan_tables)
@@ -177,7 +177,7 @@ class QueryOptimizerService:
         limit: int = 20,
         min_executions: int = 10,
         max_avg_duration: float = 0.5,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """按指纹聚合的慢查询分析（数据源：引擎事件采集，进程内队列）"""
         return {
             "data_source": "slow_query_logger（引擎 after_cursor_execute 事件采集，进程内队列）",
@@ -193,7 +193,7 @@ class QueryOptimizerService:
             "suggestions": slow_query_logger.get_optimization_suggestions(),
         }
 
-    async def explain(self, db: AsyncSession, sql: str) -> Dict[str, Any]:
+    async def explain(self, db: AsyncSession, sql: str) -> dict[str, Any]:
         """对指定 SELECT 真跑 ``EXPLAIN (FORMAT JSON)``（不执行目标语句）"""
         safe_sql = assert_explainable_select(sql)
         try:

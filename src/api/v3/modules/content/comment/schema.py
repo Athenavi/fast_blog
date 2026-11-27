@@ -20,7 +20,7 @@ class CommentPublicOut(SchemaBase):
     author_url: Optional[str] = None
     likes: int = 0
     created_at: Optional[datetime] = None
-    children: List["CommentPublicOut"] = Field(default_factory=list)
+    children: list["CommentPublicOut"] = Field(default_factory=list)
 
 
 CommentPublicOut.model_rebuild()
@@ -63,13 +63,13 @@ class CommentUpdate(SchemaBase):
 
 
 class CommentBatchDeleteRequest(SchemaBase):
-    ids: List[int] = Field(min_length=1)
+    ids: list[int] = Field(min_length=1)
 
 
 class CommentBatchDecideRequest(SchemaBase):
     """批量审核：approve=True 通过 / False 拒绝"""
 
-    ids: List[int] = Field(min_length=1, description="评论 id 列表")
+    ids: list[int] = Field(min_length=1, description="评论 id 列表")
     approve: bool = Field(default=True)
 
 

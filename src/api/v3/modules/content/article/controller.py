@@ -248,7 +248,7 @@ async def batch_publish_articles(
 
 @router.post("/reorder", response_model=ResponseModel, summary="批量重排文章")
 async def reorder_articles(
-    items: List[dict],
+    items: list[dict],
     db: DBSession,
     _current: CurrentUser,
     _perm=AuthControl(codes.ARTICLE_EDIT),

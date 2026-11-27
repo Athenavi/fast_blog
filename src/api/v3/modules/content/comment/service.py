@@ -72,10 +72,10 @@ def to_public_out(comment: Comment) -> dict:
     }
 
 
-def build_tree(items: Sequence[dict]) -> List[dict]:
+def build_tree(items: Sequence[dict]) -> list[dict]:
     """按 ``parent_id`` 组装回复树（按时间正序）"""
     by_id = {item["id"]: item for item in items}
-    roots: List[dict] = []
+    roots: list[dict] = []
     for item in by_id.values():
         parent = by_id.get(item["parent_id"]) if item["parent_id"] else None
         if parent is not None and parent["id"] != item["id"]:
@@ -83,7 +83,7 @@ def build_tree(items: Sequence[dict]) -> List[dict]:
         else:
             roots.append(item)
 
-    def _sort(nodes: List[dict]) -> List[dict]:
+    def _sort(nodes: list[dict]) -> list[dict]:
         nodes.sort(key=lambda node: (node.get("created_at") or datetime.min, node["id"]))
         for node in nodes:
             _sort(node["children"])
@@ -108,7 +108,7 @@ class CommentService:
         order_by: Optional[str] = None,
         order: str = "desc",
         scope_user: Any = None,
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         items, total = await comment_crud.list(
             db,
             page=page,
@@ -123,7 +123,7 @@ class CommentService:
 
     async def list_pending(
         self, db: AsyncSession, *, page: int = 1, page_size: int = 20, scope_user: Any = None
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         return await self.list_comments(
             db, page=page, page_size=page_size, is_approved=False, scope_user=scope_user
         )
@@ -345,7 +345,7 @@ class CommentService:
 
     async def article_tree(
         self, db: AsyncSession, article_id: int, *, approved_only: bool = True
-    ) -> List[dict]:
+    ) -> list[dict]:
         """某文章的公开评论树"""
         stmt = select(Comment).where(Comment.article_id == article_id)
         if approved_only:

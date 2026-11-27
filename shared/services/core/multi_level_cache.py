@@ -235,7 +235,7 @@ class MultiLevelCache:
 
         logger.info("[MultiLevelCache] 所有缓存层级已清空")
 
-    async def warmup(self, keys_data: List[Dict[str, Any]]):
+    async def warmup(self, keys_data: list[dict[str, Any]]):
         """
         缓存预热
 
@@ -254,7 +254,7 @@ class MultiLevelCache:
 
         logger.info("[MultiLevelCache] 缓存预热完成")
 
-    def get_stats(self) -> Dict[str, Any]:
+    def get_stats(self) -> dict[str, Any]:
         """
         获取缓存统计信息
 

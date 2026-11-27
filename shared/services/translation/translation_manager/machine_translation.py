@@ -75,7 +75,7 @@ class MachineTranslationService:
         provider: str = "baidu",
         api_key: Optional[str] = None,
         secret_key: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """翻译文本"""
         if provider not in self.providers:
             return {"success": False, "error": f"不支持的翻译提供商: {provider}"}
@@ -108,14 +108,14 @@ class MachineTranslationService:
     
     async def batch_translate(
         self,
-        texts: List[str],
+        texts: list[str],
         source_lang: str,
         target_lang: str,
         provider: str = "baidu",
         api_key: Optional[str] = None,
         secret_key: Optional[str] = None,
         delay_between_requests: float = 1.0
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """批量翻译"""
         results = []
         success_count = 0
@@ -157,7 +157,7 @@ class MachineTranslationService:
         target_lang: str,
         app_id: Optional[str] = None,
         secret_key: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """使用百度翻译"""
         app_id = app_id or os.getenv(API_KEYS["baidu"][0], "")
         secret_key = secret_key or os.getenv(API_KEYS["baidu"][1], "")
@@ -204,7 +204,7 @@ class MachineTranslationService:
         target_lang: str,
         app_key: Optional[str] = None,
         app_secret: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """使用有道翻译"""
         app_key = app_key or os.getenv(API_KEYS["youdao"][0], "")
         app_secret = app_secret or os.getenv(API_KEYS["youdao"][1], "")
@@ -254,7 +254,7 @@ class MachineTranslationService:
         source_lang: str,
         target_lang: str,
         auth_key: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """使用 DeepL 翻译"""
         auth_key = auth_key or os.getenv(API_KEYS["deepl"][0], "")
         
@@ -294,7 +294,7 @@ class MachineTranslationService:
                 "provider": "deepl"
             }
     
-    def get_translation_memory_stats(self) -> Dict[str, Any]:
+    def get_translation_memory_stats(self) -> dict[str, Any]:
         """获取翻译记忆库统计"""
         return {
             "total_entries": len(self.translation_memory),

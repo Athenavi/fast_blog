@@ -20,10 +20,10 @@ class TranslationProgressTracker:
     def __init__(self):
         """初始化翻译进度跟踪器"""
         # 存储翻译数据 {language_code: {key: {translated: bool, translator: str, updated_at: ...}}}
-        self.translations: Dict[str, Dict[str, Dict[str, Any]]] = {}
+        self.translations: dict[str, dict[str, dict[str, Any]]] = {}
 
         # 贡献者统计 {user_id: {translations_count, last_contribution}}
-        self.contributors: Dict[int, Dict[str, Any]] = {}
+        self.contributors: dict[int, dict[str, Any]] = {}
 
     def register_translation(
             self,
@@ -65,7 +65,7 @@ class TranslationProgressTracker:
             self.contributors[translator_id]['translations_count'] += 1
             self.contributors[translator_id]['last_contribution'] = datetime.now().isoformat()
 
-    def get_language_progress(self, language_code: str) -> Dict[str, Any]:
+    def get_language_progress(self, language_code: str) -> dict[str, Any]:
         """
         获取语言翻译进度
         
@@ -104,7 +104,7 @@ class TranslationProgressTracker:
             'untranslated_keys': untranslated_keys[:50],  # 限制返回数量
         }
 
-    def get_all_languages_progress(self) -> List[Dict[str, Any]]:
+    def get_all_languages_progress(self) -> list[dict[str, Any]]:
         """
         获取所有语言的翻译进度
         
@@ -122,7 +122,7 @@ class TranslationProgressTracker:
 
         return results
 
-    def get_contributor_stats(self) -> List[Dict[str, Any]]:
+    def get_contributor_stats(self) -> list[dict[str, Any]]:
         """
         获取贡献者统计
         
@@ -144,7 +144,7 @@ class TranslationProgressTracker:
 
         return contributors_list
 
-    def generate_progress_report(self) -> Dict[str, Any]:
+    def generate_progress_report(self) -> dict[str, Any]:
         """
         生成翻译进度报告
         
@@ -181,7 +181,7 @@ class TranslationProgressTracker:
             self,
             language_code: str,
             limit: int = 100
-    ) -> List[str]:
+    ) -> list[str]:
         """
         获取未翻译的字符串
         

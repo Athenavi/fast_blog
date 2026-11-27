@@ -20,7 +20,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 from src.api.v3.core.exceptions import BadRequestError
 
 #: 支持的字段类型（首批；够覆盖绝大多数内容型需求）
-FIELD_TYPES: Tuple[str, ...] = (
+FIELD_TYPES: tuple[str, ...] = (
     "text",
     "textarea",
     "richtext",
@@ -43,7 +43,7 @@ MAX_VALUE_LENGTH = 255
 
 # ---------------------------------------------------------------- 定义解析
 
-def parse_fields(raw: Optional[str]) -> List[dict]:
+def parse_fields(raw: Optional[str]) -> list[dict]:
     """解析定义文本；空或非法返回空列表（是否报错由调用方决定）。"""
     if not raw:
         return []
@@ -70,7 +70,7 @@ def _as_number(value: Any, key: str, bound: str) -> Optional[float]:
         raise BadRequestError(f"字段 {key} 的 {bound} 必须是数字") from exc
 
 
-def validate_field_definitions(raw: Any) -> List[dict]:
+def validate_field_definitions(raw: Any) -> list[dict]:
     """校验字段定义，返回**规范化副本**；不合法抛 ``BadRequestError``。"""
     if raw in (None, "", []):
         return []
@@ -88,7 +88,7 @@ def validate_field_definitions(raw: Any) -> List[dict]:
     if len(parsed) > MAX_FIELDS:
         raise BadRequestError(f"字段数量超过上限 {MAX_FIELDS}")
 
-    normalized: List[dict] = []
+    normalized: list[dict] = []
     seen: set[str] = set()
     for index, item in enumerate(parsed):
         if not isinstance(item, dict):
@@ -109,7 +109,7 @@ def validate_field_definitions(raw: Any) -> List[dict]:
                 f"字段 {key} 的类型 {ftype or '空'} 不支持（可选：{'/'.join(FIELD_TYPES)}）"
             )
 
-        spec: Dict[str, Any] = {"key": key, "type": ftype}
+        spec: dict[str, Any] = {"key": key, "type": ftype}
         label = str(item.get("label") or "").strip()
         if label:
             spec["label"] = label[:100]
@@ -217,7 +217,7 @@ def _coerce(spec: dict, value: Any) -> str:
     return text
 
 
-def validate_values(definitions: Iterable[dict], values: Dict[str, Any]) -> Dict[str, str]:
+def validate_values(definitions: Iterable[dict], values: dict[str, Any]) -> dict[str, str]:
     """按定义校验并规范化全部取值，返回 ``{key: 可入库字符串}``。
 
     规则：必填缺失 → 报错；未定义的 key → 报错（防拼错字段名静默丢数据）；
@@ -229,7 +229,7 @@ def validate_values(definitions: Iterable[dict], values: Dict[str, Any]) -> Dict
     if unknown:
         raise BadRequestError(f"存在未定义的字段：{', '.join(unknown)}")
 
-    result: Dict[str, str] = {}
+    result: dict[str, str] = {}
     for key, spec in specs.items():
         raw = values.get(key)
         blank = raw is None or (isinstance(raw, str) and not raw.strip())

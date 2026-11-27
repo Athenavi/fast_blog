@@ -44,14 +44,14 @@ _HREF_RE = re.compile(r"""href=["']([^"']+)["']""", re.IGNORECASE)
 
 
 # ---------------------------------------------------------------------- HTML 解析
-def parse_content_structure(content: str) -> Dict[str, Any]:
+def parse_content_structure(content: str) -> dict[str, Any]:
     """从正文解析标题层级、图片、站内链接
 
     优先用 BeautifulSoup；不可用时用正则兜底（保证功能可用，只是精度下降）。
     """
-    headings: Dict[str, List[str]] = {"h1": [], "h2": [], "h3": []}
-    images: List[Dict[str, str]] = []
-    hrefs: List[str] = []
+    headings: dict[str, list[str]] = {"h1": [], "h2": [], "h3": []}
+    images: list[dict[str, str]] = []
+    hrefs: list[str] = []
 
     if not content:
         return {"headings": headings, "images": images, "hrefs": hrefs}
@@ -95,7 +95,7 @@ def is_internal_href(href: str) -> bool:
 
 def resolve_article_id(
     href: str,
-    slug_to_id: Dict[str, int],
+    slug_to_id: dict[str, int],
     id_set: Iterable[int],
 ) -> Optional[int]:
     """把站内 href 解析成文章 id（支持 /articles/12、/article/12.html、/p/12、/{slug}）"""
@@ -128,7 +128,7 @@ class SEOService:
         ids: Optional[Sequence[int]] = None,
         only_published: bool = False,
         limit: int = 200,
-    ) -> List[Article]:
+    ) -> list[Article]:
         stmt = select(Article).where(Article.status != STATUS_DELETED)
         if ids:
             stmt = stmt.where(Article.id.in_(list(ids)))
@@ -137,7 +137,7 @@ class SEOService:
         stmt = stmt.order_by(Article.id.desc()).limit(max(1, limit))
         return list((await db.execute(stmt)).scalars().all())
 
-    async def _contents_map(self, db: AsyncSession, article_ids: Sequence[int]) -> Dict[int, str]:
+    async def _contents_map(self, db: AsyncSession, article_ids: Sequence[int]) -> dict[int, str]:
         if not article_ids:
             return {}
         stmt = (
@@ -145,16 +145,16 @@ class SEOService:
             .where(ArticleContent.article.in_(list(article_ids)))
             .order_by(ArticleContent.id.asc())
         )
-        contents: Dict[int, str] = {}
+        contents: dict[int, str] = {}
         for row in (await db.execute(stmt)).scalars().all():
             contents.setdefault(row.article, row.content or "")
         return contents
 
-    async def _seo_map(self, db: AsyncSession, article_ids: Sequence[int]) -> Dict[int, dict]:
+    async def _seo_map(self, db: AsyncSession, article_ids: Sequence[int]) -> dict[int, dict]:
         if not article_ids:
             return {}
         stmt = select(ArticleSEO).where(ArticleSEO.article_id.in_(list(article_ids)))
-        result: Dict[int, dict] = {}
+        result: dict[int, dict] = {}
         for row in (await db.execute(stmt)).scalars().all():
             try:
                 result[row.article_id] = row.to_dict()
@@ -175,7 +175,7 @@ class SEOService:
         return internal_link_service
 
     @staticmethod
-    def _resolve_seo_fields(article: Article, seo: Optional[dict]) -> Tuple[str, str, List[str]]:
+    def _resolve_seo_fields(article: Article, seo: Optional[dict]) -> tuple[str, str, list[str]]:
         """标题/描述/关键词：优先 article_seo，回退文章字段（键名做了兼容）"""
         seo = seo or {}
         title = (
@@ -293,7 +293,7 @@ class SEOService:
     # ------------------------------------------------------------------ 内链
     async def _link_graph(
         self, db: AsyncSession, *, scan_limit: int = 500
-    ) -> Tuple[List[dict], List[dict], Dict[int, dict]]:
+    ) -> tuple[list[dict], list[dict], dict[int, dict]]:
         """构建文章列表 + 内链图（source_article_id / target_article_id）"""
         articles = await self._articles(db, only_published=True, limit=scan_limit)
         contents = await self._contents_map(db, [article.id for article in articles])
@@ -310,7 +310,7 @@ class SEOService:
         slug_to_id = {a["slug"]: a["id"] for a in all_articles if a.get("slug")}
         id_set = {a["id"] for a in all_articles}
 
-        links: List[dict] = []
+        links: list[dict] = []
         for article in all_articles:
             for href in parse_content_structure(article["content"])["hrefs"]:
                 target = resolve_article_id(href, slug_to_id, id_set)

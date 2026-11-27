@@ -27,7 +27,7 @@ from shared.logging import default_logger as logger
 from shared.services.performance.slow_query_logger import slow_query_logger
 
 _CONTEXT_ATTR = "_fb_query_started_at"
-_INSTALLED: Set[int] = set()
+_INSTALLED: set[int] = set()
 
 
 def _env_flag(name: str, default: bool) -> bool:

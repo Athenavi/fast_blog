@@ -35,7 +35,7 @@ def get_current_version() -> str:
         return Path("version.txt").read_text(encoding="utf-8").strip()
 
 
-def get_backend_versions() -> List[str]:
+def get_backend_versions() -> list[str]:
     """后端 Python 依赖版本"""
     versions = [f"- Python: {platform.python_version()}"]
     try:
@@ -70,7 +70,7 @@ def get_backend_versions() -> List[str]:
     return versions
 
 
-def get_frontend_versions() -> List[str]:
+def get_frontend_versions() -> list[str]:
     """前端 Nuxt 依赖版本"""
     versions = []
     pkg_path = project_root / "frontend" / "web" / "package.json"
@@ -98,7 +98,7 @@ def get_frontend_versions() -> List[str]:
     return versions if versions else ["- 无依赖信息"]
 
 
-def format_version_list(versions: List[str]) -> str:
+def format_version_list(versions: list[str]) -> str:
     return "\n".join(versions) if versions else "- 暂无版本信息"
 
 
@@ -140,17 +140,17 @@ class ReleaseBuilder:
                 sha.update(chunk)
         return sha.hexdigest()
 
-    def _copy_tree_collecting(self, src: Path, dst: Path) -> List[Path]:
+    def _copy_tree_collecting(self, src: Path, dst: Path) -> list[Path]:
         """复制目录并返回所有目标文件路径列表（跳过缓存与本地产物）"""
         shutil.copytree(src, dst, ignore=_release_ignore(), dirs_exist_ok=True)
         return [p for p in dst.rglob("*") if p.is_file()]
 
-    def _copy_file_collecting(self, src: Path, dst: Path) -> List[Path]:
+    def _copy_file_collecting(self, src: Path, dst: Path) -> list[Path]:
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         return [dst]
 
-    def copy_backend_files(self) -> List[Path]:
+    def copy_backend_files(self) -> list[Path]:
         print("复制后端文件...")
         files = []
         backend_dirs = [
@@ -172,7 +172,7 @@ class ReleaseBuilder:
                 files.extend(self._copy_file_collecting(src, self.release_dir / fname))
         return files
 
-    def build_frontend(self) -> List[Path]:
+    def build_frontend(self) -> list[Path]:
         print("构建前端 (Nuxt)...")
         frontend_dir = self.project_root / "frontend" / "web"
         if not frontend_dir.exists():
@@ -215,7 +215,7 @@ class ReleaseBuilder:
             print(f"ERROR: 前端构建异常: {e}")
         return []
 
-    def create_startup_scripts(self) -> List[Path]:
+    def create_startup_scripts(self) -> list[Path]:
         print("创建启动脚本...")
         win_script = self.release_dir / "start.bat"
         win_script.write_text(
@@ -230,7 +230,7 @@ class ReleaseBuilder:
         unix_script.chmod(0o755)
         return [win_script, unix_script]
 
-    def create_checksums(self, all_files: List[Path]) -> Path:
+    def create_checksums(self, all_files: list[Path]) -> Path:
         print("创建校验和文件...")
         checksums = {}
         for f in all_files:
@@ -244,7 +244,7 @@ class ReleaseBuilder:
         checksum_file.write_text(json.dumps(checksums, indent=2, ensure_ascii=False), encoding="utf-8")
         return checksum_file
 
-    def parse_commit_message(self, subject: str) -> Optional[Dict]:
+    def parse_commit_message(self, subject: str) -> Optional[dict]:
         pattern = r"^(?P<type>\w+)(?:\((?P<scope>[\w-]+)\))?(?P<breaking>!)?:\s*(?P<subject>.+)$"
         m = re.match(pattern, subject)
         if m:
@@ -256,7 +256,7 @@ class ReleaseBuilder:
             }
         return None
 
-    def get_commits_since_last_tag(self) -> List[Dict]:
+    def get_commits_since_last_tag(self) -> list[dict]:
         commits = []
         try:
             subprocess.run(["git", "rev-parse", "--git-dir"], check=True, capture_output=True)
@@ -306,7 +306,7 @@ class ReleaseBuilder:
             print(f"WARNING: Git 信息获取失败: {e}")
         return commits
 
-    def _format_commit_entry(self, c: Dict) -> str:
+    def _format_commit_entry(self, c: dict) -> str:
         scope = f"**{c['scope']}**: " if c.get("scope") else ""
         entry = f"- {scope}{c['subject']} ({c['hash']})"
         if c.get("body"):
@@ -383,7 +383,7 @@ class ReleaseBuilder:
         print(f"ZIP 已创建: {zip_path} ({zip_path.stat().st_size / 1024 / 1024:.2f} MB)")
         return zip_path
 
-    def build(self) -> Dict:
+    def build(self) -> dict:
         start = time.time()
         try:
             files = []
@@ -431,7 +431,7 @@ class UpdatePackageBuilder:
         self.build_temp = Path(tempfile.mkdtemp(prefix="fastblog_update_"))
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
-    def get_changed_files(self, base_version: str) -> List[str]:
+    def get_changed_files(self, base_version: str) -> list[str]:
         try:
             res = subprocess.run(
                 ["git", "diff", "--name-only", f"v{base_version}", f"v{self.version}"],
@@ -443,7 +443,7 @@ class UpdatePackageBuilder:
             print(f"ERROR: 获取变更文件失败: {e}")
         return []
 
-    def collect_update_files(self, changed_files: List[str]) -> List[Path]:
+    def collect_update_files(self, changed_files: list[str]) -> list[Path]:
         include_dirs = [
             "src", "shared", "config",
             "scripts", "frontend"  # 前端源码目录（Nuxt）

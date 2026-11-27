@@ -18,7 +18,7 @@ class MenuItemOut(SchemaBase):
     order_index: int = 0
     is_active: bool = True
     created_at: Optional[datetime] = None
-    children: List["MenuItemOut"] = Field(default_factory=list)
+    children: list["MenuItemOut"] = Field(default_factory=list)
 
 
 MenuItemOut.model_rebuild()
@@ -32,7 +32,7 @@ class MenuOut(SchemaBase):
     is_active: bool = True
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
-    items: List[MenuItemOut] = Field(default_factory=list)
+    items: list[MenuItemOut] = Field(default_factory=list)
 
 
 class MenuCreate(SchemaBase):
@@ -71,4 +71,4 @@ class MenuItemOrder(SchemaBase):
 
 
 class MenuItemOrderRequest(SchemaBase):
-    items: List[MenuItemOrder] = Field(default_factory=list, description="菜单项新顺序")
+    items: list[MenuItemOrder] = Field(default_factory=list, description="菜单项新顺序")

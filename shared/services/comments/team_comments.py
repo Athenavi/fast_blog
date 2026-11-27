@@ -34,8 +34,8 @@ class TeamCommentService:
             author_name: str,
             text: str,
             parent_id: Optional[int] = None,
-            mentions: Optional[List[int]] = None
-    ) -> Dict[str, Any]:
+            mentions: Optional[list[int]] = None
+    ) -> dict[str, Any]:
         """
         创建评论
 
@@ -81,7 +81,7 @@ class TeamCommentService:
             comment_id: int,
             author_id: int,
             text: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         更新评论
 
@@ -157,7 +157,7 @@ class TeamCommentService:
             comment_id: int,
             resolver_id: int,
             resolver_name: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         标记评论为已解决
 
@@ -194,7 +194,7 @@ class TeamCommentService:
             include_resolved: bool = True,
             page: int = 1,
             per_page: int = 50
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         获取内容的评论（支持分页，批量加载回复避免 N+1）
 
@@ -249,7 +249,7 @@ class TeamCommentService:
         all_replies = replies_result.scalars().all()
 
         # 将回复按 parent_id 分组
-        replies_by_parent: Dict[int, List[Dict[str, Any]]] = {}
+        replies_by_parent: dict[int, list[dict[str, Any]]] = {}
         for reply in all_replies:
             replies_by_parent.setdefault(reply.parent_id, []).append(reply.to_dict())
 
@@ -277,7 +277,7 @@ class TeamCommentService:
             db: AsyncSession,
             user_id: int,
             unread_only: bool = False
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         获取用户的@提及
 
@@ -306,7 +306,7 @@ class TeamCommentService:
             db: AsyncSession,
             content_id: Optional[int] = None,
             content_type: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         获取评论统计
 
@@ -354,7 +354,7 @@ class TeamCommentService:
             await self._delete_comment_recursive(db, child.id)
             await db.delete(child)
 
-    async def _get_replies(self, db: AsyncSession, parent_id: int) -> List[Dict[str, Any]]:
+    async def _get_replies(self, db: AsyncSession, parent_id: int) -> list[dict[str, Any]]:
         """获取评论的回复"""
         result = await db.execute(
             select(TeamComment)

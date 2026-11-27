@@ -59,7 +59,7 @@ def backup_key_material() -> bytes:
     return secret
 
 
-def _derive(key_material: bytes, salt: bytes) -> Tuple[bytes, bytes]:
+def _derive(key_material: bytes, salt: bytes) -> tuple[bytes, bytes]:
     okm = HKDF(
         algorithm=hashes.SHA256(), length=64, salt=salt, info=_HKDF_INFO
     ).derive(key_material)

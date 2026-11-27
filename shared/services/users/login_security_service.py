@@ -25,7 +25,7 @@ class LoginSecurityService:
 
     async def record_login_attempt_async(self, username: str, ip_address: str,
                                          user_agent: str = '', is_success: bool = False,
-                                         failure_reason: str = '', db: AsyncSession = None) -> Dict:
+                                         failure_reason: str = '', db: AsyncSession = None) -> dict:
         """
         异步记录登录尝试
 
@@ -65,7 +65,7 @@ class LoginSecurityService:
                 await db.rollback()
             return {'status': 'error', 'message': str(e)}
 
-    async def check_account_locked_async(self, username: str, db: AsyncSession = None) -> Tuple[
+    async def check_account_locked_async(self, username: str, db: AsyncSession = None) -> tuple[
         bool, Optional[datetime]]:
         """
         异步检查账户是否被锁定（基于用户名）
@@ -196,7 +196,7 @@ class LoginSecurityService:
                 await db.rollback()
             return False
 
-    async def get_login_history_async(self, username: str, limit: int = 50, db: AsyncSession = None) -> List[Dict]:
+    async def get_login_history_async(self, username: str, limit: int = 50, db: AsyncSession = None) -> list[dict]:
         """
         异步获取用户登录历史
 
@@ -234,7 +234,7 @@ class LoginSecurityService:
             logger.error(f"Failed to get login history: {e}")
             return []
 
-    async def get_security_stats_async(self, username: str, db: AsyncSession = None) -> Dict:
+    async def get_security_stats_async(self, username: str, db: AsyncSession = None) -> dict:
         """
         异步获取用户安全统计
 
@@ -329,7 +329,7 @@ class LoginSecurityService:
             logger.error(f"Failed to get security stats: {e}")
             return {}
 
-    async def get_locked_users_async(self, db: AsyncSession = None) -> List[Dict]:
+    async def get_locked_users_async(self, db: AsyncSession = None) -> list[dict]:
         """
         异步获取所有被锁定的用户(管理员)
 
@@ -383,7 +383,7 @@ class LoginSecurityService:
             logger.error(f"Failed to get locked users: {e}")
             return []
 
-    def _generate_device_fingerprint(self, device_info: Dict,
+    def _generate_device_fingerprint(self, device_info: dict,
                                      user_agent: str = '') -> str:
         """
         生成设备指纹（保留用于向后兼容）

@@ -46,14 +46,14 @@ class ComplianceAuditPlugin(BasePlugin):
 
     # ─── 核心方法 ─────────────────────────────────
 
-    def check_pci_dss(self) -> Dict[str, Any]:
+    def check_pci_dss(self) -> dict[str, Any]:
         """
         执行 PCI DSS 合规检查（基于系统实际配置）
 
         Returns:
             审计结论 + 逐项检查结果
         """
-        checks: List[Dict[str, Any]] = []
+        checks: list[dict[str, Any]] = []
 
         # 1. 网络安全 — 检查 TLS / HTTPS 配置
         tls_ok = self._check_tls()
@@ -188,7 +188,7 @@ class ComplianceAuditPlugin(BasePlugin):
             "checks": checks,
         }
 
-    def check_gdpr(self, user_data: Dict[str, Any] = None) -> Dict[str, Any]:
+    def check_gdpr(self, user_data: dict[str, Any] = None) -> dict[str, Any]:
         """
         执行 GDPR 合规检查
 

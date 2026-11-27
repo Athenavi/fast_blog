@@ -68,7 +68,7 @@ class RecommendationService:
 
         logger.debug(f"Recorded {action_type} for user {user_id} on article {article_id}")
 
-    def update_article_features(self, article_id: int, features: Dict):
+    def update_article_features(self, article_id: int, features: dict):
         """
         更新文章特征
         
@@ -80,7 +80,7 @@ class RecommendationService:
 
     def get_personalized_recommendations(self, user_id: int,
                                          limit: int = None,
-                                         exclude_articles: List[int] = None) -> List[Dict]:
+                                         exclude_articles: list[int] = None) -> list[dict]:
         """
         获取个性化推荐
         
@@ -126,7 +126,7 @@ class RecommendationService:
         # 返回top N
         return scored_articles[:limit]
 
-    def _get_user_interests(self, user_id: int) -> Dict[str, float]:
+    def _get_user_interests(self, user_id: int) -> dict[str, float]:
         """
         获取用户兴趣标签权重
         
@@ -177,7 +177,7 @@ class RecommendationService:
         return dict(tag_weights)
 
     def _calculate_recommendation_score(self, user_id: int, article_id: int,
-                                        features: Dict, user_interests: Dict) -> float:
+                                        features: dict, user_interests: dict) -> float:
         """
         计算文章推荐分数
         
@@ -224,7 +224,7 @@ class RecommendationService:
 
         return score
 
-    def _get_user_preferred_categories(self, user_id: int) -> List[str]:
+    def _get_user_preferred_categories(self, user_id: int) -> list[str]:
         """
         获取用户偏好的分类
         
@@ -246,7 +246,7 @@ class RecommendationService:
         return [cat for cat, _ in category_counts.most_common(3)]
 
     def _get_popular_articles(self, limit: int,
-                              exclude_articles: List[int] = None) -> List[Dict]:
+                              exclude_articles: list[int] = None) -> list[dict]:
         """
         获取热门文章(用于冷启动)
         
@@ -281,7 +281,7 @@ class RecommendationService:
         return scored_articles[:limit]
 
     def get_trending_articles(self, window: str = '24h',
-                              limit: int = 10) -> List[Dict]:
+                              limit: int = 10) -> list[dict]:
         """
         获取Trending文章
         
@@ -349,7 +349,7 @@ class RecommendationService:
 
         return trending
 
-    def get_rising_stars(self, limit: int = 10) -> List[Dict]:
+    def get_rising_stars(self, limit: int = 10) -> list[dict]:
         """
         获取Rising Stars(新锐博主)
         基于近期发文数量和互动增长
@@ -427,7 +427,7 @@ class RecommendationService:
         self.db = db_session
 
     def get_similar_articles(self, article_id: int,
-                             limit: int = 5) -> List[Dict]:
+                             limit: int = 5) -> list[dict]:
         """
         获取相似文章(基于内容相似度)
         

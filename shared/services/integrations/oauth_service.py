@@ -112,7 +112,7 @@ class OAuthService:
         client_id: str,
         client_secret: str,
         redirect_uri: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         用授权码交换访问令牌
         
@@ -175,7 +175,7 @@ class OAuthService:
         self,
         provider: str,
         access_token: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         获取用户信息
         
@@ -217,7 +217,7 @@ class OAuthService:
                 "user": normalized
             }
     
-    def _normalize_user_info(self, provider: str, raw_data: Dict) -> Dict[str, Any]:
+    def _normalize_user_info(self, provider: str, raw_data: dict) -> dict[str, Any]:
         """
         标准化不同提供商的用户信息
         
@@ -285,7 +285,7 @@ class OAuthService:
         
         return raw_data
     
-    def get_supported_providers(self) -> List[Dict[str, Any]]:
+    def get_supported_providers(self) -> list[dict[str, Any]]:
         """获取支持的OAuth提供商列表"""
         return [
             {

@@ -35,7 +35,7 @@ logger = get_logger("security.anomaly")
 #: 阈值持久化键（``system_settings``，值为 JSON 文本）
 THRESHOLDS_KEY = "security.anomaly.thresholds"
 
-DEFAULT_THRESHOLDS: Dict[str, Any] = {
+DEFAULT_THRESHOLDS: dict[str, Any] = {
     "brute_force_failures": 5,
     "brute_force_window_minutes": 15,
     "spray_usernames": 5,
@@ -69,7 +69,7 @@ def _severity(count: int, threshold: int) -> str:
     return "medium"
 
 
-def _ip_weight(item: Dict[str, Any]) -> int:
+def _ip_weight(item: dict[str, Any]) -> int:
     """可疑 IP 的加权分（不同异常类型权重不同）"""
     kind = item["type"]
     if kind == "brute_force":
@@ -85,10 +85,10 @@ class AnomalyDetectionService:
     """异常行为检测（真表聚合 + 可持久化阈值）"""
 
     # ------------------------------------------------------------------ 阈值
-    async def load_thresholds(self, db: AsyncSession) -> Dict[str, Any]:
+    async def load_thresholds(self, db: AsyncSession) -> dict[str, Any]:
         """读取阈值（缺失或损坏时回退默认值）"""
         row = await setting_crud.get_by(db, setting_key=THRESHOLDS_KEY)
-        stored: Dict[str, Any] = {}
+        stored: dict[str, Any] = {}
         if row is not None and row.setting_value:
             try:
                 parsed = json.loads(row.setting_value)
@@ -104,8 +104,8 @@ class AnomalyDetectionService:
         return merged
 
     async def save_thresholds(
-        self, db: AsyncSession, values: Dict[str, Any]
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, values: dict[str, Any]
+    ) -> dict[str, Any]:
         """增量更新阈值并持久化（未知键一律拒绝，避免写脏数据）
 
         注意：``system_settings`` 表没有 ``created_by`` 列，故不记录修改人；
@@ -139,22 +139,22 @@ class AnomalyDetectionService:
 
     # ------------------------------------------------------------------ 检测
     async def detect(
-        self, db: AsyncSession, *, limit: Optional[int] = None, thresholds: Optional[Dict[str, Any]] = None
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, *, limit: Optional[int] = None, thresholds: Optional[dict[str, Any]] = None
+    ) -> dict[str, Any]:
         """执行四类检测并汇总（全部来自真表聚合，无内存态）"""
         th = thresholds or await self.load_thresholds(db)
         now = datetime.now()
         limit = int(limit or th["max_items"])
-        items: List[Dict[str, Any]] = []
+        items: list[dict[str, Any]] = []
 
         items.extend(await self._detect_brute_force(db, now, th, limit))
         items.extend(await self._detect_credential_spray(db, now, th, limit))
         items.extend(await self._detect_unusual_hours(db, now, th, limit))
         items.extend(await self._detect_rate_abuse(db, now, th, limit))
 
-        by_type: Dict[str, int] = {}
-        by_severity: Dict[str, int] = {}
-        ip_scores: Dict[str, Dict[str, Any]] = {}
+        by_type: dict[str, int] = {}
+        by_severity: dict[str, int] = {}
+        ip_scores: dict[str, dict[str, Any]] = {}
         for item in items:
             by_type[item["type"]] = by_type.get(item["type"], 0) + 1
             by_severity[item["severity"]] = by_severity.get(item["severity"], 0) + 1
@@ -164,7 +164,7 @@ class AnomalyDetectionService:
                 entry["score"] += _ip_weight(item)
                 entry["anomalies"].append(item["type"])
 
-        top_ips: Sequence[Dict[str, Any]] = sorted(
+        top_ips: Sequence[dict[str, Any]] = sorted(
             ip_scores.values(), key=lambda entry: entry["score"], reverse=True
         )[:10]
 
@@ -179,8 +179,8 @@ class AnomalyDetectionService:
 
     @staticmethod
     async def _detect_brute_force(
-        db: AsyncSession, now: datetime, th: Dict[str, Any], limit: int
-    ) -> List[Dict[str, Any]]:
+        db: AsyncSession, now: datetime, th: dict[str, Any], limit: int
+    ) -> list[dict[str, Any]]:
         threshold = int(th["brute_force_failures"])
         window = int(th["brute_force_window_minutes"])
         since = now - timedelta(minutes=window)
@@ -224,8 +224,8 @@ class AnomalyDetectionService:
 
     @staticmethod
     async def _detect_credential_spray(
-        db: AsyncSession, now: datetime, th: Dict[str, Any], limit: int
-    ) -> List[Dict[str, Any]]:
+        db: AsyncSession, now: datetime, th: dict[str, Any], limit: int
+    ) -> list[dict[str, Any]]:
         threshold = int(th["spray_usernames"])
         window = int(th["spray_window_minutes"])
         since = now - timedelta(minutes=window)
@@ -266,8 +266,8 @@ class AnomalyDetectionService:
 
     @staticmethod
     async def _detect_unusual_hours(
-        db: AsyncSession, now: datetime, th: Dict[str, Any], limit: int
-    ) -> List[Dict[str, Any]]:
+        db: AsyncSession, now: datetime, th: dict[str, Any], limit: int
+    ) -> list[dict[str, Any]]:
         threshold = int(th["unusual_hour_logins"])
         window_hours = int(th["unusual_hour_window_hours"])
         hour_start = int(th["unusual_hour_start"])
@@ -310,8 +310,8 @@ class AnomalyDetectionService:
 
     @staticmethod
     async def _detect_rate_abuse(
-        db: AsyncSession, now: datetime, th: Dict[str, Any], limit: int
-    ) -> List[Dict[str, Any]]:
+        db: AsyncSession, now: datetime, th: dict[str, Any], limit: int
+    ) -> list[dict[str, Any]]:
         threshold = int(th["rate_abuse_actions"])
         window = int(th["rate_abuse_window_minutes"])
         since = now - timedelta(minutes=window)

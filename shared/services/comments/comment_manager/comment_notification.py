@@ -72,7 +72,7 @@ class CommentNotificationService:
             self,
             email: str,
             user_id: Optional[int],
-            notification_data: Dict[str, Any]
+            notification_data: dict[str, Any]
     ) -> bool:
         """
         检查邮件频率限制

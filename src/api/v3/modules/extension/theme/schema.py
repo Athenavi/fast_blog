@@ -23,14 +23,14 @@ class ThemeInfoOut(SchemaBase):
 
 class ThemeConfigOut(SchemaBase):
     slug: Optional[str] = None
-    settings: Dict[str, Any] = Field(default_factory=dict)
-    component_slots: Dict[str, Any] = Field(default_factory=dict)
+    settings: dict[str, Any] = Field(default_factory=dict)
+    component_slots: dict[str, Any] = Field(default_factory=dict)
     settings_schema: Optional[Any] = None
 
 
 class ThemeConfigUpdate(SchemaBase):
-    settings: Dict[str, Any] = Field(default_factory=dict, description="主题设置项")
-    component_slots: Optional[Dict[str, Any]] = Field(
+    settings: dict[str, Any] = Field(default_factory=dict, description="主题设置项")
+    component_slots: Optional[dict[str, Any]] = Field(
         default=None, description="组件槽位映射（当前主题实现不支持时会被忽略并记录告警）"
     )
 
@@ -44,10 +44,10 @@ class ThemeCssOut(SchemaBase):
 class ThemeContractOut(SchemaBase):
     """主题契约（供前端做主题适配）"""
 
-    contract: Dict[str, Any] = Field(default_factory=dict)
+    contract: dict[str, Any] = Field(default_factory=dict)
 
 
 class ThemeSchemaOut(SchemaBase):
     slug: Optional[str] = None
-    settings_schema: Dict[str, Any] = Field(default_factory=dict)
-    slots: List[str] = Field(default_factory=list)
+    settings_schema: dict[str, Any] = Field(default_factory=dict)
+    slots: list[str] = Field(default_factory=list)

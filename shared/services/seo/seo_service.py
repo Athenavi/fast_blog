@@ -27,9 +27,9 @@ class SEOService:
 
     def generate_sitemap(
             self,
-            articles: List[Dict[str, Any]],
-            categories: List[Dict[str, Any]] = None,
-            pages: List[Dict[str, Any]] = None
+            articles: list[dict[str, Any]],
+            categories: list[dict[str, Any]] = None,
+            pages: list[dict[str, Any]] = None
     ) -> str:
         """
         生成XML站点地图
@@ -112,7 +112,7 @@ class SEOService:
 
     # ==================== Schema.org结构化数据 ====================
 
-    def generate_article_schema(self, article: Dict[str, Any]) -> Dict[str, Any]:
+    def generate_article_schema(self, article: dict[str, Any]) -> dict[str, Any]:
         """
         生成文章结构化数据
         
@@ -150,7 +150,7 @@ class SEOService:
 
         return schema
 
-    def generate_breadcrumb_schema(self, breadcrumbs: List[Dict[str, str]]) -> Dict[str, Any]:
+    def generate_breadcrumb_schema(self, breadcrumbs: list[dict[str, str]]) -> dict[str, Any]:
         """
         生成面包屑结构化数据
         
@@ -178,7 +178,7 @@ class SEOService:
 
         return schema
 
-    def generate_person_schema(self, person: Dict[str, Any]) -> Dict[str, Any]:
+    def generate_person_schema(self, person: dict[str, Any]) -> dict[str, Any]:
         """
         生成人员结构化数据
         
@@ -214,7 +214,7 @@ class SEOService:
 
         return schema
 
-    def generate_organization_schema(self, org: Dict[str, Any]) -> Dict[str, Any]:
+    def generate_organization_schema(self, org: dict[str, Any]) -> dict[str, Any]:
         """
         生成组织结构化数据
         
@@ -245,7 +245,7 @@ class SEOService:
 
         return schema
 
-    def generate_faq_schema(self, faqs: List[Dict[str, str]]) -> Dict[str, Any]:
+    def generate_faq_schema(self, faqs: list[dict[str, str]]) -> dict[str, Any]:
         """
         生成FAQ结构化数据
         
@@ -275,7 +275,7 @@ class SEOService:
 
         return schema
 
-    def generate_howto_schema(self, howto: Dict[str, Any]) -> Dict[str, Any]:
+    def generate_howto_schema(self, howto: dict[str, Any]) -> dict[str, Any]:
         """
         生成HowTo结构化数据
         
@@ -338,9 +338,9 @@ class SEOService:
 
     def generate_breadcrumbs(
             self,
-            article: Dict[str, Any] = None,
-            category: Dict[str, Any] = None
-    ) -> List[Dict[str, str]]:
+            article: dict[str, Any] = None,
+            category: dict[str, Any] = None
+    ) -> list[dict[str, str]]:
         """
         生成面包屑导航
         
@@ -429,9 +429,9 @@ class SEOService:
 
     def detect_duplicate_content(
             self,
-            urls: List[str],
+            urls: list[str],
             content_hash: str = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         检测重复内容
         
@@ -480,7 +480,7 @@ class SEOService:
     def get_canonical_url(
             self,
             path: str,
-            params: Dict[str, Any] = None,
+            params: dict[str, Any] = None,
             page: int = None
     ) -> str:
         """
@@ -508,7 +508,7 @@ class SEOService:
     def generate_canonical_tag(
             self,
             path: str,
-            params: Dict[str, Any] = None,
+            params: dict[str, Any] = None,
             page: int = None
     ) -> str:
         """
@@ -530,8 +530,8 @@ class SEOService:
             path: str,
             current_page: int,
             total_pages: int,
-            params: Dict[str, Any] = None
-    ) -> List[str]:
+            params: dict[str, Any] = None
+    ) -> list[str]:
         """
         生成分页相关标签 (rel=prev/next)
         
@@ -562,7 +562,7 @@ class SEOService:
 
     def select_primary_url(
             self,
-            urls: List[str],
+            urls: list[str],
             strategy: str = 'shortest'
     ) -> str:
         """
@@ -598,7 +598,7 @@ class SEOService:
 
     # ==================== SEO分析和评分 ====================
 
-    def analyze_article_seo(self, article: Dict[str, Any]) -> Dict[str, Any]:
+    def analyze_article_seo(self, article: dict[str, Any]) -> dict[str, Any]:
         """
         分析文章SEO并给出评分和建议
         

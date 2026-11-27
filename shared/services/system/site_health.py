@@ -24,7 +24,7 @@ class SiteHealthService:
         # 项目根目录 = site_health.py 向上 4 层: shared/services/system/site_health.py → project root
         self.base_dir = Path(__file__).resolve().parent.parent.parent.parent
 
-    async def run_full_check(self, db: Optional[AsyncSession] = None) -> Dict[str, Any]:
+    async def run_full_check(self, db: Optional[AsyncSession] = None) -> dict[str, Any]:
         """
         运行完整的健康检查
 
@@ -61,7 +61,7 @@ class SiteHealthService:
             'timestamp': datetime.now().isoformat(),
         }
     
-    def check_system_info(self) -> List[Dict[str, Any]]:
+    def check_system_info(self) -> list[dict[str, Any]]:
         """检查系统信息"""
         results = []
         
@@ -105,7 +105,7 @@ class SiteHealthService:
         
         return results
     
-    async def check_database(self, db: Optional[AsyncSession] = None) -> List[Dict[str, Any]]:
+    async def check_database(self, db: Optional[AsyncSession] = None) -> list[dict[str, Any]]:
         """检查数据库状态（真实执行一次 ``SELECT 1``）"""
         results = []
 
@@ -144,7 +144,7 @@ class SiteHealthService:
 
         return results
     
-    def check_storage(self) -> List[Dict[str, Any]]:
+    def check_storage(self) -> list[dict[str, Any]]:
         """检查存储目录"""
         results = []
         
@@ -175,7 +175,7 @@ class SiteHealthService:
         
         return results
     
-    def check_security(self) -> List[Dict[str, Any]]:
+    def check_security(self) -> list[dict[str, Any]]:
         """检查安全配置"""
         results = []
         
@@ -224,7 +224,7 @@ class SiteHealthService:
         
         return results
     
-    def check_performance(self) -> List[Dict[str, Any]]:
+    def check_performance(self) -> list[dict[str, Any]]:
         """检查性能配置"""
         results = []
         

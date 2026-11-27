@@ -61,7 +61,7 @@ class ThemeOpsService:
         if not settings and hasattr(plugin, "get_theme_settings"):
             settings = await maybe_await(plugin.get_theme_settings()) or {}
 
-        slots: Dict[str, Any] = {}
+        slots: dict[str, Any] = {}
         if hasattr(plugin, "get_component_slots"):
             slots = await maybe_await(plugin.get_component_slots()) or {}
 
@@ -74,7 +74,7 @@ class ThemeOpsService:
         # （只给 id/name/slug/settings/capabilities 等），所以这里必须单独读配置。
         from src.api.v3.modules.extension.theme.blocks import normalize_templates
 
-        config: Dict[str, Any] = {}
+        config: dict[str, Any] = {}
         if hasattr(plugin, "get_theme_config"):
             config = await maybe_await(plugin.get_theme_config()) or {}
 
@@ -94,11 +94,11 @@ class ThemeOpsService:
     async def active_schema(self) -> dict:
         plugin = await self._active_plugin()
         info = await self._info_of(plugin)
-        schema: Dict[str, Any] = info.get("settings_schema") or {}
+        schema: dict[str, Any] = info.get("settings_schema") or {}
         if not schema and hasattr(plugin, "get_settings_schema"):
             schema = await maybe_await(plugin.get_settings_schema()) or {}
 
-        slots: List[str] = []
+        slots: list[str] = []
         if hasattr(plugin, "get_component_slots"):
             raw_slots = await maybe_await(plugin.get_component_slots()) or {}
             if isinstance(raw_slots, dict):
@@ -107,7 +107,7 @@ class ThemeOpsService:
 
     async def active_contract(self) -> dict:
         plugin = await self._active_plugin()
-        contract: Dict[str, Any] = {}
+        contract: dict[str, Any] = {}
         if hasattr(plugin, "get_theme_contract"):
             contract = await maybe_await(plugin.get_theme_contract()) or {}
         return {"contract": contract}
@@ -140,7 +140,7 @@ class ThemeOpsService:
 
     # ------------------------------------------------------------------ 变更
     async def update_config(
-        self, *, settings: Dict[str, Any], component_slots: Optional[Dict[str, Any]] = None
+        self, *, settings: dict[str, Any], component_slots: Optional[dict[str, Any]] = None
     ) -> dict:
         plugin = await self._active_plugin()
 
@@ -168,12 +168,12 @@ class ThemeOpsService:
     async def theme_config(self, slug: str) -> dict:
         plugin = await self._plugin_by_slug(slug)
 
-        config: Dict[str, Any] = {}
+        config: dict[str, Any] = {}
         if hasattr(plugin, "get_theme_config"):
             config = await maybe_await(plugin.get_theme_config()) or {}
         settings = getattr(plugin, "settings", None) or config.get("settings", {})
         metadata = getattr(plugin, "metadata", None) or {}
-        contract: Dict[str, Any] = {}
+        contract: dict[str, Any] = {}
         if hasattr(plugin, "get_theme_contract"):
             contract = await maybe_await(plugin.get_theme_contract()) or {}
 
@@ -186,7 +186,7 @@ class ThemeOpsService:
         }
 
     async def update_theme_config(
-        self, slug: str, *, settings: Dict[str, Any], component_slots: Optional[Dict[str, Any]] = None
+        self, slug: str, *, settings: dict[str, Any], component_slots: Optional[dict[str, Any]] = None
     ) -> dict:
         """保存按 slug 的主题配置（写法与 v2 一致：槽位落 ``settings._componentSlots``）"""
         plugin = await self._plugin_by_slug(slug)
@@ -204,7 +204,7 @@ class ThemeOpsService:
             plugin.settings["_componentSlots"] = component_slots
             await maybe_await(plugin.save_settings())
 
-        slots: Dict[str, Any] = component_slots or {}
+        slots: dict[str, Any] = component_slots or {}
         if hasattr(plugin, "get_component_slots"):
             slots = await maybe_await(plugin.get_component_slots()) or slots
 

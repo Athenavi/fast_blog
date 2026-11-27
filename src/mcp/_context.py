@@ -22,11 +22,11 @@ class UserCtx:
     is_superuser: bool
     role: str = "user"
     #: 真实三段权限码（``module_{域}:{模块}:{动作}``）
-    permission_codes: FrozenSet[str] = field(default_factory=frozenset)
+    permission_codes: frozenset[str] = field(default_factory=frozenset)
     #: API Token 的 scopes；``None`` 表示走的是用户会话（不做额外收窄）
-    token_scopes: Optional[FrozenSet[str]] = None
+    token_scopes: Optional[frozenset[str]] = None
 
-    def effective_codes(self) -> FrozenSet[str]:
+    def effective_codes(self) -> frozenset[str]:
         """实际生效的权限码。
 
         - 用户会话：就是 ``permission_codes``；

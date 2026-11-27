@@ -21,8 +21,8 @@ class RBACService:
     """RBAC 核心服务 — 项目中唯一的 RBAC 实现"""
 
     async def _resolve_role_ids_with_parents(
-        self, db: AsyncSession, role_ids: List[int], max_depth: int = 5
-    ) -> List[int]:
+        self, db: AsyncSession, role_ids: list[int], max_depth: int = 5
+    ) -> list[int]:
         """
         Walk the role hierarchy (parent_id chain) up to max_depth levels
         and return the full set of role IDs including ancestors.
@@ -43,8 +43,8 @@ class RBACService:
         return list(resolved)
 
     async def get_role_codes_set(
-        self, db: AsyncSession, role_ids: List[int]
-    ) -> Set[str]:
+        self, db: AsyncSession, role_ids: list[int]
+    ) -> set[str]:
         """一组角色的**有效**权限码（含父角色继承），与用户权限解析同一套规则。
 
         用于"能否授予某角色/某些权限码"的校验：调用方权限集必须是它的超集。
@@ -121,7 +121,7 @@ class RBACService:
         return await self.has_capability(db, user_id, f"{resource}.{action}")
 
     async def has_any_permission(
-        self, db: AsyncSession, user_id: int, permissions: List[tuple]
+        self, db: AsyncSession, user_id: int, permissions: list[tuple]
     ) -> bool:
         """
         检查用户是否拥有任一权限。
@@ -135,7 +135,7 @@ class RBACService:
         return False
 
     async def has_all_permissions(
-        self, db: AsyncSession, user_id: int, permissions: List[tuple]
+        self, db: AsyncSession, user_id: int, permissions: list[tuple]
     ) -> bool:
         """
         检查用户是否拥有所有指定权限。
@@ -154,7 +154,7 @@ class RBACService:
 
     async def get_user_capabilities(
         self, db: AsyncSession, user_id: int
-    ) -> List[Capability]:
+    ) -> list[Capability]:
         """获取用户的所有能力列表"""
         from shared.models.user import User
 
@@ -194,7 +194,7 @@ class RBACService:
 
     async def get_user_permission_codes(
         self, db: AsyncSession, user_id: int
-    ) -> List[str]:
+    ) -> list[str]:
         """获取用户的所有权限代码列表（如 ['article.view', 'article.create']）"""
         caps = await self.get_user_capabilities(db, user_id)
         return [c.code for c in caps if c.code]
@@ -255,7 +255,7 @@ class RBACService:
 
     async def get_user_roles(
         self, db: AsyncSession, user_id: int
-    ) -> List[Role]:
+    ) -> list[Role]:
         """获取用户的所有角色"""
         result = await db.execute(
             select(Role)
@@ -297,7 +297,7 @@ class RBACService:
 
     async def get_permission_codes_set(
         self, db: AsyncSession, user_id: int
-    ) -> Set[str]:
+    ) -> set[str]:
         """
         获取用户的权限代码集合（用于缓存/前端判断）。
 

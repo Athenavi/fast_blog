@@ -76,7 +76,7 @@ class RedirectService:
         keyword: Optional[str] = None,
         is_active: Optional[bool] = None,
         source: Optional[str] = None,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         conditions: list[Any] = []
         if keyword:
             like = f"%{keyword.strip()}%"
@@ -101,10 +101,10 @@ class RedirectService:
         ).scalars().all()
         return [self._out(row) for row in rows], total
 
-    async def get_redirect(self, db: AsyncSession, redirect_id: int) -> Dict[str, Any]:
+    async def get_redirect(self, db: AsyncSession, redirect_id: int) -> dict[str, Any]:
         return self._out(await self._row_or_404(db, redirect_id))
 
-    async def stats(self, db: AsyncSession) -> Dict[str, Any]:
+    async def stats(self, db: AsyncSession) -> dict[str, Any]:
         """总览：总数 / 启用数 / 总命中 / 按来源分组"""
         total = int((await db.execute(select(func.count()).select_from(SeoRedirect))).scalar() or 0)
         active = int(
@@ -143,8 +143,8 @@ class RedirectService:
 
     # ------------------------------------------------------------------ 写入
     async def create_redirect(
-        self, db: AsyncSession, payload: Dict[str, Any], *, user_id: Optional[int] = None
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, payload: dict[str, Any], *, user_id: Optional[int] = None
+    ) -> dict[str, Any]:
         from_path = normalize_path(payload.get("from_path"))
         if not from_path or from_path == "/":
             raise BadRequestError("from_path 不能是站点根路径")
@@ -180,8 +180,8 @@ class RedirectService:
         return self._out(row)
 
     async def update_redirect(
-        self, db: AsyncSession, redirect_id: int, payload: Dict[str, Any]
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, redirect_id: int, payload: dict[str, Any]
+    ) -> dict[str, Any]:
         row = await self._row_or_404(db, redirect_id)
 
         if payload.get("from_path") is not None:
@@ -221,13 +221,13 @@ class RedirectService:
     async def bulk_import(
         self,
         db: AsyncSession,
-        items: List[Dict[str, Any]],
+        items: list[dict[str, Any]],
         *,
         user_id: Optional[int] = None,
         overwrite: bool = True,
         source: str = "manual",
         source_reference: Optional[str] = None,
-    ) -> Dict[str, int]:
+    ) -> dict[str, int]:
         """批量导入（对应 v2 的 ``bulk_import``）；``overwrite=False`` 时已存在的路径按跳过计数"""
         created = updated = skipped = 0
         now = datetime.now()
@@ -288,7 +288,7 @@ class RedirectService:
         return {"created": created, "updated": updated, "skipped": skipped}
 
     # ------------------------------------------------------------------ 解析
-    async def resolve_path(self, db: AsyncSession, path: str) -> Dict[str, Any]:
+    async def resolve_path(self, db: AsyncSession, path: str) -> dict[str, Any]:
         """按站点内路径查跳转；命中则**真实累加** ``hits``"""
         target = normalize_path(path)
         if not target:
@@ -319,8 +319,8 @@ class RedirectService:
         db: AsyncSession,
         item: Any,
         article: Any,
-        config: Optional[Dict[str, Any]] = None,
-    ) -> Optional[Dict[str, Any]]:
+        config: Optional[dict[str, Any]] = None,
+    ) -> Optional[dict[str, Any]]:
         """迁移导入的单篇钩子：源站链接 → 新文章路径
 
         兼容 WXR 的 ``WXRItem.link`` 与 ``importers.ImportArticle.source_url``。
@@ -395,7 +395,7 @@ class RedirectService:
         return row
 
     @staticmethod
-    def _out(row: SeoRedirect) -> Dict[str, Any]:
+    def _out(row: SeoRedirect) -> dict[str, Any]:
         return {
             "id": row.id,
             "from_path": row.from_path,

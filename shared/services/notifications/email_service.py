@@ -81,7 +81,7 @@ class EmailService:
 
     def send_batch_emails(
             self,
-            emails: List[str],
+            emails: list[str],
             subject: str,
             html_content: str,
             text_content: Optional[str] = None
@@ -133,7 +133,7 @@ class EmailService:
 
     async def send_batch_emails_async(
             self,
-            emails: List[str],
+            emails: list[str],
             subject: str,
             html_content: str,
             text_content: Optional[str] = None,

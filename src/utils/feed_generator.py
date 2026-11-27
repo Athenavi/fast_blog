@@ -18,7 +18,7 @@ class FeedItem:
             description: str,
             pub_date: datetime,
             author: Optional[str] = None,
-            categories: Optional[List[str]] = None,
+            categories: Optional[list[str]] = None,
             content: Optional[str] = None,
             image: Optional[str] = None,
     ):
@@ -52,7 +52,7 @@ class FeedGenerator:
         self.feed_url = feed_url
         self.icon_url = icon_url
         self.copyright = copyright
-        self.items: List[FeedItem] = []
+        self.items: list[FeedItem] = []
 
     def add_item(self, item: FeedItem):
         """添加 Feed 条目"""

@@ -160,7 +160,7 @@ class UserService:
         await db.refresh(user)
         return user
 
-    async def get_user_roles(self, db: AsyncSession, user_id: int) -> List[dict]:
+    async def get_user_roles(self, db: AsyncSession, user_id: int) -> list[dict]:
         await self.get_user(db, user_id)
         roles = await rbac_service.get_user_roles(db, user_id)
         return [{"id": role.id, "name": role.name, "slug": role.slug} for role in roles]
@@ -169,10 +169,10 @@ class UserService:
         self,
         db: AsyncSession,
         user_id: int,
-        role_ids: List[int],
+        role_ids: list[int],
         *,
         scope_user: Any = None,
-    ) -> List[dict]:
+    ) -> list[dict]:
         """全量覆盖用户角色（差量增删，避免整表重写）"""
         target = await self.get_user(db, user_id)
         if scope_user is not None:
@@ -190,7 +190,7 @@ class UserService:
         await invalidate_user(user_id)
         return await self.get_user_roles(db, user_id)
 
-    async def get_user_permissions(self, db: AsyncSession, user_id: int) -> List[str]:
+    async def get_user_permissions(self, db: AsyncSession, user_id: int) -> list[str]:
         await self.get_user(db, user_id)
         return sorted(await rbac_service.get_permission_codes_set(db, user_id))
 

@@ -30,4 +30,4 @@ class AffectedOut(SchemaBase):
 class NotificationBatchRequest(SchemaBase):
     """批量操作本人通知：标记已读 / 删除"""
 
-    ids: List[int] = Field(min_length=1, description="通知 id 列表")
+    ids: list[int] = Field(min_length=1, description="通知 id 列表")

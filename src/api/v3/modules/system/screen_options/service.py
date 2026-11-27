@@ -50,7 +50,7 @@ MAX_PAGE_BYTES = 16 * 1024
 _PAGE_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
 #: 任一页面缺省值（存里没有再取用；``get_page`` 会用它补齐）
-DEFAULT_OPTIONS: Dict[str, Any] = {
+DEFAULT_OPTIONS: dict[str, Any] = {
     "columns": [],
     "per_page": 20,
     "order_by": None,
@@ -98,7 +98,7 @@ def _json_size(value: Any) -> int:
     return len(encoded.encode("utf-8"))
 
 
-def normalize_options(options: Any) -> Dict[str, Any]:
+def normalize_options(options: Any) -> dict[str, Any]:
     """校验并归一化一页的 ``options``，返回可安全落库的新 dict
 
     规则：
@@ -117,7 +117,7 @@ def normalize_options(options: Any) -> Dict[str, Any]:
             f"单个页面最多 {MAX_OPTIONS_PER_PAGE} 个选项，收到 {len(options)}"
         )
 
-    clean: Dict[str, Any] = {}
+    clean: dict[str, Any] = {}
     for raw_key, value in options.items():
         key = validate_option_key(raw_key)
         try:
@@ -139,13 +139,13 @@ def normalize_options(options: Any) -> Dict[str, Any]:
 
 
 def merge_default_options(
-    options: Optional[Dict[str, Any]] = None
-) -> Dict[str, Any]:
+    options: Optional[dict[str, Any]] = None
+) -> dict[str, Any]:
     """把用户已存的选项合并到默认值之上（未知键原样保留）
 
     返回**新 dict**，其列表值也是副本，改动返回值不会污染 ``DEFAULT_OPTIONS``。
     """
-    merged: Dict[str, Any] = {
+    merged: dict[str, Any] = {
         key: (list(value) if isinstance(value, list) else value)
         for key, value in DEFAULT_OPTIONS.items()
     }
@@ -163,7 +163,7 @@ class ScreenOptionsService:
         return f"{KEY_PREFIX}{user_id}"
 
     # ------------------------------------------------------------------ 存储
-    async def _load(self, db: AsyncSession, user_id: int) -> Dict[str, Dict[str, Any]]:
+    async def _load(self, db: AsyncSession, user_id: int) -> dict[str, dict[str, Any]]:
         """读出该用户的整份偏好 ``{page: {key: value}}``（缺失 / 损坏时返回空 dict）"""
         from shared.models.system.system_settings import SystemSettings
 
@@ -195,7 +195,7 @@ class ScreenOptionsService:
         }
 
     async def _save(
-        self, db: AsyncSession, user_id: int, data: Dict[str, Dict[str, Any]]
+        self, db: AsyncSession, user_id: int, data: dict[str, dict[str, Any]]
     ) -> None:
         """把整份偏好写回 ``system_settings``（不存在则新建该用户的行）"""
         from shared.models.system.system_settings import SystemSettings
@@ -229,13 +229,13 @@ class ScreenOptionsService:
     # ------------------------------------------------------------------ 读
     async def get_all(
         self, db: AsyncSession, user_id: int
-    ) -> Dict[str, Dict[str, Any]]:
+    ) -> dict[str, dict[str, Any]]:
         """按 ``page`` 分组返回全部偏好（存里怎么存就怎么回，不做默认值补齐）"""
         return await self._load(db, user_id)
 
     async def get_page(
         self, db: AsyncSession, user_id: int, page: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """单页偏好（用 ``DEFAULT_OPTIONS`` 补齐缺省项）"""
         page = validate_page(page)
         data = await self._load(db, user_id)
@@ -247,8 +247,8 @@ class ScreenOptionsService:
         db: AsyncSession,
         user_id: int,
         page: str,
-        options: Dict[str, Any],
-    ) -> Dict[str, Any]:
+        options: dict[str, Any],
+    ) -> dict[str, Any]:
         """**整体覆盖**单页偏好；未知 ``page`` 自动新建。返回落库后的该项"""
         page = validate_page(page)
         clean = normalize_options(options)
@@ -265,7 +265,7 @@ class ScreenOptionsService:
         page: str,
         key: str,
         value: Any,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """修改单项（未知 ``page`` 自动新建）；返回该页更新后的全部选项"""
         page = validate_page(page)
         key = validate_option_key(key)
@@ -281,7 +281,7 @@ class ScreenOptionsService:
 
     async def delete_option(
         self, db: AsyncSession, user_id: int, page: str, key: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """删除单项；不存在抛 ``NotFoundError``。返回该页剩余选项（页空了则移除该页）"""
         page = validate_page(page)
         key = validate_option_key(key)

@@ -45,7 +45,7 @@ class ArticleViewTracker:
                 'date': timestamp.strftime('%Y-%m-%d')
             })
 
-    def get_views_by_date(self, article_id: int = None, days: int = 30) -> Dict[str, int]:
+    def get_views_by_date(self, article_id: int = None, days: int = 30) -> dict[str, int]:
         """
         获取按日期分组的浏览量
         
@@ -144,7 +144,7 @@ class AnalyticsService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def get_overview_stats(self, days: int = 30) -> Dict:
+    async def get_overview_stats(self, days: int = 30) -> dict:
         """
         获取概览统计数据
         
@@ -212,7 +212,7 @@ class AnalyticsService:
             'period_days': days,
         }
 
-    async def get_article_views_trend(self, days: int = 30) -> List[Dict]:
+    async def get_article_views_trend(self, days: int = 30) -> list[dict]:
         """
         获取文章浏览量趋势
         
@@ -251,7 +251,7 @@ class AnalyticsService:
         trend_data.reverse()
         return trend_data
 
-    async def get_popular_articles(self, limit: int = 10, days: int = 7) -> List[Dict]:
+    async def get_popular_articles(self, limit: int = 10, days: int = 7) -> list[dict]:
         """
         获取热门文章
         
@@ -289,7 +289,7 @@ class AnalyticsService:
 
         return popular_articles[:limit]
 
-    async def get_category_distribution(self) -> List[Dict]:
+    async def get_category_distribution(self) -> list[dict]:
         """
         获取分类分布
         
@@ -321,7 +321,7 @@ class AnalyticsService:
 
         return distribution
 
-    async def get_user_activity(self, days: int = 30) -> Dict:
+    async def get_user_activity(self, days: int = 30) -> dict:
         """
         获取用户活动统计
         
@@ -369,7 +369,7 @@ class AnalyticsService:
             'period_days': days,
         }
 
-    async def get_content_performance(self, days: int = 30) -> Dict:
+    async def get_content_performance(self, days: int = 30) -> dict:
         """
         获取内容表现分析
         
@@ -403,7 +403,7 @@ class AnalyticsService:
             'period_days': days,
         }
 
-    async def get_traffic_sources(self, days: int = 30) -> List[Dict]:
+    async def get_traffic_sources(self, days: int = 30) -> list[dict]:
         """
         获取流量来源分析
         
@@ -446,7 +446,7 @@ class AnalyticsService:
 
         return sources
 
-    async def get_device_stats(self, days: int = 30) -> List[Dict]:
+    async def get_device_stats(self, days: int = 30) -> list[dict]:
         """
         获取设备统计
         

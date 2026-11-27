@@ -33,7 +33,7 @@ class PluginUpdateManager:
         # 创建 marketplace 实例
         self.marketplace = PluginMarketService(plugins_dir)
 
-    def check_updates(self) -> Dict[str, Any]:
+    def check_updates(self) -> dict[str, Any]:
         """
         检查所有已安装插件的可用更新
         
@@ -87,7 +87,7 @@ class PluginUpdateManager:
 
 
 
-    def get_update_info(self, plugin_slug: str) -> Optional[Dict[str, Any]]:
+    def get_update_info(self, plugin_slug: str) -> Optional[dict[str, Any]]:
         """
         获取插件更新信息
         
@@ -124,7 +124,7 @@ class PluginUpdateManager:
             'download_url': plugin.get('download_url', '')
         }
 
-    def backup_plugin_version(self, plugin_slug: str) -> Dict[str, Any]:
+    def backup_plugin_version(self, plugin_slug: str) -> dict[str, Any]:
         """
         备份插件当前版本
         
@@ -188,7 +188,7 @@ class PluginUpdateManager:
                 'error': f'备份失败: {str(e)}'
             }
     
-    def get_version_history(self, plugin_slug: str) -> List[Dict[str, Any]]:
+    def get_version_history(self, plugin_slug: str) -> list[dict[str, Any]]:
         """
         获取插件版本历史
         
@@ -222,7 +222,7 @@ class PluginUpdateManager:
         
         return history
     
-    def rollback_to_version(self, plugin_slug: str, backup_name: str) -> Dict[str, Any]:
+    def rollback_to_version(self, plugin_slug: str, backup_name: str) -> dict[str, Any]:
         """
         回滚到指定版本
         
@@ -303,7 +303,7 @@ class ConflictDetector:
     def __init__(self, plugins_dir: str = "plugins"):
         self.plugins_dir = Path(plugins_dir)
 
-    def detect_all_conflicts(self) -> Dict[str, Any]:
+    def detect_all_conflicts(self) -> dict[str, Any]:
         """
         检测所有已安装插件之间的冲突
         
@@ -340,9 +340,9 @@ class ConflictDetector:
 
     def _check_pair_conflict(
             self,
-            plugin1: Dict[str, Any],
-            plugin2: Dict[str, Any]
-    ) -> List[Dict[str, Any]]:
+            plugin1: dict[str, Any],
+            plugin2: dict[str, Any]
+    ) -> list[dict[str, Any]]:
         """
         检查两个插件之间的冲突
         
@@ -411,7 +411,7 @@ class ConflictDetector:
 
         return conflicts
 
-    def _check_warnings(self, plugins: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def _check_warnings(self, plugins: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """
         检查潜在警告
         

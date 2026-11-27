@@ -21,7 +21,7 @@ class CommentSubscriptionService:
         email: str,
         user_id: Optional[int] = None,
         notify_type: str = 'new_comment'
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """订阅文章评论"""
         # 检查是否已存在订阅
         query = select(CommentSubscription).where(
@@ -73,7 +73,7 @@ class CommentSubscriptionService:
         db: AsyncSession,
         article_id: int,
         email: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """取消订阅文章评论"""
         query = select(CommentSubscription).where(
             CommentSubscription.article_id == article_id,
@@ -94,7 +94,7 @@ class CommentSubscriptionService:
     async def confirm_subscription(
         db: AsyncSession,
         token: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """确认订阅（访客）"""
         query = select(CommentSubscription).where(
             CommentSubscription.confirm_token == token
@@ -115,7 +115,7 @@ class CommentSubscriptionService:
     async def get_user_subscriptions(
         db: AsyncSession,
         user_id: int
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """获取用户的订阅列表"""
         query = select(CommentSubscription).where(
             CommentSubscription.user_id == user_id,
@@ -140,7 +140,7 @@ class CommentSubscriptionService:
         db: AsyncSession,
         article_id: int,
         notify_type: Optional[str] = None
-    ) -> List[Dict[str, str]]:
+    ) -> list[dict[str, str]]:
         """获取文章的订阅者列表（用于发送通知）"""
         query = select(CommentSubscription).where(
             CommentSubscription.article_id == article_id,

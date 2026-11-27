@@ -94,7 +94,7 @@ class CustomPostTypeService:
         db: AsyncSession,
         type_id: int,
         content_id: int,
-        values: Dict[str, Any],
+        values: dict[str, Any],
         *,
         user_id: Optional[int] = None,
     ) -> dict:

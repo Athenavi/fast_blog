@@ -20,20 +20,20 @@ class PagePerformanceTracker:
     def __init__(self, max_history: int = 1000):
         """初始化性能追踪器"""
         # 存储性能数据 {page_url: [performance_data]}
-        self.performance_data: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+        self.performance_data: dict[str, list[dict[str, Any]]] = defaultdict(list)
         self._max_history = max_history
 
         # 聚合统计数据
-        self.stats_cache: Dict[str, Dict[str, Any]] = {}
+        self.stats_cache: dict[str, dict[str, Any]] = {}
 
     def record_performance(
             self,
             url: str,
             user_agent: str,
-            performance_metrics: Dict[str, Any],
-            core_web_vitals: Optional[Dict[str, float]] = None,
-            custom_timings: Optional[Dict[str, float]] = None
-    ) -> Dict[str, Any]:
+            performance_metrics: dict[str, Any],
+            core_web_vitals: Optional[dict[str, float]] = None,
+            custom_timings: Optional[dict[str, float]] = None
+    ) -> dict[str, Any]:
         """
         记录性能数据
         
@@ -70,7 +70,7 @@ class PagePerformanceTracker:
 
         return record
 
-    def get_page_stats(self, url: str, hours: int = 24) -> Dict[str, Any]:
+    def get_page_stats(self, url: str, hours: int = 24) -> dict[str, Any]:
         """
         获取页面性能统计
         
@@ -128,7 +128,7 @@ class PagePerformanceTracker:
         self.stats_cache[cache_key] = stats
         return stats
 
-    def get_overall_stats(self, hours: int = 24) -> Dict[str, Any]:
+    def get_overall_stats(self, hours: int = 24) -> dict[str, Any]:
         """
         获取整体性能统计
         
@@ -186,7 +186,7 @@ class PagePerformanceTracker:
             'cwv_pass_rate': round(cwv_pass_rate, 2),
         }
 
-    def get_slowest_pages(self, hours: int = 24, limit: int = 10) -> List[Dict[str, Any]]:
+    def get_slowest_pages(self, hours: int = 24, limit: int = 10) -> list[dict[str, Any]]:
         """
         获取最慢的页面
         
@@ -227,7 +227,7 @@ class PagePerformanceTracker:
 
         return sorted_pages[:limit]
 
-    def get_performance_trends(self, url: str, days: int = 7) -> List[Dict[str, Any]]:
+    def get_performance_trends(self, url: str, days: int = 7) -> list[dict[str, Any]]:
         """
         获取性能趋势
         
@@ -267,9 +267,9 @@ class PagePerformanceTracker:
 
     def _calculate_metrics_stats(
             self,
-            records: List[Dict[str, Any]],
+            records: list[dict[str, Any]],
             metrics_key: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         计算指标统计
         
@@ -304,7 +304,7 @@ class PagePerformanceTracker:
             'p99': values[int(len(values) * 0.99)] if len(values) >= 100 else values[-1],
         }
 
-    def _get_device_distribution(self, records: List[Dict[str, Any]]) -> Dict[str, int]:
+    def _get_device_distribution(self, records: list[dict[str, Any]]) -> dict[str, int]:
         """获取设备分布"""
         distribution = defaultdict(int)
 
@@ -320,7 +320,7 @@ class PagePerformanceTracker:
 
         return dict(distribution)
 
-    def _get_browser_distribution(self, records: List[Dict[str, Any]]) -> Dict[str, int]:
+    def _get_browser_distribution(self, records: list[dict[str, Any]]) -> dict[str, int]:
         """获取浏览器分布"""
         distribution = defaultdict(int)
 
@@ -342,7 +342,7 @@ class PagePerformanceTracker:
 
     def _calculate_average(
             self,
-            records: List[Dict[str, Any]],
+            records: list[dict[str, Any]],
             metric_path: str
     ) -> Optional[float]:
         """
@@ -375,7 +375,7 @@ class PagePerformanceTracker:
 
         return sum(values) / len(values)
 
-    def _calculate_cwv_pass_rate(self, records: List[Dict[str, Any]]) -> float:
+    def _calculate_cwv_pass_rate(self, records: list[dict[str, Any]]) -> float:
         """
         计算Core Web Vitals达标率
         

@@ -53,7 +53,7 @@ PLATFORM_CLOUDFLARE = "cloudflare_workers"
 PLATFORM_VERCEL = "vercel_edge"
 
 #: 平台别名 → 标准名（v2 的 "Cloudflare Workers" / "Vercel Edge" 两种说法）
-PLATFORM_ALIASES: Dict[str, str] = {
+PLATFORM_ALIASES: dict[str, str] = {
     "cloudflare_workers": PLATFORM_CLOUDFLARE,
     "cloudflare": PLATFORM_CLOUDFLARE,
     "cf": PLATFORM_CLOUDFLARE,
@@ -64,7 +64,7 @@ PLATFORM_ALIASES: Dict[str, str] = {
 }
 
 #: 平台规格（体积上限为**源码字节数**的保守值；真实平台限制按压缩后计，这里从严）
-PLATFORM_SPECS: Dict[str, Dict[str, Any]] = {
+PLATFORM_SPECS: dict[str, dict[str, Any]] = {
     PLATFORM_CLOUDFLARE: {
         "label": "Cloudflare Workers",
         "entry_file": "worker.js",
@@ -83,7 +83,7 @@ PLATFORM_SPECS: Dict[str, Dict[str, Any]] = {
 
 # ------------------------------------------------------------------ 禁用 API / 校验规则
 #: (规则名, 正则, 严重级别, 说明)；error 阻断部署，warning 只提示
-_FORBIDDEN_PATTERNS: List[tuple] = [
+_FORBIDDEN_PATTERNS: list[tuple] = [
     ("eval", re.compile(r"\beval\s*\("), "error",
      "禁止使用 eval()：Edge runtime 不允许动态执行代码"),
     ("new-function", re.compile(r"\bnew\s+Function\s*\("), "error",
@@ -152,7 +152,7 @@ def route_matches(pattern: str, path: str) -> bool:
     return False
 
 
-def find_route(functions: Dict[str, Dict[str, Any]], path: str) -> Optional[str]:
+def find_route(functions: dict[str, dict[str, Any]], path: str) -> Optional[str]:
     """返回**首个**匹配 ``path`` 的启用函数名（保持插入顺序，可预期）"""
     for name, definition in functions.items():
         if not definition.get("enabled", True):
@@ -162,7 +162,7 @@ def find_route(functions: Dict[str, Dict[str, Any]], path: str) -> Optional[str]
     return None
 
 
-def resolve_entry_code(platform: str, definition: Dict[str, Any]) -> str:
+def resolve_entry_code(platform: str, definition: dict[str, Any]) -> str:
     """将要部署的**入口文件源码**：用户提供了 ``code`` 就用它，否则用平台转发模板"""
     code = str(definition.get("code") or "")
     if code.strip():
@@ -172,7 +172,7 @@ def resolve_entry_code(platform: str, definition: Dict[str, Any]) -> str:
     return _render_vercel_entry(definition)
 
 
-def _render_cloudflare_entry(definition: Dict[str, Any]) -> str:
+def _render_cloudflare_entry(definition: dict[str, Any]) -> str:
     """Cloudflare Worker 转发模板（等价 v2 的 ``worker.js``，但不写盘）"""
     routes = json.dumps(
         [{"route": definition.get("route", ""), "cache_ttl": int(definition.get("cache_ttl") or 0)}],
@@ -206,7 +206,7 @@ def _render_cloudflare_entry(definition: Dict[str, Any]) -> str:
     )
 
 
-def _render_vercel_entry(definition: Dict[str, Any]) -> str:
+def _render_vercel_entry(definition: dict[str, Any]) -> str:
     """Vercel Edge Function 模板（等价 v2 的 ``<name>.js``，但不写盘）"""
     name = definition.get("name", "edge")
     ttl = int(definition.get("cache_ttl") or 0)
@@ -227,7 +227,7 @@ def _render_vercel_entry(definition: Dict[str, Any]) -> str:
     )
 
 
-def _meta_files(platform: str, definition: Dict[str, Any], entry_name: str) -> List[Dict[str, str]]:
+def _meta_files(platform: str, definition: dict[str, Any], entry_name: str) -> list[dict[str, str]]:
     """平台配置文件（wrangler.toml / vercel.json），与 v2 生成物等价"""
     name = definition.get("name", "edge")
     route = definition.get("route", "/")
@@ -252,7 +252,7 @@ def _meta_files(platform: str, definition: Dict[str, Any], entry_name: str) -> L
     return [{"path": "vercel.json", "role": "config", "content": vercel}]
 
 
-def build_artifact(platform: str, definition: Dict[str, Any]) -> Dict[str, Any]:
+def build_artifact(platform: str, definition: dict[str, Any]) -> dict[str, Any]:
     """**将要部署的产物摘要**（文件名 / 字节数 / SHA-256；不写盘、不执行）
 
     这是"本地沙箱执行预览"的替代：边缘函数是外部平台的 JS，本地执行既无意义又不安全，
@@ -264,7 +264,7 @@ def build_artifact(platform: str, definition: Dict[str, Any]) -> Dict[str, Any]:
     entry_name = spec["entry_file"] or f"{name}.js"
     entry_code = resolve_entry_code(platform, definition)
 
-    files: List[Dict[str, Any]] = [
+    files: list[dict[str, Any]] = [
         {
             "path": entry_name,
             "role": "entry",
@@ -299,7 +299,7 @@ def build_artifact(platform: str, definition: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def validate_code(platform: str, code: str) -> Dict[str, Any]:
+def validate_code(platform: str, code: str) -> dict[str, Any]:
     """平台特定的**静态**校验（体积 / 禁用 API / 入口契约）
 
     :returns: ``{valid, platform, errors, warnings, checks, byte_size, size_limit}``
@@ -307,11 +307,11 @@ def validate_code(platform: str, code: str) -> Dict[str, Any]:
     platform = normalize_platform(platform)
     spec = PLATFORM_SPECS[platform]
     text = code or ""
-    errors: List[Dict[str, str]] = []
-    warnings: List[Dict[str, str]] = []
-    checks: List[Dict[str, str]] = []
+    errors: list[dict[str, str]] = []
+    warnings: list[dict[str, str]] = []
+    checks: list[dict[str, str]] = []
 
-    def _add(bucket: List[Dict[str, str]], rule: str, severity: str, message: str) -> None:
+    def _add(bucket: list[dict[str, str]], rule: str, severity: str, message: str) -> None:
         item = {"rule": rule, "severity": severity, "message": message}
         bucket.append(item)
         checks.append(item)
@@ -356,7 +356,7 @@ def validate_code(platform: str, code: str) -> Dict[str, Any]:
     }
 
 
-def credential_status(platform: str) -> Dict[str, Any]:
+def credential_status(platform: str) -> dict[str, Any]:
     """凭据是否就绪（只读环境变量，**不返回明文**）"""
     platform = normalize_platform(platform)
     env_names = PLATFORM_SPECS[platform]["env"]
@@ -374,7 +374,7 @@ class EdgeFunctionService:
     """边缘函数注册 / 校验 / 产物摘要 / 部署（system 域，无表 —— 复用 ``system_settings``）"""
 
     # ------------------------------------------------------------ 存储
-    async def _load_functions(self, db: AsyncSession) -> Dict[str, Dict[str, Any]]:
+    async def _load_functions(self, db: AsyncSession) -> dict[str, dict[str, Any]]:
         try:
             setting = await setting_service.get_setting(db, FUNCTIONS_KEY)
         except Exception:  # noqa: BLE001 - 键不存在时视为空注册表
@@ -382,7 +382,7 @@ class EdgeFunctionService:
         value = setting.get("parsed_value") or {}
         return value if isinstance(value, dict) else {}
 
-    async def _save_functions(self, db: AsyncSession, functions: Dict[str, Dict[str, Any]]) -> None:
+    async def _save_functions(self, db: AsyncSession, functions: dict[str, dict[str, Any]]) -> None:
         await setting_service.upsert(
             db,
             FUNCTIONS_KEY,
@@ -392,7 +392,7 @@ class EdgeFunctionService:
             is_public=False,
         )
 
-    async def _load_deployments(self, db: AsyncSession) -> List[Dict[str, Any]]:
+    async def _load_deployments(self, db: AsyncSession) -> list[dict[str, Any]]:
         try:
             setting = await setting_service.get_setting(db, DEPLOYMENTS_KEY)
         except Exception:  # noqa: BLE001 - 键不存在时视为空记录
@@ -400,7 +400,7 @@ class EdgeFunctionService:
         value = setting.get("parsed_value") or []
         return value if isinstance(value, list) else []
 
-    async def _record_deployment(self, db: AsyncSession, entry: Dict[str, Any]) -> None:
+    async def _record_deployment(self, db: AsyncSession, entry: dict[str, Any]) -> None:
         records = await self._load_deployments(db)
         records.append(entry)
         records = records[-MAX_DEPLOYMENT_LOG:]
@@ -415,27 +415,27 @@ class EdgeFunctionService:
 
     # ------------------------------------------------------------ 视图
     @staticmethod
-    def _summary(definition: Dict[str, Any]) -> Dict[str, Any]:
+    def _summary(definition: dict[str, Any]) -> dict[str, Any]:
         return {k: v for k, v in definition.items() if k != "code"} | {
             "code_bytes": len(str(definition.get("code") or "").encode("utf-8")),
             "has_custom_code": bool(str(definition.get("code") or "").strip()),
         }
 
     @staticmethod
-    def _detail(definition: Dict[str, Any]) -> Dict[str, Any]:
+    def _detail(definition: dict[str, Any]) -> dict[str, Any]:
         return dict(definition)
 
     # ------------------------------------------------------------ CRUD
-    async def list_functions(self, db: AsyncSession, *, path: Optional[str] = None) -> Dict[str, Any]:
+    async def list_functions(self, db: AsyncSession, *, path: Optional[str] = None) -> dict[str, Any]:
         functions = await self._load_functions(db)
         items = [self._summary(d) for d in functions.values()]
-        result: Dict[str, Any] = {"total": len(items), "items": items}
+        result: dict[str, Any] = {"total": len(items), "items": items}
         if path:
             matched = find_route(functions, path)
             result["match"] = {"path": path, "function": matched}
         return result
 
-    async def get_function(self, db: AsyncSession, name: str) -> Dict[str, Any]:
+    async def get_function(self, db: AsyncSession, name: str) -> dict[str, Any]:
         definition = (await self._load_functions(db)).get(name)
         if definition is None:
             raise NotFoundError(f"Edge 函数「{name}」不存在")
@@ -443,7 +443,7 @@ class EdgeFunctionService:
 
     async def create_function(
         self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         platform = normalize_platform(payload.platform)
         functions = await self._load_functions(db)
         if payload.name in functions:
@@ -461,7 +461,7 @@ class EdgeFunctionService:
                 )
 
         now = _now_iso()
-        definition: Dict[str, Any] = {
+        definition: dict[str, Any] = {
             "name": payload.name,
             "platform": platform,
             "route": payload.route,
@@ -494,7 +494,7 @@ class EdgeFunctionService:
     # ------------------------------------------------------------ 校验
     async def validate_function(
         self, db: AsyncSession, name: str, *, override_code: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """校验已保存（或临时覆盖）的代码，并给出产物摘要"""
         definition = (await self._load_functions(db)).get(name)
         if definition is None:
@@ -516,7 +516,7 @@ class EdgeFunctionService:
         }
 
     # ------------------------------------------------------------ 部署
-    async def deploy_function(self, db: AsyncSession, name: str) -> Dict[str, Any]:
+    async def deploy_function(self, db: AsyncSession, name: str) -> dict[str, Any]:
         """校验 → 检查凭据 → （有凭据才）真实调用平台 API
 
         - 校验不通过：``{deployed: false, reason: "代码校验未通过", validation: ...}``
@@ -599,8 +599,8 @@ class EdgeFunctionService:
         return base | {"deployed": True, "remote": remote, "credentials": creds}
 
     async def _remote_deploy(
-        self, platform: str, definition: Dict[str, Any], code: str
-    ) -> Dict[str, Any]:
+        self, platform: str, definition: dict[str, Any], code: str
+    ) -> dict[str, Any]:
         """真实调用平台 API（仅在有凭据时进入这里）
 
         - Cloudflare Workers：``PUT /accounts/{account_id}/workers/scripts/{name}``（multipart 上传）
@@ -657,7 +657,7 @@ class EdgeFunctionService:
             }
 
     # ------------------------------------------------------------ 日志
-    async def log_function(self, db: AsyncSession, name: str, *, limit: int = 50) -> Dict[str, Any]:
+    async def log_function(self, db: AsyncSession, name: str, *, limit: int = 50) -> dict[str, Any]:
         """函数操作日志
 
         真实边缘运行日志需要平台凭据 + 平台日志 API；本模块**不伪造**远端日志，

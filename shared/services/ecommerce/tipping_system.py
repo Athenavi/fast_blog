@@ -51,7 +51,7 @@ class TippingSystem:
 
     def create_tip(self, from_user_id: int, to_user_id: int,
                    article_id: int, amount: float,
-                   message: str = '', payment_method: str = 'balance') -> Dict:
+                   message: str = '', payment_method: str = 'balance') -> dict:
         """
         创建打赏记录
         
@@ -100,7 +100,7 @@ class TippingSystem:
 
         return tip
 
-    def get_article_tips(self, article_id: int, limit: int = 50) -> List[Dict]:
+    def get_article_tips(self, article_id: int, limit: int = 50) -> list[dict]:
         """
         获取文章的打赏记录
         
@@ -131,7 +131,7 @@ class TippingSystem:
         return tips
 
     def get_user_received_tips(self, user_id: int,
-                               limit: int = 100) -> List[Dict]:
+                               limit: int = 100) -> list[dict]:
         """
         获取用户收到的打赏
         
@@ -163,7 +163,7 @@ class TippingSystem:
 
         return tips
 
-    def get_user_tip_stats(self, user_id: int) -> Dict:
+    def get_user_tip_stats(self, user_id: int) -> dict:
         """
         获取用户打赏统计
         
@@ -193,7 +193,7 @@ class TippingSystem:
             'average_tip': total_amount / tip_count if tip_count > 0 else 0,
         }
 
-    def get_article_tip_stats(self, article_id: int) -> Dict:
+    def get_article_tip_stats(self, article_id: int) -> dict:
         """
         获取文章打赏统计
         
@@ -220,7 +220,7 @@ class TippingSystem:
         }
 
     def get_tipping_leaderboard(self, period: str = 'all',
-                                limit: int = 100) -> List[Dict]:
+                                limit: int = 100) -> list[dict]:
         """
         获取打赏排行榜(按收到打赏金额排序)
         
@@ -269,7 +269,7 @@ class TippingSystem:
 
         return leaderboard[:limit]
 
-    def get_preset_amounts(self) -> List[float]:
+    def get_preset_amounts(self) -> list[float]:
         """
         获取预设打赏金额
         
@@ -311,7 +311,7 @@ class TippingSystem:
         logger.info(f"Refunded tip {tip_id}: {reason}")
         return True
 
-    def get_recent_tips(self, limit: int = 20) -> List[Dict]:
+    def get_recent_tips(self, limit: int = 20) -> list[dict]:
         """
         获取最近的打赏记录(全站)
         
@@ -343,7 +343,7 @@ class TippingSystem:
 
     def create_withdrawal(self, user_id: int, amount: float,
                           payment_method: str = 'bank_transfer',
-                          account_info: Optional[Dict] = None) -> Dict:
+                          account_info: Optional[dict] = None) -> dict:
         """
         创建提现申请
         
@@ -400,7 +400,7 @@ class TippingSystem:
 
         return withdrawal
 
-    def get_user_withdrawals(self, user_id: int, limit: int = 50) -> List[Dict]:
+    def get_user_withdrawals(self, user_id: int, limit: int = 50) -> list[dict]:
         """
         获取用户的提现记录
         
@@ -434,7 +434,7 @@ class TippingSystem:
 
         return withdrawals
 
-    def get_user_available_balance(self, user_id: int) -> Dict:
+    def get_user_available_balance(self, user_id: int) -> dict:
         """
         获取用户可提现余额
         

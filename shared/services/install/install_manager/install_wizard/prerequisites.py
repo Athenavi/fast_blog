@@ -8,7 +8,7 @@ from typing import Dict, Any, List
 from shared.logging import default_logger as logger
 
 
-def check_python_version() -> Dict[str, Any]:
+def check_python_version() -> dict[str, Any]:
     version = sys.version_info
     return {
         "success": True,
@@ -18,7 +18,7 @@ def check_python_version() -> Dict[str, Any]:
     }
 
 
-def test_postgresql_connection(config: Dict[str, str]) -> Dict[str, Any]:
+def test_postgresql_connection(config: dict[str, str]) -> dict[str, Any]:
     import psycopg2
     try:
         conn = psycopg2.connect(
@@ -36,11 +36,11 @@ def test_postgresql_connection(config: Dict[str, str]) -> Dict[str, Any]:
         return {"success": False, "message": f"连接失败: {str(e)}"}
 
 
-def check_database_connection(config: Dict[str, str]) -> Dict[str, Any]:
+def check_database_connection(config: dict[str, str]) -> dict[str, Any]:
     return test_postgresql_connection(config)
 
 
-def check_writable_directories(project_root: Path) -> List[Dict[str, Any]]:
+def check_writable_directories(project_root: Path) -> list[dict[str, Any]]:
     dirs = ["storage", "storage/thumbnails", "config", "static"]
     results = []
     for d in dirs:
@@ -51,7 +51,7 @@ def check_writable_directories(project_root: Path) -> List[Dict[str, Any]]:
     return results
 
 
-def check_required_packages() -> List[Dict[str, Any]]:
+def check_required_packages() -> list[dict[str, Any]]:
     required = ["fastapi", "sqlalchemy", "alembic", "psycopg2-binary"]
     results = []
     for pkg in required:
@@ -63,7 +63,7 @@ def check_required_packages() -> List[Dict[str, Any]]:
     return results
 
 
-def check_prerequisites(project_root: Path) -> Dict[str, Any]:
+def check_prerequisites(project_root: Path) -> dict[str, Any]:
     return {
         "python": check_python_version(),
         "directories": check_writable_directories(project_root),

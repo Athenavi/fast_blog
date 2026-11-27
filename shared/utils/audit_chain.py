@@ -101,7 +101,7 @@ def compute_entry_hash(
     created_at: Optional[datetime],
 ) -> str:
     """计算一条审计记录的 ``entry_hash``"""
-    payload: Dict[str, Any] = {
+    payload: dict[str, Any] = {
         "prev": prev_hash or GENESIS,
         "user_id": user_id,
         "user_name": user_name,

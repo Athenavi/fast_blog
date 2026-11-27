@@ -22,7 +22,7 @@ class AIConfigCreate(SchemaBase):
     api_version: Optional[str] = Field(
         default=None, max_length=100, description="Anthropic 的 anthropic-version / Azure 的 api-version"
     )
-    extra_headers: Optional[Dict[str, Any]] = Field(
+    extra_headers: Optional[dict[str, Any]] = Field(
         default=None, description="自定义请求头（如 Azure 的 api-key、自建网关鉴权）"
     )
     max_tokens: int = Field(default=1024, ge=1, le=128000)
@@ -37,7 +37,7 @@ class AIConfigUpdate(SchemaBase):
     model: Optional[str] = Field(default=None, min_length=1, max_length=100)
     provider: Optional[str] = Field(default=None, max_length=50)
     api_version: Optional[str] = Field(default=None, max_length=100)
-    extra_headers: Optional[Dict[str, Any]] = None
+    extra_headers: Optional[dict[str, Any]] = None
     max_tokens: Optional[int] = Field(default=None, ge=1, le=128000)
     is_active: Optional[bool] = None
     sort_order: Optional[int] = Field(default=None, ge=0)
@@ -52,7 +52,7 @@ class AIConfigOut(SchemaBase):
     model: Optional[str] = None
     provider: Optional[str] = None
     api_version: Optional[str] = None
-    extra_headers: Optional[Dict[str, Any]] = None
+    extra_headers: Optional[dict[str, Any]] = None
     max_tokens: int = 1024
     is_active: bool = False
     sort_order: int = 0
@@ -69,4 +69,4 @@ class AIConfigTestOut(SchemaBase):
     model: Optional[str] = None
     reply: Optional[str] = None
     latency_ms: Optional[int] = None
-    usage: Dict[str, int] = Field(default_factory=dict)
+    usage: dict[str, int] = Field(default_factory=dict)

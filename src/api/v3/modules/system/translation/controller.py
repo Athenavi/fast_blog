@@ -129,7 +129,7 @@ async def replace_bundle(
     locale: str,
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受 data / merge / status；未知字段会被明确拒绝（不是静默忽略）",
         examples=[{"data": {"home.title": "首页"}, "merge": True, "status": "translated"}],
@@ -147,7 +147,7 @@ async def replace_bundle(
 async def set_entry(
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受 locale / key / value / status / translator_id / translator_name",
         examples=[{"locale": "zh-CN", "key": "home.title", "value": "首页"}],
@@ -209,7 +209,7 @@ async def export_translations(
 async def import_translations(
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受 content / format / locale / merge / status；格式 json / csv / po / xliff / yaml",
         examples=[{"content": "{\"language\":\"zh-CN\",\"translations\":{\"home.title\":\"首页\"}}", "format": "json"}],
@@ -227,7 +227,7 @@ async def import_translations(
 async def upsert_language(
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受 code / name / native_name / direction",
         examples=[{"code": "pt-BR", "name": "Portuguese (Brazil)", "native_name": "Português", "direction": "ltr"}],
@@ -276,7 +276,7 @@ async def register_progress(
     locale: str,
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受 key / value / status / is_translated / translator_id / translator_name",
         examples=[{"key": "home.title", "is_translated": True, "translator_name": "张三"}],
@@ -339,7 +339,7 @@ async def memory_export(
 async def memory_add(
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受 source_text / target_text / source_lang / target_lang / context",
         examples=[{"source_text": "Hello", "target_text": "你好", "source_lang": "en", "target_lang": "zh-CN"}],
@@ -368,7 +368,7 @@ async def memory_clear(
 async def memory_import(
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受 content（JSON）/ merge",
         examples=[{"content": "{\"en_zh-CN\": [{\"source\": \"Hello\", \"target\": \"你好\"}]}", "merge": True}],

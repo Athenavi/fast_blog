@@ -28,7 +28,7 @@ class RoleCreate(SchemaBase):
     slug: str = Field(min_length=1, max_length=50, description="唯一标识，如 editor")
     description: Optional[str] = None
     parent_id: Optional[int] = Field(default=None, description="父角色 id（权限继承）")
-    permission_codes: List[str] = Field(default_factory=list, description="权限码列表")
+    permission_codes: list[str] = Field(default_factory=list, description="权限码列表")
 
 
 class RoleUpdate(SchemaBase):
@@ -39,7 +39,7 @@ class RoleUpdate(SchemaBase):
 
 
 class RolePermissionsRequest(SchemaBase):
-    permission_codes: List[str] = Field(default_factory=list, description="全量覆盖角色的权限码")
+    permission_codes: list[str] = Field(default_factory=list, description="全量覆盖角色的权限码")
 
 
 class RoleBrief(SchemaBase):

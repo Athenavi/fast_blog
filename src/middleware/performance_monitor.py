@@ -29,7 +29,7 @@ class PerformanceMonitor:
     """
 
     def __init__(self):
-        self.request_times: Dict[str, float] = {}
+        self.request_times: dict[str, float] = {}
         self.slow_requests: list = []
         self.slow_threshold = 1.0  # 慢请求阈值（秒）
         self.start_time = time.time()
@@ -68,7 +68,7 @@ class PerformanceMonitor:
 
         return duration
 
-    def get_performance_stats(self) -> Dict[str, Any]:
+    def get_performance_stats(self) -> dict[str, Any]:
         """获取性能统计信息"""
         process = psutil.Process(os.getpid())
         memory_info = process.memory_info()
@@ -97,7 +97,7 @@ class PerformanceMonitor:
             },
         }
 
-    def get_startup_optimization_suggestions(self) -> Dict[str, Any]:
+    def get_startup_optimization_suggestions(self) -> dict[str, Any]:
         """获取启动优化建议"""
         suggestions = []
 
@@ -169,11 +169,11 @@ class RequestPerformanceMiddleware(BaseHTTPMiddleware):
         return response
 
 
-def get_performance_stats() -> Dict[str, Any]:
+def get_performance_stats() -> dict[str, Any]:
     """获取性能统计（供API调用）"""
     return performance_monitor_middleware.get_performance_stats()
 
 
-def get_optimization_suggestions() -> Dict[str, Any]:
+def get_optimization_suggestions() -> dict[str, Any]:
     """获取优化建议（供API调用）"""
     return performance_monitor_middleware.get_startup_optimization_suggestions()

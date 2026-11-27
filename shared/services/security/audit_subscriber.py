@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 # ── 事件 → 审计动作映射 ──────────────────────────
 # 格式: event_name: (AuditLogAction, resource_type)
 
-AUDIT_EVENT_MAP: Dict[str, tuple[AuditLogAction, str]] = {
+AUDIT_EVENT_MAP: dict[str, tuple[AuditLogAction, str]] = {
     # 文章
     "article.published": (AuditLogAction.CREATE, "article"),
     "article.updated": (AuditLogAction.UPDATE, "article"),

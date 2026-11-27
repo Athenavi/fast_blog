@@ -102,7 +102,7 @@ class CodeSnippetsPlugin(BasePlugin):
         logger.info("[CodeSnippets] Plugin deactivated")
 
     # ── CRUD ──
-    def create_snippet(self, snippet_data: Dict[str, Any]) -> Dict[str, Any]:
+    def create_snippet(self, snippet_data: dict[str, Any]) -> dict[str, Any]:
         if not self.settings.get('enable_snippets'):
             raise Exception("代码片段功能已禁用")
 
@@ -139,7 +139,7 @@ class CodeSnippetsPlugin(BasePlugin):
         finally:
             session.close()
 
-    def update_snippet(self, snippet_id: int, updates: Dict[str, Any], user_id: int) -> bool:
+    def update_snippet(self, snippet_id: int, updates: dict[str, Any], user_id: int) -> bool:
         session = self._get_session()
         try:
             model = session.query(SnippetModel).filter_by(id=snippet_id).first()
@@ -189,7 +189,7 @@ class CodeSnippetsPlugin(BasePlugin):
         finally:
             session.close()
 
-    def get_snippet(self, snippet_id: int, user_id: Optional[int] = None) -> Optional[Dict[str, Any]]:
+    def get_snippet(self, snippet_id: int, user_id: Optional[int] = None) -> Optional[dict[str, Any]]:
         session = self._get_session()
         try:
             model = session.query(SnippetModel).filter_by(id=snippet_id).first()
@@ -208,7 +208,7 @@ class CodeSnippetsPlugin(BasePlugin):
         finally:
             session.close()
 
-    def get_user_snippets(self, user_id: int, limit: int = 20, offset: int = 0) -> List[Dict[str, Any]]:
+    def get_user_snippets(self, user_id: int, limit: int = 20, offset: int = 0) -> list[dict[str, Any]]:
         session = self._get_session()
         try:
             models = (session.query(SnippetModel)
@@ -221,7 +221,7 @@ class CodeSnippetsPlugin(BasePlugin):
             session.close()
 
     def search_snippets(self, query: str, language: Optional[str] = None,
-                        tags: Optional[List[str]] = None, limit: int = 20) -> List[Dict[str, Any]]:
+                        tags: Optional[list[str]] = None, limit: int = 20) -> list[dict[str, Any]]:
         session = self._get_session()
         try:
             q = session.query(SnippetModel).filter(
@@ -247,7 +247,7 @@ class CodeSnippetsPlugin(BasePlugin):
         finally:
             session.close()
 
-    def get_popular_snippets(self, limit: int = 10) -> List[Dict[str, Any]]:
+    def get_popular_snippets(self, limit: int = 10) -> list[dict[str, Any]]:
         session = self._get_session()
         try:
             models = (session.query(SnippetModel)
@@ -259,7 +259,7 @@ class CodeSnippetsPlugin(BasePlugin):
         finally:
             session.close()
 
-    def get_snippets_by_tag(self, tag: str, limit: int = 20) -> List[Dict[str, Any]]:
+    def get_snippets_by_tag(self, tag: str, limit: int = 20) -> list[dict[str, Any]]:
         session = self._get_session()
         try:
             models = (session.query(SnippetModel)
@@ -273,7 +273,7 @@ class CodeSnippetsPlugin(BasePlugin):
         finally:
             session.close()
 
-    def get_all_tags(self) -> List[str]:
+    def get_all_tags(self) -> list[str]:
         """获取所有标签（去重）"""
         session = self._get_session()
         try:
@@ -347,7 +347,7 @@ class CodeSnippetsPlugin(BasePlugin):
 
     # ── 工具方法 ──
     @staticmethod
-    def _model_to_dict(model: SnippetModel) -> Dict[str, Any]:
+    def _model_to_dict(model: SnippetModel) -> dict[str, Any]:
         tags_list = [t.strip() for t in model.tags.split(',') if t.strip()] if model.tags else []
         return {
             'id': model.id,
@@ -364,7 +364,7 @@ class CodeSnippetsPlugin(BasePlugin):
             'updated_at': model.updated_at.isoformat() if model.updated_at else None,
         }
 
-    def _validate_snippet(self, snippet_data: Dict[str, Any]) -> Dict[str, Any]:
+    def _validate_snippet(self, snippet_data: dict[str, Any]) -> dict[str, Any]:
         if not snippet_data.get('code'):
             return {'valid': False, 'error': '代码不能为空'}
 
@@ -379,7 +379,7 @@ class CodeSnippetsPlugin(BasePlugin):
 
         return {'valid': True, 'error': ''}
 
-    def get_settings_ui(self) -> Dict[str, Any]:
+    def get_settings_ui(self) -> dict[str, Any]:
         return {
             'fields': [
                 {'key': 'enable_snippets', 'type': 'boolean', 'label': '启用代码片段'},

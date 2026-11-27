@@ -42,7 +42,7 @@ MAX_DEPTH = 6
 MAX_BLOCKS = 300
 
 #: 允许的区块名 → 说明（说明只用于报错与文档，不参与渲染）
-ALLOWED_BLOCKS: Dict[str, str] = {
+ALLOWED_BLOCKS: dict[str, str] = {
     # 布局容器
     "section": "区块容器，可设 padding/背景/宽度",
     "columns": "多列容器（子节点成为列）",
@@ -100,10 +100,10 @@ def _safe_prop(value: Any) -> Optional[Any]:
     return None
 
 
-def _normalize_props(raw: Any) -> Dict[str, Any]:
+def _normalize_props(raw: Any) -> dict[str, Any]:
     if not isinstance(raw, dict):
         return {}
-    props: Dict[str, Any] = {}
+    props: dict[str, Any] = {}
     for key, value in raw.items():
         if not isinstance(key, str) or not key.strip():
             continue
@@ -113,7 +113,7 @@ def _normalize_props(raw: Any) -> Dict[str, Any]:
     return props
 
 
-def _normalize_node(raw: Any, depth: int, counter: List[int], warnings: List[str]) -> Optional[Dict[str, Any]]:
+def _normalize_node(raw: Any, depth: int, counter: list[int], warnings: list[str]) -> Optional[dict[str, Any]]:
     """归一化单个区块节点（递归）；不可用时返回 None"""
     if not isinstance(raw, dict):
         return None
@@ -128,7 +128,7 @@ def _normalize_node(raw: Any, depth: int, counter: List[int], warnings: List[str
     if counter[0] > MAX_BLOCKS:
         return None
 
-    node: Dict[str, Any] = {"block": name}
+    node: dict[str, Any] = {"block": name}
 
     props = _normalize_props(raw.get("props"))
     if props:
@@ -144,7 +144,7 @@ def _normalize_node(raw: Any, depth: int, counter: List[int], warnings: List[str
         if depth >= MAX_DEPTH:
             warnings.append(f"嵌套超过 {MAX_DEPTH} 层，{name!r} 的子区块已跳过")
         else:
-            children: List[Dict[str, Any]] = []
+            children: list[dict[str, Any]] = []
             for child in children_raw:
                 normalized = _normalize_node(child, depth + 1, counter, warnings)
                 if normalized is not None:
@@ -155,7 +155,7 @@ def _normalize_node(raw: Any, depth: int, counter: List[int], warnings: List[str
     return node
 
 
-def normalize_templates(raw: Any) -> Tuple[Dict[str, List[Dict[str, Any]]], List[str]]:
+def normalize_templates(raw: Any) -> tuple[dict[str, list[dict[str, Any]]], list[str]]:
     """把 ``theme.json`` 的 ``templates`` 归一化并校验（纯函数）
 
     Returns:
@@ -171,8 +171,8 @@ def normalize_templates(raw: Any) -> Tuple[Dict[str, List[Dict[str, Any]]], List
     if not isinstance(raw, dict):
         return {}, []
 
-    templates: Dict[str, List[Dict[str, Any]]] = {}
-    warnings: List[str] = []
+    templates: dict[str, list[dict[str, Any]]] = {}
+    warnings: list[str] = []
 
     for page_name, nodes in raw.items():
         if not isinstance(page_name, str) or not page_name.strip():
@@ -180,7 +180,7 @@ def normalize_templates(raw: Any) -> Tuple[Dict[str, List[Dict[str, Any]]], List
         if not isinstance(nodes, (list, tuple)):
             continue
         counter = [0]
-        normalized_nodes: List[Dict[str, Any]] = []
+        normalized_nodes: list[dict[str, Any]] = []
         for node in nodes:
             normalized = _normalize_node(node, 1, counter, warnings)
             if normalized is not None:

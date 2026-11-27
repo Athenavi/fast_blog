@@ -120,7 +120,7 @@ class PointsSystem:
         """
         return self._user_points.get(user_id, 0)
 
-    def get_points_history(self, user_id: int, limit: int = 50) -> List[Dict]:
+    def get_points_history(self, user_id: int, limit: int = 50) -> list[dict]:
         """
         获取用户积分历史
         
@@ -253,7 +253,7 @@ class PointsSystem:
 
         return max_streak
 
-    def exchange_points(self, user_id: int, item: str) -> Dict:
+    def exchange_points(self, user_id: int, item: str) -> dict:
         """
         积分兑换
         
@@ -300,7 +300,7 @@ class PointsSystem:
             }
 
     def get_leaderboard(self, limit: int = 100,
-                        period: str = 'all') -> List[Dict]:
+                        period: str = 'all') -> list[dict]:
         """
         获取积分排行榜
         
@@ -331,7 +331,7 @@ class PointsSystem:
 
         return leaderboard[:limit]
 
-    def get_exchange_rules(self) -> Dict[str, int]:
+    def get_exchange_rules(self) -> dict[str, int]:
         """
         获取兑换规则
         
@@ -340,7 +340,7 @@ class PointsSystem:
         """
         return self._exchange_rules.copy()
 
-    def get_points_rules(self) -> Dict[str, int]:
+    def get_points_rules(self) -> dict[str, int]:
         """
         获取积分规则
         
@@ -349,7 +349,7 @@ class PointsSystem:
         """
         return self._rules.copy()
 
-    def get_user_stats(self, user_id: int) -> Dict:
+    def get_user_stats(self, user_id: int) -> dict:
         """
         获取用户积分统计
         

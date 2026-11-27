@@ -34,7 +34,7 @@ _IPAddress = Union[ipaddress.IPv4Address, ipaddress.IPv6Address]
 _IPNetwork = Union[ipaddress.IPv4Network, ipaddress.IPv6Network]
 
 #: 可信代理来源：回环 + 私有网段（Docker 默认 bridge 落在 172.16.0.0/12）
-TRUSTED_PROXY_NETWORKS: Tuple[_IPNetwork, ...] = (
+TRUSTED_PROXY_NETWORKS: tuple[_IPNetwork, ...] = (
     ipaddress.ip_network("127.0.0.0/8"),
     ipaddress.ip_network("::1/128"),
     ipaddress.ip_network("10.0.0.0/8"),

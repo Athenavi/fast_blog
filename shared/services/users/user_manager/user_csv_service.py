@@ -31,8 +31,8 @@ class UserCSVService:
     
     def export_users_to_csv(
         self,
-        users: List[Dict[str, Any]],
-        fields: Optional[List[str]] = None,
+        users: list[dict[str, Any]],
+        fields: Optional[list[str]] = None,
         encoding: str = 'utf-8-sig'  # UTF-8 with BOM for Excel
     ) -> str:
         """
@@ -80,8 +80,8 @@ class UserCSVService:
     def parse_csv_import(
         self,
         csv_content: str,
-        column_mapping: Optional[Dict[str, str]] = None
-    ) -> Dict[str, Any]:
+        column_mapping: Optional[dict[str, str]] = None
+    ) -> dict[str, Any]:
         """
         解析CSV导入文件
         

@@ -29,7 +29,7 @@ from src.mcp.server import mcp_server
 router = APIRouter(tags=["MCP"])
 
 
-def _token_scopes(request: Request) -> Optional[FrozenSet[str]]:
+def _token_scopes(request: Request) -> Optional[frozenset[str]]:
     """本次请求若通过 API Token 认证，取出它的 scopes（否则 ``None`` = 用户会话）"""
     principal = getattr(getattr(request, "state", None), "principal", None)
     if isinstance(principal, Principal):

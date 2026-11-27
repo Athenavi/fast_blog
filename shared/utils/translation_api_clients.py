@@ -14,7 +14,7 @@ class GoogleTranslateClient:
         self.api_key = api_key
         self.base_url = "https://translation.googleapis.com/language/translate/v2"
 
-    def translate(self, text: str, target_lang: str, source_lang: str = 'auto') -> Dict[str, Any]:
+    def translate(self, text: str, target_lang: str, source_lang: str = 'auto') -> dict[str, Any]:
         """
         翻译文本
 
@@ -55,7 +55,7 @@ class GoogleTranslateClient:
                 'provider': 'google',
             }
 
-    def detect_language(self, text: str) -> Dict[str, Any]:
+    def detect_language(self, text: str) -> dict[str, Any]:
         """
         检测语言
 
@@ -101,7 +101,7 @@ class DeepLClient:
         self.api_key = api_key
         self.base_url = "https://api-free.deepl.com/v2"  # 免费版
 
-    def translate(self, text: str, target_lang: str, source_lang: str = '') -> Dict[str, Any]:
+    def translate(self, text: str, target_lang: str, source_lang: str = '') -> dict[str, Any]:
         """
         翻译文本
 
@@ -165,7 +165,7 @@ class TranslationServiceManager:
 
     def translate(self, text: str, target_lang: str,
                   source_lang: str = 'auto',
-                 provider: Optional[str] = None) -> Dict[str, Any]:
+                 provider: Optional[str] = None) -> dict[str, Any]:
         """
         使用指定或默认提供商翻译
 
@@ -190,7 +190,7 @@ class TranslationServiceManager:
         client = self.clients[provider]
         return client.translate(text, target_lang, source_lang)
 
-    def get_available_providers(self) -> List[str]:
+    def get_available_providers(self) -> list[str]:
         """获取可用的翻译提供商"""
         return list(self.clients.keys())
 

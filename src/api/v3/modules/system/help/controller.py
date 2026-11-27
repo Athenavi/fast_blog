@@ -64,7 +64,7 @@ async def search_help(
 async def upsert_topic(
     db: DBSession,
     current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受已知字段；未知字段会被明确拒绝（不是静默忽略）",
         examples=[

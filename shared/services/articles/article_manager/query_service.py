@@ -42,7 +42,7 @@ class ArticleQueryService:
         status: Optional[str] = None,
         include_sticky: bool = True,
         is_admin: bool = False
-    ) -> Tuple[List[Article], int]:
+    ) -> tuple[list[Article], int]:
         """
         获取文章列表（支持粘性文章优先排序）
 
@@ -151,7 +151,7 @@ class ArticleQueryService:
     async def get_homepage_articles(
         db: AsyncSession,
         limit: int = 10
-    ) -> List[Article]:
+    ) -> list[Article]:
         """
         获取首页文章列表（粘性文章优先）
 
@@ -183,7 +183,7 @@ class ArticleQueryService:
         category_id: int,
         page: int = 1,
         per_page: int = 10
-    ) -> Tuple[List[Article], int]:
+    ) -> tuple[list[Article], int]:
         """
         获取分类下的文章列表（支持粘性文章）
 

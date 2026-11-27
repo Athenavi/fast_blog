@@ -33,7 +33,7 @@ class PopularArticlesPlugin(BasePlugin):
         return []
 
     @requires_capability("read:popular-articles")
-    def get_popular(self, max_items: int = 5, days: int = 30) -> Dict[str, Any]:
+    def get_popular(self, max_items: int = 5, days: int = 30) -> dict[str, Any]:
         """获取热门文章列表"""
         try:
             from shared.models.article import Article

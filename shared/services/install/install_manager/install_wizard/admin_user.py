@@ -8,7 +8,7 @@ from typing import Dict, Any
 from shared.logging import default_logger as logger
 
 
-async def create_admin_user(project_root: Path, username: str, email: str, password: str) -> Dict[str, Any]:
+async def create_admin_user(project_root: Path, username: str, email: str, password: str) -> dict[str, Any]:
     """创建管理员用户"""
     if not username or not email or not password:
         return {"success": False, "message": "用户名、邮箱和密码不能为空"}
@@ -46,7 +46,7 @@ async def create_admin_user(project_root: Path, username: str, email: str, passw
         return {"success": False, "message": f"创建失败: {str(e)}"}
 
 
-async def seed_rbac_if_empty() -> Dict[str, Any]:
+async def seed_rbac_if_empty() -> dict[str, Any]:
     """如果 RBAC 角色表为空，则种子初始角色权限数据。"""
     try:
         from src.utils.database.main import get_async_session_context

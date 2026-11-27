@@ -22,7 +22,7 @@ class AutoUpdateChecker:
         self.current_version = "0.0.0"
         self.last_check_time = None
 
-    async def check_github_releases(self) -> Optional[Dict]:
+    async def check_github_releases(self) -> Optional[dict]:
         """检查 GitHub Releases 获取最新版本"""
         try:
             url = f"https://api.github.com/repos/{self.github_repo}/releases/latest"
@@ -107,7 +107,7 @@ class AutoUpdateChecker:
             logger.error(f"版本比较失败：{e}")
             return False
 
-    async def check_for_updates(self) -> Dict:
+    async def check_for_updates(self) -> dict:
         """执行更新检查"""
         logger.info("开始检查更新...")
         self.last_check_time = datetime.now()
@@ -158,6 +158,6 @@ class AutoUpdateChecker:
 auto_update_checker = AutoUpdateChecker()
 
 
-async def check_updates_now() -> Dict:
+async def check_updates_now() -> dict:
     """便捷函数：立即检查更新"""
     return await auto_update_checker.check_for_updates()

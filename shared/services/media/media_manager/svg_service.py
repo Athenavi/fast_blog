@@ -49,7 +49,7 @@ class SVGService:
         return True, "验证通过"
     
     @classmethod
-    def process_svg(cls, file_obj, save_path: str) -> Dict[str, Any]:
+    def process_svg(cls, file_obj, save_path: str) -> dict[str, Any]:
         """处理并保存 SVG 文件"""
         file_obj.seek(0)
         svg_content = file_obj.read().decode('utf-8')

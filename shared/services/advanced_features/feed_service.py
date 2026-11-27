@@ -43,7 +43,7 @@ async def _load_items(
     base_url: str,
     limit: int,
     category_id: Optional[int],
-) -> List[FeedItem]:
+) -> list[FeedItem]:
     """取回 feed 条目（作者 / 分类 / 正文各一次批量查询）"""
     stmt = (
         select(Article)
@@ -62,7 +62,7 @@ async def _load_items(
     author_ids = {int(article.user) for article in articles if article.user}
     category_ids = {int(article.category) for article in articles if article.category}
 
-    authors: Dict[int, str] = {}
+    authors: dict[int, str] = {}
     if author_ids:
         rows = (
             await db.execute(
@@ -71,7 +71,7 @@ async def _load_items(
         ).all()
         authors = {int(uid): (email or username or "") for uid, username, email in rows}
 
-    categories: Dict[int, str] = {}
+    categories: dict[int, str] = {}
     if category_ids:
         rows = (
             await db.execute(
@@ -80,7 +80,7 @@ async def _load_items(
         ).all()
         categories = {int(cid): (name or "") for cid, name in rows}
 
-    contents: Dict[int, str] = {}
+    contents: dict[int, str] = {}
     rows = (
         await db.execute(
             select(ArticleContent.article, ArticleContent.content)
@@ -93,7 +93,7 @@ async def _load_items(
         contents.setdefault(int(aid), content or "")
 
     now = datetime.now(timezone.utc)
-    items: List[FeedItem] = []
+    items: list[FeedItem] = []
     for article in articles:
         tags: Sequence[Any] = article.tags_list if isinstance(article.tags_list, list) else []
         item_categories = [str(tag) for tag in tags if tag]
@@ -180,7 +180,7 @@ async def generate_atom_feed(
         return ""
 
 
-async def get_feed_metadata(db: AsyncSession) -> Dict[str, Any]:
+async def get_feed_metadata(db: AsyncSession) -> dict[str, Any]:
     """Feed 元数据（文章总数与最近更新时间），供前端/SEO 展示"""
     try:
         total_articles = int(

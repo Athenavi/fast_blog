@@ -39,18 +39,18 @@ class WidgetCreate(SchemaBase):
     widget_type: str = Field(min_length=1, max_length=50)
     area: str = Field(min_length=1, max_length=50)
     title: Optional[str] = Field(default=None, max_length=255)
-    config: Optional[Dict[str, Any]] = None
+    config: Optional[dict[str, Any]] = None
     order_index: int = 0
     is_active: bool = True
-    conditions: Optional[Dict[str, Any]] = None
+    conditions: Optional[dict[str, Any]] = None
 
 
 class WidgetUpdate(SchemaBase):
     title: Optional[str] = Field(default=None, max_length=255)
-    config: Optional[Dict[str, Any]] = None
+    config: Optional[dict[str, Any]] = None
     order_index: Optional[int] = None
     is_active: Optional[bool] = None
-    conditions: Optional[Dict[str, Any]] = None
+    conditions: Optional[dict[str, Any]] = None
 
 
 class WidgetToggleRequest(SchemaBase):
@@ -63,7 +63,7 @@ class WidgetReorderItem(SchemaBase):
 
 
 class WidgetReorderRequest(SchemaBase):
-    items: List[WidgetReorderItem] = Field(default_factory=list)
+    items: list[WidgetReorderItem] = Field(default_factory=list)
 
 
 class WidgetTypeOut(SchemaBase):

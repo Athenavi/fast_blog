@@ -22,7 +22,7 @@
 from typing import Any, Dict, Optional
 
 #: `settings.colors.*` → CSS 变量名
-_COLOR_VARS: Dict[str, str] = {
+_COLOR_VARS: dict[str, str] = {
     "primary": "--color-primary",
     "secondary": "--color-secondary",
     "accent": "--color-accent",
@@ -33,7 +33,7 @@ _COLOR_VARS: Dict[str, str] = {
 }
 
 #: `settings.typography.*` → CSS 变量名
-_TYPO_VARS: Dict[str, str] = {
+_TYPO_VARS: dict[str, str] = {
     "fontFamily": "--font-family",
     "fontSize": "--font-size",
     "lineHeight": "--line-height",
@@ -44,7 +44,7 @@ _TYPO_VARS: Dict[str, str] = {
 #:
 #: 尺度本身是主题的表达（WP 用相对单位以利可访问性），所以不校验具体数值，
 #: 只做与其余令牌同口径的注入防护。
-_FONT_SIZE_VARS: Dict[str, str] = {
+_FONT_SIZE_VARS: dict[str, str] = {
     "sm": "--text-sm",
     "base": "--text-base",
     "lg": "--text-lg",
@@ -55,7 +55,7 @@ _FONT_SIZE_VARS: Dict[str, str] = {
 #: `settings.spacing.*` → CSS 变量名（**8px 基础网格**，WP 现代设计系统的核心）
 #:
 #: 常用刻度：4（半格）/ 8 / 16 / 24 / 32 / 48 / 64。
-_SPACING_VARS: Dict[str, str] = {
+_SPACING_VARS: dict[str, str] = {
     "xs": "--space-xs",
     "sm": "--space-sm",
     "md": "--space-md",
@@ -70,7 +70,7 @@ _SPACING_VARS: Dict[str, str] = {
 #: WP 规范要求焦点**清晰可见**（WCAG 2.4.13：轮廓至少 2px、对比度 ≥3:1）。
 #: 这里只透传主题**显式声明**的值，不提供默认色：焦点色应结合主题主色决定，
 #: 后端强塞一个颜色反而会与主题撞色、甚至跌破对比度要求。
-_FOCUS_VARS: Dict[str, str] = {
+_FOCUS_VARS: dict[str, str] = {
     "width": "--focus-width",
     "offset": "--focus-offset",
     "color": "--focus-color",
@@ -80,13 +80,13 @@ _FOCUS_VARS: Dict[str, str] = {
 #:
 #: 主题在 CSS 里引用它做过渡；**减少动效**由样式层用
 #: `@media (prefers-reduced-motion: reduce)` 兜底，不靠这里。
-_MOTION_VARS: Dict[str, str] = {
+_MOTION_VARS: dict[str, str] = {
     "duration": "--motion-duration",
     "easing": "--motion-easing",
 }
 
 #: `settings.components.*` → CSS 变量名（值可直接透传的项）
-_COMPONENT_VARS: Dict[str, str] = {
+_COMPONENT_VARS: dict[str, str] = {
     "borderRadius": "--radius",
 }
 
@@ -95,7 +95,7 @@ _COMPONENT_VARS: Dict[str, str] = {
 # 这些项的值（`medium` / `pill`）本身不是合法 CSS，必须映射成真实值。
 # 映射放在这里而不是让各主题自己处理：枚举到 CSS 的对应关系属于**主题契约**，
 # 集中在后端能保证三个主题行为一致，也便于审查（与白名单同一考虑）。
-_ENUM_COMPONENT_VARS: Dict[str, tuple] = {
+_ENUM_COMPONENT_VARS: dict[str, tuple] = {
     "shadowStyle": (
         "--shadow",
         {
@@ -155,7 +155,7 @@ def _collect_enums(group: Any, lines: list) -> None:
             lines.append(f"  {css_var}: {mapped};")
 
 
-def render_theme_variables(settings: Optional[Dict[str, Any]]) -> str:
+def render_theme_variables(settings: Optional[dict[str, Any]]) -> str:
     """把主题 settings 渲染成 ``:root { … }`` 块（纯函数）
 
     没有可用设置时返回**空串**（调用方据此不注入任何样式），
@@ -166,7 +166,7 @@ def render_theme_variables(settings: Optional[Dict[str, Any]]) -> str:
 
     lines: list[str] = []
 
-    def collect(group: Any, mapping: Dict[str, str]) -> None:
+    def collect(group: Any, mapping: dict[str, str]) -> None:
         if not isinstance(group, dict):
             return
         for key, css_var in mapping.items():

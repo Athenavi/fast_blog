@@ -319,7 +319,7 @@ async def search_users(
         per_page: int = 10,
         is_active: Optional[bool] = None,
         is_superuser: Optional[bool] = None
-) -> tuple[List[UserModel], int]:
+) -> tuple[list[UserModel], int]:
     """
     搜索用户
     

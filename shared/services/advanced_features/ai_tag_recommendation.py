@@ -56,8 +56,8 @@ class AITagRecommendationService:
             content: str,
             max_tags: int = 5,
             min_word_length: int = 2,
-            existing_tags: Optional[List[str]] = None
-    ) -> List[str]:
+            existing_tags: Optional[list[str]] = None
+    ) -> list[str]:
         """
         基于文章内容推荐标签
         
@@ -94,7 +94,7 @@ class AITagRecommendationService:
 
         return recommended
 
-    def _extract_keywords(self, text: str, min_word_length: int = 2) -> List[str]:
+    def _extract_keywords(self, text: str, min_word_length: int = 2) -> list[str]:
         """
         从文本中提取关键词（分词）
         
@@ -126,7 +126,7 @@ class AITagRecommendationService:
 
         return filtered_words
 
-    def _calculate_tfidf(self, keywords: List[str], text: str) -> Dict[str, float]:
+    def _calculate_tfidf(self, keywords: list[str], text: str) -> dict[str, float]:
         """
         计算 TF-IDF 分数
         
@@ -254,7 +254,7 @@ class AITagRecommendationService:
 
         return summary
 
-    def analyze_sentiment(self, text: str) -> Dict[str, float]:
+    def analyze_sentiment(self, text: str) -> dict[str, float]:
         """
         简单的情感分析
         

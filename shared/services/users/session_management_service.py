@@ -15,7 +15,7 @@ from typing import Dict, List, Optional
 from shared.logging import default_logger as logger
 
 # 每 IP 地理位置缓存（24h），避免每次登录都同步请求外部 API
-_LOCATION_CACHE: Dict[str, str] = {}
+_LOCATION_CACHE: dict[str, str] = {}
 
 
 def _get_redis():
@@ -125,7 +125,7 @@ class SessionManagementService:
             logger.debug(f"Redis get session failed: {e}")
         return None
 
-    def _get_user_session_ids_redis(self, user_id: int) -> List[str]:
+    def _get_user_session_ids_redis(self, user_id: int) -> list[str]:
         """从 Redis 获取用户所有会话 ID"""
         r = self._redis_client()
         if not r:
@@ -180,7 +180,7 @@ class SessionManagementService:
 
         self._remove_session(user_id, min(session_ids, key=_created_at))
 
-    async def create_session(self, user_id: int, device_info: Dict,
+    async def create_session(self, user_id: int, device_info: dict,
                        ip_address: str = None, user_agent: str = None) -> str:
         """
         创建新会话
@@ -236,7 +236,7 @@ class SessionManagementService:
         logger.info(f"Created session {session_id} for user {user_id}")
         return session_id
 
-    def get_user_sessions(self, user_id: int) -> List[Dict]:
+    def get_user_sessions(self, user_id: int) -> list[dict]:
         """
         获取用户的所有活跃会话
 
@@ -383,7 +383,7 @@ class SessionManagementService:
 
         return False
 
-    def get_session_details(self, session_id: str) -> Optional[Dict]:
+    def get_session_details(self, session_id: str) -> Optional[dict]:
         """
         获取会话详细信息
 
@@ -434,7 +434,7 @@ class SessionManagementService:
 
     def detect_suspicious_activity(self, user_id: int,
                                    current_ip: str,
-                                   current_device_fingerprint: str) -> List[Dict]:
+                                   current_device_fingerprint: str) -> list[dict]:
         """
         检测可疑活动(异地登录、新设备等)
 
@@ -547,7 +547,7 @@ class SessionManagementService:
         except Exception as e:
             logger.warning("Failed to revoke sessions in DB: %s", e, exc_info=True)
 
-    def _generate_session_id(self, user_id: int, device_info: Dict,
+    def _generate_session_id(self, user_id: int, device_info: dict,
                              ip_address: str = None) -> str:
         """
         生成会话ID
@@ -563,7 +563,7 @@ class SessionManagementService:
         import secrets
         return secrets.token_hex(32)
 
-    def _generate_device_fingerprint(self, device_info: Dict,
+    def _generate_device_fingerprint(self, device_info: dict,
                                      user_agent: str = None) -> str:
         """
         生成设备指纹
@@ -622,7 +622,7 @@ class SessionManagementService:
         _LOCATION_CACHE[ip_address] = result
         return result
 
-    def _get_location_from_ip(self, ip_address: str) -> Dict[str, str]:
+    def _get_location_from_ip(self, ip_address: str) -> dict[str, str]:
         """
         从IP地址获取地理位置信息（并行调用多个 API，最快返回优先）
 
@@ -760,7 +760,7 @@ class SessionManagementService:
 
         return False
 
-    def get_session_stats(self) -> Dict:
+    def get_session_stats(self) -> dict:
         """
         获取会话统计信息
 

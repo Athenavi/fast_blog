@@ -73,7 +73,7 @@ class CustomFieldValuesUpdate(SchemaBase):
     未定义的 key、类型不符、必填缺失都会在 service 层被拒（400）。
     """
 
-    values: Dict[str, Any] = Field(
+    values: dict[str, Any] = Field(
         default_factory=dict,
         description="字段 key → 值；存在未定义 key 或必填缺失会被拒绝",
     )

@@ -35,7 +35,7 @@ class PaginationParams:
         """获取限制数量"""
         return self.per_page
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """转换为字典"""
         return {
             "page": self.page,
@@ -48,12 +48,12 @@ class PaginationParams:
 
 
 def create_pagination_response(
-        data: List[Any],
+        data: list[Any],
         total: int,
         page: int,
         per_page: int,
-        additional_data: Optional[Dict[str, Any]] = None
-) -> Dict[str, Any]:
+        additional_data: Optional[dict[str, Any]] = None
+) -> dict[str, Any]:
     """
     创建标准化的分页响应
 
@@ -90,8 +90,8 @@ def create_pagination_response(
 def parse_sort_params(
         sort_by: Optional[str],
         sort_order: str = "desc",
-        allowed_fields: Optional[List[str]] = None
-) -> Tuple[Optional[str], str]:
+        allowed_fields: Optional[list[str]] = None
+) -> tuple[Optional[str], str]:
     """
     解析排序参数
 
@@ -156,10 +156,10 @@ class CursorPagination:
 
     def create_response(
             self,
-            data: List[Any],
+            data: list[Any],
             has_more: bool,
             next_cursor: Optional[str] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         创建游标分页响应
 

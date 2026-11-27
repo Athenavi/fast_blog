@@ -12,7 +12,7 @@ from typing import Dict, Any, List
 class DetectionStrategy:
     """检测策略基类"""
 
-    def check(self, **kwargs) -> Dict[str, Any]:
+    def check(self, **kwargs) -> dict[str, Any]:
         raise NotImplementedError
 
 
@@ -33,7 +33,7 @@ class KeywordStrategy(DetectionStrategy):
             '高仿', 'A货', '假证', '迷药', '枪支'
         ]
 
-    def check(self, content: str, **kwargs) -> Dict[str, Any]:
+    def check(self, content: str, **kwargs) -> dict[str, Any]:
         reasons = []
         confidence = 0.0
         content_lower = content.lower()
@@ -68,7 +68,7 @@ class LinkDensityStrategy(DetectionStrategy):
             r'http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+'
         )
 
-    def check(self, content: str, **kwargs) -> Dict[str, Any]:
+    def check(self, content: str, **kwargs) -> dict[str, Any]:
         reasons = []
         confidence = 0.0
 
@@ -99,9 +99,9 @@ class DuplicateStrategy(DetectionStrategy):
 
     def __init__(self, time_window: int = 60):
         self.time_window = time_window
-        self.recent_submissions: Dict[str, datetime] = {}
+        self.recent_submissions: dict[str, datetime] = {}
 
-    def check(self, content: str, **kwargs) -> Dict[str, Any]:
+    def check(self, content: str, **kwargs) -> dict[str, Any]:
         reasons = []
         confidence = 0.0
 
@@ -138,9 +138,9 @@ class FrequencyStrategy(DetectionStrategy):
 
     def __init__(self, max_per_minute: int = 5):
         self.max_per_minute = max_per_minute
-        self.ip_submissions: Dict[str, List[datetime]] = {}
+        self.ip_submissions: dict[str, list[datetime]] = {}
 
-    def check(self, ip_address: str, **kwargs) -> Dict[str, Any]:
+    def check(self, ip_address: str, **kwargs) -> dict[str, Any]:
         reasons = []
         confidence = 0.0
 
@@ -176,12 +176,12 @@ class FrequencyStrategy(DetectionStrategy):
 class HoneypotStrategy(DetectionStrategy):
     """蜜罐检测策略"""
 
-    def __init__(self, honeypot_fields: List[str] = None):
+    def __init__(self, honeypot_fields: list[str] = None):
         self.honeypot_fields = honeypot_fields or [
             'website_url', 'phone_field', 'comment_extra'
         ]
 
-    def check(self, honeypot_data: Dict[str, str], **kwargs) -> Dict[str, Any]:
+    def check(self, honeypot_data: dict[str, str], **kwargs) -> dict[str, Any]:
         reasons = []
         confidence = 0.0
 
@@ -208,7 +208,7 @@ class UserAgentStrategy(DetectionStrategy):
             r'java/', r'libwww', r'httpclient'
         ]
 
-    def check(self, user_agent: str, **kwargs) -> Dict[str, Any]:
+    def check(self, user_agent: str, **kwargs) -> dict[str, Any]:
         reasons = []
         confidence = 0.0
 

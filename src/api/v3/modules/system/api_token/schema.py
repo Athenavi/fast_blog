@@ -22,7 +22,7 @@ class ApiTokenCreate(SchemaBase):
     """
 
     name: str = Field(min_length=1, max_length=100, description="用途备注（如「CI 发布」「官网前端」）")
-    scopes: List[str] = Field(
+    scopes: list[str] = Field(
         min_length=1,
         description="权限码子集，必须是归属用户当前权限码的子集；越权会被拒绝（400）",
     )
@@ -40,7 +40,7 @@ class ApiTokenOut(SchemaBase):
     id: int
     name: str
     token_prefix: str
-    scopes: List[str]
+    scopes: list[str]
     user_id: Optional[int] = None
     expires_at: Optional[datetime] = None
     last_used_at: Optional[datetime] = None

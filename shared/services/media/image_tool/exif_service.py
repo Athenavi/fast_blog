@@ -79,7 +79,7 @@ class ExifService:
             return None
     
     @classmethod
-    def extract_exif(cls, image_path: str) -> Dict[str, Any]:
+    def extract_exif(cls, image_path: str) -> dict[str, Any]:
         """
         从图片文件中提取 EXIF 数据
         

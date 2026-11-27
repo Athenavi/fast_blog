@@ -56,7 +56,7 @@ async def update_site_quota(
     site_id: int,
     db: DBSession,
     _current: CurrentUser,
-    payload: Dict[str, Any] = Body(
+    payload: dict[str, Any] = Body(
         ...,
         description="只接受已知配额键；未知键与非法值会被明确拒绝（不是静默忽略）",
         examples=[{"articles": 20000, "storage_mb": None}],

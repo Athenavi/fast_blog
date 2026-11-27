@@ -7,7 +7,7 @@ from typing import Dict, Any
 
 
 
-def _update_env_file(env_path: Path, updates: Dict[str, str]):
+def _update_env_file(env_path: Path, updates: dict[str, str]):
     """更新 .env 文件中的键值对"""
     if env_path.exists():
         content = env_path.read_text(encoding="utf-8")
@@ -26,7 +26,7 @@ def _update_env_file(env_path: Path, updates: Dict[str, str]):
     env_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def configure_database(project_root: Path, config: Dict[str, str]) -> Dict[str, Any]:
+def configure_database(project_root: Path, config: dict[str, str]) -> dict[str, Any]:
     """配置数据库连接并写入 .env"""
     from shared.services.install.install_manager.install_wizard.prerequisites import test_postgresql_connection
     host = config.get("DB_HOST", "localhost")
@@ -61,7 +61,7 @@ def configure_database(project_root: Path, config: Dict[str, str]) -> Dict[str, 
     return {"success": True, "message": "数据库配置已保存"}
 
 
-def run_migration(project_root: Path) -> Dict[str, Any]:
+def run_migration(project_root: Path) -> dict[str, Any]:
     """执行 Alembic 数据库迁移"""
     try:
         result = subprocess.run(
@@ -77,7 +77,7 @@ def run_migration(project_root: Path) -> Dict[str, Any]:
         return {"success": False, "message": f"迁移错误: {str(e)}"}
 
 
-def confirm_database_and_migrate(project_root: Path) -> Dict[str, Any]:
+def confirm_database_and_migrate(project_root: Path) -> dict[str, Any]:
     """确认数据库配置并执行迁移"""
     from shared.services.install.install_manager.install_wizard.prerequisites import check_database_connection
     env_path = project_root / ".env"

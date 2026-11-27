@@ -51,9 +51,9 @@ class CurrentUserOut(SchemaBase):
     vip_level: int = 0
     locale: Optional[str] = None
     profile_picture: Optional[str] = None
-    roles: List[str] = Field(default_factory=list, description="角色 slug 列表")
-    permissions: List[str] = Field(default_factory=list, description="权限码（resource:action）")
-    menu_codes: List[str] = Field(
+    roles: list[str] = Field(default_factory=list, description="角色 slug 列表")
+    permissions: list[str] = Field(default_factory=list, description="权限码（resource:action）")
+    menu_codes: list[str] = Field(
         default_factory=list,
         description="已授权的后台菜单标识（与前端 menus.ts 的 name 一一对应，含补齐的祖先目录）",
     )

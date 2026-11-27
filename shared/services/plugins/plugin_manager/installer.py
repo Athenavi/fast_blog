@@ -31,7 +31,7 @@ class PluginInstaller:
         self.plugins_dir = Path(plugins_dir)
         self.plugins_dir.mkdir(parents=True, exist_ok=True)
 
-    def install_from_zip(self, zip_path: str) -> Tuple[bool, str, Optional[Dict[str, Any]]]:
+    def install_from_zip(self, zip_path: str) -> tuple[bool, str, Optional[dict[str, Any]]]:
         """
         从ZIP文件安装插件
         
@@ -134,7 +134,7 @@ class PluginInstaller:
 
         return None
 
-    def _discover_installed_plugins(self) -> List[str]:
+    def _discover_installed_plugins(self) -> list[str]:
         """扫描插件目录，返回已安装的插件slug列表"""
         if not self.plugins_dir.exists():
             return []
@@ -143,7 +143,7 @@ class PluginInstaller:
             if item.is_dir() and (item / "metadata.json").exists() and (item / "plugin.py").exists()
         ]
 
-    def _check_dependencies(self, metadata: Dict[str, Any]) -> Tuple[bool, str]:
+    def _check_dependencies(self, metadata: dict[str, Any]) -> tuple[bool, str]:
         """
         检查插件依赖
         
@@ -172,7 +172,7 @@ class PluginInstaller:
         except Exception as e:
             return False, f"依赖检查失败: {str(e)}"
 
-    def _check_compatibility(self, metadata: Dict[str, Any]) -> Tuple[bool, str]:
+    def _check_compatibility(self, metadata: dict[str, Any]) -> tuple[bool, str]:
         """
         检查插件兼容性
         
@@ -202,7 +202,7 @@ class PluginInstaller:
         except Exception as e:
             return False, f"兼容性检查失败: {str(e)}"
 
-    def uninstall_plugin(self, plugin_slug: str) -> Tuple[bool, str]:
+    def uninstall_plugin(self, plugin_slug: str) -> tuple[bool, str]:
         """
         卸载插件
         
@@ -226,7 +226,7 @@ class PluginInstaller:
         except Exception as e:
             return False, f"卸载失败: {str(e)}"
 
-    def activate_plugin(self, plugin_slug: str) -> Tuple[bool, str]:
+    def activate_plugin(self, plugin_slug: str) -> tuple[bool, str]:
         """
         激活插件
         
@@ -281,7 +281,7 @@ class PluginInstaller:
             traceback.print_exc()
             return False, f"激活失败: {str(e)}"
 
-    def deactivate_plugin(self, plugin_slug: str) -> Tuple[bool, str]:
+    def deactivate_plugin(self, plugin_slug: str) -> tuple[bool, str]:
         """
         停用插件
         
@@ -317,7 +317,7 @@ class PluginInstaller:
             traceback.print_exc()
             return False, f"停用失败: {str(e)}"
 
-    def get_installed_plugins(self) -> List[Dict[str, Any]]:
+    def get_installed_plugins(self) -> list[dict[str, Any]]:
         """
         获取已安装的插件列表
         
@@ -355,7 +355,7 @@ class PluginInstaller:
 
         return installed
 
-    def validate_plugin_structure(self, plugin_dir: Path) -> Tuple[bool, str]:
+    def validate_plugin_structure(self, plugin_dir: Path) -> tuple[bool, str]:
         """
         验证插件目录结构
         

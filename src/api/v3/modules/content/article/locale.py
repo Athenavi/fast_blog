@@ -48,7 +48,7 @@ def normalize_locale(raw: Optional[str], *, default: Optional[str] = None) -> st
     return _ALIASES.get(lowered.lower(), lowered)
 
 
-def fallback_chain(locale: Optional[str], *, default: str = DEFAULT_LOCALE) -> List[str]:
+def fallback_chain(locale: Optional[str], *, default: str = DEFAULT_LOCALE) -> list[str]:
     """构建回退链（去重保序）：``zh-CN`` → ``['zh-CN', 'zh', 'zh-CN默认']``。
 
     规则：
@@ -60,7 +60,7 @@ def fallback_chain(locale: Optional[str], *, default: str = DEFAULT_LOCALE) -> L
     default_norm = normalize_locale(default, default=DEFAULT_LOCALE) or DEFAULT_LOCALE
     requested = normalize_locale(locale)
 
-    chain: List[str] = []
+    chain: list[str] = []
     if requested:
         chain.append(requested)
         primary = _primary(requested)
@@ -69,7 +69,7 @@ def fallback_chain(locale: Optional[str], *, default: str = DEFAULT_LOCALE) -> L
     chain.append(default_norm)
 
     seen: set[str] = set()
-    ordered: List[str] = []
+    ordered: list[str] = []
     for item in chain:
         key = item.lower()
         if item and key not in seen:
@@ -78,7 +78,7 @@ def fallback_chain(locale: Optional[str], *, default: str = DEFAULT_LOCALE) -> L
     return ordered
 
 
-def parse_accept_language(header: Optional[str], *, limit: int = 5) -> List[str]:
+def parse_accept_language(header: Optional[str], *, limit: int = 5) -> list[str]:
     """解析 ``Accept-Language``：按 q 值降序返回规范化 locale 列表。
 
     不实现通配 ``*``（无意义）；q=0 表示显式拒绝，会被跳过。
@@ -87,7 +87,7 @@ def parse_accept_language(header: Optional[str], *, limit: int = 5) -> List[str]
     if not text:
         return []
 
-    parsed: List[tuple[float, int, str]] = []
+    parsed: list[tuple[float, int, str]] = []
     for index, item in enumerate(text.split(",")):
         piece = item.strip()
         if not piece:
@@ -110,7 +110,7 @@ def parse_accept_language(header: Optional[str], *, limit: int = 5) -> List[str]
             parsed.append((-quality, index, normalized))
 
     parsed.sort()
-    ordered: List[str] = []
+    ordered: list[str] = []
     for _, _, locale in parsed[:limit]:
         if locale not in ordered:
             ordered.append(locale)
@@ -122,7 +122,7 @@ def resolve_requested_locale(
     accept_language: Optional[str],
     *,
     default: str = DEFAULT_LOCALE,
-) -> List[str]:
+) -> list[str]:
     """确定"要按哪条链找正文"：显式 ``locale`` 优先，其次 ``Accept-Language``，最后默认。
 
     返回候选链（去重保序）。**注意顺序**：无显式 locale 时，链首必须是
@@ -134,7 +134,7 @@ def resolve_requested_locale(
     if explicit:
         return fallback_chain(explicit, default=default)
 
-    chain: List[str] = []
+    chain: list[str] = []
     for candidate in parse_accept_language(accept_language):
         for item in fallback_chain(candidate, default=default):
             if item not in chain:

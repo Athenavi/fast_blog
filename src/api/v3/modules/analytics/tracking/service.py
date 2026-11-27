@@ -45,7 +45,7 @@ MAX_KEYWORD = 255
 _MOBILE_RE = re.compile(r"(android|iphone|ipod|windows phone|mobile)", re.I)
 _TABLET_RE = re.compile(r"(ipad|tablet|kindle|playbook|silk)", re.I)
 #: 顺序即优先级：越专用的规则越靠前（微信/百度 UA 里同样带 Chrome/Safari 片段）
-_BROWSERS: Tuple[Tuple[str, re.Pattern], ...] = (
+_BROWSERS: tuple[tuple[str, re.Pattern], ...] = (
     ("Bot", re.compile(r"bot|crawler|spider|curl|wget|python-requests", re.I)),
     ("WeChat", re.compile(r"micromessenger", re.I)),
     ("Baidu", re.compile(r"baiduboxapp|baidubrowser", re.I)),
@@ -55,7 +55,7 @@ _BROWSERS: Tuple[Tuple[str, re.Pattern], ...] = (
     ("Firefox", re.compile(r"firefox/|fxios/", re.I)),
     ("Safari", re.compile(r"safari/", re.I)),
 )
-_PLATFORMS: Tuple[Tuple[str, re.Pattern], ...] = (
+_PLATFORMS: tuple[tuple[str, re.Pattern], ...] = (
     ("Windows", re.compile(r"windows", re.I)),
     ("iOS", re.compile(r"iphone|ipad|ipod", re.I)),
     ("Android", re.compile(r"android", re.I)),
@@ -64,7 +64,7 @@ _PLATFORMS: Tuple[Tuple[str, re.Pattern], ...] = (
 )
 
 
-def parse_user_agent(ua: Optional[str]) -> Dict[str, Optional[str]]:
+def parse_user_agent(ua: Optional[str]) -> dict[str, Optional[str]]:
     """轻量 UA 解析：设备类型 / 浏览器 / 操作系统（识别不到就返回 None）"""
     text = (ua or "").strip()
     if not text:
@@ -112,7 +112,7 @@ class TrackingService:
         user_agent: Optional[str] = None,
         country: Optional[str] = None,
         city: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """记录一次页面浏览（写 ``page_views``，含 UA 解析结果）"""
         parsed = parse_user_agent(user_agent)
         row = PageView(
@@ -146,7 +146,7 @@ class TrackingService:
         user_id: Optional[int] = None,
         ip_address: Optional[str] = None,
         user_agent: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """记录一次用户行为事件（写 ``user_activities``）
 
         ``activity_type`` 建议使用稳定枚举：``view`` / ``like`` / ``unlike`` / ``share`` /
@@ -174,7 +174,7 @@ class TrackingService:
         keyword: str,
         results_count: int = 0,
         user_id: Optional[int] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """记录一次搜索（写 ``search_history``，用于热门词与零结果率）"""
         row = SearchHistory(
             user=user_id,
@@ -196,7 +196,7 @@ class TrackingService:
         ip_address: Optional[str] = None,
         user_agent: Optional[str] = None,
         page_url: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """记录广告曝光（写 ``ad_impressions``）"""
         await self._assert_ad_exists(db, ad_id)
         row = AdImpression(
@@ -221,7 +221,7 @@ class TrackingService:
         ip_address: Optional[str] = None,
         user_agent: Optional[str] = None,
         referrer: Optional[str] = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """记录广告点击（写 ``ad_clicks``）"""
         await self._assert_ad_exists(db, ad_id)
         row = AdClick(
@@ -240,7 +240,7 @@ class TrackingService:
     # ------------------------------------------------------------------ 读聚合
     async def traffic_sources(
         self, db: AsyncSession, *, days: int = 7, limit: int = 20
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """流量来源（按 ``referrer`` 聚合；空 referrer 归为"直接访问"）"""
         since = datetime.now() - timedelta(days=days)
         source = func.coalesce(PageView.referrer, "")
@@ -267,11 +267,11 @@ class TrackingService:
             ],
         }
 
-    async def device_breakdown(self, db: AsyncSession, *, days: int = 7) -> Dict[str, Any]:
+    async def device_breakdown(self, db: AsyncSession, *, days: int = 7) -> dict[str, Any]:
         """设备 / 浏览器 / 系统分布（来自 ``page_views`` 的 UA 解析结果）"""
         since = datetime.now() - timedelta(days=days)
 
-        async def _group(column) -> List[Dict[str, Any]]:
+        async def _group(column) -> list[dict[str, Any]]:
             rows = (
                 await db.execute(
                     select(column, func.count().label("views"))
@@ -294,7 +294,7 @@ class TrackingService:
 
     async def popular_pages(
         self, db: AsyncSession, *, days: int = 7, limit: int = 20
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """热门页面（``page_views`` 按 URL 聚合，含独立会话数）"""
         since = datetime.now() - timedelta(days=days)
         rows = (
@@ -322,7 +322,7 @@ class TrackingService:
             ],
         }
 
-    async def session_stats(self, db: AsyncSession, *, days: int = 7) -> Dict[str, Any]:
+    async def session_stats(self, db: AsyncSession, *, days: int = 7) -> dict[str, Any]:
         """会话统计（``page_views`` 按 session_id 聚合：会话数、人均浏览、单会话峰值）"""
         since = datetime.now() - timedelta(days=days)
         per_session = (
@@ -350,7 +350,7 @@ class TrackingService:
 
     async def article_events(
         self, db: AsyncSession, article_id: int, *, days: int = 30
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """单篇文章的行为事件统计（``user_activities`` 里 target_type='article'）"""
         since = datetime.now() - timedelta(days=days)
         rows = (
@@ -375,7 +375,7 @@ class TrackingService:
 
     async def search_stats(
         self, db: AsyncSession, *, days: int = 30, limit: int = 20
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """搜索统计：热门关键词、零结果关键词、零结果率"""
         since = datetime.now() - timedelta(days=days)
         rows = (
@@ -417,7 +417,7 @@ class TrackingService:
             ],
         }
 
-    async def ad_stats(self, db: AsyncSession, *, days: int = 30) -> Dict[str, Any]:
+    async def ad_stats(self, db: AsyncSession, *, days: int = 30) -> dict[str, Any]:
         """广告曝光/点击/点击率（真表聚合，供广告看板）"""
         since = datetime.now() - timedelta(days=days)
         impressions = (

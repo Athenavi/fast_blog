@@ -23,6 +23,6 @@ class ExportPreviewRequest(SchemaBase):
     start: Optional[datetime] = Field(default=None, description="时间范围起点（含）")
     end: Optional[datetime] = Field(default=None, description="时间范围终点（含）")
 
-    def filters_dict(self) -> Dict[str, Any]:
+    def filters_dict(self) -> dict[str, Any]:
         """整理成 service 层 ``filters`` 结构"""
         return {"keyword": self.keyword, "start": self.start, "end": self.end}

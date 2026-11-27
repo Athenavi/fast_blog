@@ -52,13 +52,13 @@ class EdgeFunctionsService:
 
     def __init__(self):
         # 注册的 Edge Functions
-        self.functions: Dict[str, EdgeFunction] = {}
+        self.functions: dict[str, EdgeFunction] = {}
 
         # 函数路由映射 {route: function_name}
-        self.route_map: Dict[str, str] = {}
+        self.route_map: dict[str, str] = {}
 
         # 缓存配置
-        self.cache_config: Dict[str, dict] = {}
+        self.cache_config: dict[str, dict] = {}
 
     def register_function(
             self,
@@ -112,7 +112,7 @@ class EdgeFunctionsService:
             return self.functions.get(func_name)
         return None
 
-    def list_functions(self) -> List[dict]:
+    def list_functions(self) -> list[dict]:
         """列出所有函数"""
         return [func.to_dict() for func in self.functions.values()]
 

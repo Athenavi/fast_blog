@@ -35,9 +35,9 @@ class SchemaGenerator:
         publish_date: Optional[str] = None,
         modified_date: Optional[str] = None,
         image_url: str = "",
-        keywords: List[str] = None,
+        keywords: list[str] = None,
         category: str = ""
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成文章 Schema
         
@@ -95,8 +95,8 @@ class SchemaGenerator:
     
     def generate_breadcrumb_schema(
         self,
-        items: List[Dict[str, str]]
-    ) -> Dict[str, Any]:
+        items: list[dict[str, str]]
+    ) -> dict[str, Any]:
         """
         生成面包屑导航 Schema
         
@@ -127,10 +127,10 @@ class SchemaGenerator:
         url: str,
         logo_url: str = "",
         description: str = "",
-        social_profiles: Dict[str, str] = None,
+        social_profiles: dict[str, str] = None,
         contact_email: str = "",
         phone: str = ""
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成组织 Schema
         
@@ -183,8 +183,8 @@ class SchemaGenerator:
         description: str = "",
         image_url: str = "",
         url: str = "",
-        social_profiles: Dict[str, str] = None
-    ) -> Dict[str, Any]:
+        social_profiles: dict[str, str] = None
+    ) -> dict[str, Any]:
         """
         生成人物 Schema
         
@@ -231,7 +231,7 @@ class SchemaGenerator:
         url: str,
         description: str = "",
         search_url: str = ""
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成网站 Schema
         
@@ -265,8 +265,8 @@ class SchemaGenerator:
     
     def generate_faq_schema(
         self,
-        questions: List[Dict[str, str]]
-    ) -> Dict[str, Any]:
+        questions: list[dict[str, str]]
+    ) -> dict[str, Any]:
         """
         生成常见问题 Schema
         
@@ -299,7 +299,7 @@ class SchemaGenerator:
         caption: str = "",
         width: int = 0,
         height: int = 0
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成图片 Schema
         
@@ -336,7 +336,7 @@ class SchemaGenerator:
         content_url: str = "",
         embed_url: str = "",
         duration: str = ""
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         生成视频 Schema
         
@@ -372,7 +372,7 @@ class SchemaGenerator:
         
         return schema
     
-    def to_json_ld(self, schema: Dict[str, Any]) -> str:
+    def to_json_ld(self, schema: dict[str, Any]) -> str:
         """
         将 Schema 转换为 JSON-LD 字符串
         
@@ -385,7 +385,7 @@ class SchemaGenerator:
         import json
         return json.dumps(schema, ensure_ascii=False, indent=2)
     
-    def to_script_tag(self, schema: Dict[str, Any]) -> str:
+    def to_script_tag(self, schema: dict[str, Any]) -> str:
         """
         将 Schema 转换为 script 标签
         

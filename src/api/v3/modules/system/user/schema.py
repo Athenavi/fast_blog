@@ -33,7 +33,7 @@ class UserCreate(SchemaBase):
     is_active: bool = True
     is_staff: bool = False
     is_superuser: bool = False
-    role_ids: List[int] = Field(default_factory=list, description="初始角色 id 列表")
+    role_ids: list[int] = Field(default_factory=list, description="初始角色 id 列表")
 
 
 class UserUpdate(SchemaBase):
@@ -54,7 +54,7 @@ class UserStatusUpdate(SchemaBase):
 
 
 class RoleAssignRequest(SchemaBase):
-    role_ids: List[int] = Field(default_factory=list, description="目标角色 id 列表（全量覆盖）")
+    role_ids: list[int] = Field(default_factory=list, description="目标角色 id 列表（全量覆盖）")
 
 
 class RoleBrief(SchemaBase):

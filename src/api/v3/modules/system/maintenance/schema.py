@@ -11,7 +11,7 @@ class MaintenanceEnableRequest(SchemaBase):
     """开启维护模式（可选覆盖提示语 / 白名单 / Retry-After）"""
 
     message: Optional[str] = Field(default=None, max_length=500)
-    whitelist_ips: Optional[List[str]] = Field(default=None, description="维护期间仍可访问的 IP")
+    whitelist_ips: Optional[list[str]] = Field(default=None, description="维护期间仍可访问的 IP")
     retry_after: Optional[int] = Field(default=None, ge=0, le=604800, description="秒")
 
 

@@ -38,10 +38,10 @@ def _item_out(item: MenuItems) -> dict:
     }
 
 
-def build_tree(items: Sequence[dict]) -> List[dict]:
+def build_tree(items: Sequence[dict]) -> list[dict]:
     """把平铺菜单项按 ``parent_id`` 组装成树（按 order_index 排序）"""
     by_id = {item["id"]: {**item, "children": []} for item in items}
-    roots: List[dict] = []
+    roots: list[dict] = []
     for item in by_id.values():
         parent_id = item.get("parent_id")
         parent = by_id.get(parent_id) if parent_id else None
@@ -50,7 +50,7 @@ def build_tree(items: Sequence[dict]) -> List[dict]:
         else:
             roots.append(item)
 
-    def _sort(nodes: List[dict]) -> List[dict]:
+    def _sort(nodes: list[dict]) -> list[dict]:
         nodes.sort(key=lambda node: (node.get("order_index") or 0, node["id"]))
         for node in nodes:
             _sort(node["children"])
@@ -62,7 +62,7 @@ def build_tree(items: Sequence[dict]) -> List[dict]:
 class MenuService:
     """菜单管理"""
 
-    async def _items_of(self, db: AsyncSession, menu_id: int) -> List[MenuItems]:
+    async def _items_of(self, db: AsyncSession, menu_id: int) -> list[MenuItems]:
         stmt = (
             select(MenuItems)
             .where(MenuItems.menu_id == menu_id)
@@ -76,7 +76,7 @@ class MenuService:
         *,
         is_active: Optional[bool] = None,
         with_items: bool = True,
-    ) -> List[dict]:
+    ) -> list[dict]:
         menus, _total = await menu_crud.list(
             db,
             page=1,
@@ -181,7 +181,7 @@ class MenuService:
         await db.commit()
         await menu_item_crud.remove(db, item)
 
-    async def reorder_items(self, db: AsyncSession, menu_id: int, order: Sequence[tuple[int, int]]) -> List[dict]:
+    async def reorder_items(self, db: AsyncSession, menu_id: int, order: Sequence[tuple[int, int]]) -> list[dict]:
         items = {item.id: item for item in await self._items_of(db, menu_id)}
         for item_id, order_index in order:
             item = items.get(item_id)
@@ -192,7 +192,7 @@ class MenuService:
         await db.commit()
         return [_item_out(item) for item in await self._items_of(db, menu_id)]
 
-    async def tree(self, db: AsyncSession, menu_id: Optional[int] = None) -> List[dict]:
+    async def tree(self, db: AsyncSession, menu_id: Optional[int] = None) -> list[dict]:
         """菜单项树（供前端动态路由使用）"""
         if menu_id is not None:
             return (await self.get_menu(db, menu_id))["items"]

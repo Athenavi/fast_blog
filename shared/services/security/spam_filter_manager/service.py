@@ -59,9 +59,9 @@ class SpamFilterService:
             user_id: Optional[int] = None,
             ip_address: Optional[str] = None,
             user_agent: Optional[str] = None,
-            honeypot_data: Optional[Dict[str, str]] = None,
+            honeypot_data: Optional[dict[str, str]] = None,
             submit_time: Optional[float] = None
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         检查评论是否为垃圾评论
         
@@ -162,7 +162,7 @@ class SpamFilterService:
             "timestamp": datetime.now().isoformat()
         }
 
-    def _check_content_length(self, content: str) -> Dict[str, Any]:
+    def _check_content_length(self, content: str) -> dict[str, Any]:
         """检查内容长度"""
         reasons = []
         confidence = 0.0
@@ -177,7 +177,7 @@ class SpamFilterService:
 
         return {"is_spam": confidence > 0, "confidence": confidence, "reasons": reasons}
 
-    def _check_submit_interval(self, ip_address: str, submit_time: float) -> Dict[str, Any]:
+    def _check_submit_interval(self, ip_address: str, submit_time: float) -> dict[str, Any]:
         """检查提交时间间隔"""
         reasons = []
         confidence = 0.0
@@ -201,7 +201,7 @@ class SpamFilterService:
         else:
             return "approve"
 
-    def get_stats(self) -> Dict[str, Any]:
+    def get_stats(self) -> dict[str, Any]:
         """获取过滤器统计信息"""
         return {
             "cached_hashes": len(self.duplicate_strategy.recent_submissions),
@@ -244,7 +244,7 @@ class SpamFilterService:
         self.ip_whitelist.discard(ip_address)
         return True
 
-    def update_config(self, config: Dict[str, Any]) -> bool:
+    def update_config(self, config: dict[str, Any]) -> bool:
         """更新过滤器配置"""
         try:
             if 'max_links_per_comment' in config:

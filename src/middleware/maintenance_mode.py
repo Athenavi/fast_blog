@@ -26,7 +26,7 @@ logger = get_logger("middleware.maintenance")
 #: 配置缓存时长（秒）
 CACHE_TTL_SECONDS = 5.0
 
-_cache: Tuple[float, Optional[Dict[str, Any]]] = (0.0, None)
+_cache: tuple[float, Optional[dict[str, Any]]] = (0.0, None)
 
 
 def invalidate_cache() -> None:
@@ -42,14 +42,14 @@ def _client_ip(request: Request) -> str:
     return get_client_ip(request)
 
 
-async def _cached_config() -> Dict[str, Any]:
+async def _cached_config() -> dict[str, Any]:
     global _cache
     now = time.monotonic()
     timestamp, cached = _cache
     if cached is not None and now - timestamp < CACHE_TTL_SECONDS:
         return cached
 
-    config: Dict[str, Any] = {"enabled": False}
+    config: dict[str, Any] = {"enabled": False}
     try:
         from src.utils.database.unified_manager import db_manager
 

@@ -48,7 +48,7 @@ class FeedService:
         page: int = 1,
         page_size: int = 20,
         event_types: Optional[Sequence[str]] = None,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         """关注的人产生的动态（新文章 / 点赞 / 评论），按时间倒序"""
         followed = list(
             (
@@ -72,7 +72,7 @@ class FeedService:
         page: int = 1,
         page_size: int = 20,
         include_interactions: bool = False,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         """公开发现流：全站已发布文章（可选带上全站最新点赞 / 评论）"""
         types = ("article", "like", "comment") if include_interactions else ("article",)
         events = self._event_select(actor_ids=None, types=types)
@@ -86,14 +86,14 @@ class FeedService:
         *,
         page: int = 1,
         page_size: int = 20,
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         """某个用户的公开动态：他发布的文章 + 他通过审核的评论"""
         await self._user_or_404(db, user_id)
         events = self._event_select(actor_ids=[user_id], types=("article", "comment"))
         return await self._page_events(db, events, page=page, page_size=page_size)
 
     # ------------------------------------------------------------------ 概览
-    async def stats(self, db: AsyncSession, user_id: int) -> Dict[str, Any]:
+    async def stats(self, db: AsyncSession, user_id: int) -> dict[str, Any]:
         """我的流概览：关注数 / 时间线事件数 / 各类型分布"""
         following = int(
             (
@@ -135,7 +135,7 @@ class FeedService:
 
     # ------------------------------------------------------------------ 内部
     @staticmethod
-    def _normalize_types(event_types: Optional[Sequence[str]]) -> Tuple[str, ...]:
+    def _normalize_types(event_types: Optional[Sequence[str]]) -> tuple[str, ...]:
         if not event_types:
             return EVENT_TYPES
         cleaned = tuple(str(item).strip().lower() for item in event_types if str(item).strip())
@@ -195,7 +195,7 @@ class FeedService:
 
     async def _page_events(
         self, db: AsyncSession, events, *, page: int, page_size: int
-    ) -> Tuple[List[Dict[str, Any]], int]:
+    ) -> tuple[list[dict[str, Any]], int]:
         page = max(1, page)
         page_size = max(1, min(page_size, 100))
         total = int((await db.execute(select(func.count()).select_from(events))).scalar() or 0)
@@ -242,7 +242,7 @@ class FeedService:
         return int(row.id)
 
     @staticmethod
-    def _article_out(row: Article) -> Dict[str, Any]:
+    def _article_out(row: Article) -> dict[str, Any]:
         return {
             "id": int(row.id),
             "title": row.title,

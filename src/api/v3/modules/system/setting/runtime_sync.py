@@ -16,7 +16,7 @@ from shared.logging import default_logger as logger
 
 #: 设置键 → EmailService 上的属性名。``mail_*`` 是历史键名（config_manager 时代的约定），
 #: ``smtp_*`` / ``from_*`` 是 EmailService 当前读取的键名，两者都接受。
-EMAIL_SETTINGS: Dict[str, str] = {
+EMAIL_SETTINGS: dict[str, str] = {
     "smtp_host": "smtp_host",
     "smtp_port": "smtp_port",
     "smtp_user": "smtp_user",
@@ -41,12 +41,12 @@ def _email_service():
     return email_service
 
 
-def apply_runtime_settings(items: Iterable[Tuple[str, object]]) -> List[str]:
+def apply_runtime_settings(items: Iterable[tuple[str, object]]) -> list[str]:
     """把 ``(key, value)`` 序列应用到运行时实例，返回真正生效的键名。
 
     未知键、空值一律忽略（前端允许自由增删配置项）；失败只记日志，不影响配置落库。
     """
-    applied: List[str] = []
+    applied: list[str] = []
     service = None
 
     for key, value in items:

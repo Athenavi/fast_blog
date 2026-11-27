@@ -10,7 +10,7 @@ from typing import Dict
 class WidgetRenderer:
     """Widget HTML渲染器"""
 
-    def render_search(self, config: Dict, title: str = '') -> str:
+    def render_search(self, config: dict, title: str = '') -> str:
         """渲染搜索小部件"""
         title = escape(title or config.get('title', '搜索'))
         placeholder = escape(config.get('placeholder', '搜索...'))
@@ -25,7 +25,7 @@ class WidgetRenderer:
         </div>
         '''
 
-    def render_recent_posts(self, config: Dict, title: str = '') -> str:
+    def render_recent_posts(self, config: dict, title: str = '') -> str:
         """渲染最新文章小部件(占位符)"""
         title = escape(title or config.get('title', '最新文章'))
 
@@ -38,7 +38,7 @@ class WidgetRenderer:
         </div>
         '''
 
-    def render_categories(self, config: Dict, title: str = '') -> str:
+    def render_categories(self, config: dict, title: str = '') -> str:
         """渲染分类小部件(占位符)"""
         title = escape(title or config.get('title', '分类目录'))
 
@@ -51,7 +51,7 @@ class WidgetRenderer:
         </div>
         '''
 
-    def render_tags(self, config: Dict, title: str = '') -> str:
+    def render_tags(self, config: dict, title: str = '') -> str:
         """渲染标签云小部件"""
         title = escape(title or config.get('title', '标签云'))
         display_type = config.get('display_type', 'cloud')
@@ -75,7 +75,7 @@ class WidgetRenderer:
             </div>
             '''
 
-    def render_archives(self, config: Dict, title: str = '') -> str:
+    def render_archives(self, config: dict, title: str = '') -> str:
         """渲染归档小部件(占位符)"""
         title = escape(title or config.get('title', '文章归档'))
 
@@ -88,7 +88,7 @@ class WidgetRenderer:
         </div>
         '''
 
-    def render_social_links(self, config: Dict, title: str = '') -> str:
+    def render_social_links(self, config: dict, title: str = '') -> str:
         """渲染社交链接小部件"""
         title = escape(title or config.get('title', '关注我们'))
         platforms = config.get('platforms', [])
@@ -115,7 +115,7 @@ class WidgetRenderer:
         </div>
         '''
 
-    def render_html(self, config: Dict, title: str = '') -> str:
+    def render_html(self, config: dict, title: str = '') -> str:
         """渲染自定义HTML小部件"""
         html_content = config.get('html_content', '')
 
@@ -128,7 +128,7 @@ class WidgetRenderer:
         </div>
         '''
 
-    def render_advertisement(self, config: Dict, title: str = '') -> str:
+    def render_advertisement(self, config: dict, title: str = '') -> str:
         """渲染广告小部件"""
         title = escape(title or config.get('title', '广告'))
         content = config.get('content', '')
@@ -152,7 +152,7 @@ class WidgetRenderer:
         </div>
         '''
 
-    def render_menu(self, config: Dict, title: str = '') -> str:
+    def render_menu(self, config: dict, title: str = '') -> str:
         """渲染菜单小部件(占位符)"""
         title = escape(title or config.get('title', '菜单'))
 
@@ -167,7 +167,7 @@ class WidgetRenderer:
         </div>
         '''
 
-    def render_widget(self, widget_type: str, config: Dict, title: str = '') -> str:
+    def render_widget(self, widget_type: str, config: dict, title: str = '') -> str:
         """
         根据类型渲染Widget
         

@@ -21,7 +21,7 @@ class InventoryService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def check_inventory(self, product_id: int, quantity: int) -> Dict:
+    async def check_inventory(self, product_id: int, quantity: int) -> dict:
         """
         检查产品库存是否充足
 
@@ -55,7 +55,7 @@ class InventoryService:
             'message': '库存充足' if current_stock >= quantity else f'库存不足，当前库存: {current_stock}'
         }
 
-    async def deduct_inventory(self, product_id: int, quantity: int, order_id: int = None, user_id: int = None) -> Dict:
+    async def deduct_inventory(self, product_id: int, quantity: int, order_id: int = None, user_id: int = None) -> dict:
         """
         扣减库存（订单支付成功后）
 
@@ -121,7 +121,7 @@ class InventoryService:
         }
 
     async def restore_inventory(self, product_id: int, quantity: int, order_id: int = None,
-                                user_id: int = None) -> Dict:
+                                user_id: int = None) -> dict:
         """
         恢复库存（订单取消或退款时）
 
@@ -180,7 +180,7 @@ class InventoryService:
             'message': '库存恢复成功'
         }
 
-    async def adjust_inventory(self, product_id: int, new_quantity: int, reason: str = '', user_id: int = None) -> Dict:
+    async def adjust_inventory(self, product_id: int, new_quantity: int, reason: str = '', user_id: int = None) -> dict:
         """
         手动调整库存（管理员操作）
 
@@ -241,7 +241,7 @@ class InventoryService:
             'message': '库存调整成功'
         }
 
-    async def get_low_stock_products(self, threshold: int = 10) -> List[Dict]:
+    async def get_low_stock_products(self, threshold: int = 10) -> list[dict]:
         """
         获取低库存产品列表
 
@@ -281,7 +281,7 @@ class InventoryService:
 
         return low_stock_list
 
-    async def get_inventory_report(self) -> Dict:
+    async def get_inventory_report(self) -> dict:
         """
         生成库存报告
 

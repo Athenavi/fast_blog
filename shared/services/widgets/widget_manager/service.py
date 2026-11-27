@@ -39,16 +39,16 @@ class WidgetService:
         self.widget_types = WIDGET_TYPES
         self.widget_areas = WIDGET_AREAS
         # Track cache keys per widget_id so invalidation-by-id works
-        self._widget_cache_keys: Dict[str, set] = {}
+        self._widget_cache_keys: dict[str, set] = {}
 
     def register_widget(
             self,
             area: str,
             widget_type: str,
-            config: Optional[Dict] = None,
+            config: Optional[dict] = None,
             position: Optional[int] = None,
-            conditions: Optional[Dict] = None
-    ) -> Dict[str, Any]:
+            conditions: Optional[dict] = None
+    ) -> dict[str, Any]:
         """注册小部件到指定位置"""
         try:
             if area not in self.widget_areas:
@@ -79,8 +79,8 @@ class WidgetService:
     async def get_widgets_for_area(
             self,
             area: str,
-            context: Optional[Dict] = None
-    ) -> List[Dict[str, Any]]:
+            context: Optional[dict] = None
+    ) -> list[dict[str, Any]]:
         """获取指定区域的小部件列表"""
         from src.utils.database.unified_manager import db_manager
         from sqlalchemy import select
@@ -117,7 +117,7 @@ class WidgetService:
 
         return widgets
 
-    def _check_conditions(self, conditions: Dict, context: Dict) -> bool:
+    def _check_conditions(self, conditions: dict, context: dict) -> bool:
         """检查小部件显示条件"""
         if not conditions:
             return True
@@ -131,7 +131,7 @@ class WidgetService:
 
         return True
 
-    async def update_widget_config(self, widget_id: str, config: Dict[str, Any]) -> Dict[str, Any]:
+    async def update_widget_config(self, widget_id: str, config: dict[str, Any]) -> dict[str, Any]:
         """更新小部件配置"""
         try:
             from src.utils.database.unified_manager import db_manager
@@ -154,7 +154,7 @@ class WidgetService:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    async def reorder_widgets(self, area: str, widget_order: List[str]) -> Dict[str, Any]:
+    async def reorder_widgets(self, area: str, widget_order: list[str]) -> dict[str, Any]:
         """重新排序小部件"""
         try:
             from src.utils.database.unified_manager import db_manager
@@ -175,7 +175,7 @@ class WidgetService:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    async def remove_widget(self, widget_id: str) -> Dict[str, Any]:
+    async def remove_widget(self, widget_id: str) -> dict[str, Any]:
         """移除小部件"""
         try:
             from src.utils.database.unified_manager import db_manager
@@ -197,7 +197,7 @@ class WidgetService:
         except Exception as e:
             return {'success': False, 'error': str(e)}
 
-    def get_widget_types(self, category: Optional[str] = None) -> List[Dict[str, Any]]:
+    def get_widget_types(self, category: Optional[str] = None) -> list[dict[str, Any]]:
         """获取小部件类型列表"""
         types = []
         for key, info in self.widget_types.items():
@@ -213,7 +213,7 @@ class WidgetService:
             })
         return types
 
-    def get_widget_areas(self) -> List[Dict[str, Any]]:
+    def get_widget_areas(self) -> list[dict[str, Any]]:
         """获取所有小部件区域"""
         return [{
             'id': key,
@@ -222,7 +222,7 @@ class WidgetService:
             'max_widgets': info.get('max_widgets')
         } for key, info in self.widget_areas.items()]
 
-    def render_widget(self, widget: Dict[str, Any], context: Optional[Dict] = None) -> str:
+    def render_widget(self, widget: dict[str, Any], context: Optional[dict] = None) -> str:
         """渲染小部件为HTML(带缓存)"""
         widget_type = widget.get('type')
         config = widget.get('config', {})
@@ -244,7 +244,7 @@ class WidgetService:
 
         return html
 
-    def _generate_cache_key(self, widget: Dict[str, Any], context: Optional[Dict] = None) -> str:
+    def _generate_cache_key(self, widget: dict[str, Any], context: Optional[dict] = None) -> str:
         """生成Widget缓存键"""
         key_data = {
             'id': widget.get('id'),
@@ -287,10 +287,10 @@ class WidgetService:
             db: AsyncSession,
             area: str,
             widget_type: str,
-            config: Dict[str, Any],
+            config: dict[str, Any],
             title: Optional[str] = None,
             order_index: int = 0,
-            conditions: Optional[Dict] = None
+            conditions: Optional[dict] = None
     ) -> Optional[WidgetInstance]:
         """保存Widget实例到数据库"""
         try:
@@ -315,7 +315,7 @@ class WidgetService:
             logger.error("保存Widget失败: %s", e)
             return None
 
-    async def get_widgets_by_area(self, db: AsyncSession, area: str) -> List[WidgetInstance]:
+    async def get_widgets_by_area(self, db: AsyncSession, area: str) -> list[WidgetInstance]:
         """获取指定区域的所有Widget实例"""
         try:
             query = (
@@ -334,7 +334,7 @@ class WidgetService:
             self,
             db: AsyncSession,
             widget_id: int,
-            config: Dict[str, Any]
+            config: dict[str, Any]
     ) -> bool:
         """更新Widget配置"""
         try:
@@ -358,7 +358,7 @@ class WidgetService:
             self,
             db: AsyncSession,
             area: str,
-            widget_ids: List[int]
+            widget_ids: list[int]
     ) -> bool:
         """重新排序Widget"""
         try:
@@ -408,7 +408,7 @@ class WidgetService:
 
     # ==================== Widget数据获取方法 ====================
 
-    async def get_recent_posts_data(self, db: AsyncSession, count: int = 5, **kwargs) -> List[Dict[str, Any]]:
+    async def get_recent_posts_data(self, db: AsyncSession, count: int = 5, **kwargs) -> list[dict[str, Any]]:
         """获取最新文章数据"""
         try:
             from shared.models.article import Article
@@ -437,8 +437,8 @@ class WidgetService:
             logger.error("获取最新文章失败: %s", e)
             return []
 
-    async def get_recent_comments_data(self, db: AsyncSession, count: int = 5, show_avatar: bool = True) -> List[
-        Dict[str, Any]]:
+    async def get_recent_comments_data(self, db: AsyncSession, count: int = 5, show_avatar: bool = True) -> list[
+        dict[str, Any]]:
         """获取最新评论数据"""
         try:
             from shared.models.comment import Comment
@@ -488,7 +488,7 @@ class WidgetService:
             logger.error("获取最新评论失败: %s", e)
             return []
 
-    async def get_tags_cloud_data(self, db: AsyncSession, count: int = 20, **kwargs) -> List[Dict[str, Any]]:
+    async def get_tags_cloud_data(self, db: AsyncSession, count: int = 20, **kwargs) -> list[dict[str, Any]]:
         """获取标签云数据"""
         try:
             from shared.models.article import Article
@@ -516,7 +516,7 @@ class WidgetService:
             logger.error("获取标签云失败: %s", e)
             return []
 
-    async def get_categories_data(self, db: AsyncSession, show_count: bool = True, **kwargs) -> List[Dict[str, Any]]:
+    async def get_categories_data(self, db: AsyncSession, show_count: bool = True, **kwargs) -> list[dict[str, Any]]:
         """获取分类目录数据"""
         try:
             from shared.models.category import Category
@@ -552,8 +552,8 @@ class WidgetService:
             logger.error("获取分类目录失败: %s", e)
             return []
 
-    async def get_archives_data(self, db: AsyncSession, archive_type: str = 'monthly', show_count: bool = True) -> List[
-        Dict[str, Any]]:
+    async def get_archives_data(self, db: AsyncSession, archive_type: str = 'monthly', show_count: bool = True) -> list[
+        dict[str, Any]]:
         """获取文章归档数据"""
         try:
             from shared.models.article import Article
@@ -602,8 +602,8 @@ class WidgetService:
             logger.error("获取文章归档失败: %s", e)
             return []
 
-    async def get_popular_posts_data(self, db: AsyncSession, count: int = 5, period: str = 'week') -> List[
-        Dict[str, Any]]:
+    async def get_popular_posts_data(self, db: AsyncSession, count: int = 5, period: str = 'week') -> list[
+        dict[str, Any]]:
         """获取热门文章数据"""
         try:
             from shared.models.article import Article

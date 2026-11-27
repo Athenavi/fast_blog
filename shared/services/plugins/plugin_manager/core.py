@@ -70,7 +70,7 @@ class BasePlugin:
         self.metadata = {}
 
         # 权限声明
-        self.capabilities: List[str] = []
+        self.capabilities: list[str] = []
         self.manifest = None
 
     def activate(self):
@@ -244,11 +244,11 @@ class BasePlugin:
             except Exception as e:
                 logger.error(f"[Plugin] Failed to load settings: {str(e)}")
 
-    def get_settings_ui(self) -> Dict[str, Any]:
+    def get_settings_ui(self) -> dict[str, Any]:
         """获取设置界面配置"""
         return {'fields': []}
 
-    def get_info(self) -> Dict[str, Any]:
+    def get_info(self) -> dict[str, Any]:
         """获取插件信息"""
         # 使用内置 hash 替代 hashlib，提升性能
         unique_id = abs(hash(self.slug)) % (10 ** 8)
@@ -314,11 +314,11 @@ class PluginManager:
     """
 
     def __init__(self):
-        self.plugins: Dict[str, BasePlugin] = {}
+        self.plugins: dict[str, BasePlugin] = {}
         self.plugins_dir = _PROJECT_ROOT / "plugins"
         self.state_file = _PROJECT_ROOT / "storage/plugin_state.json"
 
-    def discover_plugins(self) -> List[str]:
+    def discover_plugins(self) -> list[str]:
         """发现所有插件"""
         if not self.plugins_dir.exists():
             return []
@@ -450,7 +450,7 @@ class PluginManager:
             logger.error(f"[PluginManager] Failed to uninstall {plugin_slug}: {str(e)}")
             return False
 
-    def update_plugin_settings(self, plugin_slug: str, settings: Dict[str, Any]) -> bool:
+    def update_plugin_settings(self, plugin_slug: str, settings: dict[str, Any]) -> bool:
         """更新插件设置"""
         plugin = self.plugins.get(plugin_slug)
         if not plugin:
@@ -468,11 +468,11 @@ class PluginManager:
         """获取插件实例"""
         return self.plugins.get(plugin_slug)
 
-    def get_active_plugins(self) -> List[BasePlugin]:
+    def get_active_plugins(self) -> list[BasePlugin]:
         """获取所有激活的插件"""
         return [p for p in self.plugins.values() if p.active]
 
-    def get_installed_plugins(self) -> List[Dict[str, Any]]:
+    def get_installed_plugins(self) -> list[dict[str, Any]]:
         """获取所有已安装插件的信息"""
         return [p.get_info() for p in self.plugins.values()]
 
@@ -788,7 +788,7 @@ class PluginManager:
             logger.error(traceback.format_exc())
             return False
 
-    def scan_for_new_plugins(self) -> List[str]:
+    def scan_for_new_plugins(self) -> list[str]:
         """
         扫描插件目录，发现新插件并返回slug列表
 

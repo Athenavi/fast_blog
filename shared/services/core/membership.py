@@ -46,7 +46,7 @@ class MembershipService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def get_user_vip_status(self, user_id: int) -> Dict:
+    async def get_user_vip_status(self, user_id: int) -> dict:
         """
         获取用户 VIP 状态
 
@@ -97,7 +97,7 @@ class MembershipService:
             user_id: int,
             article_id: int,
             required_level: int = 0
-    ) -> Dict:
+    ) -> dict:
         """
         检查用户是否有权限访问内容
 
@@ -144,7 +144,7 @@ class MembershipService:
             plan_id: int,
             payment_amount: float,
             transaction_id: Optional[str] = None
-    ) -> Dict:
+    ) -> dict:
         """
         创建订阅
 
@@ -227,7 +227,7 @@ class MembershipService:
             'level': plan.level,
         }
 
-    async def cancel_subscription(self, subscription_id: int, user_id: int) -> Dict:
+    async def cancel_subscription(self, subscription_id: int, user_id: int) -> dict:
         """
         取消订阅
 
@@ -298,7 +298,7 @@ class MembershipService:
             'message': '订阅已取消',
         }
 
-    async def get_available_plans(self) -> List[Dict]:
+    async def get_available_plans(self) -> list[dict]:
         """
         获取可用套餐列表
 
@@ -335,7 +335,7 @@ class MembershipService:
             for plan in plans
         ]
 
-    async def get_all_features(self) -> List[Dict]:
+    async def get_all_features(self) -> list[dict]:
         """
         获取所有 VIP 功能特权列表
 
@@ -356,7 +356,7 @@ class MembershipService:
 
         return [f.to_dict() for f in features]
 
-    async def get_features_by_level(self) -> Dict[int, List[Dict]]:
+    async def get_features_by_level(self) -> dict[int, list[dict]]:
         """
         按等级分组的 VIP 功能特权
 
@@ -364,13 +364,13 @@ class MembershipService:
             {level: [feature_dict, ...]}
         """
         features = await self.get_all_features()
-        grouped: Dict[int, List[Dict]] = {}
+        grouped: dict[int, list[dict]] = {}
         for f in features:
             level = f.get('required_level', 1)
             grouped.setdefault(level, []).append(f)
         return grouped
 
-    async def get_user_subscriptions(self, user_id: int) -> List[Dict]:
+    async def get_user_subscriptions(self, user_id: int) -> list[dict]:
         """
         获取用户订阅历史
 
@@ -411,7 +411,7 @@ class MembershipService:
             for sub, plan in rows
         ]
 
-    async def get_premium_content(self, user_id: int, page: int = 1, page_size: int = 20) -> Dict:
+    async def get_premium_content(self, user_id: int, page: int = 1, page_size: int = 20) -> dict:
         """
         获取需要 VIP 访问的文章列表
 
@@ -482,7 +482,7 @@ class MembershipService:
             'page_size': page_size,
         }
 
-    async def renew_subscription(self, user_id: int, plan_id: int) -> Dict:
+    async def renew_subscription(self, user_id: int, plan_id: int) -> dict:
         """
         续费订阅（延长有效期）
 

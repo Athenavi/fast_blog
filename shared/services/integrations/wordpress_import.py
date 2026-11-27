@@ -38,7 +38,7 @@ class WordPressImportService:
             'excerpt': 'http://wordpress.org/export/1.2/excerpt/',
         }
 
-    def parse_wxr_file(self, file_path: str) -> Dict[str, Any]:
+    def parse_wxr_file(self, file_path: str) -> dict[str, Any]:
         """
         解析 WordPress WXR 文件
 
@@ -80,7 +80,7 @@ class WordPressImportService:
                 'error': str(e)
             }
 
-    def _parse_site_info(self, channel) -> Dict[str, str]:
+    def _parse_site_info(self, channel) -> dict[str, str]:
         """解析站点基本信息"""
         return {
             'title': self._get_text(channel, 'title'),
@@ -90,7 +90,7 @@ class WordPressImportService:
             'language': self._get_text(channel, 'language', 'zh-CN'),
         }
 
-    def _parse_authors(self, channel) -> List[Dict[str, str]]:
+    def _parse_authors(self, channel) -> list[dict[str, str]]:
         """解析作者信息"""
         authors = []
         for author in channel.findall('wp:author', self.namespaces):
@@ -104,7 +104,7 @@ class WordPressImportService:
             })
         return authors
 
-    def _parse_categories(self, channel) -> List[Dict[str, Any]]:
+    def _parse_categories(self, channel) -> list[dict[str, Any]]:
         """解析分类"""
         categories = []
         for category in channel.findall('wp:category', self.namespaces):
@@ -120,7 +120,7 @@ class WordPressImportService:
             })
         return categories
 
-    def _parse_tags(self, channel) -> List[Dict[str, str]]:
+    def _parse_tags(self, channel) -> list[dict[str, str]]:
         """解析标签"""
         tags = []
         for tag in channel.findall('wp:tag', self.namespaces):
@@ -133,7 +133,7 @@ class WordPressImportService:
             })
         return tags
 
-    def _parse_articles(self, channel) -> List[Dict[str, Any]]:
+    def _parse_articles(self, channel) -> list[dict[str, Any]]:
         """解析文章"""
         ns = self.namespaces
         articles = []
@@ -193,7 +193,7 @@ class WordPressImportService:
 
         return articles
 
-    def _parse_comment(self, comment_elem) -> Dict[str, Any]:
+    def _parse_comment(self, comment_elem) -> dict[str, Any]:
         """解析评论"""
         ns = self.namespaces
         return {
@@ -208,7 +208,7 @@ class WordPressImportService:
             'parent': self._get_text(comment_elem, 'wp:comment_parent', ns),
         }
 
-    def _parse_media(self, channel) -> List[Dict[str, Any]]:
+    def _parse_media(self, channel) -> list[dict[str, Any]]:
         """解析媒体文件"""
         ns = self.namespaces
         media = []
@@ -252,7 +252,7 @@ class WordPressImportService:
             except (ValueError, TypeError):
                 return None
 
-    def _calculate_stats(self, data: Dict[str, Any]) -> Dict[str, int]:
+    def _calculate_stats(self, data: dict[str, Any]) -> dict[str, int]:
         """计算导入统计信息"""
         return {
             'total_articles': len(data['articles']),
@@ -265,9 +265,9 @@ class WordPressImportService:
             'total_authors': len(data['authors']),
         }
 
-    async def import_to_database(self, parsed_data: Dict[str, Any], db_session, user_mapping: Dict[str, int] = None,
+    async def import_to_database(self, parsed_data: dict[str, Any], db_session, user_mapping: dict[str, int] = None,
                                   progress_callback=None) -> \
-            Dict[str, Any]:
+            dict[str, Any]:
         """
         将解析的数据导入数据库
 
@@ -452,7 +452,7 @@ class WordPressImportService:
         }
         return status_map.get(wp_status, 0)
 
-    async def download_media_files(self, media_list: List[Dict[str, Any]], progress_callback=None) -> Dict[str, Any]:
+    async def download_media_files(self, media_list: list[dict[str, Any]], progress_callback=None) -> dict[str, Any]:
         """
         下载媒体文件
 
@@ -552,7 +552,7 @@ class WordPressImportService:
 
         return results
 
-    def generate_import_report(self, import_results: Dict[str, Any]) -> str:
+    def generate_import_report(self, import_results: dict[str, Any]) -> str:
         """
         生成导入报告
 

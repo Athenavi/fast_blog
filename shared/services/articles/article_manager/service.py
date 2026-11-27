@@ -55,7 +55,7 @@ async def get_articles_by_user_id(
     user_id: int,
     limit: int = 10,
     status: int = 1
-) -> List[Article]:
+) -> list[Article]:
     """
     获取用户的文章
 
@@ -104,7 +104,7 @@ async def get_article_count_by_user(
 async def get_article_with_content(
     db: AsyncSession,
     article_id: int
-) -> Optional[Tuple[Article, Optional[ArticleContent]]]:
+) -> Optional[tuple[Article, Optional[ArticleContent]]]:
     """
     获取文章及其内容（使用 JOIN 优化查询）
 
@@ -135,7 +135,7 @@ async def get_user_articles_with_pagination(
     page: int = 1,
     per_page: int = 10,
     status: int = 1
-) -> Tuple[List[Article], int]:
+) -> tuple[list[Article], int]:
     """
     分页获取用户文章
 
@@ -459,7 +459,7 @@ async def search_articles(
     per_page: int = 10,
     hidden: bool = False,
     status: int = 1
-) -> Tuple[List[Article], int]:
+) -> tuple[list[Article], int]:
     """
     搜索文章
 

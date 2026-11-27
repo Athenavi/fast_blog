@@ -186,7 +186,7 @@ def owner_field_of(model: Any) -> Optional[str]:
 
 
 # ------------------------------------------------------------------ 缓存读写
-async def _cache_get(key: str) -> Optional[Set[int]]:
+async def _cache_get(key: str) -> Optional[set[int]]:
     client = native_client()
     if client is None:
         return None
@@ -210,7 +210,7 @@ async def _cache_get(key: str) -> Optional[Set[int]]:
     return result
 
 
-async def _cache_set(key: str, values: Set[int]) -> None:
+async def _cache_set(key: str, values: set[int]) -> None:
     client = native_client()
     if client is None:
         return
@@ -246,7 +246,7 @@ _CUSTOM_GROUPS_SQL = """
                      """
 
 
-async def resolve_scope_group_ids(db: AsyncSession, user_id: int) -> Set[int]:
+async def resolve_scope_group_ids(db: AsyncSession, user_id: int) -> set[int]:
     """用户"本组及以下"的组 id 集合（带 Redis 缓存）"""
     key = f"{SCOPE_GROUP_CACHE_PREFIX}{user_id}"
     cached = await _cache_get(key)
@@ -261,7 +261,7 @@ async def resolve_scope_group_ids(db: AsyncSession, user_id: int) -> Set[int]:
     return group_ids
 
 
-async def resolve_custom_group_ids(db: AsyncSession, user_id: int) -> Set[int]:
+async def resolve_custom_group_ids(db: AsyncSession, user_id: int) -> set[int]:
     """``data_scope=5`` 时由角色指定的组 id 集合（带 Redis 缓存）"""
     key = f"{SCOPE_CUSTOM_CACHE_PREFIX}{user_id}"
     cached = await _cache_get(key)
@@ -277,13 +277,13 @@ async def resolve_custom_group_ids(db: AsyncSession, user_id: int) -> Set[int]:
 
 
 # ------------------------------------------------------------------ 档位解析
-def _normalize_scopes(scopes: Set[Optional[int]]) -> Set[int]:
+def _normalize_scopes(scopes: set[Optional[int]]) -> set[int]:
     """``NULL`` 视为 1（仅本人）；无任何档位时同样按 1 处理（最小授权）"""
     normalized = {int(scope) if scope is not None else DATA_SCOPE_SELF for scope in scopes}
     return normalized or {DATA_SCOPE_SELF}
 
 
-async def resolve_data_scopes(db: AsyncSession, user_id: int) -> Set[int]:
+async def resolve_data_scopes(db: AsyncSession, user_id: int) -> set[int]:
     """用户所有（含继承的父角色）有效角色的 data_scope 集合"""
     from sqlalchemy import text
 
@@ -331,7 +331,7 @@ async def apply_data_scope(stmt: Select, model: Any, *, db: AsyncSession, user: 
         if DATA_SCOPE_SELF in scopes:
             conditions.append(owner_column == user.id)
 
-        group_ids: Set[int] = set()
+        group_ids: set[int] = set()
         if DATA_SCOPE_GROUP_AND_CHILD in scopes:
             group_ids |= await resolve_scope_group_ids(db, user.id)
         if DATA_SCOPE_CUSTOM in scopes:
@@ -381,7 +381,7 @@ async def ensure_object_in_scope(db: AsyncSession, model: Any, obj: Any, *, user
 
         needs_group = DATA_SCOPE_GROUP_AND_CHILD in scopes or DATA_SCOPE_CUSTOM in scopes
         if needs_group and owner_id is not None:
-            group_ids: Set[int] = set()
+            group_ids: set[int] = set()
             if DATA_SCOPE_GROUP_AND_CHILD in scopes:
                 group_ids |= await resolve_scope_group_ids(db, user.id)
             if DATA_SCOPE_CUSTOM in scopes:

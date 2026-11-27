@@ -36,4 +36,4 @@ class SettingValueUpdate(SchemaBase):
 
 
 class SettingBatchUpsert(SchemaBase):
-    items: List[SettingUpsert] = Field(default_factory=list, description="批量写入（按 key upsert）")
+    items: list[SettingUpsert] = Field(default_factory=list, description="批量写入（按 key upsert）")

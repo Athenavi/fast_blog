@@ -39,10 +39,10 @@ class LockedUserOut(SchemaBase):
 
 class LoginHistoryOut(SchemaBase):
     username: str
-    history: List[Dict[str, Any]] = Field(default_factory=list)
+    history: list[dict[str, Any]] = Field(default_factory=list)
     count: int = 0
 
 
 class SecurityStatsOut(SchemaBase):
     username: str
-    stats: Dict[str, Any] = Field(default_factory=dict)
+    stats: dict[str, Any] = Field(default_factory=dict)

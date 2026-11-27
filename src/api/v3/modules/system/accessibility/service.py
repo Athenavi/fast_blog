@@ -29,7 +29,7 @@ logger = get_logger("system.accessibility")
 CONFIG_KEY = "accessibility.config"
 
 #: 默认配置（键与 v2 一致）
-DEFAULT_CONFIG: Dict[str, Any] = {
+DEFAULT_CONFIG: dict[str, Any] = {
     "keyboard_navigation": True,
     "screen_reader_support": True,
     "high_contrast_mode": False,
@@ -40,7 +40,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
 }
 
 #: 允许的字号档位 → 根字号
-FONT_SIZE_PX: Dict[str, str] = {
+FONT_SIZE_PX: dict[str, str] = {
     "small": "14px",
     "medium": "16px",
     "large": "18px",
@@ -69,7 +69,7 @@ VAGUE_LINK_TEXTS = frozenset(
 SKIP_LABEL_INPUT_TYPES = frozenset({"hidden", "submit", "button", "reset", "image"})
 
 
-def _text_of(attrs: Dict[str, str]) -> str:
+def _text_of(attrs: dict[str, str]) -> str:
     return (attrs.get("aria-label") or attrs.get("title") or "").strip()
 
 
@@ -88,12 +88,12 @@ class _ElementCollector(HTMLParser):
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.elements: List[Dict[str, Any]] = []
-        self.ids: List[str] = []
-        self._stack: List[Dict[str, Any]] = []
+        self.elements: list[dict[str, Any]] = []
+        self.ids: list[str] = []
+        self._stack: list[dict[str, Any]] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
-        record: Dict[str, Any] = {
+        record: dict[str, Any] = {
             "tag": tag.lower(),
             "attrs": {key.lower(): (value or "") for key, value in attrs},
             "text": [],
@@ -120,7 +120,7 @@ class _ElementCollector(HTMLParser):
                 break
 
     @staticmethod
-    def text_of(record: Dict[str, Any]) -> str:
+    def text_of(record: dict[str, Any]) -> str:
         return " ".join("".join(record["text"]).split())
 
 
@@ -128,7 +128,7 @@ class AccessibilityService:
     """无障碍配置 / 生成 / 校验"""
 
     # ------------------------------------------------------------------ 配置
-    async def get_config(self, db: AsyncSession) -> Dict[str, Any]:
+    async def get_config(self, db: AsyncSession) -> dict[str, Any]:
         from shared.models.system.system_settings import SystemSettings
 
         row = (
@@ -136,7 +136,7 @@ class AccessibilityService:
                 select(SystemSettings).where(SystemSettings.setting_key == CONFIG_KEY).limit(1)
             )
         ).scalars().first()
-        stored: Dict[str, Any] = {}
+        stored: dict[str, Any] = {}
         if row is not None and row.setting_value:
             try:
                 parsed = json.loads(row.setting_value)
@@ -148,8 +148,8 @@ class AccessibilityService:
         return {**DEFAULT_CONFIG, **{k: v for k, v in stored.items() if k in DEFAULT_CONFIG}}
 
     async def save_config(
-        self, db: AsyncSession, payload: Dict[str, Any], *, user_id: Optional[int] = None
-    ) -> Dict[str, Any]:
+        self, db: AsyncSession, payload: dict[str, Any], *, user_id: Optional[int] = None
+    ) -> dict[str, Any]:
         """保存配置到 ``system_settings``（未知键与非法字号直接 400）"""
         from shared.models.system.system_settings import SystemSettings
 
@@ -196,7 +196,7 @@ class AccessibilityService:
 
     # ------------------------------------------------------------------ 生成
     @staticmethod
-    def skip_links() -> List[Dict[str, str]]:
+    def skip_links() -> list[dict[str, str]]:
         return [
             {"id": "skip-to-main", "text": "跳到主要内容", "target": "#main-content",
              "aria_label": "Skip to main content"},
@@ -209,7 +209,7 @@ class AccessibilityService:
         ]
 
     @staticmethod
-    def keyboard_shortcuts() -> List[Dict[str, str]]:
+    def keyboard_shortcuts() -> list[dict[str, str]]:
         return [
             {"keys": "Tab", "action": "聚焦下一个可交互元素"},
             {"keys": "Shift+Tab", "action": "聚焦上一个可交互元素"},
@@ -222,10 +222,10 @@ class AccessibilityService:
         ]
 
     @staticmethod
-    def aria_labels(element_type: str, context: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
+    def aria_labels(element_type: str, context: Optional[dict[str, Any]] = None) -> dict[str, str]:
         """常用元素类型的 ARIA 属性建议（``context`` 可覆盖默认标签）"""
         context = context or {}
-        table: Dict[str, Dict[str, str]] = {
+        table: dict[str, dict[str, str]] = {
             "button": {"role": "button"},
             "link": {"role": "link"},
             "navigation": {"role": "navigation", "aria_label": context.get("label", "主导航")},
@@ -245,10 +245,10 @@ class AccessibilityService:
         return dict(result)
 
     @staticmethod
-    def css(config: Dict[str, Any]) -> str:
+    def css(config: dict[str, Any]) -> str:
         """按当前配置生成可注入前台的样式表"""
         merged = {**DEFAULT_CONFIG, **config}
-        blocks: List[str] = ["/* 无障碍样式（按当前配置生成） */"]
+        blocks: list[str] = ["/* 无障碍样式（按当前配置生成） */"]
 
         blocks.append(
             f":root {{ --a11y-font-size: {FONT_SIZE_PX.get(merged['font_size'], '16px')}; }}\n"
@@ -301,7 +301,7 @@ class AccessibilityService:
         return "\n\n".join(blocks) + "\n"
 
     # ------------------------------------------------------------------ 校验
-    def validate(self, html_content: str) -> Dict[str, Any]:
+    def validate(self, html_content: str) -> dict[str, Any]:
         """按元素解析的无障碍校验（规则名 + 严重级别 + 定位片段）"""
         if not (html_content or "").strip():
             raise BadRequestError("待校验的 HTML 为空")
@@ -309,11 +309,11 @@ class AccessibilityService:
         collector = _ElementCollector()
         collector.feed(html_content)
 
-        errors: List[Dict[str, str]] = []
-        warnings: List[Dict[str, str]] = []
-        infos: List[Dict[str, str]] = []
+        errors: list[dict[str, str]] = []
+        warnings: list[dict[str, str]] = []
+        infos: list[dict[str, str]] = []
 
-        def add(bucket: List[Dict[str, str]], rule: str, message: str, severity: str, snippet: str = "") -> None:
+        def add(bucket: list[dict[str, str]], rule: str, message: str, severity: str, snippet: str = "") -> None:
             bucket.append({"rule": rule, "message": message, "severity": severity, "snippet": snippet[:80]})
 
         label_targets = {
@@ -321,7 +321,7 @@ class AccessibilityService:
             for record in collector.elements
             if record["tag"] == "label" and record["attrs"].get("for")
         }
-        heading_levels: List[int] = []
+        heading_levels: list[int] = []
         has_main_anchor = False
 
         for record in collector.elements:
@@ -402,7 +402,7 @@ class AccessibilityService:
 
     # ------------------------------------------------------------------ 指南
     @staticmethod
-    def guide() -> Dict[str, Any]:
+    def guide() -> dict[str, Any]:
         return {
             "standard": "WCAG 2.1 AA",
             "features": [

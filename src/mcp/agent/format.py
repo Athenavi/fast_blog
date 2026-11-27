@@ -73,7 +73,7 @@ def format_tool_result(
     return "\n".join(lines)
 
 
-def _format_json(data: Any, lines: List[str], indent: int = 0) -> None:
+def _format_json(data: Any, lines: list[str], indent: int = 0) -> None:
     """递归格式化 JSON 数据为 Markdown 列表。"""
     prefix = "  " * indent
     prefix_item = f"{'>' if indent == 0 else ''}{prefix}"

@@ -47,7 +47,7 @@ class WidgetService:
         area: Optional[str] = None,
         widget_type: Optional[str] = None,
         is_active: Optional[bool] = None,
-    ) -> List[dict]:
+    ) -> list[dict]:
         widgets, _total = await widget_crud.list(
             db,
             page=1,
@@ -106,7 +106,7 @@ class WidgetService:
             raise NotFoundError("小部件不存在")
         await widget_crud.remove(db, widget)
 
-    async def reorder(self, db: AsyncSession, items: Sequence[Tuple[int, int]]) -> int:
+    async def reorder(self, db: AsyncSession, items: Sequence[tuple[int, int]]) -> int:
         if not items:
             raise BadRequestError("items 不能为空")
         count = 0
@@ -119,7 +119,7 @@ class WidgetService:
         return count
 
     # ------------------------------------------------------------------ 只读元数据
-    async def widget_types(self) -> List[dict]:
+    async def widget_types(self) -> list[dict]:
         try:
             from shared.services.widgets.widget_manager import widget_service as legacy_widget_service
 
@@ -128,7 +128,7 @@ class WidgetService:
             logger.exception("读取 widget 类型失败")
             return []
 
-    async def widget_areas(self) -> List[dict]:
+    async def widget_areas(self) -> list[dict]:
         try:
             from shared.services.widgets.widget_manager import widget_service as legacy_widget_service
 
@@ -137,7 +137,7 @@ class WidgetService:
             logger.exception("读取 widget 区域失败")
             return []
 
-    async def public_by_area(self, db: AsyncSession, area: str) -> List[dict]:
+    async def public_by_area(self, db: AsyncSession, area: str) -> list[dict]:
         """前台公开：仅启用的部件，按 order_index 升序"""
         widgets = await self.list_widgets(db, area=area, is_active=True)
         for widget in widgets:

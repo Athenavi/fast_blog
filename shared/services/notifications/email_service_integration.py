@@ -128,7 +128,7 @@ class EmailServiceIntegration:
             self,
             db: AsyncSession,
             config_id: int,
-            updates: Dict[str, Any],
+            updates: dict[str, Any],
     ) -> EmailServiceConfig:
         """
         更新邮件服务配置
@@ -343,11 +343,11 @@ class EmailServiceIntegration:
     async def send_batch_emails(
             self,
             config: EmailServiceConfig,
-            recipients: List[Dict[str, str]],
+            recipients: list[dict[str, str]],
             subject: str,
             html_content: str,
             text_content: Optional[str] = None,
-    ) -> Dict[str, int]:
+    ) -> dict[str, int]:
         """
         批量发送邮件
 
@@ -391,7 +391,7 @@ class EmailServiceIntegration:
             self,
             db: AsyncSession,
             include_inactive: bool = False,
-    ) -> List[EmailServiceConfig]:
+    ) -> list[EmailServiceConfig]:
         """
         获取所有邮件服务配置
 

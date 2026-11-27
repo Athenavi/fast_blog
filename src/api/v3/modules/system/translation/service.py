@@ -58,17 +58,17 @@ LOCALES_KEY = "translation.locales"
 SETTINGS_KEY = "translation.settings"
 
 #: 模块默认设置（``translation.settings`` 缺项时的兜底）
-DEFAULT_SETTINGS: Dict[str, Any] = {
+DEFAULT_SETTINGS: dict[str, Any] = {
     "default_language": "en",
     "source_locale": "en",
     "similarity_threshold": 0.7,
 }
 
 #: 支持的导出/导入格式
-SUPPORTED_FORMATS: Tuple[str, ...] = ("json", "csv", "po", "xliff", "yaml")
+SUPPORTED_FORMATS: tuple[str, ...] = ("json", "csv", "po", "xliff", "yaml")
 
 #: 词条状态（对齐 v2 ``translation_manager`` 的 status 字段）
-VALID_STATUSES: Tuple[str, ...] = ("translated", "pending", "reviewed")
+VALID_STATUSES: tuple[str, ...] = ("translated", "pending", "reviewed")
 
 #: 进度里「已完成」的状态
 _DONE_STATUSES = frozenset({"translated", "reviewed"})
@@ -81,7 +81,7 @@ DEFAULT_SIMILARITY_THRESHOLD = 0.7
 MAX_UNTRANSLATED_KEYS = 50
 
 #: 平台支持的语言（合并 v2 ``i18n_service`` 与 ``translation_manager`` 两份清单，取并集）
-DEFAULT_LANGUAGES: List[Dict[str, str]] = [
+DEFAULT_LANGUAGES: list[dict[str, str]] = [
     {"code": "en", "name": "English", "native_name": "English", "direction": "ltr"},
     {"code": "zh-CN", "name": "Chinese (Simplified)", "native_name": "简体中文", "direction": "ltr"},
     {"code": "zh-TW", "name": "Chinese (Traditional)", "native_name": "繁體中文", "direction": "ltr"},
@@ -95,7 +95,7 @@ DEFAULT_LANGUAGES: List[Dict[str, str]] = [
 ]
 
 #: 本地化区域信息（照搬 v2 ``localization_service`` 的常量表，13 个地区）
-LOCALE_INFO: Dict[str, Dict[str, Any]] = {
+LOCALE_INFO: dict[str, dict[str, Any]] = {
     "zh-CN": {
         "timezone": "Asia/Shanghai", "date_format": "%Y年%m月%d日",
         "datetime_format": "%Y年%m月%d日 %H:%M", "time_format": "%H:%M:%S",
@@ -177,7 +177,7 @@ LOCALE_INFO: Dict[str, Dict[str, Any]] = {
 }
 
 #: 相对时间文案（照搬 v2，缺地区时回退 en-US）
-RELATIVE_TEXTS: Dict[str, Dict[str, str]] = {
+RELATIVE_TEXTS: dict[str, dict[str, str]] = {
     "zh-CN": {
         "just_now": "刚刚", "minute": "分钟前", "hour": "小时前", "day": "天前",
         "week": "周前", "month": "个月前", "year": "年前",
@@ -193,7 +193,7 @@ RELATIVE_TEXTS: Dict[str, Dict[str, str]] = {
 }
 
 #: 导出格式 → (media_type, 文件扩展名)
-EXPORT_FORMATS: Dict[str, Tuple[str, str]] = {
+EXPORT_FORMATS: dict[str, tuple[str, str]] = {
     "json": ("application/json", "json"),
     "csv": ("text/csv; charset=utf-8", "csv"),
     "po": ("text/x-gettext-translation; charset=utf-8", "po"),
@@ -203,7 +203,7 @@ EXPORT_FORMATS: Dict[str, Tuple[str, str]] = {
 
 # ================================================================== 机器翻译
 #: 支持的机器翻译提供商（键 → 名称 / 密钥环境变量 / API 地址），照搬 v2 配置
-MT_PROVIDERS: Dict[str, Dict[str, Any]] = {
+MT_PROVIDERS: dict[str, dict[str, Any]] = {
     "baidu": {
         "name": "百度翻译",
         "env": ("BAIDU_TRANSLATE_APP_ID", "BAIDU_TRANSLATE_SECRET_KEY"),
@@ -227,13 +227,13 @@ MT_PROVIDERS: Dict[str, Dict[str, Any]] = {
 }
 
 #: 百度翻译语言代码映射（照搬 v2）
-BAIDU_LANG_MAP: Dict[str, str] = {
+BAIDU_LANG_MAP: dict[str, str] = {
     "en": "en", "zh-CN": "zh", "zh-TW": "cht", "ja": "jp", "ko": "kor",
     "fr": "fra", "de": "de", "es": "spa", "ru": "ru", "ar": "ara",
 }
 
 
-def provider_status(provider: str) -> Dict[str, Any]:
+def provider_status(provider: str) -> dict[str, Any]:
     """某提供商的密钥就绪情况（**只读环境变量，不返回明文**；纯函数）"""
     key = (provider or "").strip().lower()
     spec = MT_PROVIDERS.get(key)
@@ -263,7 +263,7 @@ def _truncate_text(text: str, max_length: int = 20) -> str:
     return text[:10] + str(len(text)) + text[-10:]
 
 
-async def _mt_baidu(text: str, source_lang: str, target_lang: str) -> Tuple[Optional[str], Optional[str]]:
+async def _mt_baidu(text: str, source_lang: str, target_lang: str) -> tuple[Optional[str], Optional[str]]:
     app_id = os.getenv("BAIDU_TRANSLATE_APP_ID", "")
     secret = os.getenv("BAIDU_TRANSLATE_SECRET_KEY", "")
     salt = str(random.randint(32768, 65536))
@@ -286,7 +286,7 @@ async def _mt_baidu(text: str, source_lang: str, target_lang: str) -> Tuple[Opti
     return "\n".join(item.get("dst", "") for item in data.get("trans_result", [])), None
 
 
-async def _mt_youdao(text: str, source_lang: str, target_lang: str) -> Tuple[Optional[str], Optional[str]]:
+async def _mt_youdao(text: str, source_lang: str, target_lang: str) -> tuple[Optional[str], Optional[str]]:
     app_key = os.getenv("YOUDAO_TRANSLATE_APP_KEY", "")
     app_secret = os.getenv("YOUDAO_TRANSLATE_APP_SECRET", "")
     curtime = str(int(time.time()))
@@ -308,9 +308,9 @@ async def _mt_youdao(text: str, source_lang: str, target_lang: str) -> Tuple[Opt
     return "\n".join(data.get("translation", [])), None
 
 
-async def _mt_deepl(text: str, source_lang: str, target_lang: str) -> Tuple[Optional[str], Optional[str]]:
+async def _mt_deepl(text: str, source_lang: str, target_lang: str) -> tuple[Optional[str], Optional[str]]:
     auth_key = os.getenv("DEEPL_AUTH_KEY", "")
-    payload: Dict[str, Any] = {
+    payload: dict[str, Any] = {
         "text": [text],
         "target_lang": target_lang.upper().split("-")[0],
     }
@@ -331,8 +331,8 @@ async def _mt_deepl(text: str, source_lang: str, target_lang: str) -> Tuple[Opti
         return None, "DeepL 返回格式错误"
 
 
-async def _mt_google(text: str, source_lang: str, target_lang: str) -> Tuple[Optional[str], Optional[str]]:
-    params: Dict[str, Any] = {
+async def _mt_google(text: str, source_lang: str, target_lang: str) -> tuple[Optional[str], Optional[str]]:
+    params: dict[str, Any] = {
         "key": os.getenv("GOOGLE_TRANSLATE_API_KEY", ""),
         "q": text,
         "target": target_lang,
@@ -361,7 +361,7 @@ _MT_DISPATCH = {
 
 async def machine_translate(
     text: str, source_lang: str, target_lang: str, provider: str
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """真实调用外部机器翻译 API（**绝不返回占位译文**）
 
     - 未知提供商 → ``BadRequestError``
@@ -370,7 +370,7 @@ async def machine_translate(
     """
     key = (provider or "").strip().lower()
     status = provider_status(key)  # 未知提供商在此抛 400
-    base: Dict[str, Any] = {
+    base: dict[str, Any] = {
         "provider": key,
         "provider_name": status["name"],
         "source_lang": source_lang,
@@ -426,9 +426,9 @@ def entry_status(entry: Any) -> str:
     return "translated" if entry_value(entry).strip() else "pending"
 
 
-def parse_accept_language(header: Optional[str]) -> List[Tuple[str, float]]:
+def parse_accept_language(header: Optional[str]) -> list[tuple[str, float]]:
     """解析 ``Accept-Language``（含 q 权重），按权重降序返回 ``[(tag, q)]``（纯函数）"""
-    items: List[Tuple[str, float]] = []
+    items: list[tuple[str, float]] = []
     for part in (header or "").split(","):
         part = part.strip()
         if not part:
@@ -479,12 +479,12 @@ def detect_language(
 
 
 def resolve_translation(
-    bundles: Dict[str, Dict[str, Any]],
+    bundles: dict[str, dict[str, Any]],
     key: str,
     language: str,
     default_language: str,
     default: Optional[str] = None,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """词条回退链（**纯函数**）：指定语言 → 默认语言 → ``default``/键本身
 
     返回 ``{"value", "source"}``，``source`` ∈ ``{language, default_language, "default"}``。
@@ -499,9 +499,9 @@ def resolve_translation(
     return {"value": default if default is not None else key, "source": "default"}
 
 
-def flatten_keys(data: Any, parent_key: str = "", sep: str = ".") -> List[str]:
+def flatten_keys(data: Any, parent_key: str = "", sep: str = ".") -> list[str]:
     """把嵌套字典展平成 ``a.b.c`` 键列表（纯函数）"""
-    keys: List[str] = []
+    keys: list[str] = []
     for key, value in (data or {}).items():
         new_key = f"{parent_key}{sep}{key}" if parent_key else str(key)
         if isinstance(value, dict):
@@ -511,18 +511,18 @@ def flatten_keys(data: Any, parent_key: str = "", sep: str = ".") -> List[str]:
     return keys
 
 
-def _bundle_keys(bundle: Dict[str, Any]) -> set:
+def _bundle_keys(bundle: dict[str, Any]) -> set:
     return set(bundle.keys()) if isinstance(bundle, dict) else set()
 
 
-def missing_keys(bundles: Dict[str, Dict[str, Any]], locale: str, source_locale: str) -> List[str]:
+def missing_keys(bundles: dict[str, dict[str, Any]], locale: str, source_locale: str) -> list[str]:
     """相对源语言缺失的词条键（**纯函数**，排序后返回）"""
     source = _bundle_keys(bundles.get(source_locale) or {})
     target = _bundle_keys(bundles.get(locale) or {})
     return sorted(source - target)
 
 
-def untranslated_keys(bundles: Dict[str, Dict[str, Any]], locale: str, source_locale: str) -> List[str]:
+def untranslated_keys(bundles: dict[str, dict[str, Any]], locale: str, source_locale: str) -> list[str]:
     """源语言有、但目标语言未翻译（缺失或值为空）的词条键（**纯函数**）"""
     source = _bundle_keys(bundles.get(source_locale) or {})
     target = bundles.get(locale) or {}
@@ -541,8 +541,8 @@ def progress_percentage(done: int, total: int) -> float:
 
 
 def language_progress(
-    bundles: Dict[str, Dict[str, Any]], locale: str, source_locale: str
-) -> Dict[str, Any]:
+    bundles: dict[str, dict[str, Any]], locale: str, source_locale: str
+) -> dict[str, Any]:
     """单语言进度（**纯函数**）
 
     对齐 v2 ``translation_manager.get_translation_progress``：分母为源语言键数，
@@ -551,7 +551,7 @@ def language_progress(
     source = _bundle_keys(bundles.get(source_locale) or {})
     target = bundles.get(locale) or {}
     status_counts = {"translated": 0, "pending": 0, "reviewed": 0}
-    update_times: List[str] = []
+    update_times: list[str] = []
     for entry in target.values():
         st = entry_status(entry)
         if st in status_counts:
@@ -578,13 +578,13 @@ def language_progress(
 
 
 def bundle_stats(
-    bundles: Dict[str, Dict[str, Any]],
+    bundles: dict[str, dict[str, Any]],
     languages: Sequence[str],
     source_locale: str,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """全部语言的完成度统计（**纯函数**，对齐 v2 ``i18n_service.get_translation_stats``）"""
     source_keys = _bundle_keys(bundles.get(source_locale) or {})
-    stats: Dict[str, Any] = {}
+    stats: dict[str, Any] = {}
     for code in languages:
         entries = bundles.get(code) or {}
         keys = set(entries.keys())
@@ -603,9 +603,9 @@ def bundle_stats(
     }
 
 
-def contributors(bundles: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+def contributors(bundles: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     """从词条作者聚合翻译贡献者（**纯函数**）"""
-    agg: Dict[Any, Dict[str, Any]] = {}
+    agg: dict[Any, dict[str, Any]] = {}
     for entries in bundles.values():
         for entry in (entries or {}).values():
             if not isinstance(entry, dict):
@@ -628,10 +628,10 @@ def contributors(bundles: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 def build_progress_report(
-    bundles: Dict[str, Dict[str, Any]],
+    bundles: dict[str, dict[str, Any]],
     languages: Sequence[str],
     source_locale: str,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """进度报告（**纯函数**）：各语言进度 + 汇总 + 贡献者排行"""
     per_lang = [language_progress(bundles, code, source_locale) for code in languages]
     per_lang.sort(key=lambda item: item["completion_rate"], reverse=True)
@@ -651,8 +651,8 @@ def build_progress_report(
 
 
 def generate_template(
-    bundles: Dict[str, Dict[str, Any]], locale: str, default_language: str
-) -> Dict[str, str]:
+    bundles: dict[str, dict[str, Any]], locale: str, default_language: str
+) -> dict[str, str]:
     """以默认语言的键生成目标语言的空模板（纯函数）"""
     source = bundles.get(default_language) or {}
     existing = bundles.get(locale) or {}
@@ -690,19 +690,19 @@ def similarity(text1: str, text2: str) -> float:
 
 
 def match_memory(
-    entries: Sequence[Dict[str, Any]],
+    entries: Sequence[dict[str, Any]],
     source_text: str,
     *,
     threshold: float = DEFAULT_SIMILARITY_THRESHOLD,
     limit: int = MAX_MEMORY_SUGGESTIONS,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """翻译记忆的精确 / 模糊匹配打分（**纯函数**）
 
     - **精确匹配**（``source`` 与查询完全相同）→ ``similarity=1.0``、``match_type="exact"``；
     - **模糊匹配** → ``similarity = 1 - Levenshtein/最大长度``、``match_type="fuzzy"``；
     - 仅保留 ``similarity >= threshold`` 的条目，按相似度降序、``source`` 升序打破并列。
     """
-    results: List[Dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
     for entry in entries or []:
         source = str(entry.get("source") or "")
         if not source:
@@ -726,7 +726,7 @@ def match_memory(
     return results[:limit] if limit and limit > 0 else results
 
 
-def summarize_memory(memory: Dict[str, List[Dict[str, Any]]]) -> Dict[str, Any]:
+def summarize_memory(memory: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     """记忆库统计（**纯函数**，对齐 v2 ``get_translation_stats``）"""
     total = sum(len(entries) for entries in (memory or {}).values())
     pairs = []
@@ -745,7 +745,7 @@ def _pair_key(source_lang: str, target_lang: str) -> str:
 
 
 # ---------------------------------------------------------------- 本地化格式化
-def format_number(number: Any, number_format: Dict[str, str], decimals: int = 2) -> str:
+def format_number(number: Any, number_format: dict[str, str], decimals: int = 2) -> str:
     """按区域格式化数字（千位/小数分隔符；**纯函数**，照搬 v2 ``_format_number``）"""
     thousands = number_format.get("thousands", ",")
     decimal = number_format.get("decimal", ".")
@@ -763,7 +763,7 @@ def format_number(number: Any, number_format: Dict[str, str], decimals: int = 2)
     return formatted_int + decimal_part
 
 
-def format_currency(amount: Any, locale: str, currency_code: Optional[str] = None) -> Dict[str, Any]:
+def format_currency(amount: Any, locale: str, currency_code: Optional[str] = None) -> dict[str, Any]:
     """按区域格式化货币（**纯函数**），返回文本 + 代码 + 位置"""
     info = LOCALE_INFO.get(locale, LOCALE_INFO["en-US"])
     symbol = info["currency_symbol"]
@@ -807,7 +807,7 @@ def _to_timezone(dt: datetime, timezone_name: str) -> datetime:
 
 
 def localize(dt: datetime, locale: str, timezone_name: Optional[str] = None,
-             now: Optional[datetime] = None) -> Dict[str, Any]:
+             now: Optional[datetime] = None) -> dict[str, Any]:
     """按区域格式化一个时间点（**纯函数**）：日期 / 时间 / 日期时间 / 相对时间 + 区域信息"""
     info = LOCALE_INFO.get(locale, LOCALE_INFO["en-US"])
     tz_name = timezone_name or info["timezone"]
@@ -830,7 +830,7 @@ def localize(dt: datetime, locale: str, timezone_name: Optional[str] = None,
     }
 
 
-def locale_public_view(locale: str) -> Dict[str, Any]:
+def locale_public_view(locale: str) -> dict[str, Any]:
     """区域的对外视图（含时区/货币/格式），未知区域抛 ``NotFoundError``（纯函数）"""
     info = LOCALE_INFO.get(locale)
     if info is None:
@@ -872,8 +872,8 @@ def _xml_local_tag(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
-def render_export(locale: str, translations: Dict[str, str], fmt: str,
-                  project_name: str = "FastBlog") -> Tuple[bytes, str]:
+def render_export(locale: str, translations: dict[str, str], fmt: str,
+                  project_name: str = "FastBlog") -> tuple[bytes, str]:
     """把 ``{key: 译文}`` 渲染成指定格式的字节内容（**纯函数**）
 
     返回 ``(content_bytes, media_type)``；格式非法抛 ``BadRequestError``。
@@ -955,7 +955,7 @@ def render_export(locale: str, translations: Dict[str, str], fmt: str,
     return yaml.dump(payload, allow_unicode=True, default_flow_style=False).encode("utf-8"), EXPORT_FORMATS["yaml"][0]
 
 
-def parse_import(content: str, fmt: str) -> Dict[str, Any]:
+def parse_import(content: str, fmt: str) -> dict[str, Any]:
     """解析导入内容为 ``{language?, translations}``（**纯函数**）
 
     支持 json / csv / po / xliff / yaml；解析失败抛 ``BadRequestError``（不静默吞错）。
@@ -982,7 +982,7 @@ def parse_import(content: str, fmt: str) -> Dict[str, Any]:
         import csv
 
         reader = csv.reader(io.StringIO(text.lstrip("\ufeff")))
-        translations: Dict[str, str] = {}
+        translations: dict[str, str] = {}
         for index, row in enumerate(reader):
             if not row:
                 continue
@@ -1057,7 +1057,7 @@ def normalize_entry(
     status: Optional[str] = None,
     translator_id: Optional[int] = None,
     translator_name: Optional[str] = None,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """规范化词条结构（**纯函数**）"""
     text = "" if value is None else str(value)
     if status is None:
@@ -1094,26 +1094,26 @@ class TranslationService:
             is_public=False,
         )
 
-    async def settings(self, db: AsyncSession) -> Dict[str, Any]:
+    async def settings(self, db: AsyncSession) -> dict[str, Any]:
         stored = await self._load_json(db, SETTINGS_KEY, {})
         merged = dict(DEFAULT_SETTINGS)
         if isinstance(stored, dict):
             merged.update(stored)
         return merged
 
-    async def _load_bundles(self, db: AsyncSession) -> Dict[str, Dict[str, Any]]:
+    async def _load_bundles(self, db: AsyncSession) -> dict[str, dict[str, Any]]:
         value = await self._load_json(db, BUNDLES_KEY, {})
         return value if isinstance(value, dict) else {}
 
-    async def _load_memory(self, db: AsyncSession) -> Dict[str, List[Dict[str, Any]]]:
+    async def _load_memory(self, db: AsyncSession) -> dict[str, list[dict[str, Any]]]:
         value = await self._load_json(db, MEMORY_KEY, {})
         return value if isinstance(value, dict) else {}
 
     # ------------------------------------------------------------ 语言 / 区域
-    async def languages(self, db: AsyncSession) -> List[Dict[str, Any]]:
+    async def languages(self, db: AsyncSession) -> list[dict[str, Any]]:
         """内置语言 + 自定义语言（自定义同 ``code`` 覆盖内置）"""
         custom = await self._load_json(db, LOCALES_KEY, [])
-        merged: Dict[str, Dict[str, Any]] = {item["code"]: dict(item) for item in DEFAULT_LANGUAGES}
+        merged: dict[str, dict[str, Any]] = {item["code"]: dict(item) for item in DEFAULT_LANGUAGES}
         order = [item["code"] for item in DEFAULT_LANGUAGES]
         for raw in custom if isinstance(custom, list) else []:
             if not isinstance(raw, dict):
@@ -1132,7 +1132,7 @@ class TranslationService:
         default = (await self.settings(db))["default_language"]
         return [merged[code] | {"is_default": code == default} for code in order]
 
-    async def upsert_language(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> Dict[str, Any]:
+    async def upsert_language(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
         """新增 / 覆盖一个自定义语言（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1168,17 +1168,17 @@ class TranslationService:
         is_builtin = any(item_["code"] == code for item_ in DEFAULT_LANGUAGES)
         return {"code": code, "action": "updated" if replaced else "created", "overrides_builtin": is_builtin}
 
-    async def detect(self, db: AsyncSession, accept_language: Optional[str]) -> Dict[str, Any]:
+    async def detect(self, db: AsyncSession, accept_language: Optional[str]) -> dict[str, Any]:
         codes = [item["code"] for item in await self.languages(db)]
         default = (await self.settings(db))["default_language"]
         detected = detect_language(accept_language, codes, default)
         return {"accept_language": accept_language or "", "language": detected, "default_language": default}
 
-    def locales(self) -> List[Dict[str, Any]]:
+    def locales(self) -> list[dict[str, Any]]:
         return [locale_public_view(code) for code in LOCALE_INFO]
 
     # ------------------------------------------------------------ 词条 / 语言包
-    async def get_entry(self, db: AsyncSession, key: str, locale: Optional[str], default: Optional[str]) -> Dict[
+    async def get_entry(self, db: AsyncSession, key: str, locale: Optional[str], default: Optional[str]) -> dict[
         str, Any]:
         bundles = await self._load_bundles(db)
         settings = await self.settings(db)
@@ -1186,10 +1186,10 @@ class TranslationService:
         resolved = resolve_translation(bundles, key, language, settings["default_language"], default)
         return {"key": key, "locale": language, **resolved}
 
-    async def get_bundle(self, db: AsyncSession, locale: str) -> Dict[str, Any]:
+    async def get_bundle(self, db: AsyncSession, locale: str) -> dict[str, Any]:
         bundles = await self._load_bundles(db)
         entries = bundles.get(locale) or {}
-        status_counts: Dict[str, int] = {}
+        status_counts: dict[str, int] = {}
         for entry in entries.values():
             st = entry_status(entry)
             status_counts[st] = status_counts.get(st, 0) + 1
@@ -1200,7 +1200,7 @@ class TranslationService:
             "entries": {key: entry_value(value) for key, value in sorted(entries.items())},
         }
 
-    async def set_entry(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> Dict[str, Any]:
+    async def set_entry(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
         """写入单个词条（未知字段直接 400，不是静默丢弃）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1234,7 +1234,7 @@ class TranslationService:
         return {"locale": locale, "key": key, "entry": bucket[key]}
 
     async def replace_bundle(self, db: AsyncSession, locale: str, payload: Any, *, user_id: Optional[int] = None) -> \
-    Dict[str, Any]:
+    dict[str, Any]:
         """整体覆盖 / 合并一个语言包（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1264,13 +1264,13 @@ class TranslationService:
         return {"locale": locale, "merge": merge, "written": len(data), "total": len(bucket)}
 
     # ------------------------------------------------------------ 统计 / 缺失 / 模板
-    async def stats(self, db: AsyncSession) -> Dict[str, Any]:
+    async def stats(self, db: AsyncSession) -> dict[str, Any]:
         bundles = await self._load_bundles(db)
         settings = await self.settings(db)
         codes = [item["code"] for item in await self.languages(db)]
         return bundle_stats(bundles, codes, settings["source_locale"])
 
-    async def missing(self, db: AsyncSession, locale: str, limit: int) -> Dict[str, Any]:
+    async def missing(self, db: AsyncSession, locale: str, limit: int) -> dict[str, Any]:
         bundles = await self._load_bundles(db)
         settings = await self.settings(db)
         missing = missing_keys(bundles, locale, settings["source_locale"])
@@ -1285,7 +1285,7 @@ class TranslationService:
             "untranslated_keys": untrans[:cap],
         }
 
-    async def template(self, db: AsyncSession, locale: str) -> Dict[str, Any]:
+    async def template(self, db: AsyncSession, locale: str) -> dict[str, Any]:
         bundles = await self._load_bundles(db)
         settings = await self.settings(db)
         data = generate_template(bundles, locale, settings["default_language"])
@@ -1293,7 +1293,7 @@ class TranslationService:
                 "template": data}
 
     # ------------------------------------------------------------ 导入导出
-    async def export(self, db: AsyncSession, locale: str, fmt: str) -> Tuple[bytes, str, str]:
+    async def export(self, db: AsyncSession, locale: str, fmt: str) -> tuple[bytes, str, str]:
         """导出某语言的词条为真实文件内容，返回 ``(bytes, media_type, filename)``"""
         bundles = await self._load_bundles(db)
         entries = bundles.get(locale) or {}
@@ -1302,7 +1302,7 @@ class TranslationService:
         _, ext = EXPORT_FORMATS.get((fmt or "json").strip().lower(), ("", "json"))
         return content, media_type, f"translation-{locale}.{ext}"
 
-    async def import_bundle(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> Dict[str, Any]:
+    async def import_bundle(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
         """解析导入内容并真实落库（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1342,7 +1342,7 @@ class TranslationService:
         }
 
     # ------------------------------------------------------------ 进度
-    async def progress(self, db: AsyncSession) -> Dict[str, Any]:
+    async def progress(self, db: AsyncSession) -> dict[str, Any]:
         bundles = await self._load_bundles(db)
         settings = await self.settings(db)
         codes = [item["code"] for item in await self.languages(db)]
@@ -1350,19 +1350,19 @@ class TranslationService:
         items.sort(key=lambda x: x["completion_rate"], reverse=True)
         return {"source_locale": settings["source_locale"], "languages": items}
 
-    async def progress_one(self, db: AsyncSession, locale: str) -> Dict[str, Any]:
+    async def progress_one(self, db: AsyncSession, locale: str) -> dict[str, Any]:
         bundles = await self._load_bundles(db)
         settings = await self.settings(db)
         return language_progress(bundles, locale, settings["source_locale"])
 
-    async def report(self, db: AsyncSession) -> Dict[str, Any]:
+    async def report(self, db: AsyncSession) -> dict[str, Any]:
         bundles = await self._load_bundles(db)
         settings = await self.settings(db)
         codes = [item["code"] for item in await self.languages(db)]
         return build_progress_report(bundles, codes, settings["source_locale"])
 
     async def register_progress(self, db: AsyncSession, locale: str, payload: Any, *, user_id: Optional[int] = None) -> \
-    Dict[str, Any]:
+    dict[str, Any]:
         """登记 / 更新一条词条的翻译状态（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1399,13 +1399,13 @@ class TranslationService:
         return {"locale": locale, "key": key, "entry": bucket[key]}
 
     # ------------------------------------------------------------ 记忆库
-    async def memory_stats(self, db: AsyncSession) -> Dict[str, Any]:
+    async def memory_stats(self, db: AsyncSession) -> dict[str, Any]:
         return summarize_memory(await self._load_memory(db))
 
     async def memory_suggest(
         self, db: AsyncSession, source_text: str, source_lang: str, target_lang: str,
         threshold: Optional[float], limit: int,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         memory = await self._load_memory(db)
         pair = _pair_key(source_lang, target_lang)
         effective = DEFAULT_SIMILARITY_THRESHOLD if threshold is None else float(threshold)
@@ -1421,7 +1421,7 @@ class TranslationService:
             "matches": matches,
         }
 
-    async def memory_add(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> Dict[str, Any]:
+    async def memory_add(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
         """新增 / 更新一条翻译记忆（未知字段直接 400）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1461,7 +1461,7 @@ class TranslationService:
         logger.info("记忆条目已新增 pair=%s user=%s", pair, user_id)
         return {"pair": pair, "action": "created", "entry": entry}
 
-    async def memory_clear(self, db: AsyncSession, language_pair: Optional[str]) -> Dict[str, Any]:
+    async def memory_clear(self, db: AsyncSession, language_pair: Optional[str]) -> dict[str, Any]:
         memory = await self._load_memory(db)
         if language_pair:
             removed = memory.pop(language_pair, None)
@@ -1471,12 +1471,12 @@ class TranslationService:
         await self._save_json(db, MEMORY_KEY, {}, "翻译记忆库（system/translation）")
         return {"cleared": True, "pairs_removed": count}
 
-    async def memory_export(self, db: AsyncSession) -> Tuple[bytes, str]:
+    async def memory_export(self, db: AsyncSession) -> tuple[bytes, str]:
         memory = await self._load_memory(db)
         content = json.dumps(memory, ensure_ascii=False, indent=2).encode("utf-8")
         return content, "translation-memory.json"
 
-    async def memory_import(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> Dict[str, Any]:
+    async def memory_import(self, db: AsyncSession, payload: Any, *, user_id: Optional[int] = None) -> dict[str, Any]:
         """导入记忆 JSON（未知字段直接 400；``merge=True`` 时按 ``(source, context)`` 去重）"""
         if not isinstance(payload, dict) or not payload:
             raise BadRequestError("请求体不能为空")
@@ -1522,10 +1522,10 @@ class TranslationService:
         return {"merge": merge, "total_entries": total}
 
     # ------------------------------------------------------------ 机器翻译
-    def mt_providers(self) -> List[Dict[str, Any]]:
+    def mt_providers(self) -> list[dict[str, Any]]:
         return [provider_status(key) for key in MT_PROVIDERS]
 
-    async def mt_translate(self, text: str, source_lang: str, target_lang: str, provider: str) -> Dict[str, Any]:
+    async def mt_translate(self, text: str, source_lang: str, target_lang: str, provider: str) -> dict[str, Any]:
         if not str(text or "").strip():
             raise BadRequestError("text 不能为空")
         return await machine_translate(text, source_lang, target_lang, provider)
@@ -1533,7 +1533,7 @@ class TranslationService:
     async def mt_batch(
         self, texts: Sequence[str], source_lang: str, target_lang: str, provider: str,
         delay: float = 0.2,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """批量翻译（逐条真实调用；未配置密钥时整批如实返回 available=false）"""
         status = provider_status(provider)
         if not status["available"]:

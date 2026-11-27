@@ -41,10 +41,10 @@ class BatchUploadService:
             self,
             db: AsyncSession,
             user_id: int,
-            files: List[Any],
+            files: list[Any],
             allowed_mimes: Optional[set] = None,
             max_file_size: int = DEFAULT_MAX_FILE_SIZE
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """批量上传文件"""
         results, errors = [], []
         successful_count = failed_count = 0
@@ -106,9 +106,9 @@ class BatchUploadService:
     async def process_media_batch(
             self,
             db: AsyncSession,
-            media_ids: List[int],
-            operations: Optional[List[str]] = None
-    ) -> Dict[str, Any]:
+            media_ids: list[int],
+            operations: Optional[list[str]] = None
+    ) -> dict[str, Any]:
         """批量处理媒体文件（后台任务）"""
         operations = operations or ['thumbnail', 'metadata']
         results, errors = [], []
@@ -141,8 +141,8 @@ class BatchUploadService:
             self,
             db: AsyncSession,
             media: Media,
-            operations: List[str]
-    ) -> Dict[str, Any]:
+            operations: list[str]
+    ) -> dict[str, Any]:
         """处理单个媒体文件"""
         from src.utils.storage.s3_storage import s3_storage
         import json

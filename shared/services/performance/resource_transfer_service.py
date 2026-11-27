@@ -441,7 +441,7 @@ class ResourceTransferService:
 
         return file_hash_record
 
-    async def get_task_status(self, task_id: int) -> Optional[Dict[str, Any]]:
+    async def get_task_status(self, task_id: int) -> Optional[dict[str, Any]]:
         """获取任务状态"""
         result = await self.db.execute(
             select(DownloadTask).where(DownloadTask.id == task_id)

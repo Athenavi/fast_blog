@@ -35,7 +35,7 @@ class RateLimiter:
         self.redis_url = redis_url
         self.redis_client = None
         self._redis_attempted = False
-        self.memory_store: Dict[str, list] = defaultdict(list)
+        self.memory_store: dict[str, list] = defaultdict(list)
 
         # 默认限流配置
         self.default_limits = {
@@ -145,7 +145,7 @@ class RateLimiter:
             user_id: int = None,
             ip_address: str = None,
             endpoint: str = None
-    ) -> Tuple[bool, Dict[str, Any]]:
+    ) -> tuple[bool, dict[str, Any]]:
         """
         检查速率限制（优化版：单次检查 + 避免重复计数）
 
@@ -205,8 +205,8 @@ class RateLimiter:
             identifier: str,
             limit_type: str = 'ip',
             endpoint: str = None,
-            custom_limit: Dict[str, int] = None
-    ) -> Tuple[bool, Dict[str, Any]]:
+            custom_limit: dict[str, int] = None
+    ) -> tuple[bool, dict[str, Any]]:
         """
         检查是否被限流
 
@@ -264,7 +264,7 @@ class RateLimiter:
             'remaining': max_requests - (request_count + 1)
         }
 
-    async def check_ip_limit(self, ip_address: str, endpoint: str = None) -> Tuple[bool, Dict[str, Any]]:
+    async def check_ip_limit(self, ip_address: str, endpoint: str = None) -> tuple[bool, dict[str, Any]]:
         """
         检查IP限流
 
@@ -277,7 +277,7 @@ class RateLimiter:
         """
         return await self.is_rate_limited(ip_address, 'ip', endpoint)
 
-    async def check_user_limit(self, user_id: int, endpoint: str = None) -> Tuple[bool, Dict[str, Any]]:
+    async def check_user_limit(self, user_id: int, endpoint: str = None) -> tuple[bool, dict[str, Any]]:
         """
         检查用户限流
 
@@ -290,7 +290,7 @@ class RateLimiter:
         """
         return await self.is_rate_limited(str(user_id), 'user', endpoint)
 
-    async def get_quota_info(self, user_id: int) -> Dict[str, Any]:
+    async def get_quota_info(self, user_id: int) -> dict[str, Any]:
         """
         获取用户配额信息
 

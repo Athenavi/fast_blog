@@ -35,7 +35,7 @@ class PageCacheService:
         self.default_ttl = 300  # 5分钟默认TTL
 
     def _generate_cache_key(self, url: str, user_role: str = "anonymous",
-                            params: Optional[Dict[str, Any]] = None) -> str:
+                            params: Optional[dict[str, Any]] = None) -> str:
         """
         生成页面缓存键
         
@@ -63,7 +63,7 @@ class PageCacheService:
         return f"{self.cache_prefix}{hash_key}"
 
     async def get_page(self, url: str, user_role: str = "anonymous",
-                       params: Optional[Dict[str, Any]] = None) -> Optional[str]:
+                       params: Optional[dict[str, Any]] = None) -> Optional[str]:
         """
         获取缓存的页面内容
         
@@ -86,7 +86,7 @@ class PageCacheService:
         return None
 
     async def set_page(self, url: str, content: str, user_role: str = "anonymous",
-                       params: Optional[Dict[str, Any]] = None,
+                       params: Optional[dict[str, Any]] = None,
                        ttl: Optional[int] = None) -> None:
         """
         缓存页面内容
@@ -107,7 +107,7 @@ class PageCacheService:
         logger.info(f"[PageCache] SET: {url} (role: {user_role}, ttl: {ttl}s)")
 
     async def invalidate_page(self, url: str, user_role: str = "anonymous",
-                              params: Optional[Dict[str, Any]] = None) -> None:
+                              params: Optional[dict[str, Any]] = None) -> None:
         """
         使页面缓存失效
         
@@ -200,7 +200,7 @@ class PageCacheService:
         return True
 
     def get_cache_info(self, url: str, user_role: str = "anonymous",
-                       params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+                       params: Optional[dict[str, Any]] = None) -> dict[str, Any]:
         """
         获取缓存信息
         

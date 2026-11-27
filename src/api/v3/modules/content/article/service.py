@@ -135,7 +135,7 @@ class ArticleService:
         *,
         locale: Optional[str] = None,
         accept_language: Optional[str] = None,
-    ) -> Tuple[Optional[ArticleContent], Optional[str]]:
+    ) -> tuple[Optional[ArticleContent], Optional[str]]:
         """按 locale 回退链取正文行，返回 ``(行, 实际命中的语言)``。
 
         与 ``_content_row``（精确匹配、否则首行）的区别：指定语言缺失时不直接给空，
@@ -163,7 +163,7 @@ class ArticleService:
         first = rows[0]
         return first, getattr(first, "language_code", None)
 
-    async def available_locales(self, db: AsyncSession, article_id: int) -> List[str]:
+    async def available_locales(self, db: AsyncSession, article_id: int) -> list[str]:
         """该文章已有正文的语言列表（按行序去重）"""
         rows = (
             await db.execute(
@@ -172,7 +172,7 @@ class ArticleService:
                 .order_by(ArticleContent.id.asc())
             )
         ).scalars().all()
-        out: List[str] = []
+        out: list[str] = []
         for item in rows:
             if item and item not in out:
                 out.append(item)
@@ -245,7 +245,7 @@ class ArticleService:
         order_by: Optional[str] = None,
         order: str = "desc",
         scope_user: Any = None,
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         items, total = await article_crud.list(
             db,
             page=page,
@@ -594,7 +594,7 @@ class ArticleService:
             await ensure_publish_allowed(
                 db, content_type=ARTICLE_CONTENT_TYPE, content_id=article_id
             )
-            data: Dict[str, Any] = {
+            data: dict[str, Any] = {
                 "status": STATUS_PUBLISHED,
                 "published_at": article.published_at or datetime.now(),
                 "scheduled_publish_at": None,
@@ -607,7 +607,7 @@ class ArticleService:
         return to_out(article)
 
     async def reorder(
-        self, db: AsyncSession, items: Sequence[Tuple[int, int]], *, scope_user: Any = None
+        self, db: AsyncSession, items: Sequence[tuple[int, int]], *, scope_user: Any = None
     ) -> int:
         """批量重排（id, sort_order）"""
         await self._assert_batch_writable(
@@ -655,7 +655,7 @@ class ArticleService:
         user_id: Optional[int] = None,
         user_ids: Optional[Sequence[int]] = None,
         exclude_vip: bool = False,
-    ) -> Tuple[List[dict], int]:
+    ) -> tuple[list[dict], int]:
         stmt = self._published_stmt()
         if category_id is not None:
             stmt = stmt.where(Article.category == category_id)

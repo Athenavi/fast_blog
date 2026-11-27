@@ -95,9 +95,9 @@ class EventBus:
 
     def __init__(self):
         # {event_name: [(priority, callback), ...]}
-        self._listeners: Dict[str, list] = {}
+        self._listeners: dict[str, list] = {}
         # {pipeline_name: [(priority, callback), ...]}
-        self._pipelines: Dict[str, list] = {}
+        self._pipelines: dict[str, list] = {}
 
     # ── 订阅（插件端调用） ──
 

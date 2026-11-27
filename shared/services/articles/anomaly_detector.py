@@ -23,15 +23,15 @@ class AnomalyDetector:
         # 注意：使用内存存储，仅适用于单 worker 开发环境。
         # 生产环境（多 worker / 多实例）应改为 Redis 等共享存储，
         # 否则各 worker 间异常检测数据独立，无法有效协同。
-        self.login_attempts: Dict[str, List[tuple]] = defaultdict(list)
+        self.login_attempts: dict[str, list[tuple]] = defaultdict(list)
 
         # 用户活动记录 {user_id: [(action, timestamp, details), ...]}
         # 同上，内存存储，生产环境建议使用 Redis 持久化
-        self.user_activities: Dict[int, List[tuple]] = defaultdict(list)
+        self.user_activities: dict[int, list[tuple]] = defaultdict(list)
 
         # 访问模式 {ip: [timestamps]}
         # 同上，内存存储，生产环境建议使用 Redis 持久化
-        self.access_patterns: Dict[str, List[datetime]] = defaultdict(list)
+        self.access_patterns: dict[str, list[datetime]] = defaultdict(list)
 
         # 告警阈值配置
         self.thresholds = {
@@ -43,7 +43,7 @@ class AnomalyDetector:
         }
 
         # 检测到的异常事件
-        self.anomalies: List[Dict[str, Any]] = []
+        self.anomalies: list[dict[str, Any]] = []
 
     def record_login_attempt(
             self,
@@ -80,7 +80,7 @@ class AnomalyDetector:
             self,
             user_id: int,
             action: str,
-            details: Optional[Dict[str, Any]] = None,
+            details: Optional[dict[str, Any]] = None,
             timestamp: Optional[datetime] = None
     ):
         """
@@ -138,7 +138,7 @@ class AnomalyDetector:
             self,
             hours: int = 24,
             anomaly_type: Optional[str] = None
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """
         获取异常事件
         
@@ -167,7 +167,7 @@ class AnomalyDetector:
 
         return filtered
 
-    def get_statistics(self, hours: int = 24) -> Dict[str, Any]:
+    def get_statistics(self, hours: int = 24) -> dict[str, Any]:
         """
         获取统计信息
         
@@ -320,7 +320,7 @@ class AnomalyDetector:
             if not self._is_duplicate_anomaly(anomaly):
                 self.anomalies.append(anomaly)
 
-    def _is_duplicate_anomaly(self, new_anomaly: Dict[str, Any]) -> bool:
+    def _is_duplicate_anomaly(self, new_anomaly: dict[str, Any]) -> bool:
         """
         检查是否是重复的异常
         
@@ -341,7 +341,7 @@ class AnomalyDetector:
 
         return False
 
-    def _get_top_suspicious_ips(self, hours: int = 24) -> List[Dict[str, Any]]:
+    def _get_top_suspicious_ips(self, hours: int = 24) -> list[dict[str, Any]]:
         """
         获取最可疑的IP列表
         
