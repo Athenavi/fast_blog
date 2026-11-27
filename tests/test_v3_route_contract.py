@@ -9,7 +9,7 @@
 
 1. **派生式**：登记完整性、未登记模块、路由冲突 / 遮蔽、统一响应形状、fail-fast ——
    全部从 ``DOMAIN_MODULES`` 与真实注册结果推导，新增模块时无需改测试。
-2. **快照式**：``tests/v3_route_snapshot.txt`` 记录全部 ``METHOD /path``（882 条）。
+2. **快照式**：``tests/v3_route_snapshot.txt`` 记录全部 ``METHOD /path``（923 条）。
    任何端点被删、改名、改了方法都会立刻失败——覆盖面比原先 21 份**部分**清单更全，
    而维护点只有 1 个文件（新增端点时跑
    ``python -m pytest tests/test_v3_route_contract.py --update-snapshot`` 更新）。
@@ -39,9 +39,13 @@ from src.api.v3.core.discover import (
 )
 
 SNAPSHOT_PATH = pathlib.Path(__file__).with_name("v3_route_snapshot.txt")
-#: 快照更新开关。除历史写法 ``--update-snapshot`` 外，**必须**支持环境变量：
-#: pytest 对未注册的命令行选项会直接报错退出（本仓库 pytest.ini 未注册该选项），
-#: 因此只判断 ``sys.argv`` 时这个开关实际上永远触发不了。
+#: 快照更新开关。**推荐用环境变量**：
+#:
+#:     UPDATE_ROUTE_SNAPSHOT=1 python -m pytest tests/test_v3_route_contract.py
+#:
+#: 原因：``--update-snapshot`` 不是 pytest 注册过的选项，未注册时会报
+#: ``unrecognized arguments`` 直接退出；即便不报错，它也可能被 pytest 吞掉而不生效
+#: （本仓库曾出现「命令成功执行但快照没变」）。环境变量这条路已实测可用。
 UPDATE_SNAPSHOT = (
     "--update-snapshot" in sys.argv
     or os.environ.get("UPDATE_ROUTE_SNAPSHOT") == "1"

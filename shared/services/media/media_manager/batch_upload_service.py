@@ -160,7 +160,12 @@ class BatchUploadService:
                 s3_storage.save_raw_file(thumbnail_path, thumbnail_data)
                 media.thumbnail_path = thumbnail_path
                 await db.flush()
-                result['thumbnail'] = {'path': thumbnail_path, 'url': f"/api/v1/media/thumbnails/{thumbnail_hash}"}
+                # 对外 URL 走 v3 契约（与 media.thumbnail_url 同一落点）；
+                # 原先拼的 /api/v1/media/thumbnails/{hash} 是已下线前缀，返回必 404。
+                result['thumbnail'] = {
+                    'path': thumbnail_path,
+                    'url': f"/api/v3/content/media/{media.id}/thumbnail",
+                }
                 logger.info(f"生成缩略图成功: {media.original_filename}")
             except Exception as e:
                 result['thumbnail_error'] = str(e)

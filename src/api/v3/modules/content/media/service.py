@@ -45,10 +45,36 @@ async def _assert_media_write(
 # 必须挂在 /api/v3 之下（前端页面路由占用 /media，裸 /media/** 前缀会与之冲突）。
 MEDIA_FILE_URL_TEMPLATE = "/api/v3/content/media/{media_id}/file"
 
+# 缩略图对外 URL 契约：写入 media.thumbnail_url。与 file/variant 同一前缀，
+# 复用同一套可见性判定（公开媒体匿名可读，私有仅属主可读），不暴露存储路径结构。
+MEDIA_THUMBNAIL_URL_TEMPLATE = "/api/v3/content/media/{media_id}/thumbnail"
+
+#: 历史上写进 DB 的缩略图 URL 前缀（v1/v2 已下线，这些值现在一律 404）。
+_LEGACY_THUMBNAIL_URL_PREFIXES = ("/api/v1/media/", "/api/v2/media/")
+
 
 def media_file_url(media_id: int) -> str:
     """媒体文件的规范访问 URL（上传落库时由 ``process_single_file`` 写入）"""
     return MEDIA_FILE_URL_TEMPLATE.format(media_id=media_id)
+
+
+def media_thumbnail_url(media_id: int) -> str:
+    """媒体缩略图的规范访问 URL（写入 ``media.thumbnail_url``）"""
+    return MEDIA_THUMBNAIL_URL_TEMPLATE.format(media_id=media_id)
+
+
+def _thumbnail_url(media) -> Optional[str]:
+    """缩略图 URL：只要有 ``thumbnail_path`` 就按 v3 契约给出。
+
+    不直接信任库里存的值 —— 早期上传链路写的是 ``/api/v1/media/thumbnail/{id}``
+    （v1/v2 已下线，等于 404）。这里对旧前缀做一次重算，老数据无需迁移即可恢复。
+    """
+    if not getattr(media, "thumbnail_path", None):
+        return None
+    raw = (getattr(media, "thumbnail_url", None) or "").strip()
+    if raw and not raw.startswith(_LEGACY_THUMBNAIL_URL_PREFIXES):
+        return raw
+    return media_thumbnail_url(media.id)
 
 
 def _variant_urls(media) -> list:
@@ -91,7 +117,7 @@ def to_out(media: Media) -> dict:
         "width": media.width,
         "height": media.height,
         "duration": media.duration,
-        "thumbnail_url": media.thumbnail_url,
+        "thumbnail_url": _thumbnail_url(media),
         # 图片变体（多尺寸；按 Accept 协商 webp/avif，非图片为空列表）
         "variants": _variant_urls(media),
         "description": media.description,
@@ -610,6 +636,65 @@ class MediaService:
             )
 
         raise NotFoundError("文件不存在")
+
+    async def stream_thumbnail(
+        self, db: AsyncSession, media_id: int, *, current_user: Any, request: Any
+    ):
+        """按 id 返回缩略图文件本体（``media_thumbnail_url()`` 的落点）。
+
+        鉴权与 ``stream_file`` / ``stream_variant`` 完全一致：公开媒体匿名可读
+        （列表页 ``<img>`` 不携带 Authorization 头），私有媒体仅属主可读。
+
+        ``media.thumbnail_path`` 有两种历史形态，都要支持：
+          - ``thumbnails/{sha256}.jpg``（``batch_upload_service`` 走 ``save_raw_file``）
+          - ``{hash[:2]}/{hash}.jpg``（``public_upload`` 走内容寻址 ``save_file``）
+        """
+        import mimetypes
+        from pathlib import Path
+
+        from shared.services.media.streaming import handle_local_file
+
+        media = await media_crud.get(db, media_id)
+        if media is None:
+            raise NotFoundError("媒体不存在")
+        if media.user != getattr(current_user, "id", None) and not media.is_public:
+            raise ForbiddenError("无权访问该媒体文件")
+
+        rel = (media.thumbnail_path or "").strip()
+        if not rel:
+            raise NotFoundError("缩略图不存在")
+
+        # 防目录遍历：按路径语义判断（与 app.py 的受控下载一致，字符串前缀可被兄弟目录绕过）
+        storage_root = Path("storage").resolve()
+        target = (storage_root / rel).resolve()
+        try:
+            target.relative_to(storage_root)
+        except ValueError:
+            logger.warning("非法缩略图路径 media_id=%s path=%s", media_id, rel)
+            raise NotFoundError("缩略图不存在") from None
+        if not target.is_file():
+            raise NotFoundError("缩略图不存在")
+
+        mime = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        try:
+            etag = f'"{int(target.stat().st_mtime)}-{media.hash or media.id}"'
+        except OSError:
+            etag = f'"{media.hash or media.id}"'
+        if request.headers.get("if-none-match") == etag:
+            from fastapi.responses import Response
+
+            return Response(status_code=304, headers={"ETag": etag})
+
+        headers = {
+            "Accept-Ranges": "bytes",
+            "Content-Type": mime,
+            "X-Content-Type-Options": "nosniff",
+            "ETag": etag,
+            "Cache-Control": "public, max-age=604800, immutable",
+        }
+        return await handle_local_file(
+            target, mime, target.name, request.headers.get("range"), headers
+        )
 
 
 media_service = MediaService()

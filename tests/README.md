@@ -41,7 +41,7 @@ python -m pytest tests/ --cov=src --cov-report=html
 - 该文件从 `src/api/v3/__init__.py` 的 `DOMAIN_MODULES` **派生**检查：登记完整性、未登记模块、
   路由冲突 / 遮蔽、统一响应形状、fail-fast、鉴权分流（公开端点免登录、后台端点 401、匿名 POST 放行）、
   POST-only 路由拒绝 GET。
-- 另用**全量路由快照** `tests/v3_route_snapshot.txt`（922 条 `METHOD /path`）比对：端点被删、改名、
+- 另用**全量路由快照** `tests/v3_route_snapshot.txt`（923 条 `METHOD /path`）比对：端点被删、改名、
   改方法都会立刻失败。有意变更后更新快照：
 
   ```bash

@@ -314,3 +314,20 @@ async def get_media_variant(
     return await media_service.stream_variant(
         db, media_id, name, current_user=current, request=request
     )
+
+
+@router.get("/{media_id}/thumbnail", summary="获取媒体缩略图")
+async def get_media_thumbnail(
+    media_id: int,
+    request: Request,
+    db: DBSession,
+    current: OptionalUser,
+):
+    """``media.thumbnail_url`` 的落点（视频封面、图片列表缩略图）。
+
+    鉴权与 ``/{media_id}/file`` 一致：公开媒体匿名可读、私有媒体仅属主可读。
+    返回文件流而非统一响应体。
+    """
+    return await media_service.stream_thumbnail(
+        db, media_id, current_user=current, request=request
+    )

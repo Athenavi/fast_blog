@@ -554,7 +554,10 @@ class FileProcessor:
                                 Media.id == media.id
                             ).values(
                                 thumbnail_path=thumbnail_storage_path,
-                                thumbnail_url=f"/api/v1/media/thumbnail/{media.id}",
+                                # 契约同 file_url：/api/v3/content/media/{id}/thumbnail
+                                # （落点在 media controller，鉴权与 /file 一致）。
+                                # 原先写的 /api/v1/media/thumbnail/{id} 在 v1/v2 下线后是 404。
+                                thumbnail_url=f"/api/v3/content/media/{media.id}/thumbnail",
                                 updated_at=datetime.now()
                             )
                             await db.execute(stmt)
