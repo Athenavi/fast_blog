@@ -1,10 +1,19 @@
 """
 SVG 清理和验证工具
 用于安全地处理 SVG 文件，防止 XSS 攻击
+
+解析前的统一安全检查（非空 / 1 MiB / 拒绝 DOCTYPE 与 ENTITY / 根元素必须是 <svg>）
+由 :mod:`shared.utils.svg_security` 提供，与上传入口那条 SVG 路径共用同一份实现。
 """
 import re
 from collections import Counter
 from xml.etree import ElementTree as ET
+
+from shared.utils.svg_security import (
+    MAX_SVG_BYTES,
+    SVG_NS,
+    parse_svg_document,
+)
 
 # 允许的 SVG 标签
 ALLOWED_SVG_TAGS = {
@@ -75,22 +84,20 @@ def sanitize_svg(svg_content: str) -> str:
     Raises:
         ValueError: 如果 SVG 格式无效或包含无法清理的危险内容
     """
-    if not svg_content or not svg_content.strip():
-        raise ValueError("SVG 内容为空")
-    
-    # 检查文件大小（限制为 1MB）
-    if len(svg_content.encode('utf-8')) > 1024 * 1024:
-        raise ValueError("SVG 文件大小超过限制 (1MB)")
-    
-    try:
-        # 尝试解析 XML
-        root = ET.fromstring(svg_content.encode('utf-8'))
-    except ET.ParseError as e:
-        raise ValueError(f"SVG 格式无效: {str(e)}")
-    
+    # 统一的解析前检查：非空 / 大小上限 / DOCTYPE-ENTITY 拒绝 / 根元素必须是 <svg>。
+    # 原先本函数直接 ET.fromstring，于是「媒体库这条路径」完全不做 DOCTYPE 拒绝，
+    # 而上传入口那条做了 —— 同一个公网入口的安全能力缺一半。
+    root = parse_svg_document(svg_content)
+
     # 递归清理元素
     _clean_element(root)
-    
+
+    # 无前缀序列化：不注册默认命名空间时 ElementTree 会生成 `ns0:svg`、`ns0:rect`，
+    # 虽然是合法 XML，但浏览器按 unrecognized element 处理 → 清洗后的 SVG 直接渲染不出来。
+    # （上传入口那条路径一直有这一步，媒体库这条漏了。）
+    ET.register_namespace('', SVG_NS)
+    ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
+
     # 序列化回字符串
     cleaned_svg = ET.tostring(root, encoding='unicode', xml_declaration=False)
     

@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """SVG 白名单清洗器（独立模块，**不依赖 python-magic** 等原生库，便于单测）。
 
 背景：``content/media`` 对 ``image/svg+xml`` 以 ``Content-Disposition: inline`` 同源下发，
@@ -5,11 +6,22 @@
 （枚举 ``script``/``on*``/``javascript:`` 等），可被"未列出的元素 / 实体编码 /
 命名空间前缀混淆"绕过 → 存储型 XSS。
 
-这里改为 **XML 解析 + 白名单重建**：未知元素整棵子树丢弃，属性按规则过滤，
-含 ``DOCTYPE`` / ``ENTITY`` 声明的文档直接拒绝（防实体扩展攻击）。
+这里改为 **XML 解析 + 白名单重建**：未知元素整棵子树丢弃，属性按规则过滤。
+
+解析前的统一安全检查（非空 / 1 MiB 上限 / 拒绝 ``DOCTYPE`` 与 ``ENTITY`` /
+根元素必须是 ``<svg>``）收敛在 :mod:`shared.utils.svg_security`，与媒体库那条
+SVG 路径共用同一份实现 —— 两条路径原先各写一遍，只有本模块做了这些校验。
 """
 
 import xml.etree.ElementTree as ET
+
+from shared.utils.svg_security import (
+    MAX_SVG_BYTES,
+    SVG_NS,
+    decode_svg_bytes,
+    parse_svg_document,
+)
+from shared.utils.svg_security import local_name as _local_name
 
 #: 允许保留的 SVG 元素（其余元素整棵子树丢弃）；按本地名比较，命名空间前缀无关。
 ALLOWED_TAGS = frozenset({
@@ -28,35 +40,16 @@ ALLOWED_HREF_PREFIXES = ("http://", "https://", "/", "./", "../", "#")
 #: ``style`` 属性中不允许出现的片段
 _FORBIDDEN_STYLE_FRAGMENTS = ("javascript:", "expression(", "url(http", "url(//")
 
-SVG_NS = "http://www.w3.org/2000/svg"
-
-
-def _local_name(tag) -> str:
-    """取标签/属性的本地名并小写（``{ns}foreignObject`` → ``foreignobject``）"""
-    if not isinstance(tag, str):
-        return ""
-    return tag.rsplit("}", 1)[-1].lower()
+__all__ = ["ALLOWED_TAGS", "ALLOWED_HREF_PREFIXES", "MAX_SVG_BYTES", "sanitize_svg_bytes"]
 
 
 def sanitize_svg_bytes(data: bytes) -> bytes:
     """白名单清洗上传的 SVG，返回清洗后的字节。
 
-    解析失败、含 ``DOCTYPE``/``ENTITY``、根元素不是 ``svg`` 时抛 ``ValueError`` /
-    ``ET.ParseError``，由调用方按"拒绝该文件"处理。
+    解码失败、含 ``DOCTYPE``/``ENTITY``、根元素不是 ``svg``、超过大小上限时抛
+    ``ValueError``，由调用方按"拒绝该文件"处理。
     """
-    try:
-        text = data.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        raise ValueError(f"SVG 不是合法 UTF-8：{exc}") from exc
-
-    lowered = text.lower()
-    if "<!doctype" in lowered or "<!entity" in lowered:
-        raise ValueError("SVG 含 DOCTYPE/ENTITY 声明，已拒绝")
-
-    root = ET.fromstring(text)  # 解析失败抛 ParseError
-
-    if _local_name(root.tag) != "svg":
-        raise ValueError("根元素不是 <svg>")
+    root = parse_svg_document(decode_svg_bytes(data))
 
     def clean(elem) -> None:
         for child in list(elem):
