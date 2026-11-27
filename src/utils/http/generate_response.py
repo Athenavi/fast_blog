@@ -1,6 +1,5 @@
 import re
 from datetime import datetime, timedelta, timezone
-from typing import Optional
 
 from starlette.responses import StreamingResponse
 

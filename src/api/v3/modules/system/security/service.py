@@ -1,7 +1,6 @@
 """security 模块业务逻辑：安全中心聚合（登录尝试 / 锁定账户 / 令牌黑名单）"""
 
 from datetime import datetime, timedelta
-from typing import Optional
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

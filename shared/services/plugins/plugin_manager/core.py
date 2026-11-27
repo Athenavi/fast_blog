@@ -8,7 +8,7 @@
 import json
 import logging
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Any
 
 # 基于当前文件路径计算项目根目录
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent

@@ -2,7 +2,6 @@
 数据库迁移命令
 """
 import typer
-from typing import Optional
 
 app = typer.Typer(help="数据库迁移")
 

@@ -1,7 +1,6 @@
 """admin_menu 模块的请求 / 响应模型"""
 
 from datetime import datetime
-from typing import List, Optional
 
 from pydantic import Field
 

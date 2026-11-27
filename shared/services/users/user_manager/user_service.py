@@ -7,7 +7,6 @@
 
 import re
 from datetime import datetime, timezone
-from typing import Optional, List
 
 from sqlalchemy import select, update, func
 from sqlalchemy.dialects.postgresql import insert

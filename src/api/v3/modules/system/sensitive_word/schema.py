@@ -1,6 +1,5 @@
 """sensitive_word 的请求 / 响应模型"""
 
-from typing import Optional
 
 from pydantic import Field
 

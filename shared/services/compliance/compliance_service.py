@@ -3,7 +3,7 @@
 提供 GDPR、CCPA、中国网络安全法等法规的合规性检查和指导
 """
 from datetime import datetime
-from typing import Dict, Any
+from typing import Any
 
 
 class ComplianceService:

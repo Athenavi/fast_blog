@@ -10,7 +10,7 @@
 约定：只有下表列出的键会触发刷新；其余键（前端允许自由增删）只落库。
 """
 
-from typing import Dict, Iterable, List, Tuple
+from typing import Iterable
 
 from shared.logging import default_logger as logger
 

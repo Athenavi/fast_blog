@@ -6,7 +6,6 @@
 """
 import json
 from datetime import datetime
-from typing import Dict, List
 
 from sqlalchemy import select, update, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession

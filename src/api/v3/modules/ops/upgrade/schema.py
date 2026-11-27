@@ -7,7 +7,6 @@ data 内字段名与前端契约对齐，不得随意变更：
 - ``UpgradeApplyOut``   → POST /apply（干跑预检）
 """
 
-from typing import Optional
 
 from pydantic import Field
 

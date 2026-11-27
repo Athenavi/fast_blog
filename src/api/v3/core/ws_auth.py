@@ -15,7 +15,6 @@ ASGI 规范下，**未 accept 就 close** 会被 uvicorn 当成"拒绝握手"，
 前端据此给出"请重新登录 / 你不是该群成员"这类准确提示。
 """
 
-from typing import Optional
 
 from fastapi import WebSocket
 from sqlalchemy import select

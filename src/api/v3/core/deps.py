@@ -26,7 +26,7 @@
   - 多个权限码为 **ANY 语义**（任一命中即通过），与官方 ``AuthPermission`` 一致
 """
 
-from typing import Annotated, Optional
+from typing import Annotated
 
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession

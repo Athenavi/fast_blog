@@ -32,7 +32,6 @@ from __future__ import annotations
 import hashlib
 import hmac
 import os
-from typing import Tuple
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

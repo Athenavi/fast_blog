@@ -18,7 +18,6 @@
 它属于上传优化而非功能必需，且需要单独确认压缩参数与目标目录，记入二期。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Query, UploadFile
 

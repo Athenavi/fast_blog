@@ -17,7 +17,7 @@ v3 落在 ``notification_integrations`` 真表上：
 
 import json
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 import httpx
 from sqlalchemy import func, select

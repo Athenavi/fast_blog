@@ -6,7 +6,7 @@
 
 import re
 from datetime import datetime, timezone
-from typing import Dict, List, Any, Optional
+from typing import Any
 
 from sqlalchemy import Column, Integer, String, Text, DateTime
 from sqlalchemy.orm import declarative_base, sessionmaker

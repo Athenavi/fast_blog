@@ -4,7 +4,7 @@ KaTeX 公式渲染插件
 """
 
 import re
-from typing import Dict, Any
+from typing import Any
 
 from shared.services.plugins.plugin_manager.core import BasePlugin
 from shared.logging import default_logger as logger

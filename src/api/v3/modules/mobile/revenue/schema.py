@@ -3,7 +3,6 @@
 用户端不接收 ``user_id``（一律取登录用户），因此请求体比管理端少一个字段。
 """
 
-from typing import Optional
 
 from pydantic import Field
 

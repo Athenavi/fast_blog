@@ -21,7 +21,7 @@ import hmac
 import os
 from datetime import datetime, timezone
 from email.utils import formatdate
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import urlparse
 
 import httpx

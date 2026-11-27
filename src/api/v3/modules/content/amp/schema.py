@@ -1,6 +1,5 @@
 """amp 模块的请求模型"""
 
-from typing import Optional
 
 from pydantic import Field
 

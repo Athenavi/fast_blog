@@ -7,7 +7,7 @@
 本模块的处理器**只接管 ``/api/v3/**`` 路径**，v2 与页面路由维持原有行为不变。
 """
 
-from typing import Any, Optional
+from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse

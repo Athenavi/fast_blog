@@ -34,7 +34,7 @@ import secrets
 import uuid
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import quote, urlparse
 
 import httpx

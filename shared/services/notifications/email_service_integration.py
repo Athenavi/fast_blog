@@ -8,7 +8,7 @@
 4. 发送统计
 """
 
-from typing import Optional, Dict, Any, List
+from typing import Any
 
 import asyncio
 import aiohttp

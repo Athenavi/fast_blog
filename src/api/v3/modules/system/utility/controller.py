@@ -20,7 +20,6 @@
    才会被加载；本任务受约束不得改动该文件。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

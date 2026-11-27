@@ -9,7 +9,7 @@ import shutil
 import tempfile
 import zipfile
 from pathlib import Path
-from typing import Dict, Any, Optional, Tuple, List
+from typing import Any
 
 from shared.services.plugins.plugin_manager.dependency import plugin_dependency_manager
 

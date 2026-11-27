@@ -10,7 +10,6 @@
 """
 
 import asyncio
-from typing import Optional
 
 from src.api.v3.core.logger import get_logger
 from src.api.v3.core.permission.cache import (

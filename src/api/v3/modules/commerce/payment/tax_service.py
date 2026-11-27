@@ -19,7 +19,7 @@ v3 改为查 ``tax_configs`` 真表（后台可维护、支持生效期与启用
 import re
 from datetime import datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession

@@ -5,7 +5,6 @@
 `created_at` / `updated_at` 这些状态字段一律不出现在请求模型里，由服务端强制设定。
 """
 
-from typing import Optional
 
 from pydantic import Field
 

@@ -9,7 +9,7 @@
     这是审计里 P1-1 那类"改了权限但不生效"问题的正解
 """
 
-from typing import Dict, List, Optional, Sequence
+from typing import Sequence
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

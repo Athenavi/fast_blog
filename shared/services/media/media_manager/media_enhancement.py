@@ -5,7 +5,7 @@
 
 import os
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import Any
 
 from PIL import Image
 from shared.logging import default_logger as logger

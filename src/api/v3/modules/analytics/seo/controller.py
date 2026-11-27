@@ -14,7 +14,6 @@
 权限码：``settings:view``（分析与报告）/ ``article:view``（文章维度）/ ``article:edit``（编辑器分析）
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

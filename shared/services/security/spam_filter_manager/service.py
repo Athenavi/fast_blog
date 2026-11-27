@@ -5,7 +5,7 @@
 
 import logging
 from datetime import datetime
-from typing import Dict, Any, Optional
+from typing import Any
 
 from shared.services.security.spam_filter_manager.strategies import (
     KeywordStrategy,

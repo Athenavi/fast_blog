@@ -11,7 +11,6 @@ import smtplib
 import uuid
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from typing import Optional
 
 from shared.config.settings import app_config
 from src.unified_logger import default_logger as logger

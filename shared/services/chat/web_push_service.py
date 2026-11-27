@@ -6,7 +6,6 @@ Web Push 推送通知服务
 import json
 import os
 from datetime import datetime
-from typing import Dict, List
 
 try:
     from pywebpush import webpush, WebPushException

@@ -8,7 +8,7 @@
 
 import hashlib
 import logging
-from typing import Optional, Dict, Any, Callable, Awaitable
+from typing import Any, Callable, Awaitable
 
 logger = logging.getLogger(__name__)
 

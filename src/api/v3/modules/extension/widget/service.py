@@ -4,7 +4,7 @@
 不使用）；类型/区域清单复用 ``widget_service`` 的只读方法。
 """
 
-from typing import List, Optional, Sequence, Tuple
+from typing import Sequence
 
 from sqlalchemy.ext.asyncio import AsyncSession
 

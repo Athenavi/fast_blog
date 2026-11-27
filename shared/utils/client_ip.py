@@ -28,7 +28,7 @@ nginx 用 ``$proxy_add_x_forwarded_for`` 写这个头，语义是**追加**而�
 from __future__ import annotations
 
 import ipaddress
-from typing import Optional, Tuple, Union
+from typing import Union
 
 _IPAddress = Union[ipaddress.IPv4Address, ipaddress.IPv6Address]
 _IPNetwork = Union[ipaddress.IPv4Network, ipaddress.IPv6Network]

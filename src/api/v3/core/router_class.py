@@ -17,7 +17,7 @@
 
 import asyncio
 import json
-from typing import Callable, Set
+from typing import Callable
 
 from fastapi import Request, Response
 from fastapi.routing import APIRoute

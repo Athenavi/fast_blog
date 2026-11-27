@@ -5,7 +5,6 @@
 
 import hashlib
 from datetime import datetime, timedelta
-from typing import Dict, List, Optional, Tuple
 
 from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession

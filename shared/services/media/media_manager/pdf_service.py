@@ -2,7 +2,7 @@
 PDF 文件处理服务
 提供 PDF 上传、预览生成和元数据提取功能
 """
-from typing import Dict, Any
+from typing import Any
 
 # PDF 配置常量
 ALLOWED_PDF_MIME_TYPES = {'application/pdf'}

@@ -4,7 +4,6 @@ CRUD 直接操作 ``webhooks`` 表（项目里没有对应的 service 方法）�
 ``shared/services/notifications/webhook_service.py::webhook_service.trigger_event``。
 """
 
-from typing import List, Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 

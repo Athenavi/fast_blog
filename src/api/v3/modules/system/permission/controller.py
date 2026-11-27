@@ -14,7 +14,6 @@ RESTful 主路径::
 权限码：列表 → ``user:view``；自身权限 → 仅需登录；缓存操作 → ``settings:view`` / ``settings:edit``。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

@@ -12,7 +12,7 @@
 import os
 import time
 from datetime import datetime
-from typing import Dict, Any
+from typing import Any
 
 import psutil
 from fastapi import Request

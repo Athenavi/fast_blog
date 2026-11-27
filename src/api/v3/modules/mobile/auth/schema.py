@@ -1,6 +1,5 @@
 """mobile/auth 的请求 / 响应模型"""
 
-from typing import Optional
 
 from pydantic import EmailStr, Field
 

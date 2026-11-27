@@ -46,7 +46,6 @@ query ``token``」三级回退（query 会进访问日志，属最次选）。�
 
 import uuid
 from datetime import datetime
-from typing import Optional
 
 from fastapi import APIRouter, Query, WebSocket, WebSocketDisconnect
 from pycrdt import YMessageType, create_sync_message, handle_sync_message

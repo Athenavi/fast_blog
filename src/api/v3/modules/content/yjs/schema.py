@@ -9,7 +9,6 @@ schema 里）：``service`` / ``controller`` 从本模块导入，避免 ``schem
 """
 
 from datetime import datetime
-from typing import Optional
 
 from pydantic import ConfigDict, Field
 

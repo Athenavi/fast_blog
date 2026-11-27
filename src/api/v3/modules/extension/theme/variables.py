@@ -19,7 +19,7 @@
 白名单让"能影响样式的键"是**可枚举、可审查**的；新键想生效必须在这里登记。
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 #: `settings.colors.*` → CSS 变量名
 _COLOR_VARS: dict[str, str] = {

@@ -1,6 +1,5 @@
 """商城模块请求模型（商品 / 购物车 / 订单）"""
 
-from typing import List, Optional
 
 from pydantic import Field
 

@@ -15,7 +15,6 @@
 license_key 唯一（重复 → 409）；features 入参列表、落库 JSON、出参还原列表。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

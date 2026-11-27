@@ -9,7 +9,7 @@ Edge Functions 服务
 """
 import json
 import os
-from typing import Dict, List, Optional, Callable
+from typing import Callable
 from datetime import datetime
 
 

@@ -10,7 +10,7 @@
   - 软删除、关键词搜索字段由子类按模型实际情况声明，默认关闭
 """
 
-from typing import Any, Generic, Iterable, Mapping, Optional, Sequence, TypeVar
+from typing import Any, Generic, Iterable, Mapping, Sequence, TypeVar
 
 from pydantic import BaseModel
 from sqlalchemy import Select, delete, func, select, update

@@ -14,7 +14,7 @@
 """
 
 from datetime import datetime, date
-from typing import Dict, Any, List
+from typing import Any
 
 
 class TaxType:

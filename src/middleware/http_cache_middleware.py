@@ -13,7 +13,7 @@ HTTP 缓存中间件 - 支持 ETag、Last-Modified 和条件请求
 import hashlib
 import time
 from datetime import datetime, timezone
-from typing import Callable, List, Optional
+from typing import Callable
 
 from fastapi import Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware

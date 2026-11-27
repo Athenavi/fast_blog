@@ -5,7 +5,7 @@ import csv
 import io
 import re
 from datetime import datetime
-from typing import List, Dict, Any, Optional
+from typing import Any
 
 # 常量定义
 EMAIL_PATTERN = re.compile(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')

@@ -4,7 +4,7 @@
 ``["a","b"]``、``"a,b"``、``[{"name":"a"}]``，统一在这里归一，避免各模块各写一遍。
 """
 
-from typing import Any, List
+from typing import Any
 
 
 def normalize_tags(value: Any) -> list[str]:

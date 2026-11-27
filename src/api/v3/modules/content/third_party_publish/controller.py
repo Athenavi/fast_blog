@@ -28,7 +28,6 @@
 没有适配器的平台，任务会如实落在 ``failed`` 并写明原因 —— 不存在假装成功的路径。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

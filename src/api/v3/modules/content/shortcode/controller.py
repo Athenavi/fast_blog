@@ -11,7 +11,6 @@
 code 唯一；创建后锁定（更新接口不接受 code）。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

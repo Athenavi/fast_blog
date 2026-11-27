@@ -5,7 +5,7 @@
 """
 
 from collections import defaultdict
-from typing import List, Optional, Sequence
+from typing import Sequence
 
 from sqlalchemy.ext.asyncio import AsyncSession
 

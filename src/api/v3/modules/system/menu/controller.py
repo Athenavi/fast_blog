@@ -21,7 +21,6 @@ RESTful 主路径::
 （``/public/{slug}`` 为前台导航专用，无需鉴权）
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query, Response
 

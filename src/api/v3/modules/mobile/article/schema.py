@@ -11,7 +11,6 @@
 "投稿 → 审核 → 发布"的分离不变。
 """
 
-from typing import Optional
 
 from pydantic import Field
 

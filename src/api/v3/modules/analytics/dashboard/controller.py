@@ -11,7 +11,6 @@
 权限码：``settings:view``（概览）/ ``article:view``（文章类）/ ``comment:view``（评论类）
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

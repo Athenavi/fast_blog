@@ -4,7 +4,7 @@
 """
 
 from datetime import datetime
-from typing import Any, List, Optional, Sequence, Tuple
+from typing import Any, Sequence
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

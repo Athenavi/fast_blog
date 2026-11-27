@@ -33,7 +33,6 @@
     （见 ``service.PaymentFlowService``），**没有任何"本地降级放行"分支**。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query, Request
 from fastapi.responses import JSONResponse, PlainTextResponse, Response

@@ -12,7 +12,7 @@
 下方 ``*Out`` 模型仅用于文档展示与字段说明，响应统一走 ``common/response`` 包装。
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from pydantic import Field
 

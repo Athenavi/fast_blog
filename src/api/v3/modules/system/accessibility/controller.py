@@ -15,7 +15,7 @@
 配置写入需要 ``setting:edit``，校验需要 ``article:edit``（用于编辑器提交前自检）。
 """
 
-from typing import Any, Dict
+from typing import Any
 
 from fastapi import APIRouter, Body
 

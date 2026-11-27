@@ -14,7 +14,7 @@ v3 的 ``analytics/seo`` 已有**分析**能力（规则评分、关键词统计
 
 import json
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

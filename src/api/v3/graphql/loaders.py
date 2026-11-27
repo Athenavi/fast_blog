@@ -5,7 +5,7 @@
 这里从一开始就按批加载。
 """
 
-from typing import Any, List, Optional
+from typing import Any
 
 from sqlalchemy import select
 from strawberry.dataloader import DataLoader

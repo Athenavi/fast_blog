@@ -19,7 +19,6 @@
 如启用 ``strict`` 权限审计，需要把该路径加入 ``EXEMPT_WRITE_ENDPOINTS``（见模块文档的存疑说明）。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query, Request, Response
 

@@ -6,7 +6,7 @@
 """
 
 import asyncio
-from typing import Any, List
+from typing import Any
 
 from src.api.v3.common.async_utils import maybe_await as _maybe_await
 from src.api.v3.core.exceptions import BadRequestError, NotFoundError

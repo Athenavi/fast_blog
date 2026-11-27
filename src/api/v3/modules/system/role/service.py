@@ -4,7 +4,7 @@
 一致），避免在异步会话中触发 relationship 的懒加载。
 """
 
-from typing import Any, List, Optional, Sequence
+from typing import Any, Sequence
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

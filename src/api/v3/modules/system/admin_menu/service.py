@@ -8,7 +8,7 @@
   - 只统计 ``is_active`` 的菜单；超级管理员取全部激活菜单
 """
 
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Sequence
 
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession

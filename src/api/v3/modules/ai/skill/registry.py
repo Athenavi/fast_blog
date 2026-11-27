@@ -16,7 +16,7 @@ v2 的 ``SkillSandbox`` 只是进程内 try/except 包装（隔离能力有限�
 
 import time
 from dataclasses import dataclass, field
-from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
+from typing import Any, Awaitable, Callable
 
 from sqlalchemy.ext.asyncio import AsyncSession
 

@@ -20,7 +20,7 @@
 权限码：``media:view`` / ``media:upload`` / ``media:delete``
 """
 
-from typing import Any, List, Optional
+from typing import Any
 
 from fastapi import APIRouter, File, Query, Request, UploadFile
 

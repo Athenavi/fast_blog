@@ -14,7 +14,6 @@
 """
 
 import os
-from typing import Optional
 
 from sqlalchemy import func, select, text
 

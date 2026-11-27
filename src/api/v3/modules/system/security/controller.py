@@ -19,7 +19,6 @@
 ``POST /report/archive`` 才写入 ``report_history``。v2 的内存态实现已弃用。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

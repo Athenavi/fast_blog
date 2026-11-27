@@ -1,6 +1,5 @@
 """maintenance 模块的请求模型"""
 
-from typing import List, Optional
 
 from pydantic import Field
 

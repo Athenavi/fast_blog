@@ -16,7 +16,7 @@ v3 的 ``system/site`` 已覆盖站点 CRUD（slug 锁定、domain 唯一、``is
 import json
 import re
 from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

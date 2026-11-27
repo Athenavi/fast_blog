@@ -1,7 +1,7 @@
 """ai.config 模块的请求 / 响应模型（api_key 只写不读）"""
 
 from datetime import datetime
-from typing import Any, Dict, Optional
+from typing import Any
 
 from pydantic import Field
 

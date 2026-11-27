@@ -26,7 +26,6 @@
 权限码：``article:view`` / ``article:create`` / ``article:edit`` / ``article:delete`` / ``article:publish``
 """
 
-from typing import List, Optional
 
 from fastapi import APIRouter, Header, Query, Request
 

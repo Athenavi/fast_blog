@@ -5,7 +5,7 @@
 不重写校验与落盘逻辑，避免两套行为漂移。
 """
 
-from typing import Any, List, Optional, Sequence, Tuple
+from typing import Any, Sequence
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

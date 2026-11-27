@@ -1,6 +1,6 @@
 """log 模块的请求 / 响应模型"""
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from pydantic import Field
 

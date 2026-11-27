@@ -5,7 +5,7 @@ service 用这些模型对源模块的真实返回值做归一化，保证对外
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from pydantic import Field
 

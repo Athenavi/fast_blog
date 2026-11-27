@@ -39,7 +39,7 @@ import hashlib
 import zlib
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
-from typing import Any, Optional
+from typing import Any
 from xml.etree import ElementTree as StdET  # noqa: F401  (保留：便于对照标准库行为)
 
 import xmlsec

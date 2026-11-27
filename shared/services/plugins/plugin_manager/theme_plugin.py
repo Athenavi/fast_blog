@@ -12,7 +12,6 @@ ThemePlugin 继承 BasePlugin 并添加主题专属功能：
 import json
 import logging
 from pathlib import Path
-from typing import Optional
 
 from shared.services.plugins.plugin_manager.core import BasePlugin
 

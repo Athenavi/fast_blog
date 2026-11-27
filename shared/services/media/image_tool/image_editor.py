@@ -6,7 +6,7 @@
 import io
 import logging
 from pathlib import Path
-from typing import Dict, Any, Optional, Tuple
+from typing import Any
 
 from PIL import Image, ImageFilter, ImageEnhance, ImageOps
 

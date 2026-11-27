@@ -5,7 +5,6 @@
 
 
 from datetime import datetime, timedelta
-from typing import Dict, List
 from collections import defaultdict
 
 from shared.logging import default_logger as logger

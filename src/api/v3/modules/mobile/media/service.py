@@ -7,7 +7,6 @@
 归属不符时返回 404 而不是 403，避免泄露"这条记录存在"的信息。
 """
 
-from typing import Optional
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

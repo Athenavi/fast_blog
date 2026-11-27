@@ -4,7 +4,7 @@ SEO优化服务
 """
 
 from datetime import datetime
-from typing import Dict, Any, List
+from typing import Any
 from xml.dom.minidom import parseString
 from xml.etree.ElementTree import Element, SubElement, tostring
 

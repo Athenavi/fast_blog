@@ -14,7 +14,6 @@
 权限码：``module_chat:group:view/create/edit/delete`` 与 ``module_chat:group:manage_members``。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

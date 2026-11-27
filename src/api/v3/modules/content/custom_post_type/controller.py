@@ -11,7 +11,6 @@
 slug 唯一；更新时 slug 不可改（内容数据已按它组织）。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

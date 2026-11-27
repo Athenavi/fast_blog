@@ -6,7 +6,7 @@
 本模块负责列表分页（走请求级会话）、参数校验、权限声明与统一响应。
 """
 
-from typing import Any, Optional
+from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

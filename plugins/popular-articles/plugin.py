@@ -3,7 +3,7 @@ Popular Articles Plugin
 读取主数据库 Article.views，返回热门文章排行
 """
 from datetime import datetime, timedelta, timezone
-from typing import Dict, Any
+from typing import Any
 
 from sqlalchemy import select
 

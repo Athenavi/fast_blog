@@ -16,7 +16,7 @@ import os
 import shutil
 import tempfile
 from datetime import datetime, timedelta
-from typing import Dict, Any, Optional, List
+from typing import Any
 
 from shared.logging import default_logger as logger
 from shared.utils import backup_crypto

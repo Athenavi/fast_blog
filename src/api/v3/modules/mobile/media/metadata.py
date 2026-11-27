@@ -9,7 +9,6 @@ v2 里的 ``find_lrc_file`` / ``parse_lrc_file`` 是无人调用的死代码，�
 import base64
 import re
 from pathlib import Path
-from typing import Optional
 
 from shared.config import settings
 from src.api.v3.core.logger import get_logger

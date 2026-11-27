@@ -16,7 +16,6 @@ FastApiAdmin 兼容别名：``/list``、``/create``、``/detail/{id}``、``/upda
 权限码：``user:manage_roles``（角色管理）；查询权限码清单用 ``user:view``。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

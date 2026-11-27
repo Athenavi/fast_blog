@@ -17,7 +17,6 @@
 ``wxr_importer.py`` 的模块 docstring，全部逐条写进任务日志。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

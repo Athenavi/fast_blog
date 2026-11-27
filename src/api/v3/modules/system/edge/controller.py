@@ -15,7 +15,6 @@
 **安全**：校验 / 部署只做静态检查，**从不执行**用户提交的代码。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Body, Query
 

@@ -2,7 +2,7 @@
 翻译服务API客户端
 集成Google Translate、DeepL等翻译服务商API
 """
-from typing import Dict, Any, Optional, List
+from typing import Any
 
 import httpx
 

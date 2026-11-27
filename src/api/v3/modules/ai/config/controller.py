@@ -14,7 +14,6 @@ api_key 明文只出现在请求里，响应只有 has_api_key 布尔位。
 静态路径 ``/providers`` 注册在 ``/{config_id}`` 之前（启动期会拦路径遮蔽）。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

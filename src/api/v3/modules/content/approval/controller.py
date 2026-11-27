@@ -12,7 +12,6 @@
 内容发布与审批联动（文章提交审核时自动建单）属发布流程改造，随批次后续接入。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

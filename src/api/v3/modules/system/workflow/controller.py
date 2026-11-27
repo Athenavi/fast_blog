@@ -22,7 +22,6 @@
 键 ``workflow.instances``（JSON 数组，最多保留最近 200 条）。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Body, Path, Query
 

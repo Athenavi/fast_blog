@@ -19,7 +19,6 @@ CSV 端点返回**真实文件**（``Content-Disposition: attachment``，非统�
 """
 
 from datetime import datetime
-from typing import Optional
 
 from fastapi import APIRouter, Query, Response
 

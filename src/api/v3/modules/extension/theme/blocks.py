@@ -27,7 +27,7 @@
 新增区块必须在这里登记，否则主题写了也不生效。
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 #: 单个值长度上限（正常的文案/类名/尺寸远小于此）
 _MAX_PROP_LENGTH = 200

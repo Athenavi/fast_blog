@@ -4,7 +4,6 @@ TOTP 双因素认证服务
 """
 import hmac
 import time
-from typing import Dict, List
 
 import pyotp
 from sqlalchemy import select

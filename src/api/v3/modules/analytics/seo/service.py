@@ -17,7 +17,7 @@ v3 补齐的部分（v2 缺失）：
 import re
 from collections import Counter
 from datetime import datetime
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Iterable, Sequence
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

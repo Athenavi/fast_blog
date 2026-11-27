@@ -10,7 +10,6 @@
 权限码：``settings:view``
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

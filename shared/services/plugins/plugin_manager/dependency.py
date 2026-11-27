@@ -5,7 +5,7 @@
 
 import json
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Any
 
 # 延迟导入以避免循环依赖
 from shared.services.plugins.plugin_manager.version_utils import check_version_match

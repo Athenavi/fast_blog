@@ -1,6 +1,5 @@
 """analytics/seo 的请求模型（SEO 生成 / 保存）"""
 
-from typing import Optional
 
 from pydantic import Field
 

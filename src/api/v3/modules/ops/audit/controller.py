@@ -11,7 +11,6 @@ Excel 直接打开中文不乱码；JSON 便于程序处理。
 """
 
 from datetime import datetime
-from typing import Optional
 
 from fastapi import APIRouter, Query
 from fastapi.responses import Response

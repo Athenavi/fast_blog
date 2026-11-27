@@ -11,7 +11,6 @@
 高频上报会把审计日志刷满。查询 CWV 汇总仍需 ``monitor:view``。
 """
 
-from typing import List
 
 from fastapi import APIRouter, Query, Request
 

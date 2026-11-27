@@ -6,7 +6,7 @@
 
 import json
 import re
-from typing import Any, List, Optional, Sequence
+from typing import Any, Sequence
 
 from sqlalchemy.ext.asyncio import AsyncSession
 

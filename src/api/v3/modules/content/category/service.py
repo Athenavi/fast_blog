@@ -4,7 +4,6 @@
 删除分类前必须没有子分类与文章，避免产生孤儿数据。
 """
 
-from typing import List, Optional
 
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession

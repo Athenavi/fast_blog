@@ -4,7 +4,7 @@
 pydantic 会原样保留嵌套 dict，service 里的 ``validate_definition`` 才是权威校验。
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 from pydantic import Field
 

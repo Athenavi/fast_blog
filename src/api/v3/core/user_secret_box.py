@@ -17,7 +17,6 @@
 import base64
 import hashlib
 import os
-from typing import Optional
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM

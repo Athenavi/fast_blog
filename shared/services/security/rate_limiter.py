@@ -5,7 +5,7 @@ API限流服务
 import time
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
-from typing import Dict, Any, Tuple
+from typing import Any
 
 import redis.asyncio as redis
 from fastapi import Request

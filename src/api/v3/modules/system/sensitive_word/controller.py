@@ -12,7 +12,6 @@
 写操作经共享服务落库并刷新其内存缓存，评论/投稿的反垃圾立即生效。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

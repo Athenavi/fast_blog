@@ -5,7 +5,7 @@ AMP (Accelerated Mobile Pages) 服务
 """
 import re
 from datetime import datetime
-from typing import Dict, Any
+from typing import Any
 
 
 class AMPService:

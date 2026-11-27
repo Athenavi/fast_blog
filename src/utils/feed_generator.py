@@ -3,7 +3,6 @@ RSS/Atom Feed 生成器
 支持 RSS 2.0 和 Atom 1.0 格式
 """
 from datetime import datetime
-from typing import List, Optional
 from xml.dom.minidom import parseString
 from xml.etree.ElementTree import Element, SubElement, tostring
 

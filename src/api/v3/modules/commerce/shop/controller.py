@@ -34,7 +34,6 @@
 购物车与下单仅需登录（普通用户即可），管理端订单列表按 ``data_scope`` 过滤。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

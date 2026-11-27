@@ -11,7 +11,6 @@ AI 写作助手服务
 """
 import json
 import logging
-from typing import List, Dict, Optional
 
 from shared.services.ai.llm_client import llm_client, LLMClient
 

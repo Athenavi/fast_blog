@@ -18,7 +18,6 @@ import time
 import zipfile
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Optional
 
 # 项目根目录
 project_root = Path(__file__).resolve().parent.parent

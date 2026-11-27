@@ -3,7 +3,7 @@
 提供类似社交媒体的点赞功能，使用 CommentVote 表跟踪去重
 """
 
-from typing import Dict, Any
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

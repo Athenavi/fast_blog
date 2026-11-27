@@ -9,7 +9,6 @@
 OAuth 登录流程本身由既有 auth 体系承担，本模块只做绑定档案管理。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

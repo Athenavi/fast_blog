@@ -12,7 +12,7 @@
 
 import json
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 from shared.utils.version_manager import version_manager
 from src.api.v3.core.exceptions import BadRequestError

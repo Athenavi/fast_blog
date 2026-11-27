@@ -7,7 +7,6 @@
 3. 防刷机制（同一用户/IP 短时间内只计一次）
 4. 支持实时查询和定期刷新
 """
-from typing import Optional
 
 from src.extensions import cache
 

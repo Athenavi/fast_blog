@@ -10,7 +10,6 @@ from collections import Counter
 from xml.etree import ElementTree as ET
 
 from shared.utils.svg_security import (
-    MAX_SVG_BYTES,
     SVG_NS,
     parse_svg_document,
 )

@@ -9,7 +9,7 @@ SEO 插件 — 文章级 SEO 元数据驱动
 前端由 Nuxt 侧（frontend/web）的 useSeoMeta / useHead 消费这些字段渲染。
 """
 import logging
-from typing import Any, Dict
+from typing import Any
 
 from sqlalchemy import select
 

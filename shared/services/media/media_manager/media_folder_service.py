@@ -5,7 +5,7 @@
 
 import re
 from datetime import datetime, timezone
-from typing import List, Dict, Any, Optional
+from typing import Any
 
 from sqlalchemy import select, update, func
 from sqlalchemy.ext.asyncio import AsyncSession

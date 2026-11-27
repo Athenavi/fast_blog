@@ -16,7 +16,6 @@ per-user 表去重，不允许刷赞。
 """
 
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

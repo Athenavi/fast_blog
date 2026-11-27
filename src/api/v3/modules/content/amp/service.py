@@ -25,7 +25,7 @@ from collections import Counter
 from datetime import datetime
 from html import escape
 from html.parser import HTMLParser
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

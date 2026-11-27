@@ -24,7 +24,6 @@
 ``backup:cloud``（云存储配置与上传单独授权：目标桶与凭据是敏感配置）
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

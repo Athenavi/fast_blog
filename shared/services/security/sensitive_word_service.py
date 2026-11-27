@@ -5,7 +5,6 @@
 
 
 from datetime import datetime
-from typing import List, Dict, Optional, Tuple
 
 from sqlalchemy import select, func
 

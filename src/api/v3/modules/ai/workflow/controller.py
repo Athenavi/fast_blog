@@ -12,7 +12,6 @@
 静态路径（``/task-types``、``/execute``）注册在 ``/{workflow_id}`` 之前 —— 启动期会拦路径遮蔽。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

@@ -4,7 +4,6 @@
 
 import os
 import time
-from typing import Dict
 
 from shared.utils.logger import get_logger
 

@@ -7,7 +7,6 @@ Yjs 实时协作编辑服务
 import asyncio
 import logging
 from datetime import datetime
-from typing import Dict, Optional
 
 from fastapi import WebSocket
 

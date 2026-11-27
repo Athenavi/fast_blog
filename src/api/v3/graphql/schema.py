@@ -10,7 +10,6 @@
   - 业务异常（NotFound/Conflict/Forbidden…）统一转成 GraphQL 错误，不泄露堆栈。
 """
 
-from typing import List, Optional
 
 import strawberry
 from fastapi import Depends, Request

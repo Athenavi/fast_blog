@@ -1,6 +1,5 @@
 """User schemas for FastAPI-Users"""
 from datetime import datetime
-from typing import Optional
 
 from fastapi_users import schemas
 

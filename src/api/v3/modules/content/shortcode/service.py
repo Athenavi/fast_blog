@@ -5,7 +5,6 @@ code 唯一；创建后锁定（更新 schema 不含 code，语义对齐 custom_
 
 import re
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession

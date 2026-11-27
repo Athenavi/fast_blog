@@ -9,7 +9,6 @@ v2 完全没有这两个标记，前端只能自己再发一轮请求。
 """
 
 from datetime import datetime
-from typing import Optional
 
 from pydantic import Field
 

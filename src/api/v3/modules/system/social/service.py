@@ -1,6 +1,5 @@
 """social 模块业务逻辑：用户社交账号绑定（OAuthAccount）"""
 
-from typing import Optional
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

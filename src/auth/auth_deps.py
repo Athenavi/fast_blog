@@ -4,7 +4,6 @@
 """
 import datetime
 import uuid
-from typing import Optional
 
 import jwt
 from fastapi import Depends, HTTPException, Request, status

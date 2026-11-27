@@ -1,7 +1,6 @@
 """team_comment 模块的请求 / 响应模型（Pydantic v2）"""
 
 from datetime import datetime
-from typing import Optional
 
 from pydantic import Field
 

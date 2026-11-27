@@ -7,7 +7,6 @@
 
 
 from datetime import datetime, timezone
-from typing import Optional, List, Tuple
 
 from sqlalchemy import select, update, delete, func
 from sqlalchemy.ext.asyncio import AsyncSession

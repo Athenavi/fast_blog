@@ -3,7 +3,7 @@ Hreflang 标签生成器
 为多语言页面生成正确的 hreflang 标签，帮助搜索引擎理解多语言内容
 """
 
-from typing import Dict, List, Any, Optional
+from typing import Any
 
 
 class HreflangGenerator:

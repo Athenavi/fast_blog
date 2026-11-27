@@ -7,7 +7,6 @@
 """
 
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy import delete as sa_delete
 from sqlalchemy.ext.asyncio import AsyncSession

@@ -10,7 +10,7 @@ Newsletter 订阅插件
 import smtplib
 from datetime import datetime, timezone
 from email.mime.text import MIMEText
-from typing import Dict, Any
+from typing import Any
 
 from sqlalchemy import Column, Integer, String, DateTime, Boolean
 from sqlalchemy.orm import declarative_base, sessionmaker

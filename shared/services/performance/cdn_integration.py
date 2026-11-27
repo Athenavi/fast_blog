@@ -6,7 +6,7 @@ CDN集成服务
 """
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 class CDNService:

@@ -16,7 +16,6 @@
 点击/曝光明细（ad_clicks / ad_impressions）的公开上报端点属前台侧，随批次后续补充。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

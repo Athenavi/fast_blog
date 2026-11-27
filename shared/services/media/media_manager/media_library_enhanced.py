@@ -6,7 +6,7 @@
 
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Any
 
 from sqlalchemy import select, func, desc, asc, update
 from sqlalchemy.ext.asyncio import AsyncSession

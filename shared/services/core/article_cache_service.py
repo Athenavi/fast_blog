@@ -2,7 +2,7 @@
 文章缓存服务 - 为文章列表和详情提供缓存支持
 """
 
-from typing import Optional, Dict, Any, List
+from typing import Any
 
 from src.services.redis_service import redis_service
 

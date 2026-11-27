@@ -23,7 +23,6 @@
 唯一写入器且已下线。这里按 v3 规范把写入与读聚合一起补齐，埋点失败不影响业务响应。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Depends, Query, Request
 

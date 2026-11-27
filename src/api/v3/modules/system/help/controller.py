@@ -14,7 +14,7 @@
 写操作落 ``system_settings``（键 ``help.topics``），需要 ``setting:edit``。
 """
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 from fastapi import APIRouter, Body, Query
 

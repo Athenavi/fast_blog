@@ -6,7 +6,7 @@
 
 import io
 
-from typing import Dict, Any, Tuple
+from typing import Any
 
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps, ExifTags
 

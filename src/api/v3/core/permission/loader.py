@@ -8,7 +8,7 @@
   3. 查询只取"激活的能力 + 激活的角色"，与 `seed_rbac.py` 的数据形态一致。
 """
 
-from typing import Any, FrozenSet, Optional
+from typing import Any
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession

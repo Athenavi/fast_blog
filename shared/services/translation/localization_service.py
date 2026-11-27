@@ -8,7 +8,6 @@ from datetime import datetime, timezone
 import json
 import os
 import urllib.request
-from typing import Dict, List
 from zoneinfo import ZoneInfo
 
 from shared.logging import default_logger as logger

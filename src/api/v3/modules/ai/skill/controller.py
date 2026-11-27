@@ -12,7 +12,6 @@
 额外要求 ``module_analytics:seo:edit``）—— 只给查看权的人不能借技能绕过写权限。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query, Request
 

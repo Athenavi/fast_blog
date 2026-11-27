@@ -4,7 +4,7 @@
 （该端点是公开的 —— 未安装的站点还没有管理员可用来鉴权）。
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from pydantic import Field
 

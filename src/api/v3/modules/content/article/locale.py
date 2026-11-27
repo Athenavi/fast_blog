@@ -12,7 +12,7 @@ API 也已接受 ``language_code`` 参数。因此多语言内容缺的不是存
 回退链形态：``zh-CN`` → ``zh`` → 默认语言。
 """
 
-from typing import Iterable, List, Optional
+from typing import Iterable
 
 #: 与 article service 的默认语言一致
 DEFAULT_LOCALE = "zh-CN"

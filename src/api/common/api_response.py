@@ -4,7 +4,7 @@
 ``src/utils/exception_handler.py``）在 v2/v3 之外仍需要这个 legacy 形状
 ``{success, data, message, error, pagination}``，故放到版本无关的位置。
 """
-from typing import Any, Optional
+from typing import Any
 
 from pydantic import BaseModel
 

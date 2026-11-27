@@ -4,7 +4,7 @@ Schema.org 结构化数据生成器
 """
 
 from datetime import datetime
-from typing import Dict, Any, List, Optional
+from typing import Any
 
 
 class SchemaGenerator:

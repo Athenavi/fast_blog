@@ -5,7 +5,7 @@ Redis 缓存服务
 import json
 import os
 from datetime import timedelta
-from typing import Optional, Any, Union
+from typing import Any, Union
 
 import redis.asyncio as aioredis
 

@@ -18,7 +18,6 @@
 额外要求**评论作者或管理员**。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

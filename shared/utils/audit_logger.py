@@ -10,7 +10,7 @@ from collections import Counter
 from datetime import datetime
 from enum import StrEnum
 from pathlib import Path
-from typing import Dict, Any, Optional, List
+from typing import Any
 
 
 class AuditActionType(StrEnum):

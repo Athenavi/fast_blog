@@ -16,7 +16,6 @@ RESTful 主路径 + FastApiAdmin 兼容别名::
 权限码：``category:view`` / ``category:create`` / ``category:edit`` / ``category:delete``
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

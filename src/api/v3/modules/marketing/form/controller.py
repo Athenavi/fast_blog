@@ -21,7 +21,6 @@
 权限码：``module_marketing:form:view/create/edit/delete``。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import select

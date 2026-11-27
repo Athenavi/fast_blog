@@ -7,7 +7,7 @@
 （先前只通过 ``/system/permission/cache-stats`` 暴露），这里汇总到同一个面板上展示。
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from shared.services.core.multi_level_cache import multi_level_cache
 

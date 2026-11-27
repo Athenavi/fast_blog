@@ -14,7 +14,7 @@ v2 的 ``shared/services/system/maintenance_mode.py`` 有两个问题：
 
 import json
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

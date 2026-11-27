@@ -1,6 +1,5 @@
 """permission 模块的请求 / 响应模型"""
 
-from typing import Dict, List, Optional
 
 from pydantic import Field
 

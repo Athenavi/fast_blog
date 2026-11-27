@@ -2,7 +2,7 @@
 评论通知服务 - 发送评论相关邮件通知
 """
 import time
-from typing import Dict, Any, Optional
+from typing import Any
 
 from shared.services.notifications.email_service import email_service
 from shared.services.notifications.notification_rate_limiter import notification_rate_limiter

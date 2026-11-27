@@ -12,7 +12,7 @@ CRUD 模块只需 emit 事件，本订阅者自动采集并写入 audit_log 表�
 """
 
 import logging
-from typing import Any, Dict, Optional
+from typing import Any
 
 from shared.services.plugins.event_bus import event_bus, EventBus
 from shared.services.security.audit_log_service import (

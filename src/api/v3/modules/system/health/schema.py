@@ -1,6 +1,6 @@
 """health 模块的响应模型"""
 
-from typing import Dict, Literal, Optional
+from typing import Literal
 
 from pydantic import Field
 

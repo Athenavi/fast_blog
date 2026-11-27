@@ -16,7 +16,6 @@
 本期不做任何执行入口，只做脚本档案管理与执行日志查看。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

@@ -17,7 +17,6 @@
 `audit.EXEMPT_WRITE_ENDPOINTS`）；它**幂等**：已拥有的跳过、``is_manual`` 的不自动授予。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

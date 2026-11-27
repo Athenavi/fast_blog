@@ -17,7 +17,7 @@ P4 迁移到官方三段式（``module_{域}:{模块}:{动作}``）后，此处�
 ``codes.LEGACY_ALIASES`` 里的"纯改名"权限码，其旧写法仍被接受（P6 移除）。
 """
 
-from typing import Any, Optional
+from typing import Any
 
 from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession

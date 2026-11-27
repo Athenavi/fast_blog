@@ -5,7 +5,7 @@
 """
 import re
 from collections import Counter
-from typing import Dict, Any, List, Optional
+from typing import Any
 
 
 class InternalLinkService:

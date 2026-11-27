@@ -1,7 +1,7 @@
 """setting 模块的请求 / 响应模型"""
 
 from datetime import datetime
-from typing import Any, List, Optional
+from typing import Any
 
 from pydantic import Field
 

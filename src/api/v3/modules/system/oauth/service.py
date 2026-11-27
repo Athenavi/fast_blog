@@ -34,7 +34,7 @@ import re
 import secrets
 import time
 from datetime import datetime, timedelta
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import parse_qs, urlencode
 
 import httpx

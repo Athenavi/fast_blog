@@ -11,7 +11,6 @@
 本模块只做「流」的聚合，不重复实现关注关系。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

@@ -29,7 +29,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 from zipfile import BadZipFile, ZipFile
 
 from shared.utils.update_history import add_update_history

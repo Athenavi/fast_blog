@@ -11,7 +11,6 @@
 `blocks` 列存放编辑器 JSON；关键词逗号分隔供模板库搜索。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

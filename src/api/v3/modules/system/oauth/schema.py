@@ -1,7 +1,6 @@
 """oauth 模块的请求 / 响应模型（令牌字段一律脱敏）"""
 
 from datetime import datetime
-from typing import Optional
 
 from pydantic import Field
 

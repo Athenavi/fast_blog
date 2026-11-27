@@ -17,7 +17,7 @@
 调用 :func:`redact`。
 """
 
-from typing import Any, Dict, Iterable, Mapping
+from typing import Any, Iterable, Mapping
 
 #: 资源 → 仅本人/超管可见的字段
 SENSITIVE_FIELDS: dict[str, Iterable[str]] = {

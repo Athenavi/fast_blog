@@ -4,7 +4,6 @@ Widget渲染器
 """
 
 from html import escape
-from typing import Dict
 
 
 class WidgetRenderer:

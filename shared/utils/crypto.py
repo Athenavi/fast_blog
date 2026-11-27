@@ -10,7 +10,6 @@ import base64
 import hashlib
 import logging
 import os
-from typing import Optional
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from sqlalchemy import TypeDecorator, Text

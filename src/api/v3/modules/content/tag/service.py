@@ -4,7 +4,7 @@
 """
 
 from collections import Counter
-from typing import List, Optional, Sequence, Tuple
+from typing import Sequence
 
 from sqlalchemy import Text, cast, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession

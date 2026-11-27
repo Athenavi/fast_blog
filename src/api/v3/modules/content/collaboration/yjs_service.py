@@ -18,7 +18,7 @@ import asyncio
 import base64
 import json
 import uuid
-from typing import Any, Optional
+from typing import Any
 
 from fastapi import WebSocket
 from pycrdt import (

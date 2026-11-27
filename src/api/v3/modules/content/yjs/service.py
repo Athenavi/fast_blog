@@ -31,7 +31,7 @@
 
 import hashlib
 from datetime import datetime
-from typing import Any, Iterable, Optional
+from typing import Any, Iterable
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession

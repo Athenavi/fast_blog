@@ -27,7 +27,6 @@ URL"严重得多（详见 ``service.py`` 模块注释）。本模块与那份实
 ``room_registry`` 只读快照，因此这里的房间视图与 WS 房间是同一份事实。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

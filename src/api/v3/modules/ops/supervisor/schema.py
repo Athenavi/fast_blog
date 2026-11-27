@@ -3,7 +3,6 @@
 登记项存在 ``system_settings`` 的 ``supervisor.config``（JSON），**无独立表**（用户拍板）。
 """
 
-from typing import Optional
 
 from pydantic import Field
 

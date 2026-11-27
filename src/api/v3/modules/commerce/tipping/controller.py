@@ -24,7 +24,6 @@
 ``POST /callback/{provider}`` 因此没有权限码（它是网关来调的），已登记写操作豁免。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query, Request
 

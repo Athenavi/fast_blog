@@ -4,7 +4,7 @@
 各平台的协议差异（XML-RPC / 表单 / JSON / 签名）留在各自模块里，不在这里搅成一锅。
 """
 
-from typing import Any, Optional
+from typing import Any
 
 import httpx
 

@@ -16,7 +16,6 @@
 套餐列表复用 ``marketing/vip`` 的公开端点（``/marketing/vip/public/plans``），本模块不重复。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query, Request
 

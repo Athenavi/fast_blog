@@ -1,6 +1,6 @@
 """skill 模块的请求模型"""
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 from pydantic import Field
 

@@ -3,7 +3,7 @@ SVG 文件处理服务
 提供 SVG 上传、清理、验证和优化功能
 """
 import os
-from typing import Dict, Any
+from typing import Any
 
 from shared.utils.svg_sanitizer import sanitize_svg, validate_svg, optimize_svg
 

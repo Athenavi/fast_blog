@@ -18,7 +18,7 @@
 ``data_scope`` 为 ``NULL``（模型侧可空，见方案 §8.2）时按 **1（仅本人）** 处理。
 """
 
-from typing import Any, Optional, Set
+from typing import Any
 
 from sqlalchemy import Select, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession

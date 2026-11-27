@@ -11,7 +11,7 @@
 ``site_id`` 列，改用「站点成员」口径（返回体 ``usage_scope`` 有说明）。
 """
 
-from typing import Any, Dict
+from typing import Any
 
 from fastapi import APIRouter, Body
 

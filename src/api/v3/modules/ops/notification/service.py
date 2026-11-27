@@ -4,7 +4,6 @@
 """
 
 from datetime import datetime
-from typing import List, Optional, Tuple
 
 from sqlalchemy import delete as sa_delete
 from sqlalchemy import func, select, update as sa_update

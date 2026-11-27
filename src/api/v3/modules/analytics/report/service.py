@@ -21,7 +21,7 @@ import csv
 import io
 import json
 from datetime import datetime, timedelta
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import urlparse
 
 from sqlalchemy import func, select

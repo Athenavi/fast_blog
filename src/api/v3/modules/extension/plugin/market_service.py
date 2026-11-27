@@ -16,7 +16,7 @@ import asyncio
 import hashlib
 import os
 import tempfile
-from typing import Any, Dict, Optional
+from typing import Any
 
 import httpx
 

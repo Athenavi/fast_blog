@@ -14,7 +14,7 @@
 参数——越权无处可传。偏好落 ``system_settings``（键 ``screen_options.{user_id}``）。
 """
 
-from typing import Any, Dict
+from typing import Any
 
 from fastapi import APIRouter, Body
 

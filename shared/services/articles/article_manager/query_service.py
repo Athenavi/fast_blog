@@ -2,7 +2,6 @@
 文章查询服务 - 处理文章查询、排序和过滤逻辑
 """
 from datetime import datetime
-from typing import List, Optional, Tuple
 
 from sqlalchemy import select, func, desc, or_, and_, case, update
 from sqlalchemy.ext.asyncio import AsyncSession

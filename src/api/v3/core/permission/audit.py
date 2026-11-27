@@ -11,7 +11,7 @@
 开发/测试环境只记录日志，不阻断启动。
 """
 
-from typing import Any, Dict, Iterable, List, Tuple
+from typing import Any, Iterable
 
 from src.api.v3.core.logger import get_logger
 from src.api.v3.core.permission.codes import CODE_LABELS

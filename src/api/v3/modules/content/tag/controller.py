@@ -10,7 +10,6 @@
 权限码：``article:view``（查询）/ ``article:edit``（重命名、删除）
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

@@ -15,7 +15,6 @@ legacy 缺陷修复：旧实现里 ``GET /{article_id}``（:139）注册在 ``GE
 （``/list``、``/search``、``/mine``）统一前置，并由 ``assert_no_shadowed_routes`` 在启动期强制。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Depends, Query
 

@@ -15,7 +15,6 @@
 ``resolve`` 供前台 / 反向代理在 404 前查表，因此不鉴权；它只返回路径与状态码，不泄露其它数据。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

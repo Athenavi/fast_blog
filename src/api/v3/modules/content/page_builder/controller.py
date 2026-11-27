@@ -13,7 +13,6 @@
 ``blocks_data`` 入参为块对象数组，落库 json.dumps，出参解析回数组。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

@@ -4,7 +4,6 @@
 """
 
 from datetime import datetime, timedelta
-from typing import List, Optional
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

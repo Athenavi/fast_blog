@@ -3,7 +3,6 @@
 支持从音频文件中提取封面图片（ID3标签）
 """
 import io
-from typing import Optional, Tuple
 
 from src.unified_logger import default_logger as logger
 

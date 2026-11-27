@@ -3,7 +3,7 @@ OAuth 第三方登录服务
 支持 GitHub, Google, 微信, QQ, 微博等
 """
 
-from typing import Dict, List, Any
+from typing import Any
 from urllib.parse import urlencode
 
 import httpx

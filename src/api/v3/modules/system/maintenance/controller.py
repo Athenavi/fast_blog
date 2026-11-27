@@ -16,7 +16,7 @@
 写操作后会**主动失效中间件缓存**，让开关立即生效（不必等 5 秒 TTL）。
 """
 
-from typing import Any, Dict
+from typing import Any
 
 from fastapi import APIRouter, Body, Request
 

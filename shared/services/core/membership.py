@@ -9,7 +9,6 @@
 """
 import logging
 from datetime import datetime, timedelta
-from typing import List, Dict, Optional
 
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession

@@ -5,7 +5,7 @@ API 响应字段过滤工具
 减少不必要的数据传输，提高API性能
 """
 
-from typing import Dict, List, Optional, Union
+from typing import Union
 
 
 def filter_fields(data: Union[dict, list], fields_param: str | None = None) -> Union[dict, list]:

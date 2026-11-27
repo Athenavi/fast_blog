@@ -26,7 +26,7 @@
 import json
 import os
 import time
-from typing import Any, Optional
+from typing import Any
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession

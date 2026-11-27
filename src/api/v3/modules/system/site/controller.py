@@ -11,7 +11,6 @@
 slug 唯一且创建后锁定；domain 唯一；``is_default`` 全站唯一。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

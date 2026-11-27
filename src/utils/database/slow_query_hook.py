@@ -19,7 +19,7 @@
 
 import os
 import time
-from typing import Any, Set
+from typing import Any
 
 from sqlalchemy import event
 

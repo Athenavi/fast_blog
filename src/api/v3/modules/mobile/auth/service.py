@@ -5,7 +5,6 @@
 签发令牌，保证移动端与后台的登录语义一致。
 """
 
-from typing import Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 

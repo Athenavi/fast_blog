@@ -20,7 +20,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Callable, FrozenSet, Iterable, Optional
+from typing import Callable, Iterable
 
 from src.api.v3.core.permission.codes import legacy_aliases_of
 from src.api.v3.core.permission.constants import WILDCARD_CODES

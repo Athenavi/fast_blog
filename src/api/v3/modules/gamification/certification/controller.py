@@ -19,7 +19,6 @@
 静态段路由全部注册在 ``/{cert_id}/...`` 之前（启动期 ``assert_no_shadowed_routes`` 强制）。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

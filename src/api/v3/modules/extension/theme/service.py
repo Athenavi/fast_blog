@@ -4,7 +4,7 @@
 所有调用经 ``maybe_await`` 兼容 sync/async 实现。
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from src.api.v3.common.async_utils import maybe_await
 from src.api.v3.core.exceptions import BadRequestError, NotFoundError

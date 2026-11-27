@@ -2,7 +2,7 @@
 EXIF 数据读取服务
 从图片文件中提取 EXIF 元数据
 """
-from typing import Optional, Dict, Any
+from typing import Any
 
 from PIL import Image
 from PIL.ExifTags import TAGS

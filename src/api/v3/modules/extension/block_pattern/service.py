@@ -1,7 +1,6 @@
 """block_pattern 模块业务逻辑：区块模板库"""
 
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 

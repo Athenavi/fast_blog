@@ -6,7 +6,7 @@
 import re
 import time
 from collections import defaultdict
-from typing import Dict, List, Any, Optional
+from typing import Any
 
 
 class QueryMonitorService:

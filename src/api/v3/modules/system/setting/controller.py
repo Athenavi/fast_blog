@@ -14,7 +14,6 @@ RESTful 主路径::
 权限码：``settings:view`` / ``settings:edit``
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

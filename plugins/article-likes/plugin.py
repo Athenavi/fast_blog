@@ -3,7 +3,7 @@ Article Likes Plugin
 独立 SQLite 持久化，点赞/取消点赞/状态/热门排行
 """
 from datetime import datetime, timezone
-from typing import Dict, Any, Optional
+from typing import Any
 
 from sqlalchemy import Column, Integer, BigInteger, DateTime, func
 from sqlalchemy.orm import declarative_base, sessionmaker

@@ -15,7 +15,6 @@ RESTful 主路径 + 兼容别名::
 权限码：``page:view`` / ``page:create`` / ``page:edit`` / ``page:delete`` / ``page:publish``
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

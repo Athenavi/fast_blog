@@ -12,7 +12,7 @@ v2 的 ``shared/services/system/schema_generator.py``（11.2KB）是一套**真�
 生成对应类型；未启用时仍可预览，但响应里会标注 ``enabled=False``（前端据此决定是否注入）。
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

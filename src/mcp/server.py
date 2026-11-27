@@ -7,7 +7,7 @@ MCP (Model Context Protocol) Server 核心框架
 import json
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Callable
+from typing import Any, Callable
 
 from sqlalchemy import select
 

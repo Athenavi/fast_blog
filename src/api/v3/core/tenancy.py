@@ -27,7 +27,7 @@ asyncio 里天然按任务隔离：中间件在调用下游**之前**写入，�
 from __future__ import annotations
 
 from contextvars import ContextVar, Token
-from typing import Any, Optional, Tuple
+from typing import Any
 
 #: 当前请求所属站点 ID；None = 无站点上下文（不过滤）
 _current_site_id: ContextVar[int | None] = ContextVar("fastblog_current_site_id", default=None)

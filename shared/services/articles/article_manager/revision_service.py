@@ -6,7 +6,7 @@
 import difflib
 import hashlib
 from datetime import datetime, timezone
-from typing import Optional, Dict, Any
+from typing import Any
 
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession

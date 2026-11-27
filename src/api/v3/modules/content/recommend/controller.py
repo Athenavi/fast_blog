@@ -11,7 +11,6 @@
 公开读只返回已发布文章的公开字段（标题 / slug / 摘要 / 标签 / 计数），不含正文与草稿。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

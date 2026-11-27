@@ -3,7 +3,7 @@
 支持 Slack、Discord、Email 等通知渠道
 """
 
-from typing import Dict, Any, Optional, List
+from typing import Any
 from datetime import datetime
 
 try:

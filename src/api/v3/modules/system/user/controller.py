@@ -23,7 +23,6 @@
 权限码：``user:view`` / ``user:create`` / ``user:edit`` / ``user:delete`` / ``user:manage_roles``
 """
 
-from typing import List, Optional
 
 from fastapi import APIRouter, Query
 

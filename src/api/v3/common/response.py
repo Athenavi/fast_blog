@@ -14,7 +14,7 @@
     需要非 200 HTTP 时用 ``fail(..., http_status=...)`` 配合 ``JSONResponse``
 """
 
-from typing import Any, Iterable, Optional
+from typing import Any, Iterable
 
 from pydantic import BaseModel
 

@@ -3,7 +3,6 @@ XML 站点地图生成器
 支持标准 Sitemap 协议、多语言 hreflang 标签和多种站点地图类型
 """
 from datetime import datetime
-from typing import List, Optional, Dict
 from xml.dom.minidom import parseString
 from xml.etree.ElementTree import Element, SubElement, tostring
 

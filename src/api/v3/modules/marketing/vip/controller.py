@@ -21,7 +21,6 @@
 权限码：``module_marketing:vip:view/create/edit/delete``。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Query
 

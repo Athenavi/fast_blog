@@ -1,7 +1,6 @@
 """ad 模块业务逻辑：广告位与广告的管理（投放点击/曝光记录由前台端点后续补充）"""
 
 from datetime import datetime
-from typing import Optional
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession

@@ -15,7 +15,7 @@ import html
 import json
 from collections import Counter
 from datetime import datetime
-from typing import Optional, Sequence
+from typing import Sequence
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

@@ -12,7 +12,6 @@
 `clear_api_key=True`，把"没改"和"要清空"两件事区分开 —— 否则一次误提交就会静默丢掉凭据。
 """
 
-from typing import Optional
 
 from pydantic import Field
 

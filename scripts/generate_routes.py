@@ -11,7 +11,6 @@
 import argparse
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, TemplateNotFound

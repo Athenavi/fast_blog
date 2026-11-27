@@ -3,7 +3,6 @@
 上报走**可选登录**（访客浏览也要能记），所以字段尽量宽松但都限长，避免脏数据写库报错。
 """
 
-from typing import Optional
 
 from pydantic import Field
 

@@ -5,7 +5,7 @@ SQLAlchemy async 版本 — 替代原 Django ORM 实现
 """
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Any
 
 from PIL import Image, ExifTags
 from sqlalchemy import select

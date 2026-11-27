@@ -17,7 +17,7 @@ import platform
 import sys
 import time
 from datetime import datetime, timedelta
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 import psutil
 from sqlalchemy import func, select

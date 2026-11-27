@@ -7,7 +7,7 @@ API 令牌 scopes 收窄 + fail-closed），并且复用同一组判定函数
 """
 
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Any
 
 from strawberry.exceptions import GraphQLError
 

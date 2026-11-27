@@ -12,7 +12,7 @@ token 都能被同一套鉴权依赖（``src/auth/auth_deps.py``）接受：:
 import asyncio
 import uuid
 from datetime import datetime, timedelta, timezone
-from typing import Any, Optional
+from typing import Any
 
 import jwt
 from fastapi import Request

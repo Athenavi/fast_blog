@@ -7,7 +7,7 @@ import json
 import shutil
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Any
 
 from shared.services.plugins.plugin_manager.marketplace import PluginMarketService
 from shared.services.plugins.plugin_manager.version_utils import compare_versions

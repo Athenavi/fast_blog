@@ -4,7 +4,6 @@
 不需要后台那套 `is_public` / `user_id` 的越权维度。
 """
 
-from typing import Optional
 
 from pydantic import Field
 

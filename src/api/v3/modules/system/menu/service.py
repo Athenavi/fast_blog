@@ -3,7 +3,7 @@
 直接操作 ``menus`` / ``menu_items``；树结构在应用层组装（``parent_id`` 无外键约束）。
 """
 
-from typing import List, Optional, Sequence
+from typing import Sequence
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

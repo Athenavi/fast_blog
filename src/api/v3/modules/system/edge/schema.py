@@ -4,7 +4,6 @@
 ``accessibility`` 模块踩过的坑）。
 """
 
-from typing import Optional
 
 from pydantic import Field
 

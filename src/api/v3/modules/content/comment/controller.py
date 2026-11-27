@@ -22,7 +22,6 @@
 公开提交走可选登录（``jwt_optional_dependency``），未登录即访客评论。
 """
 
-from typing import Optional
 
 from fastapi import APIRouter, Depends, Query, Request
 
