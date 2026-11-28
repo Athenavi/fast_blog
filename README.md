@@ -111,6 +111,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 |-------------------------------------|----------------------------------|
 | [部署与运维](docs/DEPLOYMENT.md)         | Compose 形态、环境变量、nginx、备份恢复、升级、排障 |
 | [开发指南](docs/DEVELOPMENT.md)         | 架构、后端域模块与硬约定、前端约定、测试与质量门、常用命令    |
+| [路线图](docs/ROADMAP.md)              | 技术债与能力缺口的排期（含实测数据与验收标准）            |
 | [测试说明](tests/README.md)             | 后端测试组织与运行方式                      |
 | [更新日志](CHANGELOG.md)                | 版本时间线与变更                         |
 | [贡献指南](CONTRIBUTING.md)             | 环境准备、代码规范、PR 流程                  |
