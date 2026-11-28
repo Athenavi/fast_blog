@@ -19,6 +19,8 @@ from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from src.unified_logger import default_logger as logger
+from src.utils.metrics import registry as metrics_registry
+from src.utils.metrics import route_label
 
 
 class PerformanceMonitor:
@@ -148,8 +150,29 @@ class RequestPerformanceMiddleware(BaseHTTPMiddleware):
         # 记录开始时间
         performance_monitor_middleware.record_request_start(request_id)
 
-        # 处理请求
-        response = await call_next(request)
+        # Prometheus 指标：in-flight 用 try/finally 配对，异常路径也不能把计数漏成永久 +1
+        metrics_registry.gauge_add("fastblog_http_in_flight_requests", 1)
+        started = time.perf_counter()
+        status_code = 500  # 异常未返回响应时记为 500
+        try:
+            response = await call_next(request)
+            status_code = response.status_code
+        finally:
+            metrics_registry.gauge_add("fastblog_http_in_flight_requests", -1)
+            # 标签用**路由模板**而不是实际路径：带 ID 的路径会把时间序列基数打爆
+            path_label = route_label(request)
+            metrics_registry.inc(
+                "fastblog_http_requests_total",
+                method=request.method,
+                path=path_label,
+                status=str(status_code),
+            )
+            metrics_registry.observe(
+                "fastblog_http_request_duration_seconds",
+                time.perf_counter() - started,
+                method=request.method,
+                path=path_label,
+            )
 
         # 记录结束时间
         duration = performance_monitor_middleware.record_request_end(

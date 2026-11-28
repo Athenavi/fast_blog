@@ -244,18 +244,36 @@ tags 归一化、缓存失效、正文落 `article_content` 都走同一条路�
 
 ### F2 · 可观测性（3–5 天）
 
-#### F2-1 没有任何指标导出
+#### F2-1 没有任何指标导出 ✅ 已完成（2026-11-28）
 
 证据：全仓无 `/metrics`、无 `prometheus_client`；`ops/supervisor` 的 `health/metrics` 是进程状态，不是业务指标。
 
-要做：
-1. `GET /api/v3/system/monitor/metrics`，Prometheus 文本格式（`prometheus_client` 或手写 exposition）
-2. 最小指标集：`http_requests_total{method,path,status}`、`http_request_duration_seconds`（histogram）、
-   `db_pool_in_use`、`cache_hit_ratio`、`queue_depth`
-3. 业务指标：`articles_published_total`、`orders_paid_total`、`comments_created_total`
-4. 现有 `performance_tracker` / `slow_query_logger` 的数据已经有，接出来即可
+做法：新增 `src/utils/metrics.py`（进程内 counter / gauge / histogram + 文本 exposition，
+**不引入新依赖**）与 `GET /api/v3/system/monitor/metrics`。
 
-验收：`curl /api/v3/system/monitor/metrics` 输出合法 exposition 格式；Prometheus 能抓。
+指标集：`http_requests_total{method,path,status}`、`http_request_duration_seconds`（histogram，
+桶 5ms–10s）、`http_in_flight_requests`、`db_pool_checked_out/_size/_overflow`、
+`cache_hit_ratio`、`process_uptime_seconds` / `_resident_memory_bytes`、
+`worker_info{pid,ppid}` / `info{version,environment}`。
+
+**两个关键设计**：
+
+1. **path 标签用路由模板而不是实际路径** —— 否则 `/api/v3/content/article/12345` 里每个 ID
+   都是一条独立时间序列，基数直接爆掉（还泄露 ID）。拿不到路由时统一归到 `__unmatched__`。
+2. **鉴权用共享密钥而非 JWT** —— Prometheus 抓取不带登录态。`METRICS_TOKEN` 设置后要求
+   `Authorization: Bearer`，未设置则放行（指标不含 ID / 用户 / 请求参数）。
+
+**多 worker 限制已写进文档**：`--workers N` 时每个进程独立计数，抓到的是「处理该请求的 worker」
+的视角；导出里带 `fastblog_worker_info{pid=...}` 便于识别。推荐指标场景用 `WORKERS=1`，
+或后续做 Redis 聚合。
+
+验证：`tests/test_metrics.py`（22 个用例）覆盖计数/仪表/直方图累计语义、未声明指标与未知标签报错、
+标签转义（引号/反斜杠/换行）、路由模板而非实际路径、端点鉴权三种情形、
+中间件埋点（按模板聚合、延迟记录、in-flight 归零、**异常路径也落 500 计数且 in-flight 归零**）。
+
+> 业务指标（`articles_published_total` 等）未做：需要决定计数来源（DB 聚合 vs 事件累计），
+> 与下一个待决事项（SMS 砍还是做）一起排。
+
 
 #### F2-2 SMS 渠道（或明确砍掉）
 

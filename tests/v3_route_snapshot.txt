@@ -469,6 +469,7 @@ GET /api/v3/system/monitor/alert/{alert_id}
 GET /api/v3/system/monitor/alert/{alert_id}/deliveries
 GET /api/v3/system/monitor/metric
 GET /api/v3/system/monitor/metric/series
+GET /api/v3/system/monitor/metrics
 GET /api/v3/system/monitor/online
 GET /api/v3/system/monitor/online/stats
 GET /api/v3/system/monitor/overview

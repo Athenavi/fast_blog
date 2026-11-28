@@ -35,14 +35,17 @@
 """
 
 from datetime import datetime
+import os
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Request
+from fastapi.responses import PlainTextResponse
 
 from src.api.v3.common import response as resp
 from src.api.v3.common.response import ResponseModel
 from src.api.v3.core.deps import AuthControl, CurrentUser, DBSession
 from src.api.v3.core.permission import codes
 from src.api.v3.core.router_class import OperationLogRoute
+from src.utils.metrics import render_metrics
 from src.api.v3.modules.system.monitor.alert_channel_service import alert_channel_service
 from src.api.v3.modules.system.monitor.monitoring_service import (
     monitoring_alert_service,
@@ -66,6 +69,37 @@ from src.api.v3.modules.system.monitor.schema import (
 from src.api.v3.modules.system.monitor.service import monitor_service
 
 router = APIRouter(prefix="/monitor", tags=["system-monitor"], route_class=OperationLogRoute)
+
+
+# ─────────────────────────── Prometheus 指标导出 ───────────────────────────
+@router.get(
+    "/metrics",
+    summary="Prometheus 指标（文本 exposition 格式）",
+    include_in_schema=False,
+    response_class=PlainTextResponse,
+)
+async def prometheus_metrics(request: Request) -> PlainTextResponse:
+    """Prometheus 抓取端点。
+
+    **不走 v3 统一响应包装** —— Prometheus 要求纯文本 exposition 格式，塞进
+    `{code,msg,data}` 会让抓取器解析失败。所以 `include_in_schema=False`，
+    并且返回 `PlainTextResponse`。
+
+    鉴权：抓取器通常不带登录态，因此用共享密钥而不是 JWT。
+    设置环境变量 ``METRICS_TOKEN`` 后必须带 ``Authorization: Bearer <token>``；
+    未设置时放行（指标只含路由模板与计数，不含 ID / 用户 / 请求参数）——
+    生产环境建议设置，公网暴露时尤其如此。
+    """
+    expected = os.getenv("METRICS_TOKEN", "").strip()
+    if expected:
+        provided = request.headers.get("authorization", "").strip()
+        if provided != f"Bearer {expected}":
+            return PlainTextResponse("invalid metrics token\n", status_code=401)
+
+    return PlainTextResponse(
+        render_metrics(),
+        media_type="text/plain; version=0.0.4; charset=utf-8",
+    )
 
 
 @router.get("/overview", response_model=ResponseModel, summary="系统总览聚合")

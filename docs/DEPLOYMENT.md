@@ -428,6 +428,46 @@ curl -f http://localhost:3000/                     # 前端容器内（Node SSR�
 curl -f http://localhost:4321/health               # 经 nginx（默认形态）
 ```
 
+### 12.1 Prometheus 指标
+
+`GET /api/v3/system/monitor/metrics` 输出 Prometheus 文本格式（**不是** v3 的统一 JSON 包装）：
+
+```bash
+curl -s http://localhost:9421/api/v3/system/monitor/metrics | head
+```
+
+指标集：
+
+| 指标 | 类型 | 说明 |
+|---|---|---|
+| `fastblog_http_requests_total{method,path,status}` | counter | 按**路由模板**聚合（`/api/v3/content/article/{article_id}`），不是实际路径 |
+| `fastblog_http_request_duration_seconds` | histogram | 延迟分布，桶 5ms–10s |
+| `fastblog_http_in_flight_requests` | gauge | 正在处理的请求数 |
+| `fastblog_db_pool_checked_out` / `_size` / `_overflow` | gauge | 连接池 |
+| `fastblog_cache_hit_ratio` | gauge | 多级缓存命中率（0–1） |
+| `fastblog_process_uptime_seconds` / `_resident_memory_bytes` | gauge | 进程 |
+| `fastblog_worker_info{pid,ppid}` / `fastblog_info{version,environment}` | gauge | 标识 |
+
+**鉴权**：抓取器通常不带登录态，所以用共享密钥而不是 JWT。设置环境变量
+`METRICS_TOKEN` 后必须带 `Authorization: Bearer <token>`，未设置则放行
+（指标只含路由模板与计数，不含 ID / 用户 / 请求参数；公网暴露时建议务必设置）。
+
+```yaml
+# prometheus.yml
+scrape_configs:
+  - job_name: fastblog
+    metrics_path: /api/v3/system/monitor/metrics
+    authorization:
+      credentials: <METRICS_TOKEN>
+    static_configs:
+      - targets: ["fastblog.example.com:9421"]
+```
+
+> **多 worker 的已知限制**：`uvicorn --workers N` 时每个进程有独立的计数器，
+> Prometheus 抓到的是「处理该请求的那个 worker」的视角，数字不完整。
+> 要么把 `WORKERS` 设为 1（推荐给指标场景），要么等后续做 Redis 聚合。
+> 导出里的 `fastblog_worker_info{pid=...}` 可以一眼看出是哪个进程。
+
 常见问题定位：
 
 | 现象                               | 排查方向                                                                                                                         |
