@@ -1,8 +1,7 @@
 """告警推送渠道：把 ``monitoring_alerts`` 真实推送到外部渠道
 
 v3 的 ``system/monitor`` 已有告警 CRUD 与 SLA 计算，但**没有任何对外推送**；
-v2 的 ``shared/services/security/security_alert.py``（17.4KB）用 ``AlertChannel`` 抽象做了
-email / webhook / sms 三种渠道（其中 sms 只有 TODO，从未实现）。
+本模块补上推送。
 
 v3 落在 ``notification_integrations`` 真表上：
 
@@ -12,7 +11,15 @@ v3 落在 ``notification_integrations`` 真表上：
     邮件走 ``shared/services/notifications/email_service_integration``（SMTP 放线程池，不阻塞事件循环）
   - 推送结果写回 ``monitoring_alerts.notified_users``（JSON 列表：渠道 + 成败 + 摘要 + 时间）
 
-**明确不做**：短信渠道（v2 也只是 TODO，且库里没有短信网关配置表）。
+**为什么告警不走短信**（这是有意为之，不是缺口）：
+
+1. 短信**发送能力**已有 —— 由 ``plugins/sms-provider`` 插件提供（阿里云 / 腾讯云 / Twilio，
+   对外能力 ``send:custom:sms``，设置页在插件自己的后台页），核心不必再实现一遍。
+2. 但**告警推送**不适合短信：告警是高频、可重复、带技术细节的文本（含堆栈/指标名/阈值），
+   SMS 按条计费且有长度与模板限制；上游被告警打爆时短信成本会失控。
+   需要短信的人应当在插件里按业务事件触发，而不是把告警灌进 SMS。
+3. 因此 ``create_channel`` 对不在 ``PLATFORMS`` 里的平台**直接拒绝**（400 并列出可选值），
+   不会出现「配了却不生效」的静默失败。
 """
 
 import json
