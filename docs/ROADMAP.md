@@ -30,13 +30,19 @@
 - **动作**：在干净环境（无 venv）走一遍 `pip install -r requirements.txt` → `python main.py` → `/install` 配置 → 登录，把步骤写进 `docs/DEPLOYMENT.md` 的「二进制包部署」小节。
 - **验收**：干净机器 15 分钟内能起服务并登录；文档步骤与实际一致（逐条敲一遍）。
 
-### P0-3 清掉最后两块确认死代码
+### P0-3 清掉最后两块确认死代码 ✅ 已完成（2026-11-28，`-3,116` 行）
 | 文件 | 行数 | 证据 |
 |---|---|---|
-| `scripts/config_repair.py` | 882 | 全仓 0 引用（`git grep config_repair` 只命中自身与 CHANGELOG） |
-| `scripts/generate_routes.py` 的 `generation` 主流程 | ~1,298 | 输入 `config/routes.yaml` **不存在**；仅 `generate-model` 分支被 `tests/test_generate_routes_model.py` 覆盖 |
-- **动作**：删 `config_repair.py`；`generate_routes.py` 只保留 `generate-model` 路径（当前被文档推荐），删掉 Django Ninja / TypeScript / routes.yaml 驱动的三条死分支。
-- **验收**：`python -m scripts.generate_routes generate-model --help` 可用；全量测试通过；净减 ≥1,500 行。
+| `scripts/config_repair.py` | 882 | 全仓 0 引用 |
+| `scripts/generate_routes.py` | 1,298 | 输入 `config/routes.yaml` **不存在**（用户确认整个删除，不保留 `generate-model` 路径） |
+| `scripts/jinja_filters.py` | 176 | 只被 `generate_routes.py` 使用 |
+| `scripts/templates/*.jinja2` | 497 | 4 个模板只被 `generate_routes.py` 渲染 |
+| `tests/test_generate_routes_model.py` | 263 | 只测被删的生成器 |
+- **同时修正的文档**：`docs/DEVELOPMENT.md` 的目录树、数据模型流程（原写"models.yaml 是唯一权威，
+  用 generate_routes 生成骨架"）、命令清单、迁移数量（原写 7 个、实际 10 个）、两处指向已删
+  `frontend/web/README.md` 的引用；`tests/README.md` 的工具链行。
+- `config/models.yaml` **保留**：它不是死文件，`scripts/apply_tenant_scope.py` 仍以它为输入。
+  文档已改说明为「模型登记表，不再驱动代码生成」。
 
 ---
 

@@ -45,16 +45,16 @@ fast_blog/
 ├── config/
 │   ├── models.yaml          数据模型的唯一权威定义（见第 6 节）
 │   └── .env                 安装向导写入的配置（会被 alembic 与 settings 读取）
-├── frontend/web/            Nuxt 4.5 单工程（前台 SSR + 后台 CSR），详见 frontend/web/README.md
+├── frontend/web/            Nuxt 4.5 单工程（前台 SSR + 后台 CSR），约见本文第 5 节前端约定
 ├── plugins/                 插件与主题（metadata.json + plugin.py + frontend/）
 ├── themes/                  预留目录（当前为空）
 ├── cli/                     Typer 命令行（python -m cli）
-├── scripts/                 生成器与种子脚本（generate_routes、seed_rbac、seed_admin_menus…）
+├── scripts/                 种子与运维脚本（seed_rbac、seed_admin_menus、build_release…）
 ├── install.py               交互式安装/初始化脚本（环境自检 → .env → 迁移 → 种子 → 建用户）
 ├── mobile-app/              Capacitor 壳工程
 ├── tests/                   后端测试（pytest）
 ├── nginx/                   nginx.conf + conf.d/fastblog.conf
-├── alembic_migrations/      迁移（当前仅 1 个 baseline）
+├── alembic_migrations/      迁移（10 个，head c4e9a1b7d2f3）
 ├── vendor/FastApiAdmin/     上游参考实现（第三方，仅供对照，不参与构建）
 └── docs/                    本目录
 ```
@@ -81,7 +81,7 @@ python main.py --env dev                            # http://localhost:9421
 
 ```bash
 cd frontend/web
-npm ci --legacy-peer-deps      # 或 npm ci；两者都应能装上（见 frontend/web/README.md）
+npm ci --legacy-peer-deps      # 或 npm ci；两者都应能装上
 npm run dev                    # http://localhost:5173，/api 代理到 :9421
 ```
 
@@ -302,10 +302,11 @@ CRUD / service 层，那里拿不到 `Request`）。
 
 ## 6. 数据模型与迁移
 
-- **`config/models.yaml` 是数据模型的唯一权威**（237KB）。流程：写 yaml →
-  `python -m scripts.generate_routes generate-model --model X` 生成骨架 → 写 Alembic 迁移。**不要重新生成既有模型**
-  （会覆盖手工内容，例如加密字段包装）。
-- 迁移目录 `alembic_migrations/versions/` 共 **7 个**文件，起点是 baseline `8b7ecb6d053c_initial_full_schema`（
+- **模型代码在 `shared/models/<域>/<模型>.py`，手工维护**。`config/models.yaml`（240 KB）是模型的
+  **登记表**，供 `scripts/apply_tenant_scope.py`（批量加站点隔离）与人工对照使用，**不再驱动代码生成**。
+  新增模型的流程：写模型类 → 在 `models.yaml` 登记 → `alembic revision --autogenerate` 生成迁移。
+  给既有模型加列同样手工改（不要重新生成整个模型，会覆盖加密字段包装等手工内容）。
+- 迁移目录 `alembic_migrations/versions/` 共 **10 个**文件，起点是 baseline `8b7ecb6d053c_initial_full_schema`（
   `down_revision = None`）。
 - 迁移连哪个库由 **`config/.env`（`load_dotenv(..., override=True)`）** 决定；环境变量会被它覆盖。要临时指向别的库请设
   `DATABASE_URL`（优先级最高，且不在 `config/.env` 里）。
@@ -346,7 +347,7 @@ python -m alembic upgrade head                  # 迁移
 python -m scripts.seed_rbac                     # 同步 capability 与内置角色
 python -m scripts.seed_admin_menus --apply --grant-system-roles
 python -m scripts.create_user -u admin -r superadmin   # 按角色创建用户（--list-roles 查看可选角色）
-python -m scripts.generate_routes generate-model --model X   # 从 models.yaml 生成骨架
+python scripts/export_openapi.py --list                # 导出 API v3 路由清单 / OpenAPI 文档
 python -m cli --help                            # CLI（user / backup / cache / migrate / health / shell / upgrade）
 
 # 前端（cd frontend/web）
