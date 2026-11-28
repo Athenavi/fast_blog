@@ -22,7 +22,11 @@ from datetime import datetime, timedelta, timezone
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-import xmlsec
+
+#: 本文件用真的 XMLDSig 验签，必须有 xmlsec（原生扩展）。装不上时整体跳过，
+#: 而不是让整个测试会话在收集期 ImportError —— 「缺可选原生依赖」不该阻塞不相关的用例。
+xmlsec = pytest.importorskip("xmlsec", reason="缺 xmlsec（SAML 验签依赖），跳过 SAML 用例")
+
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa

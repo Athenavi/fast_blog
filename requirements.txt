@@ -109,7 +109,10 @@ graphql-core==3.2.8
 lxml==6.1.3
 
 # SAML 2.0 断言签名校验（src/api/v3/modules/system/integration/saml.py）
-#   xmlsec 底层需要 libxmlsec1；PyPI 的 manylinux wheel 已静态打包，无需系统包。
+#   xmlsec 底层需要 libxmlsec1；PyPI 对 Linux/macOS/Windows 主流平台都出了预编译 wheel
+#   （含 cp314-win_amd64），正常 `pip install -r requirements.txt` 即可，不需要系统包。
+#   它是**可选能力**：缺它时应用照常启动，只有 SAML 登录会被明确拒绝
+#   （saml.verify_assertion_signature 抛"未安装 xmlsec"），不会跳过验签。
 #   注意：它必须与 cryptography 兼容，改动 cryptography 版本时请一并回归 test_v3_saml.py
 xmlsec==1.3.17
 

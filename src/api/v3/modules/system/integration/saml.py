@@ -42,7 +42,21 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 from xml.etree import ElementTree as StdET  # noqa: F401  (保留：便于对照标准库行为)
 
-import xmlsec
+#: `xmlsec` 是 SAML **签名校验**才需要的原生扩展（底层依赖 libxmlsec1；PyPI 对主流平台
+#: 出预编译 wheel，但源码安装需要 C 工具链）。它缺的不是「可选功能」而是安全能力，
+#: 所以这里**降级到"拒绝该能力"**而不是"跳过校验"：
+#:   - 模块仍可导入 → 应用其它功能照常启动（`integration` 是登记模块，顶层 ImportError
+#:     会让 `register_v3_routes(fail_fast=True)` 中止整个应用，代价过大）；
+#:   - 真正走 SAML 断言校验时，`verify_assertion_signature` 直接抛错拒绝，
+#:     绝不在缺库的情况下放行任何断言。
+try:  # pragma: no cover - 分支取决于部署环境是否装得上 xmlsec
+    import xmlsec
+
+    XMLSEC_AVAILABLE = True
+except ImportError:  # pragma: no cover
+    xmlsec = None  # type: ignore[assignment]
+    XMLSEC_AVAILABLE = False
+
 from lxml import etree
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -181,7 +195,15 @@ def verify_assertion_signature(assertion: etree._Element, idp_cert_pem: str) -> 
       - 断言签名**恰好一个**（多个签名意味着可能被拼接）；
       - 断言 `Reference/@URI` 指向**当前这个 Assertion 的 ID** —— 这是防签名包装
         （XSW）的关键：否则攻击者可以保留合法签名、替换掉被签名的内容。
+
+    未安装 `xmlsec` 时**拒绝**（抛错），不是跳过校验 —— 缺库只影响 SAML 登录，
+    不应因此让整个应用起不来，但也绝不能在没验签的情况下放行断言。
     """
+    if not XMLSEC_AVAILABLE:
+        raise SamlValidationError(
+            "SAML 断言校验不可用：未安装 xmlsec（pip install 'xmlsec==1.3.17'）"
+        )
+
     signatures = [c for c in assertion if c.tag == f"{{{NS_DS}}}Signature"]
     if len(signatures) != 1:
         raise SamlValidationError(f"Assertion 的签名数量为 {len(signatures)}，应为 1")
