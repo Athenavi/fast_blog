@@ -75,6 +75,56 @@ docker compose exec backend python -m alembic upgrade head   # 镜像内含 alem
 
 该形态下 nginx 只监听 HTTP 80，无 TLS、无 Redis 密码、`WORKERS=1`，适合内网或反代后端场景（`docker-compose.yml`）。
 
+### 3.1 不使用 Docker：从发布包直接运行
+
+发布包（`fastblog-v<version>.zip`）只含**源码与已构建的前端产物**，**不含 Python 依赖、不含虚拟环境**。
+解压后必须先装依赖，否则 `python main.py` 会在启动时直接退出：
+
+```
+ModuleNotFoundError: No module named 'xmlsec'
+→ integration.controller 导入失败 → 应用中止
+```
+
+（这类报错不是缺功能，是缺依赖。逐个补装很麻烦，直接装全量即可。）
+
+```bash
+# 1) 解压
+unzip fastblog-v1.261127.01.zip && cd fastblog-v1.261127.01
+
+# 2) 装依赖（Python 3.11+，实测基线 3.14）
+python -m venv .venv
+#   Windows:  .venv\Scripts\activate
+#   Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 3) 生成配置：至少填 SECRET_KEY 与 DB_PASSWORD（见第 6 节）
+cp .env.example .env
+
+# 4) 数据库迁移（需要一个可连的 PostgreSQL 16）
+alembic upgrade head
+
+# 5) 启动后端（默认 0.0.0.0:9421）
+python main.py
+```
+
+前端产物已在包内 `frontend/.output`，用 Node 直接跑：
+
+```bash
+cd frontend && node .output/server/index.mjs     # 默认 3000
+```
+
+**常见启动失败**
+
+| 报错 | 原因 | 处理 |
+|---|---|---|
+| `No module named 'xmlsec'` / `'typer'` / `'yaml'` … | 没装依赖（发布包不含） | `pip install -r requirements.txt` |
+| `Failed building wheel for http-ece`（Windows） | `pywebpush` 的 C 扩展没有预编译 wheel，需要 C 工具链 | 临时注释掉 `requirements.txt` 里的 `pywebpush==2.3.0` 再装；Web Push 不可用，其余功能正常。容器镜像内可正常构建 |
+| `未设置的变量: DB_NAME` 后仍继续启动 | 属于「安装向导模式」提示，不是错误 | 访问 `/install` 完成数据库配置，或补齐 `.env` |
+| `alembic: command not found` | 未激活虚拟环境 | 用 `python -m alembic upgrade head` |
+
+> 依赖只需装一次。`python install.py --check` 可自检环境（Python 版本、依赖、`.env`、数据库连通性），
+> 但它**不会**替你装包，`--install-deps` 才会。
+
 ---
 
 ## 4. 生产部署
@@ -360,6 +410,11 @@ repository = ...
 
 发布包由 `scripts/build_release.py` 生成（`fastblog-v<version>.zip` + checksums + `RELEASE_NOTES.md`），CI 在打 tag 时执行（
 `.github/workflows/release.yml`），产物通过 GitHub Release 分发。
+
+包内布局：后端源码（`src/`、`shared/`、`config/`、`static/`、`docs/`、`scripts/`）、前端源码与
+已构建产物（`frontend/.output`）、`main.py`、`requirements.txt`、`version.txt`、`.env.example`、
+启动脚本（`start.sh` / `start.bat`）、`CHECKSUMS.json`。**不含** Python 依赖、虚拟环境、
+`node_modules`、`__pycache__`。直接运行的方式见第 3.1 节。
 
 ---
 

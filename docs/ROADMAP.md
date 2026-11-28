@@ -25,10 +25,14 @@
 - **动作**：看 Actions 结果。若 `http-ece` 编译失败 → 把 `pywebpush` 移入 `[project.optional-dependencies].webpush`，主 `requirements.txt` 变成零编译依赖。
 - **验收**：`ci.yml` 全绿（lint / test-quick / test-full / test-frontend / test-backend / security / docker）。
 
-### P0-2 发布包可用性回归
-- **现状**：`release/` 里的 14.89 MB zip 是遗留项修复前构建的；上一轮暴露出「解压即跑」会缺依赖且启动失败的体验问题。
-- **动作**：在干净环境（无 venv）走一遍 `pip install -r requirements.txt` → `python main.py` → `/install` 配置 → 登录，把步骤写进 `docs/DEPLOYMENT.md` 的「二进制包部署」小节。
-- **验收**：干净机器 15 分钟内能起服务并登录；文档步骤与实际一致（逐条敲一遍）。
+### P0-2 发布包可用性回归 ⏳ 文档已完成，待干净机器实测
+- **现状**：`release/` 里的 zip 是遗留项修复前构建的；上一轮暴露出「解压即跑」会缺依赖且启动失败的体验问题。
+- **已完成**：`docs/DEPLOYMENT.md` 新增 §3.1「不使用 Docker：从发布包直接运行」——写明发布包不含
+  Python 依赖、给出五步流程、列出四条实际踩到的启动失败与处理（缺 xmlsec/typer、Windows 上
+  `http-ece` 编译失败、`DB_NAME` 提示、`alembic` 不在 PATH）；§11 补了包内布局与「不含什么」。
+  本地按最新代码重建并核对包内容（3,425 条目 / 14.86 MB）。
+- **待做**：在没有 venv 的干净机器上照文档逐条敲一遍，确认 15 分钟内能起服务并登录。
+- **验收**：文档步骤与实际一致（逐条执行无偏差）。
 
 ### P0-3 清掉最后两块确认死代码 ✅ 已完成（2026-11-28，`-3,116` 行）
 | 文件 | 行数 | 证据 |
