@@ -67,6 +67,40 @@
 - **验收**：每个文件拆完后单文件 ≤600 行；拆分前后 `pytest` 全绿、`type-check` + `build` 通过；README「代码规模」无需改动。
 - **风险**：纯重构无行为变化，但要防"搬家时顺手改逻辑"。建议一个文件一个 PR，diff 只看"移动 + 引用路径"。
 
+#### P1 实际进度与剩余清单（2026-11-28 实测）
+
+后端 4 个已完成：`translation/service.py` 1584→620、`backup_service.py` 1253→149、
+`public_upload.py` 1219→217、`scripts/cli.py` 1071→195。
+
+但**拆分后仍有 33 个 ≥600 行的 Python 文件**（不含 3 个测试文件与 alembic 迁移）—— 这条清单
+比 ROADMAP 原先列的 Top 7 大得多。不按"行数一刀切"排期，改按「行数 × 变更频率」排：
+
+| 行数 | 文件 | 备注 |
+|---|---|---|
+| 880 | `src/app.py` | 应用入口，中间件/路由注册集中处；拆分收益高但风险也最高，建议最后做 |
+| 845 | `content/yjs/service.py` | 协作 CRDT |
+| 829 | `system/oauth/service.py` | OAuth/OIDC |
+| 819 | `plugins/plugin_manager/core.py` | 插件加载与生命周期 |
+| 819 | `content/article/service.py` | 文章主链路 |
+| 811 | `scripts/scaffold_generator.py` | 只有 CLI 用 |
+| 805 | `shared/services/integrations/migration_service.py` | 与 `ops/migration` 有重叠嫌疑 |
+| 802 | `system/workflow/service.py` | 审批流 |
+| 798 | `commerce/shop/service.py` | 商城 |
+| 784 | `shared/services/users/session_management_service.py` | 会话 |
+| 779 | `shared/services/payment/tax_compliance.py` | 税务（疑似零引用，先确认存活） |
+| 772 | `shared/services/ai/content_creator.py` | AI 生成 |
+| 763 | `analytics/report/service.py` | 报表 |
+| 762 | `ops/cdn/remote.py` | CDN 远端适配 |
+| 740 | `chat/web_push/service.py` | 推送 |
+| 737 | `shared/services/seo/seo_service.py` | 疑似 v2 遗留，先确认存活 |
+| 700 | `content/media/service.py` | 媒体（刚加过 thumbnail 端点） |
+| 683～606 | `system/edge`、`ops/migration/importers`、`shared/services/plugins/plugin_manager/manifest`、`shared/services/payment/order_management`、`ops/upgrade/executor`、`shared/services/widgets/widget_manager/service`、`shared/services/compliance/compliance_service`、`content/amp/service`、`shared/services/ai/core_skills`、`src/extensions.py`、`shared/services/core/membership`、`utils/security/safe`、`shared/services/integrations/wordpress_import` | 同批处理 |
+
+**先做存活确认的**：`tax_compliance`、`seo_service`、`core_skills`、`order_management`、`migration_service`
+在遗留项 4 的勘察里都属于「仅被 `__init__.py` 再导出」那一档 —— 先确认是不是死代码，是就直接删，
+不是再拆。拆一个 800 行文件和一个删一个 800 行文件，收益一样但风险差一个数量级。
+
+
 ---
 
 ## P2 · 质量治理（4–6 人日）
