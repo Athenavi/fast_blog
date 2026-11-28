@@ -62,7 +62,7 @@
 | `src/utils/upload/public_upload.py` | **1219** | 拆 `processors/{image,video,audio}.py` + `upload_flow.py`；`FileProcessor` 现在一个类扛了四种媒体 |
 | `frontend/web/src/api/index.ts` | **1069** | 113 条 re-export + 89 个类型块；按域拆成 `api/index.ts`（只 re-export）+ `api/types/*.ts`，并修掉与 `api/modules/adminMenu.ts` 重复定义的 `MENU_TYPE_*` |
 | `frontend/web/src/pages/content/media.vue` | 1029 | 拆 `MediaTree` / `MediaGrid` / `MediaList` / `MediaDetailDrawer` 四个组件（现在四块视图挤在一个 SFC） |
-| `scripts/cli.py` | 1071 | 命令实现搬进 `cli/commands/*`（已有 7 个），CLI 只留注册与参数 |
+| `scripts/cli.py` | 1071 | ✅ **已完成**：拆成 `scripts/cli_commands/`（project 205 / db 196 / plugin 168 / user 156 / theme 110 / cache 76 / generate 73），`cli.py` 只留 argparse 注册（191）。顺带删掉 `generate_model` 空壳（它指向已删的 `apps/`）并改为提示新流程。**两套 CLI 并存（`cli/` Typer 与 `scripts/cli.py` argparse）仍未合并** —— 那是行为变更（命令签名不同），需单独立项 |
 
 - **验收**：每个文件拆完后单文件 ≤600 行；拆分前后 `pytest` 全绿、`type-check` + `build` 通过；README「代码规模」无需改动。
 - **风险**：纯重构无行为变化，但要防"搬家时顺手改逻辑"。建议一个文件一个 PR，diff 只看"移动 + 引用路径"。
