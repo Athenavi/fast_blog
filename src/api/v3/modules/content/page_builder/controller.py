@@ -2,6 +2,7 @@
 
 ::
 
+    GET    /api/v3/content/page-builder/public/slug/{slug}  公开读（无鉴权，仅已发布）
     GET    /api/v3/content/page-builder                     搭建页面列表（分页 + keyword + is_published 过滤）
     POST   /api/v3/content/page-builder                     新建搭建页面
     GET    /api/v3/content/page-builder/{page_id}           搭建页面详情（含块数据）
@@ -10,7 +11,9 @@
     POST   /api/v3/content/page-builder/{page_id}/publish   发布 / 撤回（body ``{is_published: bool}``）
 
 权限码：``module_content:page_builder:view/create/edit/delete``。
-``blocks_data`` 入参为块对象数组，落库 json.dumps，出参解析回数组。
+
+``blocks_data`` 入参为块对象数组，落库前经 ``blocks.normalize_blocks()`` 归一化
+（未知类型/字段丢弃、URL 协议校验），出参解析回数组。区块契约见 ``blocks.py``。
 """
 
 
@@ -31,6 +34,19 @@ from src.api.v3.modules.content.page_builder.service import page_builder_service
 router = APIRouter(
     prefix="/page-builder", tags=["content-page-builder"], route_class=OperationLogRoute
 )
+
+
+# ─────────────────────────── 公开读（前台渲染器数据源）───────────────────────────
+# 放在 `/{page_id}` 之前：后者是 int 路径参数，`/public/slug/x` 不会误匹配，
+# 但按「公开接口靠前」的顺序写能让 OpenAPI 里的分组更清楚。
+@router.get(
+    "/public/slug/{slug}",
+    response_model=ResponseModel,
+    summary="按 slug 取公开的搭建页面（无鉴权）",
+)
+async def public_page_by_slug(slug: str, db: DBSession) -> dict:
+    """前台 `/p/[slug]` 的数据源。只返回 ``is_published=True`` 的页面，其余 404。"""
+    return resp.success(await page_builder_service.public_detail_by_slug(db, slug))
 
 
 @router.get("", response_model=ResponseModel, summary="搭建页面列表")

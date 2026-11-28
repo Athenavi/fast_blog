@@ -1,7 +1,9 @@
 """page_builder 模块业务逻辑：可视化页面搭建管理
 
-- ``blocks_data``：入参块数组，落库 ``json.dumps``，出参由 ``PageBuilderOut`` 解析回数组
+- ``blocks_data``：入参块数组，落库前经 :mod:`blocks` 归一化后 ``json.dumps``，
+  出参由 ``PageBuilderOut`` 解析回数组
 - ``slug`` 唯一（DB unique 索引），冲突抛 ``ConflictError``（409）；创建后锁定
+- 公开读：``public_detail_by_slug`` 只放行已发布页面（前台渲染器的数据源）
 """
 
 import json
@@ -10,6 +12,7 @@ from datetime import datetime
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.api.v3.core.exceptions import ConflictError, NotFoundError
+from src.api.v3.modules.content.page_builder.blocks import normalize_blocks
 from src.api.v3.modules.content.page_builder.crud import page_builder_crud
 from src.api.v3.modules.content.page_builder.schema import (
     PageBuilderCreate,
@@ -23,7 +26,12 @@ def _to_out(row) -> dict:
 
 
 def _dump_blocks(blocks) -> str:
-    return json.dumps(blocks or [], ensure_ascii=False)
+    """写入前归一化：未知区块类型/未知字段丢弃，URL 只放行 http(s) 与站内相对路径。
+
+    契约与清洗规则集中在 :mod:`blocks`。这里是**最后一道防线** —— 旧版编辑器、
+    手工请求、被篡改的存档都可能写进任意结构，而前台渲染器要消费它。
+    """
+    return json.dumps(normalize_blocks(blocks or []), ensure_ascii=False)
 
 
 class PageBuilderService:
@@ -91,6 +99,17 @@ class PageBuilderService:
             db, row, {"is_published": is_published, "updated_at": datetime.now()}
         )
         return _to_out(updated)
+
+    async def public_detail_by_slug(self, db: AsyncSession, slug: str) -> dict:
+        """前台按 slug 取已发布页面（无鉴权）。
+
+        与 ``content/page`` 的 ``public/slug/{slug}`` 同一鉴权模型：只放行
+        ``is_published=True``，未发布一律 404 —— 不暴露草稿是否存在。
+        """
+        row = await page_builder_crud.get_by(db, slug=slug)
+        if row is None or not row.is_published:
+            raise NotFoundError("页面不存在或未发布")
+        return _to_out(row)
 
 
 page_builder_service = PageBuilderService()

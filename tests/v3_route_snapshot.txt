@@ -242,6 +242,7 @@ GET /api/v3/content/media/{media_id}/thumbnail
 GET /api/v3/content/media/{media_id}/variant/{name}
 GET /api/v3/content/page
 GET /api/v3/content/page-builder
+GET /api/v3/content/page-builder/public/slug/{slug}
 GET /api/v3/content/page-builder/{page_id}
 GET /api/v3/content/page/detail/{page_id}
 GET /api/v3/content/page/list
