@@ -40,10 +40,13 @@ pyotp==2.9.0
 qrcode[pil]==8.1.0
 
 # Web Push（chat/web_push 服务端推送）
-#   Windows 下没有 pywebpush 的预编译 wheel，其依赖 http-ece 需要本地编译；
-#   本地开发若无 C 工具链，可跳过本包（推送功能不可用，其余功能不受影响），
-#   容器镜像（python:3.14-slim 已装 build-essential）内可正常安装。
-pywebpush==2.5.0
+#   版本上限是硬约束，别随手升：pywebpush >= 2.4 要求 `cryptography>=47`，而本项目钉
+#   `cryptography==44.0.0`（xmlsec 1.3.17 的兼容基线，动它需一并回归 test_v3_saml.py）。
+#   2.3.0 是最后一个只要 `cryptography>=2.6.1` 的版本，对外 API
+#   （`webpush` / `WebPushException`，见 shared/services/chat/web_push_service.py）一致。
+#   Windows 下 http-ece 无预编译 wheel，本地装不上不影响其余功能；CI 的 ubuntu 镜像
+#   有编译器，可正常构建。
+pywebpush==2.3.0
 
 # Caching
 redis==8.0.0
