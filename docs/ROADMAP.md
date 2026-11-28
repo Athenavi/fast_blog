@@ -160,16 +160,141 @@ dependabot 现开 9 个分支，建议分三档处理：
 
 ---
 
+## 功能路线（F1–F4）
+
+> 只列**有证据的缺口**：要么是"设施齐全只差最后一环"的半成品闭环，要么是运维/产品上确实缺的能力。
+> 不写"再做一个大功能"式的空想。每条都附了当前的实测证据。
+
+### 判断依据（2026-11-28 勘察）
+
+| 项目 | 实测 |
+|---|---|
+| v3 后端 | 11 域 / 100 模块 / 65,501 行 |
+| 前端页面 | 93 个（system 25、content 13、ops 11…） |
+| 前端组件 | admin 42、editor 10、site 63、ui 12 |
+| 已具备能力 | 创作（编辑器 + Yjs 协作）、审核、多平台发布、RSS/sitemap（`analytics/seo/feed.py`）、关注流、VIP/打赏/商城、积分勋章、备份（含云与增量）、进程监督、在线升级、CDN、数据迁移、GDPR、第三方集成 |
+
+结论：**能力面已经很宽**。真正的问题不是"缺功能"，而是有几个功能**建了但闭环没接上** —— 投入小、见效快，优先级应该高于新功能。
+
+---
+
+### F1 · 打通三个半成品闭环（1–2 周，最高性价比）
+
+#### F1-1 页面构建器：编辑器能建，前台看不到 ⭐ 最严重
+
+证据：
+- 后端 `content/page_builder`：6 个路由，**全部是管理端点**（列表 / 新建 / 详情 / 更新 / 删除 / 发布），
+  **没有公开读端点** —— 前台连数据都拿不到
+- 数据格式 `blocks_data: list[dict]`，后端注释明写"块对象结构由前端定义，后端只透传"
+- 前端只有 `pages/content/page-builder.vue`（493 行，编辑器）+ `api/modules/pageBuilder.ts`（API 客户端），
+  **没有任何组件消费 `blocks_data`**
+- 前台 `pages/p/[slug].vue` 渲染的是**另一条线**（`content/page` 的 `content` 字段，纯 HTML），两者不相通
+
+也就是说：运营在后台拖出页面、点了发布，访问 `/p/<slug>` 看到的不是它。
+
+要做：
+1. **定义区块契约**（前端 + 后端共用）：`{type, id, props, children?}`，先支持
+   `hero / richtext / image / gallery / cta / video / embed / columns / divider / spacer` 十种
+2. 前端 `components/blocks/*.vue`：每种区块一个 SSR 安全组件（**不用 v-html**，props 逐字段渲染）
+3. 公开读端点 `GET /api/v3/content/page-builder/public/slug/{slug}`（只返回 `is_published=true`，
+   与 `content/page` 的 `public/slug` 同一鉴权模型）
+4. 前台路由分流：`p/[slug]` 先查 page_builder，命中走区块渲染器，否则回落 `content/page`
+5. 后端加区块结构校验（现在是 `list[dict]` 全透传，脏数据会一路灌到渲染器）
+
+验收：后台拖 10 种区块 → 发布 → 前台 SSR 输出对应 DOM（`curl` 可见，无需 JS）；未发布返回 404；
+缺字段的脏块不导致 500。
+
+#### F1-2 AI 生成结果落不到草稿箱
+
+证据：`ai/skill/builtin.py:198` 的 `content_creator` 有真实 LLM 调用（复用 `ai/config` + `ai/llm` +
+`workflow/tasks` 的提示词），但**只把文本返回给调用方**，全仓无 `insert(Article)` —— 生成完还得手工复制。
+
+要做：skill 增加可选的 `persist: {as: "article_draft", category_id, tags}`，生成结果直接落
+`Article(status=draft)` 并返回 `article_id`；后台 AI 页面加"存为草稿"按钮。
+
+验收：调一次 skill → 草稿箱出现文章，正文/摘要/标签都在，状态是 draft 不是 published。
+
+#### F1-3 容器内备份跑不了
+
+证据：`Dockerfile` 只装了 `libpq5`（**运行时库**），没装 `postgresql-client` —— 容器里没有
+`pg_dump` / `pg_restore`。而 `backup_db.py` 的两个核心方法正是调它们。
+
+要做：Dockerfile 装 `postgresql-client`（注意与 `libpq5` 版本对齐）；补一条容器内的备份→恢复
+端到端验证（现有 32 个备份测试都在宿主机跑，覆盖不到这个）。
+
+验收：`docker compose exec backend python -m cli db backup`（或对应入口）产出可恢复的 dump。
+
+---
+
+### F2 · 可观测性（3–5 天）
+
+#### F2-1 没有任何指标导出
+
+证据：全仓无 `/metrics`、无 `prometheus_client`；`ops/supervisor` 的 `health/metrics` 是进程状态，不是业务指标。
+
+要做：
+1. `GET /api/v3/system/monitor/metrics`，Prometheus 文本格式（`prometheus_client` 或手写 exposition）
+2. 最小指标集：`http_requests_total{method,path,status}`、`http_request_duration_seconds`（histogram）、
+   `db_pool_in_use`、`cache_hit_ratio`、`queue_depth`
+3. 业务指标：`articles_published_total`、`orders_paid_total`、`comments_created_total`
+4. 现有 `performance_tracker` / `slow_query_logger` 的数据已经有，接出来即可
+
+验收：`curl /api/v3/system/monitor/metrics` 输出合法 exposition 格式；Prometheus 能抓。
+
+#### F2-2 SMS 渠道（或明确砍掉）
+
+证据：`alert_channel_service.py` 开头写明"email / webhook / sms 三种渠道（其中 sms 只有 TODO，从未实现）"，
+且库里没有短信网关配置表。
+
+两条路，选一条：
+- **砍掉**：从 schema/前端/文档移除 sms 选项，避免"配了不生效" —— 半天
+- **实现**：加 `sms_provider` 配置表 + provider 抽象（阿里云/腾讯云），走插件而非核心 —— 3–5 天
+
+建议先砍掉（明确边界比半成品好），有真实需求再按插件加。
+
+---
+
+### F3 · 内容消费端增强（2–3 周）
+
+前置：需要产品侧确认优先级，这里只列有代码依据的候选。
+
+1. **主题系统闭环**：`components/site/ThemePage.vue`（88 行）+ `pages/extension/theme.vue`（管理页）+
+   两个主题插件（`magazine`、`modern-minimal`）。需核实：主题切换后前台是否真的换版式，
+   还是只换了配色。这是内容型产品的门面。
+2. **全站搜索**：`pages/search.vue`（107 行）+ `analytics/search.vue`（搜索分析）；
+   后端有 `meilisearch-python-sdk` 依赖，需核实是"真接了 Meilisearch"还是"只有页面"。
+3. **订阅/Newsletter**：`plugins/newsletter` 是插件，核心无订阅者管理；`marketing/form` 可承载表单。
+   若要做"邮件列表 + 定时推送"，需要订阅者表 + 退订 + 发送队列。
+
+---
+
+### F4 · 多租户运营（按需）
+
+证据：多租户已在 `system/site`（11 路由 / 99 行 service，很薄）+ 全表 `site_id` 隔离 +
+迁移 `e5f1b8c93a07`。隔离做完了，**运营能力没做**：没有站点配额、没有用量统计、没有跨站点复制。
+
+候选：站点级配额（文章数 / 存储 / API 调用）、用量看板、内容跨站点复制、站点级主题与配置继承。
+
+---
+
 ## 建议的推进顺序
 
 ```
-第 1 周   P0-1 P0-2 P0-3        ← 先把"发布可用"钉牢
-第 2 周   P1 前 3 个巨型文件     ← seo.vue / translation service / backup_service
-第 3 周   P1 后 4 个 + P2-4     ← 剩余拆分 + ruff 基线清零
-第 4 周   P2-1 P2-2 P2-5        ← 覆盖率、假测试、体积
-待环境    P2-3                  ← a11y（需要能跑的实例）
-按业务    P3-1 … P3-4
-常驻      依赖更新
+已完成   P0-1 P0-2 P0-3  +  P1 后端 4 个巨型文件（translation / backup / public_upload / cli）
+第 1 周  F1-1 页面构建器闭环       ← 唯一"功能建好却用不了"的硬伤，优先
+第 2 周  F1-2 AI 落草稿 + F1-3 容器备份 + F2-1 指标端点
+第 3 周  F2-2 SMS 决策 + 剩余 ruff 基线（P2-4）
+第 4 周  P2-1 覆盖率 / P2-2 假测试 / P2-5 前端体积
+待环境   P2-3 a11y（需要能跑的实例）
+评估后   F3 内容消费端、F4 多租户运营
+常驻     依赖更新
+暂缓     P1 剩余 29 个 ≥600 行文件（先做其中 5 个的存活确认）
 ```
 
 每个任务一个 PR；P1 的拆分类 PR 必须满足「单文件 ≤600 行 + 全量测试绿 + type-check/build 绿」三条才能合。
+
+> **注**：`CHANGELOG.md` 的「已知限制」章节已部分过时 —— 缩略图 URL、`svg_sanitizer` 收敛、
+> 类型注解现代化、v2 遗留服务四项已在 2026-11-28 处理完毕；且它列的
+> `system/translation.vue`(1773) 与 `system/monitoring.vue`(1581) 实际已是 **115 / 109 行**
+> （已被拆过），`analytics/seo.vue`(1804) 才是唯一真正未拆的巨型页。下次发版时一并更正。
+
