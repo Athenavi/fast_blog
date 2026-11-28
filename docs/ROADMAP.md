@@ -57,7 +57,7 @@
 | 文件 | 行数 | 建议 |
 |---|---|---|
 | `frontend/web/src/pages/analytics/seo.vue` | **1804** | 12 个 tab 各成 `components/admin/seo/*.vue`，页面只剩 tab 编排 + 共享筛选；顺带把 `seo` 的 12 个 API 调用收敛到 `api/modules/seo.ts` |
-| `src/api/v3/modules/system/translation/service.py` | **1584** | 按能力拆 4 个：`bundle`（词条读写在 `locales`）、`memory`（翻译记忆）、`mt`（机器翻译客户端）、`progress`（进度统计）；现有 `translation_manager/*` 已按此分层，service 只做编排 |
+| `src/api/v3/modules/system/translation/service.py` | **1584** | ✅ **已完成**：拆为 `constants`(240) + `providers`(212) + `text_utils`(267) + `progress`(167) + `formatting`(143) + `io_formats`(257)，`service.py` 只留 `TranslationService` 编排层（630 = 实现 568 + 再导出 62）。保留再导出是因为 controller 与测试直接 `from ...service import X` 已是既有契约 |
 | `shared/services/system/backup_service.py` | **1253** | 拆 `full` / `incremental` / `cloud`（S3·OSS 上传与 SigV4 已独立在 `ops/backup/cloud.py`）/ `restore` |
 | `src/utils/upload/public_upload.py` | **1219** | 拆 `processors/{image,video,audio}.py` + `upload_flow.py`；`FileProcessor` 现在一个类扛了四种媒体 |
 | `frontend/web/src/api/index.ts` | **1069** | 113 条 re-export + 89 个类型块；按域拆成 `api/index.ts`（只 re-export）+ `api/types/*.ts`，并修掉与 `api/modules/adminMenu.ts` 重复定义的 `MENU_TYPE_*` |
