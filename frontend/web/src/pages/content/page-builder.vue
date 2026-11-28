@@ -54,15 +54,20 @@ const formVisible = ref(false)
 const editingId = ref<number | null>(null)
 const saving = ref(false)
 
-/** 块对象（后端契约：blocks_data 为对象数组，块类型取 block.type，缺失显示 unknown） */
-type PageBlock = Record<string, unknown>
+/**
+ * 编辑器里的原始块（**未归一化**的自由结构）。
+ *
+ * 与 `api/modules/pageBuilder` 导出的 `PageBlock`（契约化联合类型）区分开：
+ * 编辑器允许用户手填任意 type/props，落库前后端 `normalize_blocks()` 会做归一化与清洗。
+ */
+type RawBlock = Record<string, unknown>
 
 const form = reactive<{
   title: string;
   slug: string;
   template_name: string;
   is_published: boolean;
-  blocks: PageBlock[]
+  blocks: RawBlock[]
 }>({
   title: '',
   slug: '',
@@ -157,7 +162,7 @@ function blockCount(row: PageBuilderItem): number {
   return Array.isArray(row.blocks_data) ? row.blocks_data.length : 0
 }
 
-function blockTypeOf(block: PageBlock | null | undefined): string {
+function blockTypeOf(block: RawBlock | null | undefined): string {
   const value = block?.['type']
   return typeof value === 'string' && value.trim() ? value.trim() : 'unknown'
 }
@@ -197,7 +202,7 @@ function applySource(): boolean {
       ElMessage.warning(t('admin.content.pageBuilder.blockMustBeObject'))
       return false
     }
-    form.blocks = parsed as PageBlock[]
+    form.blocks = parsed as RawBlock[]
     return true
   } catch (error) {
     ElMessage.warning(t('admin.common.configInvalidJson', {message: (error as Error).message}))
@@ -237,7 +242,7 @@ function saveBlock() {
     ElMessage.warning(t('admin.content.pageBuilder.blockTypeRequired'))
     return
   }
-  let content: PageBlock = {}
+  let content: RawBlock = {}
   const text = blockForm.content.trim()
   if (text) {
     try {
@@ -246,13 +251,13 @@ function saveBlock() {
         ElMessage.warning(t('admin.content.pageBuilder.blockMustBeObject'))
         return
       }
-      content = parsed as PageBlock
+      content = parsed as RawBlock
     } catch (error) {
       ElMessage.warning(t('admin.common.configInvalidJson', {message: (error as Error).message}))
       return
     }
   }
-  const block: PageBlock = {...content, type: blockForm.type.trim()}
+  const block: RawBlock = {...content, type: blockForm.type.trim()}
   if (blockEditingIndex.value === null) {
     form.blocks.push(block)
   } else {
