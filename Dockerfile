@@ -44,11 +44,20 @@ WORKDIR /app
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends \
     libpq5 \
+    postgresql-client \
     tini \
     gosu \
     ffmpeg \
     && rm -rf /var/lib/apt/lists/* \
     && adduser --disabled-password --gecos '' --home /app appuser
+
+# 为什么装 postgresql-client 而不只是 libpq5：
+#   `shared/services/system/backup_db.py` 的备份/恢复直接调 `pg_dump` / `pg_restore`
+#   子进程，libpq5 只提供客户端**库**，没有这两个可执行文件 —— 于是容器内点「备份」
+#   会以 FileNotFoundError 失败，而宿主机上跑测试完全发现不了（那里有系统 pg 客户端）。
+# 版本约束：pg_dump 必须 **>= 服务端大版本**（compose 里是 postgres:16-alpine）。
+#   python:3.14-slim 基于 Debian trixie，postgresql-client 是 17 —— 满足。
+#   将来把 postgres 镜像升到 18 时，这里要一起升级（否则 pg_dump 会报 server version mismatch）。
 
 # Copy Python packages from builder, then clean up non-runtime artifacts
 COPY --from=builder /install /usr/local

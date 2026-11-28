@@ -321,18 +321,23 @@ class ArticleService:
             await db.commit()
 
         await self._invalidate(article.id)
-        await _emit_article_event(
-            "article.published",
-            ArticlePublishedPayload(
-                article_id=article.id,
-                slug=article.slug or "",
-                title=article.title or "",
-                author_id=article.user or 0,
-                excerpt=article.excerpt or "",
-                tags=[t for t in (article.tags_list or "").split(";") if t],
-                category_id=article.category,
-            ),
-        )
+
+        # 只有**真正发布**才通知订阅方。此前这里无条件 emit，于是「新建草稿」也会触发
+        # `article.published` —— 订阅方是 newsletter（给订阅者群发邮件）、积分系统（+10 分）
+        # 与 SEO 插件（生成元信息），草稿触发它们属于误发。
+        if payload.status == STATUS_PUBLISHED:
+            await _emit_article_event(
+                "article.published",
+                ArticlePublishedPayload(
+                    article_id=article.id,
+                    slug=article.slug or "",
+                    title=article.title or "",
+                    author_id=article.user or 0,
+                    excerpt=article.excerpt or "",
+                    tags=[t for t in (article.tags_list or "").split(";") if t],
+                    category_id=article.category,
+                ),
+            )
         return await self.get_article(db, article.id)
 
     async def update_article(
@@ -589,6 +594,8 @@ class ArticleService:
             db, article, scope_user=scope_user, others_code=C.ARTICLE_EDIT_OTHERS
         )
 
+        was_published = article.status == STATUS_PUBLISHED
+
         if publish:
             # 审批闸门：待审 / 被驳回 / 该类型被配置为必须审批但尚未通过 → 拒绝（真实查 approval_records）
             await ensure_publish_allowed(
@@ -604,6 +611,23 @@ class ArticleService:
 
         article = await article_crud.update(db, article, data)
         await self._invalidate(article_id)
+
+        # 草稿 → 发布时才补发 `article.published`（与 create_article 的条件互补）：
+        # 此前发布动作只发 `article.updated`，于是「先存草稿、过几天发布」这条最常见的
+        # 路径**永远**不会通知 newsletter / 积分 / SEO —— 只有「新建即发布」才会。
+        if publish and not was_published:
+            await _emit_article_event(
+                "article.published",
+                ArticlePublishedPayload(
+                    article_id=article.id,
+                    slug=article.slug or "",
+                    title=article.title or "",
+                    author_id=article.user or 0,
+                    excerpt=article.excerpt or "",
+                    tags=[t for t in (article.tags_list or "").split(";") if t],
+                    category_id=article.category,
+                ),
+            )
         return to_out(article)
 
     async def reorder(

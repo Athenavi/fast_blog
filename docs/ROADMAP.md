@@ -204,25 +204,41 @@ dependabot 现开 9 个分支，建议分三档处理：
 验收：后台拖 10 种区块 → 发布 → 前台 SSR 输出对应 DOM（`curl` 可见，无需 JS）；未发布返回 404；
 缺字段的脏块不导致 500。
 
-#### F1-2 AI 生成结果落不到草稿箱
+#### F1-2 AI 生成结果落不到草稿箱 ✅ 已完成（2026-11-28）
 
-证据：`ai/skill/builtin.py:198` 的 `content_creator` 有真实 LLM 调用（复用 `ai/config` + `ai/llm` +
+证据：`ai/skill/builtin.py` 的 `content_creator` 有真实 LLM 调用（复用 `ai/config` + `ai/llm` +
 `workflow/tasks` 的提示词），但**只把文本返回给调用方**，全仓无 `insert(Article)` —— 生成完还得手工复制。
 
-要做：skill 增加可选的 `persist: {as: "article_draft", category_id, tags}`，生成结果直接落
-`Article(status=draft)` 并返回 `article_id`；后台 AI 页面加"存为草稿"按钮。
+做法：`content_creator` 新增 `persist=none|article_draft`（默认 none）+ `title` / `category_id` /
+`tags` 三个可选参数。选 `article_draft` 时复用 `article_service.create_article`（slug 冲突检查、
+tags 归一化、缓存失效、正文落 `article_content` 都走同一条路径），**强制 `status=0`**，
+返回 `article_id` 与 `editable_url`。标题留空则从输出的首个标题行推导（去 Markdown 标记、截断 255）。
 
-验收：调一次 skill → 草稿箱出现文章，正文/摘要/标签都在，状态是 draft 不是 published。
+**顺带修掉两个互补的事件 bug**（这是做 F1-2 时暴露的，必须先修，否则落草稿会误发通知）：
 
-#### F1-3 容器内备份跑不了
+| 路径 | 修前 | 后果 |
+|---|---|---|
+| `create_article(status=0)` | **无条件发** `article.published` | 新建草稿也触发 newsletter 群发、积分 +10、SEO 生成 |
+| `set_published(publish=True)` | **完全不发** | 「先存草稿、过几天发布」这条最常见路径永远不通知订阅方 |
+
+正确语义：只有状态真正进入「已发布」才发 —— 新建即发布发、草稿转发布发、重复发布不重复发、
+新建草稿不发。`tests/test_v3_article_publish_events.py` 用 5 个用例钉住这四种情形。
+
+验证：`tests/test_v3_ai_content_persist.py`（12 个用例）+ 上面 5 个，共 17 个新增用例。
+
+#### F1-3 容器内备份跑不了 ✅ 已完成（2026-11-28）
 
 证据：`Dockerfile` 只装了 `libpq5`（**运行时库**），没装 `postgresql-client` —— 容器里没有
-`pg_dump` / `pg_restore`。而 `backup_db.py` 的两个核心方法正是调它们。
+`pg_dump` / `pg_restore`。而 `backup_db.py` 的两个核心方法正是调它们。宿主机上跑测试发现不了
+（那里有系统 pg 客户端），所以 32 个备份测试全绿也照样在容器里点「备份」失败。
 
-要做：Dockerfile 装 `postgresql-client`（注意与 `libpq5` 版本对齐）；补一条容器内的备份→恢复
-端到端验证（现有 32 个备份测试都在宿主机跑，覆盖不到这个）。
+做法：Dockerfile 装 `postgresql-client`，并在注释里写明版本约束 —— `pg_dump` 必须
+**≥ 服务端大版本**（compose 是 `postgres:16-alpine`）；`python:3.14-slim` 基于 Debian trixie，
+其 `postgresql-client` 是 17，满足。将来把 postgres 镜像升到 18 时要一起升级。
 
-验收：`docker compose exec backend python -m cli db backup`（或对应入口）产出可恢复的 dump。
+> 仍待验证：真实 `docker compose build` + 容器内跑一次备份→恢复。本地无 Docker，只能靠 CI 的
+> `docker` job 或你在有 Docker 的机器上确认。
+
 
 ---
 

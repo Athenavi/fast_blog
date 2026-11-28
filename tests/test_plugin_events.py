@@ -95,7 +95,12 @@ class TestV3ArticleEvents:
 
     @pytest.mark.asyncio
     async def test_create_article_emits_published(self):
-        """``create_article`` → 订阅 ``article.published`` 的处理器被调用"""
+        """``create_article`` → 订阅 ``article.published`` 的处理器被调用
+
+        **必须显式 status=1（已发布）**：`ArticleCreate.status` 默认是 0（草稿），
+        而 `article.published` 只在状态真正进入「已发布」时发 —— 新建草稿不该惊动
+        newsletter 群发、积分奖励与 SEO 生成。草稿不发的情形见下一个用例。
+        """
         from src.api.v3.modules.content.article.crud import article_crud
         from src.api.v3.modules.content.article.schema import ArticleCreate
         from src.api.v3.modules.content.article.service import ArticleService
@@ -109,10 +114,12 @@ class TestV3ArticleEvents:
 
         svc = ArticleService()
         with patch.object(article_crud, "create", AsyncMock(return_value=self._fake_article())), \
+            patch.object(article_crud, "exists", AsyncMock(return_value=False)), \
+            patch("src.api.v3.modules.content.article.service.ensure_new_content_publish_allowed", AsyncMock()), \
             patch.object(svc, "_invalidate", AsyncMock()), \
             patch.object(svc, "get_article", AsyncMock(return_value={"id": 42})):
             await svc.create_article(
-                AsyncMock(), ArticleCreate(title="Hello"), user_id=7
+                AsyncMock(), ArticleCreate(title="Hello", status=1), user_id=7
             )
 
         assert len(received) == 1, "create_article 必须发出 article.published"
@@ -121,6 +128,29 @@ class TestV3ArticleEvents:
         assert payload.title == "Hello"
         assert payload.author_id == 7
         assert payload.tags == ["a", "b"]
+
+    @pytest.mark.asyncio
+    async def test_create_draft_does_not_emit_published(self):
+        """新建**草稿**不触发 ``article.published``（否则会误发全站邮件 + 误加积分）"""
+        from src.api.v3.modules.content.article.crud import article_crud
+        from src.api.v3.modules.content.article.schema import ArticleCreate
+        from src.api.v3.modules.content.article.service import ArticleService
+
+        received: list = []
+
+        async def on_published(payload):
+            received.append(payload)
+
+        event_bus.listen("article.published", on_published)
+
+        svc = ArticleService()
+        with patch.object(article_crud, "create", AsyncMock(return_value=self._fake_article())), \
+            patch.object(article_crud, "exists", AsyncMock(return_value=False)), \
+            patch.object(svc, "_invalidate", AsyncMock()), \
+            patch.object(svc, "get_article", AsyncMock(return_value={"id": 42})):
+            await svc.create_article(AsyncMock(), ArticleCreate(title="草稿"), user_id=7)
+
+        assert received == [], "草稿创建不应发 article.published"
 
     @pytest.mark.asyncio
     async def test_update_article_emits_updated(self):

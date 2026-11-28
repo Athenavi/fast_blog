@@ -181,10 +181,66 @@ async def keyword_extract(ctx: SkillContext) -> dict[str, Any]:
     }
 
 
+def _derive_title(text: str, fallback: str) -> str:
+    """从 Markdown 输出里猜一个标题：取第一个标题行，去掉标记；没有就用 fallback。
+
+    截断到 255（`articles.title` 的列宽），去掉行内的 `*`/`_`/`` ` `` 等修饰符。
+    """
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        stripped = re.sub(r"^#{1,6}\s*", "", line)
+        stripped = re.sub(r"[*_`>\[\]]", "", stripped).strip()
+        if stripped:
+            return stripped[:255]
+    return fallback[:255]
+
+
+async def _persist_article_draft(
+    ctx: SkillContext, *, text: str, action: str
+) -> dict[str, Any]:
+    """把生成结果存成**草稿**文章（status=0，绝不直接发布）。
+
+    复用 `content/article` 的 `create_article`：slug 冲突检查、tags 归一化、
+    缓存失效、正文落 `article_content` 都走同一条路径，不另起一套写库逻辑。
+
+    注意 `create_article` 只在 `status == STATUS_PUBLISHED` 时发 `article.published`
+    事件 —— 草稿不会触发 newsletter 群发、积分奖励与 SEO 生成。
+    """
+    from src.api.v3.modules.content.article.schema import ArticleCreate
+    from src.api.v3.modules.content.article.service import article_service
+
+    title = str(ctx.param("title") or "").strip()
+    if not title:
+        title = _derive_title(text, fallback=f"AI 草稿（{action}）")
+
+    raw_tags = str(ctx.param("tags") or "")
+    tags = [t.strip() for t in re.split(r"[,，;；]", raw_tags) if t.strip()][:10]
+
+    created = await article_service.create_article(
+        ctx.db,
+        ArticleCreate(
+            title=title,
+            content=text,
+            status=0,  # STATUS_DRAFT
+            category_id=ctx.int_param("category_id"),
+            tags=tags,
+        ),
+        user_id=getattr(ctx.user, "id", None),
+    )
+    return {
+        "id": created.get("id"),
+        "title": created.get("title"),
+        "status": created.get("status"),
+        "editable_url": f"/content/article/{created.get('id')}",
+    }
+
+
 @skill(
     "content_creator",
     label="内容创作助手",
-    description="大纲 / 扩写 / 标题 / 润色 / 摘要（真实调用 LLM，提示词与工作流任务同源）",
+    description="大纲 / 扩写 / 标题 / 润色 / 摘要（真实调用 LLM，提示词与工作流任务同源；可直接存为草稿）",
     category="content_creation",
     required_permission=codes.AI_WORKFLOW_EXECUTE,
     params=(
@@ -193,6 +249,12 @@ async def keyword_extract(ctx: SkillContext) -> dict[str, Any]:
         {"name": "text", "type": "text", "required": True, "description": "要处理的正文"},
         {"name": "target_lang", "type": "str", "required": False, "description": "风格/语言提示（style_transform 等用）"},
         {"name": "max_tokens", "type": "int", "required": False, "description": "输出上限"},
+        {"name": "persist", "type": "str", "required": False, "default": "none",
+         "description": "none（只返回文本）/ article_draft（存为草稿文章，不发布）"},
+        {"name": "title", "type": "str", "required": False,
+         "description": "persist=article_draft 时的标题；留空则从输出首个标题行推导"},
+        {"name": "category_id", "type": "int", "required": False, "description": "草稿的分类 ID"},
+        {"name": "tags", "type": "str", "required": False, "description": "草稿标签，逗号分隔"},
     ),
 )
 async def content_creator(ctx: SkillContext) -> dict[str, Any]:
@@ -202,6 +264,10 @@ async def content_creator(ctx: SkillContext) -> dict[str, Any]:
         raise BadRequestError(f"未知动作「{action}」（可选：{sorted(CONTENT_ACTIONS)}）")
     text = ctx.require("text", label="text（要处理的正文）")
 
+    persist = str(ctx.param("persist", "none")).strip().lower()
+    if persist not in ("none", "article_draft"):
+        raise BadRequestError("persist 只能是 none 或 article_draft")
+
     settings = await _resolve_settings(ctx)
     system, prompt = tasks.render(
         task_type, input_text=str(text), target_lang=str(ctx.param("target_lang", "英文"))
@@ -209,7 +275,7 @@ async def content_creator(ctx: SkillContext) -> dict[str, Any]:
     result = await llm.complete(
         settings, system=system or None, prompt=prompt, max_tokens=ctx.int_param("max_tokens")
     )
-    return {
+    payload: dict[str, Any] = {
         "action": action,
         "task_type": task_type,
         "model": settings.model,
@@ -217,6 +283,9 @@ async def content_creator(ctx: SkillContext) -> dict[str, Any]:
         "prompt_tokens": result.prompt_tokens,
         "completion_tokens": result.completion_tokens,
     }
+    if persist == "article_draft":
+        payload["article"] = await _persist_article_draft(ctx, text=result.text, action=action)
+    return payload
 
 
 @skill(

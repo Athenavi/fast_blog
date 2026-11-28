@@ -185,7 +185,12 @@ PAGE_MOD = "src.api.v3.modules.content.page.service"
 @pytest.mark.asyncio
 class TestPublishPathsWired:
     async def test_article_set_published_calls_guard(self):
-        article = SimpleNamespace(id=7, status=0, published_at=None)
+        # 字段要贴近真实 Article 模型：set_published 在「草稿 → 发布」时会补发
+        # article.published 事件，构造 payload 需要读 slug/title/user/excerpt/category/tags_list。
+        article = SimpleNamespace(
+            id=7, status=0, published_at=None, slug="s", title="t",
+            user=1, excerpt="", category=None, tags_list="",
+        )
         with (
             patch(f"{ARTICLE_MOD}.article_crud.get", AsyncMock(return_value=article)),
             patch(f"{ARTICLE_MOD}.article_crud.update", AsyncMock(return_value=article)),
@@ -193,12 +198,16 @@ class TestPublishPathsWired:
             patch.object(article_service, "_invalidate", AsyncMock()),
             patch(f"{ARTICLE_MOD}.to_out", lambda row: {"id": row.id}),
             patch(f"{ARTICLE_MOD}.ensure_publish_allowed", AsyncMock()) as guard_mock,
+            patch(f"{ARTICLE_MOD}._emit_article_event", AsyncMock()) as emit_mock,
         ):
             await article_service.set_published(FakeDB(), 7, True)
 
         guard_mock.assert_awaited_once()
         assert guard_mock.await_args.kwargs["content_type"] == guard.ARTICLE_CONTENT_TYPE
         assert guard_mock.await_args.kwargs["content_id"] == 7
+        # 草稿 → 发布是本路径的核心动作，必须通知订阅方（原先这里完全不发）
+        emit_mock.assert_awaited_once()
+        assert emit_mock.await_args.args[0] == "article.published"
 
     async def test_article_unpublish_skips_guard(self):
         """撤回发布不该被审批拦住（闸门只挡「发布」方向）。"""
