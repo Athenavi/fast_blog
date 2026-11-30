@@ -45,7 +45,7 @@
     "lib0": "^0.2.119",
     "lowlight": "^3.3.0",
     "marked": "^18.1.1",
-    "nuxt": "^4.5.2",
+    "nuxt": "^4.7.0",
     "pinia": "^4.0.3",
     "pinia-plugin-persistedstate": "^4.7.1",
     "tailwind-merge": "^3.4.0",
