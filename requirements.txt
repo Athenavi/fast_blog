@@ -70,7 +70,7 @@ pydantic==2.13.4
 
 # Package metadata（插件依赖解析：shared/services/plugins/dependency_manager 已移除，
 # 但插件市场与 CLI 版本比较仍用 packaging.version）
-packaging==26.2
+packaging==26.4
 
 # Media Processing
 mutagen==1.47.0
